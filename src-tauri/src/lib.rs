@@ -88,6 +88,7 @@ use pdf::grayscale::{grayscale as do_grayscale, GrayscaleOpts};
 use pdf::header_footer::{apply as do_header_footer, HFOpts};
 use pdf::info::{info as do_info, PdfInfo};
 use pdf::insert::{insert as do_insert, InsertOpts};
+use pdf::interleave::interleave;
 use pdf::legal_stamp::{
     apply_legal_stamp as do_apply_legal_stamp, LegalStampOpts, LegalStampReport,
 };
@@ -103,7 +104,6 @@ use pdf::library::{
     OcrQueueStats, ScanReport, TagRecord,
 };
 use pdf::md2pdf::{render as do_md2pdf, Md2PdfOpts};
-use pdf::interleave::interleave;
 use pdf::merge::{merge_pdfs, merge_selected};
 use pdf::metadata::{
     read_metadata as do_read_metadata, strip_metadata as do_strip_metadata,

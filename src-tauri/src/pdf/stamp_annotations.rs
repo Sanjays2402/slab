@@ -149,7 +149,7 @@ pub fn stamp_annotations(
     }
 
     let mut stamped: u32 = 0;
-    
+
     for (page_num, page_strokes) in &by_page {
         let page_id = match page_map.get(page_num) {
             Some(id) => *id,

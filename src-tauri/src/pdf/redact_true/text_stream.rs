@@ -58,7 +58,10 @@ struct Font<'a> {
 
 impl<'a> Font<'a> {
     fn load(doc: &'a Document, dict: &'a Dictionary) -> Result<Self, PdfError> {
-        let subtype = dict.get(b"Subtype").and_then(Object::as_name).unwrap_or(b"");
+        let subtype = dict
+            .get(b"Subtype")
+            .and_then(Object::as_name)
+            .unwrap_or(b"");
         let encoding = dict.get_font_encoding(doc).ok();
         let mut font = Font {
             two_byte: subtype == b"Type0",
@@ -68,7 +71,10 @@ impl<'a> Font<'a> {
             encoding,
         };
         if font.two_byte {
-            let cmap = dict.get(b"Encoding").and_then(Object::as_name).unwrap_or(b"");
+            let cmap = dict
+                .get(b"Encoding")
+                .and_then(Object::as_name)
+                .unwrap_or(b"");
             if cmap.ends_with(b"-V") {
                 return Err(PdfError::Other(
                     "vertical text is not supported by redaction".into(),
@@ -261,7 +267,9 @@ impl<'a> Walker<'a, '_> {
         depth: u32,
     ) -> Result<Option<Rewrite>, PdfError> {
         if depth > MAX_FORM_DEPTH {
-            return Err(PdfError::Other("form XObjects are nested too deeply".into()));
+            return Err(PdfError::Other(
+                "form XObjects are nested too deeply".into(),
+            ));
         }
         let content = Content::decode(content)
             .map_err(|e| PdfError::Other(format!("unreadable content stream: {e}")))?;
@@ -377,7 +385,7 @@ impl<'a> Walker<'a, '_> {
                             self.next_name += 1;
                             let new_name = format!("SlabRx{}", self.next_name).into_bytes();
                             out.push(Operation::new("Do", vec![Object::Name(new_name.clone())]));
-                            replaced.push((new_name, object));
+                            replaced.push((new_name, *object));
                             continue;
                         }
                     }
@@ -489,10 +497,7 @@ impl<'a> Walker<'a, '_> {
                         .as_ref()
                         .map_or_else(|| (code as u8 as char).to_string(), |f| f.decode(chunk)),
                     bbox,
-                    origin: (
-                        place[2] * gs.rise + place[4],
-                        place[3] * gs.rise + place[5],
-                    ),
+                    origin: (place[2] * gs.rise + place[4], place[3] * gs.rise + place[5]),
                     direction: (along.0 / length, along.1 / length),
                     height: place[2].hypot(place[3]) * gs.size.abs(),
                     advance: advance * length,
@@ -501,7 +506,7 @@ impl<'a> Walker<'a, '_> {
                 if hit {
                     removed = true;
                     if !run.is_empty() {
-                        kept.push(Object::String(std::mem::take(&mut run), format.clone()));
+                        kept.push(Object::String(std::mem::take(&mut run), *format));
                     }
                     // TJ numbers move left, in thousandths of the font size.
                     if gs.size != 0.0 {
@@ -517,7 +522,7 @@ impl<'a> Walker<'a, '_> {
                 *text_matrix = multiply([1.0, 0.0, 0.0, 1.0, advance, 0.0], *text_matrix);
             }
             if !run.is_empty() {
-                kept.push(Object::String(run, format.clone()));
+                kept.push(Object::String(run, *format));
             }
             if gap != 0.0 {
                 kept.push(Object::Real(gap));
@@ -581,18 +586,16 @@ impl<'a> Walker<'a, '_> {
                 let body = match stream.decompressed_content() {
                     Ok(body) => body,
                     Err(_) if !stream.dict.has(b"Filter") => stream.content.clone(),
-                    Err(e) => {
-                        return Err(PdfError::Other(format!("unreadable form XObject: {e}")))
-                    }
+                    Err(e) => return Err(PdfError::Other(format!("unreadable form XObject: {e}"))),
                 };
                 let mut inner = gs.clone();
                 inner.ctm = multiply(matrix, gs.ctm);
                 Ok(match self.walk(&body, &own, inner, depth + 1)? {
-                    Some(rewrite) => XObjectAction::Replace(NewObject::Form {
+                    Some(rewrite) => XObjectAction::Replace(Box::new(NewObject::Form {
                         dict: stream.dict.clone(),
                         resources: own,
                         rewrite: Box::new(rewrite),
-                    }),
+                    })),
                     None => XObjectAction::Keep,
                 })
             }
@@ -603,7 +606,7 @@ impl<'a> Walker<'a, '_> {
                 self.excision.images += 1;
                 Ok(match blank_image(doc, stream, gs.ctm, self.rects) {
                     Some((image, soft_mask)) => {
-                        XObjectAction::Replace(NewObject::Image { image, soft_mask })
+                        XObjectAction::Replace(Box::new(NewObject::Image { image, soft_mask }))
                     }
                     // An encoding we cannot edit: remove the whole image
                     // rather than leave the covered pixels in the file.
@@ -618,7 +621,7 @@ impl<'a> Walker<'a, '_> {
 enum XObjectAction {
     Keep,
     Drop,
-    Replace(NewObject),
+    Replace(Box<NewObject>),
 }
 
 /// A glyph counts as covered when a rectangle reaches past a thin outer rim,
@@ -762,10 +765,7 @@ fn blank_image(
         fill_covered(&mut alpha, (w, h, c), to_unit, rects, 255);
         soft_mask = Some(raw_image(mask.dict.clone(), alpha, c));
     }
-    Some((
-        raw_image(stream.dict.clone(), samples, channels),
-        soft_mask,
-    ))
+    Some((raw_image(stream.dict.clone(), samples, channels), soft_mask))
 }
 
 /// Serialise operators, including inline images, which `Content::encode`
@@ -851,8 +851,8 @@ fn apply(
     encode(rewrite.ops)
 }
 
-fn walk_page<'a>(
-    doc: &'a Document,
+fn walk_page(
+    doc: &Document,
     page_id: ObjectId,
     rects: &[[f32; 4]],
 ) -> Result<(Vec<Glyph>, Excision, Option<Rewrite>, Dictionary), PdfError> {
@@ -1137,7 +1137,10 @@ mod tests {
         assert_eq!(result.images, 1);
         drop_unused_xobjects(&mut doc);
         doc.prune_objects();
-        assert!(doc.get_object(image).is_err(), "original pixels must be gone");
+        assert!(
+            doc.get_object(image).is_err(),
+            "original pixels must be gone"
+        );
 
         let samples = doc
             .objects

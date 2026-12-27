@@ -59,6 +59,10 @@ jobs:
         working-directory: src-tauri
         run: cargo test --lib --verbose
 
+      - name: Test (PDF regressions)
+        working-directory: src-tauri
+        run: cargo test --test pdf_regressions
+
       - name: Clippy
         working-directory: src-tauri
         run: cargo clippy --lib -- -D warnings

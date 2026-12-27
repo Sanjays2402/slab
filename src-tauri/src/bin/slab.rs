@@ -39,8 +39,8 @@ use slab_lib::pdf::md2pdf::{render as md2pdf_render, Md2PdfOpts};
 use slab_lib::pdf::merge::merge_pdfs;
 use slab_lib::pdf::metadata::{read_metadata, strip_metadata};
 use slab_lib::pdf::ocr::{ocr, OcrOpts};
-use slab_lib::pdf::page_numbers::{add_page_numbers, NumberPosition, PageNumbersOpts};
 use slab_lib::pdf::outline::{read_outline, write_outline, OutlineNode};
+use slab_lib::pdf::page_numbers::{add_page_numbers, NumberPosition, PageNumbersOpts};
 use slab_lib::pdf::pages::{delete_pages, rotate_pages, rotate_pages_permanent, Rotation};
 use slab_lib::pdf::polyglot::{polyglot_to_pdf, PolyglotOpts};
 use slab_lib::pdf::preflight::{preflight, PreflightOpts, Status as PreflightStatus};
@@ -320,7 +320,12 @@ fn parse_rect(s: &str) -> Result<RedactRect, CliError> {
     let &[x, y, width, height] = numbers.as_slice() else {
         return Err(bad());
     };
-    if x < 0.0 || y < 0.0 || width <= 0.0 || height <= 0.0 || x + width > 100.0 || y + height > 100.0
+    if x < 0.0
+        || y < 0.0
+        || width <= 0.0
+        || height <= 0.0
+        || x + width > 100.0
+        || y + height > 100.0
     {
         return Err(bad());
     }
@@ -402,8 +407,7 @@ fn cmd_page_numbers(args: &[String]) -> Result<(), CliError> {
         }
     };
     let opts = PageNumbersOpts {
-        template: find_flag(args, "--format")
-            .map_or(defaults.template, String::from),
+        template: find_flag(args, "--format").map_or(defaults.template, String::from),
         position,
         font_size: number_flag(args, "--size", defaults.font_size)?,
         start_at: number_flag(args, "--start", defaults.start_at)?,

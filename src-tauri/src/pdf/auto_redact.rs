@@ -88,10 +88,7 @@ pub fn auto_redact(input: &Path, output: &Path, opts: AutoRedactOpts) -> Result<
                     let mut last = None;
                     for index in hit.iter().copied().flatten() {
                         if last != Some(index) {
-                            regions
-                                .entry(page_num)
-                                .or_default()
-                                .push(line[index].bbox);
+                            regions.entry(page_num).or_default().push(line[index].bbox);
                             last = Some(index);
                         }
                     }

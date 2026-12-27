@@ -279,7 +279,19 @@ mod tests {
         doc.save(&src).unwrap();
         let (w, h) = PageGeometry::of(&doc, pages[0]).size();
 
-        assert_eq!(nup(&src, &dst, NupOpts { n: 2, gap: 8.0, margin: 18.0 }).unwrap(), 1);
+        assert_eq!(
+            nup(
+                &src,
+                &dst,
+                NupOpts {
+                    n: 2,
+                    gap: 8.0,
+                    margin: 18.0
+                }
+            )
+            .unwrap(),
+            1
+        );
         let out = Document::load(&dst).unwrap();
         let sheet = out.get_pages()[&1];
         assert_eq!(PageGeometry::of(&out, sheet).size(), (w, h));

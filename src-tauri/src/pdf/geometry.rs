@@ -299,7 +299,10 @@ mod tests {
             (180, (110.0, 220.0)),
             (270, (10.0, 220.0)),
         ] {
-            assert_eq!(transform_point(geometry(rotate).to_user(), 0.0, 0.0), corner);
+            assert_eq!(
+                transform_point(geometry(rotate).to_user(), 0.0, 0.0),
+                corner
+            );
         }
     }
 
@@ -309,7 +312,10 @@ mod tests {
             let g = geometry(rotate);
             let (x, y) = transform_point(g.to_user(), 7.0, 13.0);
             let (u, v) = transform_point(g.from_user(), x, y);
-            assert!((u - 7.0).abs() < 1e-3 && (v - 13.0).abs() < 1e-3, "{rotate}");
+            assert!(
+                (u - 7.0).abs() < 1e-3 && (v - 13.0).abs() < 1e-3,
+                "{rotate}"
+            );
         }
     }
 }

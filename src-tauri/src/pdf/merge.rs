@@ -153,7 +153,13 @@ pub fn merge_selected(
         let count = kids.len() as i64;
         // Nothing may be inherited from the shared root, or one file's
         // defaults would apply to another file's pages.
-        for key in [&b"MediaBox"[..], b"CropBox", b"Resources", b"Rotate", b"Parent"] {
+        for key in [
+            &b"MediaBox"[..],
+            b"CropBox",
+            b"Resources",
+            b"Rotate",
+            b"Parent",
+        ] {
             dict.remove(key);
         }
         dict.set("Kids", kids);
