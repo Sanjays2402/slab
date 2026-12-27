@@ -39,17 +39,21 @@ use slab_lib::pdf::md2pdf::{render as md2pdf_render, Md2PdfOpts};
 use slab_lib::pdf::merge::merge_pdfs;
 use slab_lib::pdf::metadata::{read_metadata, strip_metadata};
 use slab_lib::pdf::ocr::{ocr, OcrOpts};
+use slab_lib::pdf::page_numbers::{add_page_numbers, NumberPosition, PageNumbersOpts};
 use slab_lib::pdf::outline::{read_outline, write_outline, OutlineNode};
 use slab_lib::pdf::pages::{delete_pages, rotate_pages, rotate_pages_permanent, Rotation};
 use slab_lib::pdf::polyglot::{polyglot_to_pdf, PolyglotOpts};
 use slab_lib::pdf::preflight::{preflight, PreflightOpts, Status as PreflightStatus};
 use slab_lib::pdf::rasterize::{pdf_to_images, ImageFormat};
+use slab_lib::pdf::redact::{RedactOpts, RedactRect};
+use slab_lib::pdf::redact_true::redact_true;
 use slab_lib::pdf::repair::repair as do_repair;
 use slab_lib::pdf::reverse::reverse_pages;
 use slab_lib::pdf::sanitize::{sanitize as do_sanitize, SanitizeOpts};
 use slab_lib::pdf::scan_audit::{audit as scan_audit, PageClassification, Recommendation};
 use slab_lib::pdf::split::{page_count, split_by_ranges, split_every, split_odd_even, PageRange};
 use slab_lib::pdf::table_extract::{extract_tables, to_csv as table_to_csv, TableOpts};
+use slab_lib::pdf::watermark::{watermark, WatermarkOpts};
 use slab_lib::pdf::PdfError;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -76,6 +80,9 @@ fn main() -> ExitCode {
         "page-count" => cmd_page_count(rest),
         "merge" => cmd_merge(rest),
         "interleave" => cmd_interleave(rest),
+        "watermark" => cmd_watermark(rest),
+        "page-numbers" => cmd_page_numbers(rest),
+        "redact" => cmd_redact(rest),
         "split-every" => cmd_split_every(rest),
         "split-ranges" => cmd_split_ranges(rest),
         "split-odd-even" => cmd_split_odd_even(rest),
@@ -159,7 +166,15 @@ Commands:
                                      Drop pages with (almost) no ink; --dry-run only lists them.
   insert-image <file> <image> --at <n> [--dpi 72] -o <out>  PNG/JPG → single PDF page (closes #26)
   compress <file> -o <out>           Re-compress streams
-  encrypt <file> -o <out> --password <pwd>
+  watermark <file> <text> -o <out> [--opacity 0.25] [--size 72] [--angle 45]
+            [--pages 1,3]            Stamp text across the middle of pages.
+  page-numbers <file> -o <out> [--format \"Page {{n}} of {{total}}\"]
+            [--position bottom-center] [--size 11] [--start 1] [--skip 0]
+  redact <file> -o <out> --rect <page>:<x>,<y>,<width>,<height> [--rect ...]
+                                     Remove what is under each rectangle and
+                                     paint a black bar. Values are percentages
+                                     of the page, measured from the top left.
+  encrypt <file> -o <out> --password <pwd>   (AES-256)
   decrypt <file> -o <out> --password <pwd>
   grayscale <file> -o <out> [--pages 1,2,3]
   md2pdf <markdown-file> -o <out> [--page-size A4|Letter|Legal]
@@ -226,6 +241,8 @@ Examples:
   slab split-every report.pdf 10 ./chunks/
   slab grayscale color.pdf -o gray.pdf
   slab auto-redact contract.pdf -o redacted.pdf --presets email,ssn
+  slab redact form.pdf -o clean.pdf --rect 1:10,20,45,4
+  slab watermark draft.pdf CONFIDENTIAL -o marked.pdf
   echo '# Hello' > t.md && slab md2pdf t.md -o t.pdf
 ",
         env!("CARGO_PKG_VERSION")
@@ -273,6 +290,49 @@ fn parse_pages(s: &str) -> Result<Vec<u32>, CliError> {
         .collect()
 }
 
+/// The value of an optional numeric flag, or `default` when it is absent.
+fn number_flag<T: std::str::FromStr>(
+    args: &[String],
+    flag: &str,
+    default: T,
+) -> Result<T, CliError> {
+    match find_flag(args, flag) {
+        None => Ok(default),
+        Some(v) => v
+            .parse()
+            .map_err(|_| CliError::Usage(format!("{flag}: not a valid number: {v:?}"))),
+    }
+}
+
+/// `<page>:<x>,<y>,<width>,<height>`, in percent from the page's top-left.
+fn parse_rect(s: &str) -> Result<RedactRect, CliError> {
+    let bad = || {
+        CliError::Usage(format!(
+            "--rect wants <page>:<x>,<y>,<width>,<height> in percent, got {s:?}"
+        ))
+    };
+    let (page, numbers) = s.split_once(':').ok_or_else(bad)?;
+    let page: u32 = page.trim().parse().map_err(|_| bad())?;
+    let numbers = numbers
+        .split(',')
+        .map(|n| n.trim().parse::<f32>().map_err(|_| bad()))
+        .collect::<Result<Vec<_>, _>>()?;
+    let &[x, y, width, height] = numbers.as_slice() else {
+        return Err(bad());
+    };
+    if x < 0.0 || y < 0.0 || width <= 0.0 || height <= 0.0 || x + width > 100.0 || y + height > 100.0
+    {
+        return Err(bad());
+    }
+    Ok(RedactRect {
+        page,
+        left_pct: x,
+        right_pct: x + width,
+        top_pct: 100.0 - y,
+        bottom_pct: 100.0 - y - height,
+    })
+}
+
 fn parse_csv(s: &str) -> Vec<String> {
     s.split(',')
         .map(|x| x.trim().to_string())
@@ -296,6 +356,86 @@ fn cmd_page_count(args: &[String]) -> Result<(), CliError> {
     let input = require_arg(args, 0, "<file>")?;
     let n = page_count(&input)?;
     println!("{n}");
+    Ok(())
+}
+
+fn cmd_watermark(args: &[String]) -> Result<(), CliError> {
+    let input = require_arg(args, 0, "<file>")?;
+    let text = args
+        .get(1)
+        .filter(|t| *t != "-o" && *t != "--output")
+        .ok_or_else(|| CliError::Usage("missing <text>".into()))?;
+    let output = output_path(args)?;
+    let defaults = WatermarkOpts::default();
+    let opts = WatermarkOpts {
+        text,
+        opacity: number_flag(args, "--opacity", defaults.opacity)?,
+        font_size: number_flag(args, "--size", defaults.font_size)?,
+        rotation_deg: number_flag(args, "--angle", defaults.rotation_deg)?,
+        gray: number_flag(args, "--gray", defaults.gray)?,
+    };
+    let pages = match find_flag(args, "--pages") {
+        Some(list) => parse_pages(list)?,
+        None => Vec::new(),
+    };
+    let n = watermark(&input, &output, opts, &pages)?;
+    println!("✓ watermarked {n} page(s) → {}", output.display());
+    Ok(())
+}
+
+fn cmd_page_numbers(args: &[String]) -> Result<(), CliError> {
+    let input = require_arg(args, 0, "<file>")?;
+    let output = output_path(args)?;
+    let defaults = PageNumbersOpts::default();
+    let position = match find_flag(args, "--position") {
+        None => defaults.position,
+        Some("top-left") => NumberPosition::TopLeft,
+        Some("top-center") => NumberPosition::TopCenter,
+        Some("top-right") => NumberPosition::TopRight,
+        Some("bottom-left") => NumberPosition::BottomLeft,
+        Some("bottom-center") => NumberPosition::BottomCenter,
+        Some("bottom-right") => NumberPosition::BottomRight,
+        Some(other) => {
+            return Err(CliError::Usage(format!(
+                "--position: unknown value {other:?} (use top|bottom-left|center|right)"
+            )))
+        }
+    };
+    let opts = PageNumbersOpts {
+        template: find_flag(args, "--format")
+            .map_or(defaults.template, String::from),
+        position,
+        font_size: number_flag(args, "--size", defaults.font_size)?,
+        start_at: number_flag(args, "--start", defaults.start_at)?,
+        skip_first: number_flag(args, "--skip", defaults.skip_first)?,
+        gray: defaults.gray,
+    };
+    let n = add_page_numbers(&input, &output, &opts)?;
+    println!("✓ numbered {n} page(s) → {}", output.display());
+    Ok(())
+}
+
+fn cmd_redact(args: &[String]) -> Result<(), CliError> {
+    let input = require_arg(args, 0, "<file>")?;
+    let output = output_path(args)?;
+    let rects = args
+        .windows(2)
+        .filter(|pair| pair[0] == "--rect")
+        .map(|pair| parse_rect(&pair[1]))
+        .collect::<Result<Vec<_>, _>>()?;
+    if rects.is_empty() {
+        return Err(CliError::Usage(
+            "missing --rect <page>:<x>,<y>,<width>,<height>".into(),
+        ));
+    }
+    let report = redact_true(&input, &output, RedactOpts { rects, gray: 0.0 })?;
+    println!(
+        "✓ redacted {} area(s): {} text run(s), {} image(s) → {}",
+        report.rects_painted,
+        report.text_runs_excised,
+        report.images_redacted,
+        output.display()
+    );
     Ok(())
 }
 
