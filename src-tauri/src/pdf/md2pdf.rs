@@ -16,6 +16,7 @@
 // Layout: configurable page size (A4/Letter/Legal), 50pt margins.
 // Auto page-break when cursor drops below the bottom margin.
 
+use crate::pdf::overlay::{encode_text_lossy, text_operand, text_width};
 use crate::pdf::PdfError;
 use lopdf::content::{Content, Operation};
 use lopdf::{dictionary, Document, Object, Stream};
@@ -113,10 +114,15 @@ impl Renderer {
         }
     }
 
+    /// Start a line at an absolute position (`Td` would be relative to the
+    /// previous line).
     fn move_to(&mut self, x: f32, y: f32) {
         self.ensure_text_block();
-        self.current
-            .push(Operation::new("Td", vec![Object::Real(x), Object::Real(y)]));
+        let matrix = [1.0, 0.0, 0.0, 1.0, x, y];
+        self.current.push(Operation::new(
+            "Tm",
+            matrix.into_iter().map(Object::Real).collect(),
+        ));
     }
 
     fn set_font(&mut self, name: &str, size: f32) {
@@ -127,12 +133,11 @@ impl Renderer {
         ));
     }
 
-    fn show(&mut self, text: &str) {
+    /// Draw text that is already WinAnsi-encoded.
+    fn show(&mut self, text: Vec<u8>) {
         self.ensure_text_block();
-        self.current.push(Operation::new(
-            "Tj",
-            vec![Object::string_literal(text.to_string())],
-        ));
+        self.current
+            .push(Operation::new("Tj", vec![text_operand(text)]));
     }
 
     fn finish(mut self) -> Vec<Vec<Operation>> {
@@ -148,37 +153,64 @@ impl Renderer {
 }
 
 fn flush_runs(r: &mut Renderer, runs: &mut Vec<(InlineState, String)>, size: f32, indent: f32) {
+    // A trailing newline (every code block has one) is not an extra line.
+    if let Some((_, last)) = runs.last_mut() {
+        if last.ends_with('\n') {
+            last.pop();
+        }
+    }
     if runs.is_empty() {
         return;
     }
     let line_h = size * LINE_HEIGHT_RATIO;
     let max_x = r.page_w - MARGIN;
+    let start_x = MARGIN + indent;
     let words: Vec<(InlineState, String)> = runs
         .drain(..)
         .flat_map(|(st, txt)| {
-            txt.split_inclusive(' ')
+            txt.replace('\t', "    ")
+                .split_inclusive([' ', '\n'])
                 .map(|w| (st, w.to_string()))
                 .collect::<Vec<_>>()
         })
         .collect();
 
     r.ensure_room(line_h);
-    r.move_to(MARGIN + indent, r.y - size);
-    let mut current_x = MARGIN + indent;
-    for (i, (st, word)) in words.into_iter().enumerate() {
-        let w = estimate_width(&word, size);
-        if i > 0 && current_x + w > max_x {
+    r.move_to(start_x, r.y - size);
+    let mut current_x = start_x;
+    for (st, word) in words {
+        let (word, ends_line) = match word.strip_suffix('\n') {
+            Some(rest) => (rest, true),
+            None => (word.as_str(), false),
+        };
+        let bytes = encode_text_lossy(word);
+        let w = word_width(st, &bytes, size);
+        if current_x > start_x && current_x + w > max_x {
             r.y -= line_h;
             r.ensure_room(line_h);
-            r.close_text_block();
-            r.move_to(MARGIN + indent, r.y - size);
-            current_x = MARGIN + indent;
+            r.move_to(start_x, r.y - size);
+            current_x = start_x;
         }
         r.set_font(st.font(), size);
-        r.show(&word);
+        r.show(bytes);
         current_x += w;
+        if ends_line {
+            r.y -= line_h;
+            r.ensure_room(line_h);
+            r.move_to(start_x, r.y - size);
+            current_x = start_x;
+        }
     }
     r.y -= line_h;
+}
+
+fn word_width(style: InlineState, bytes: &[u8], size: f32) -> f32 {
+    if style.code {
+        // Every Courier glyph is 600/1000 em.
+        bytes.len() as f32 * size * 0.6
+    } else {
+        text_width(bytes, size, style.bold)
+    }
 }
 
 pub fn render(input_md: &str, output: &Path, opts: Md2PdfOpts) -> Result<u32, PdfError> {
@@ -215,7 +247,8 @@ pub fn render(input_md: &str, output: &Path, opts: Md2PdfOpts) -> Result<u32, Pd
             }
             Event::Start(Tag::Paragraph) => {}
             Event::End(TagEnd::Paragraph) => {
-                let indent = if in_block_quote { 20.0 } else { 0.0 };
+                let quote = if in_block_quote { 20.0 } else { 0.0 };
+                let indent = quote + 20.0 * list_stack.len() as f32;
                 flush_runs(&mut r, &mut current_block, BASE_FONT_SIZE, indent);
                 r.y -= BASE_FONT_SIZE * 0.4;
             }
@@ -231,7 +264,19 @@ pub fn render(input_md: &str, output: &Path, opts: Md2PdfOpts) -> Result<u32, Pd
                 in_code_block = false;
                 r.y -= BASE_FONT_SIZE * 0.5;
             }
-            Event::Start(Tag::List(first_num)) => list_stack.push(first_num),
+            Event::Start(Tag::List(first_num)) => {
+                // Draw the parent item's text before its sub-list.
+                let indent = 20.0 * list_stack.len() as f32;
+                flush_runs(&mut r, &mut current_block, BASE_FONT_SIZE, indent);
+                list_stack.push(first_num);
+            }
+            Event::Start(Tag::TableHead) => inline.bold = true,
+            Event::End(TagEnd::TableCell) => current_block.push((inline, "    ".to_string())),
+            Event::End(TagEnd::TableHead | TagEnd::TableRow) => {
+                flush_runs(&mut r, &mut current_block, BASE_FONT_SIZE, 0.0);
+                inline.bold = false;
+            }
+            Event::End(TagEnd::Table) => r.y -= BASE_FONT_SIZE * 0.5,
             Event::End(TagEnd::List(_)) => {
                 list_stack.pop();
                 r.y -= BASE_FONT_SIZE * 0.3;
@@ -275,6 +320,7 @@ pub fn render(input_md: &str, output: &Path, opts: Md2PdfOpts) -> Result<u32, Pd
                 flush_runs(&mut r, &mut current_block, BASE_FONT_SIZE, indent);
             }
             Event::Rule => {
+                r.ensure_room(12.0);
                 r.close_text_block();
                 let y = r.y - 4.0;
                 r.current.push(Operation::new("q", vec![]));
@@ -311,26 +357,31 @@ pub fn render(input_md: &str, output: &Path, opts: Md2PdfOpts) -> Result<u32, Pd
         "Type" => "Font",
         "Subtype" => "Type1",
         "BaseFont" => "Helvetica",
+        "Encoding" => "WinAnsiEncoding",
     });
     let f_bold = doc.add_object(dictionary! {
         "Type" => "Font",
         "Subtype" => "Type1",
         "BaseFont" => "Helvetica-Bold",
+        "Encoding" => "WinAnsiEncoding",
     });
     let f_italic = doc.add_object(dictionary! {
         "Type" => "Font",
         "Subtype" => "Type1",
         "BaseFont" => "Helvetica-Oblique",
+        "Encoding" => "WinAnsiEncoding",
     });
     let f_boldit = doc.add_object(dictionary! {
         "Type" => "Font",
         "Subtype" => "Type1",
         "BaseFont" => "Helvetica-BoldOblique",
+        "Encoding" => "WinAnsiEncoding",
     });
     let f_mono = doc.add_object(dictionary! {
         "Type" => "Font",
         "Subtype" => "Type1",
         "BaseFont" => "Courier",
+        "Encoding" => "WinAnsiEncoding",
     });
     let font_dict = dictionary! {
         F_REGULAR => f_regular,
@@ -374,7 +425,6 @@ pub fn render(input_md: &str, output: &Path, opts: Md2PdfOpts) -> Result<u32, Pd
     });
     doc.trailer.set("Root", catalog);
 
-    let _ = input_md;
     doc.compress();
     doc.save(output)?;
     Ok(n_pages)
@@ -389,10 +439,6 @@ fn heading_size_for(level: HeadingLevel) -> f32 {
         HeadingLevel::H5 => 12.0,
         HeadingLevel::H6 => 11.0,
     }
-}
-
-fn estimate_width(text: &str, size: f32) -> f32 {
-    text.chars().count() as f32 * size * 0.5
 }
 
 #[cfg(test)]
@@ -451,6 +497,50 @@ mod tests {
         )
         .unwrap();
         assert!(n >= 1);
+    }
+
+    #[test]
+    fn every_line_lands_on_the_page() {
+        let dir = tempfile::tempdir().unwrap();
+        let out = dir.path().join("out.pdf");
+        let md = "# Title\n\nFirst.\n\nSecond “café”.\n\n```\none\ntwo\n```\n\n\
+                  - outer\n  - inner\n\n| a | b |\n|---|---|\n| c | d |\n";
+        render(
+            md,
+            &out,
+            Md2PdfOpts {
+                markdown: md.into(),
+                page_size: "A4".into(),
+            },
+        )
+        .unwrap();
+        let doc = Document::load(&out).unwrap();
+        let mut lines: Vec<(f32, String)> = Vec::new();
+        for glyph in crate::pdf::redact_true::page_glyphs(&doc, doc.get_pages()[&1]).unwrap() {
+            let (x, y) = glyph.origin;
+            assert!((MARGIN..595.0 - MARGIN).contains(&x), "x = {x}");
+            assert!((MARGIN..842.0 - MARGIN).contains(&y), "y = {y}");
+            match lines.last_mut() {
+                Some((line_y, text)) if (*line_y - y).abs() < 0.1 => text.push_str(&glyph.text),
+                _ => lines.push((y, glyph.text)),
+            }
+        }
+        assert!(lines.windows(2).all(|w| w[0].0 > w[1].0), "{lines:?}");
+        let text: Vec<&str> = lines.iter().map(|(_, t)| t.trim_end()).collect();
+        assert_eq!(
+            text,
+            [
+                "Title",
+                "First.",
+                "Second “café”.",
+                "one",
+                "two",
+                "• outer",
+                "• inner",
+                "a    b",
+                "c    d"
+            ]
+        );
     }
 
     #[test]
