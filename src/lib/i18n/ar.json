@@ -44,6 +44,7 @@
   "features.search": "بحث Beacon",
   "features.pii": "إخفاء PII",
   "features.merge": "دمج",
+  "features.interleave": "دمج متناوب",
   "features.split": "تقسيم",
   "features.split-chapter": "تقسيم حسب الفصل",
   "features.pages": "الصفحات",

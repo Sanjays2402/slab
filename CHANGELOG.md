@@ -12,6 +12,33 @@ in this file too.
 ---
 
 
+## [3.43.0] — 2026-12-27 — Safer Redaction, AES-256 & Interleave
+
+If you used an earlier version to redact a file, strip its metadata or remove pages from it, run the original through this version again before sharing it.
+
+### Security
+- **True redaction** could leave text in the file when the page scaled, moved or rotated it. It now tracks transforms, font widths and Form XObjects, and blanks covered image pixels.
+- **Auto-redact** could leave matched text extractable.
+- **Split / extract** kept removed pages' content in the output.
+- **Strip metadata / Sanitize** left XMP and per-object metadata behind.
+- **Encryption** is now AES-256 (was 40-bit RC4). Unlocking older files still works.
+
+### Added
+- **Interleave** front and back scans (app panel and `slab interleave`).
+- **Split into odd and even pages** (app, browser tools, `slab split-odd-even`).
+- CLI commands `watermark`, `page-numbers` and `redact`.
+- A PDF regression test suite, run in CI.
+
+### Fixed
+- The Redact panel sent coordinates the backend rejected.
+- Watermark, page numbers, Bates, legal stamp and header/footer could drop the page's fonts, and misplaced stamps on rotated or cropped pages.
+- Markdown to PDF drew every line after the first off the page; code blocks, accents, tables and nested lists now lay out correctly.
+- N-up sent the wrong option names from the app; N-up and booklet failed on inherited page sizes and ignored rotation.
+- Merge and insert could lose inherited page sizes.
+- Non-Latin metadata was garbled.
+- Failed operations could look successful in many panels.
+- The Document Inspector's reveal button called a command that does not exist.
+
 ## [3.42.7] — 2026-10-22 — Server Error Codes, Split Ranges & Accessibility
 
 ### Fixed

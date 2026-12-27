@@ -44,6 +44,7 @@
   "features.search": "Búsqueda Beacon",
   "features.pii": "Censura PII",
   "features.merge": "Combinar",
+  "features.interleave": "Intercalar",
   "features.split": "Dividir",
   "features.split-chapter": "Dividir por capítulo",
   "features.pages": "Páginas",

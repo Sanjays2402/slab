@@ -80,6 +80,7 @@
   "features.glossary": "Glossary",
   "features.voice": "Voice",
   "features.merge": "Merge",
+  "features.interleave": "Interleave",
   "features.split": "Split",
   "features.split-chapter": "Split by Chapter",
   "features.pages": "Pages",

@@ -48,6 +48,7 @@
   "features.glossary": "சொல்லடைவு",
   "features.voice": "குரல்",
   "features.merge": "இணை",
+  "features.interleave": "இடைச்செருகு",
   "features.split": "பிரி",
   "features.split-chapter": "அத்தியாயம் வாரியாகப் பிரி",
   "features.pages": "பக்கங்கள்",

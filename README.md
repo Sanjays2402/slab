@@ -67,7 +67,7 @@ OCR requires Poppler and Tesseract. AI uses your configured local or cloud provi
 
 ![Merge, Sign, Redact, Auto-Redact](docs/screenshots/showcase-craft.png)
 
-**Find anything, instantly.** A browsable library across every PDF you've imported, line-level diff between any two documents, and one `⌘K` palette to reach all 65 tools.
+**Find anything, instantly.** A browsable library across every PDF you've imported, line-level diff between any two documents, and one `⌘K` palette to reach all 69 tools.
 
 ![Library, Pages, Command palette](docs/screenshots/showcase-flow.png)
 
@@ -125,7 +125,7 @@ docker run --rm -p 8080:8080 -e SLAB_API_KEY=change-me ghcr.io/sanjays2402/slab:
 
 Full API, configuration and Compose example: [docs/server.md](docs/server.md).
 
-## 65 tools, one palette
+## 69 tools, one palette
 
 <details>
 <summary><strong>See every tool</strong> — press <kbd>⌘K</kbd> anywhere in the app to jump to any of them</summary>
@@ -158,7 +158,7 @@ slab interleave fronts.pdf backs.pdf -o document.pdf --reverse-second
 
 ## Also in the box
 
-- **Standalone CLI** — a separate `slab` binary ships in every bundle: `slab auto-redact in.pdf -o out.pdf --presets email,ssn`, no GUI needed.
+- **Standalone CLI** — a separate `slab` binary ships in every bundle: `slab auto-redact in.pdf -o out.pdf --presets email,ssn`, no GUI needed. It also redacts rectangles (`slab redact`), watermarks (`slab watermark`) and numbers pages (`slab page-numbers`); run `slab help` for the list.
 - **Polyglot** — point Slab at `.docx` `.xlsx` `.pptx` `.epub` `.csv` `.json` `.html` `.rtf` `.odt`, images (EXIF + OCR text), even audio (EXIF + transcription) and get PDFs out.
 - **Detachable panels** — pop any panel into its own window. Beacon on the second monitor, two Readers side by side.
 - **Vim mode** — modal keybindings (`gg`/`G`/`j`/`k`, counts, `/` search, `:42`) in Reader, Library, and Beacon.
@@ -199,6 +199,7 @@ pnpm exec playwright install chromium
 pnpm test:e2e           # navigation and PDF workflows in Chromium
 pnpm test:website       # published website, mobile, policies and screenshots
 cargo test --locked --lib --bins --features server --manifest-path src-tauri/Cargo.toml
+cargo test --locked --test pdf_regressions --manifest-path src-tauri/Cargo.toml
 cargo build --locked --features server --bin slab --bin slab-server --manifest-path src-tauri/Cargo.toml
 pnpm test:native        # actual CLI and HTTP API PDF round-trips
 ```
