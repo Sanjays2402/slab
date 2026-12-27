@@ -17,6 +17,7 @@
 //   2. Persist via `slab_ui_config_write` (Tauri) or localStorage.
 
 import { invoke } from "@tauri-apps/api/core";
+import { invokeCmd } from "./invoke";
 import { writable, get } from "svelte/store";
 import { isInTauri } from "$lib/tauri";
 import { clearPluginTheme, currentPluginTheme } from "$lib/pluginThemes";
@@ -176,7 +177,7 @@ export async function setUiConfig(next: Partial<UiConfig>): Promise<void> {
   hookOsThemeWatcher(merged);
   if (isInTauri()) {
     try {
-      await invoke("slab_ui_config_write", { ui: merged });
+      await invokeCmd("slab_ui_config_write", { ui: merged });
       return;
     } catch (e) {
       // fall through to localStorage so the user's choice isn't lost.

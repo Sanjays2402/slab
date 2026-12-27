@@ -1,21 +1,24 @@
 //! Public end-to-end driver for true (destructive) redaction.
 //!
 //! Orchestrates the pipeline:
-//!   1. Load PDF.
-//!   2. For each page: convert `RedactRect`s to user-space points.
-//!   3. Excise text-show operators whose bbox intersects (text_stream).
+//!   1. Load PDF and give every page its own inherited attributes.
+//!   2. For each page: convert rectangles to user-space points.
+//!   3. Excise the glyphs and image pixels underneath (text_stream).
 //!   4. Scrub annotations whose /Rect intersects (annotations).
-//!   5. Sanitize document-level metadata (sanitize).
-//!   6. Paint visible black bars via super::redact (visual cover).
+//!   5. Sanitize document-level metadata and purge unlinked objects.
+//!   6. Paint visible black bars (visual cover).
 //!   7. Save to output path with a full xref rewrite (no incremental history).
 
-use crate::pdf::redact::{redact as paint_visible_bars, RedactOpts, RedactRect};
+use crate::pdf::geometry::PageGeometry;
+use crate::pdf::redact::{paint_bars, RedactOpts};
 use crate::pdf::redact_true::annotations::scrub_annotations_on_page;
 use crate::pdf::redact_true::sanitize::{sanitize_document, SanitizeReport};
-use crate::pdf::redact_true::text_stream::{excise_text_on_page, rect_to_points};
+use crate::pdf::redact_true::text_stream::{drop_unused_xobjects, excise_page};
+use crate::pdf::split::flatten_page_tree;
 use crate::pdf::PdfError;
-use lopdf::Document;
+use lopdf::{Document, Object};
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use std::path::Path;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -23,6 +26,9 @@ pub struct TrueRedactReport {
     pub rects_painted: u32,
     pub text_runs_excised: u32,
     pub annotations_removed: u32,
+    /// Images blanked under a rectangle, or removed if they could not be edited.
+    #[serde(default)]
+    pub images_redacted: u32,
     pub sanitize: SanitizeFlatReport,
 }
 
@@ -51,8 +57,8 @@ impl From<SanitizeReport> for SanitizeFlatReport {
 /// Run the full true-redaction pipeline.
 ///
 /// `input` is the source PDF, `output` is where the redacted copy is written.
-/// `opts.rects` defines the regions (in page-percentage space, like the
-/// visible-bar `redact` API) and `opts.gray` is the bar shade (0=black).
+/// `opts.rects` defines the regions as percentages of the page as displayed
+/// and `opts.gray` is the bar shade (0=black).
 pub fn redact_true(
     input: &Path,
     output: &Path,
@@ -62,61 +68,102 @@ pub fn redact_true(
         return Err(PdfError::Other("No redaction rectangles supplied.".into()));
     }
 
-    // STAGE A — text + annotation scrub on a working doc.
     let mut doc = Document::load(input)?;
-    let page_ids: Vec<(u32, lopdf::ObjectId)> = doc.get_pages().into_iter().collect();
-
-    // Group rects by 1-based page number.
-    let mut by_page: std::collections::HashMap<u32, Vec<&RedactRect>> =
-        std::collections::HashMap::new();
+    let pages = doc.get_pages();
+    let mut regions: BTreeMap<u32, Vec<[f32; 4]>> = BTreeMap::new();
     for r in &opts.rects {
-        by_page.entry(r.page).or_default().push(r);
+        // A rectangle aimed at a page that does not exist is a mistake the
+        // user must hear about: saving anyway would look like success.
+        let Some(&page_id) = pages.get(&r.page) else {
+            return Err(PdfError::Other(format!(
+                "page {} out of range (1..={})",
+                r.page,
+                pages.len()
+            )));
+        };
+        regions
+            .entry(r.page)
+            .or_default()
+            .push(PageGeometry::of(&doc, page_id).percent_rect(
+                r.left_pct,
+                r.bottom_pct,
+                r.right_pct,
+                r.top_pct,
+            ));
     }
 
-    let mut text_runs_excised = 0u32;
-    let mut annotations_removed = 0u32;
+    let report = redact_regions(&mut doc, &regions, opts.gray)?;
+    save(doc, output)?;
+    Ok(report)
+}
 
-    for (page_num, rects) in &by_page {
-        let Some((_, page_id)) = page_ids.iter().find(|(n, _)| n == page_num) else {
+/// Destroy everything under `regions` (page number to user-space rectangles),
+/// scrub document metadata and paint the bars. The caller saves `doc`.
+pub fn redact_regions(
+    doc: &mut Document,
+    regions: &BTreeMap<u32, Vec<[f32; 4]>>,
+    gray: f32,
+) -> Result<TrueRedactReport, PdfError> {
+    // Shared page-tree nodes would keep old resource lists alive.
+    flatten_page_tree(doc)?;
+    strip_tree_attributes(doc);
+
+    let pages = doc.get_pages();
+    let mut report = TrueRedactReport::default();
+    for (page_num, rects) in regions {
+        let Some(&page_id) = pages.get(page_num) else {
             continue;
         };
-        let mut pts: Vec<(f32, f32, f32, f32)> = Vec::with_capacity(rects.len());
-        for r in rects {
-            if let Some(p) = rect_to_points(&doc, *page_id, r) {
-                pts.push(p);
-            }
+        let excised = excise_page(doc, page_id, rects)?;
+        report.text_runs_excised += excised.text_runs;
+        report.images_redacted += excised.images;
+        report.annotations_removed += scrub_annotations_on_page(doc, page_id, rects)?;
+    }
+    drop_unused_xobjects(doc);
+
+    // Page thumbnails are pictures of the unredacted page.
+    for page_id in pages.values() {
+        if let Ok(page) = doc.get_object_mut(*page_id).and_then(Object::as_dict_mut) {
+            page.remove(b"Thumb");
         }
-        if pts.is_empty() {
-            continue;
-        }
-        text_runs_excised += excise_text_on_page(&mut doc, *page_id, &pts)?;
-        annotations_removed += scrub_annotations_on_page(&mut doc, *page_id, &pts)?;
     }
 
-    // STAGE B — document-level metadata scrub (also drops incremental history).
-    let sanitize_report = sanitize_document(&mut doc)?;
+    // Metadata scrub; this also purges everything unlinked above.
+    report.sanitize = sanitize_document(doc)?.into();
 
-    // Save the scrubbed doc to a tempfile so STAGE C (the painter) can layer
-    // visible bars on top of the already-cleaned object graph.
-    let mut tmp = tempfile::NamedTempFile::new()?;
-    {
-        use std::io::Write;
-        let mut buf: Vec<u8> = Vec::new();
-        doc.save_to(&mut buf)
-            .map_err(|e| PdfError::Other(format!("save_to failed: {e}")))?;
-        tmp.write_all(&buf)?;
+    for (page_num, rects) in regions {
+        if let Some(&page_id) = pages.get(page_num) {
+            report.rects_painted += paint_bars(doc, page_id, rects, gray)?;
+        }
     }
-    let tmp_path = tmp.into_temp_path();
+    Ok(report)
+}
 
-    // STAGE C — paint visible black bars over the cleaned doc.
-    let rects_painted = paint_visible_bars(tmp_path.as_ref(), output, opts)?;
+/// Flattened pages carry their own attributes, so the root's copies go.
+fn strip_tree_attributes(doc: &mut Document) {
+    let Ok(root) = doc
+        .catalog()
+        .and_then(|c| c.get(b"Pages"))
+        .and_then(Object::as_reference)
+    else {
+        return;
+    };
+    if let Ok(root) = doc.get_object_mut(root).and_then(Object::as_dict_mut) {
+        for key in [&b"MediaBox"[..], b"CropBox", b"Resources", b"Rotate"] {
+            root.remove(key);
+        }
+    }
+}
 
-    Ok(TrueRedactReport {
-        rects_painted,
-        text_runs_excised,
-        annotations_removed,
-        sanitize: sanitize_report.into(),
-    })
+fn save(mut doc: Document, output: &Path) -> Result<(), PdfError> {
+    if let Some(parent) = output.parent() {
+        if !parent.as_os_str().is_empty() {
+            std::fs::create_dir_all(parent)?;
+        }
+    }
+    doc.compress();
+    doc.save(output)?;
+    Ok(())
 }
 
 #[cfg(test)]

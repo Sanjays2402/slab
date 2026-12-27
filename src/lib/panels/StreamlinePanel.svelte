@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { invoke } from '@tauri-apps/api/core';
+  import { invokeCmd } from '$lib/invoke';
   import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
   import { isInTauri } from '$lib/tauri';
 
@@ -115,15 +115,10 @@
     error = '';
     report = null;
     try {
-      const res = await invoke<{ Ok?: { value: Report }; Err?: { error: string } }>(
+      report = await invokeCmd<Report>(
         'slab_streamline_inspect',
         { input: inputPath }
       );
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const r = res as any;
-      if (r.Ok) report = r.Ok.value;
-      else if (r.Err) error = r.Err.error;
-      else report = r as Report;
     } catch (e) {
       error = String(e);
     } finally {
@@ -137,15 +132,10 @@
     auditError = '';
     auditReport = null;
     try {
-      const res = await invoke<{ Ok?: { value: AuditReport }; Err?: { error: string } }>(
+      auditReport = await invokeCmd<AuditReport>(
         'slab_streamline_audit',
         { folder: auditFolder, recursive, maxFiles: 5000 }
       );
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const r = res as any;
-      if (r.Ok) auditReport = r.Ok.value;
-      else if (r.Err) auditError = r.Err.error;
-      else auditReport = r as AuditReport;
     } catch (e) {
       auditError = String(e);
     } finally {
@@ -171,15 +161,10 @@
     busy = true;
     error = '';
     try {
-      const res = await invoke<{ Ok?: { value: Report }; Err?: { error: string } }>(
+      report = await invokeCmd<Report>(
         'slab_streamline_linearize',
         { input: inputPath, output: out }
       );
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const r = res as any;
-      if (r.Ok) report = r.Ok.value;
-      else if (r.Err) error = r.Err.error;
-      else report = r as Report;
     } catch (e) {
       error = String(e);
     } finally {

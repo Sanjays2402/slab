@@ -14,10 +14,13 @@
 // Each rectangle is given in 0..100 percentages of MediaBox so the UI doesn't
 // have to think in points.
 
+use crate::pdf::geometry::{transform_rect, PageGeometry};
+use crate::pdf::overlay;
 use crate::pdf::PdfError;
-use lopdf::content::{Content, Operation};
-use lopdf::{dictionary, Document, Object, Stream};
+use lopdf::content::Operation;
+use lopdf::{Document, Object, ObjectId};
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use std::path::Path;
 
 #[derive(Debug, Clone, Copy, Deserialize, Serialize)]
@@ -42,60 +45,28 @@ pub fn redact(input: &Path, output: &Path, opts: RedactOpts) -> Result<u32, PdfE
         return Err(PdfError::Other("No redaction rectangles supplied.".into()));
     }
     let mut doc = Document::load(input)?;
-    let page_ids: Vec<(u32, lopdf::ObjectId)> = doc.get_pages().into_iter().collect();
+    let pages = doc.get_pages();
 
-    // Group rects by page number for efficiency.
-    let mut applied = 0u32;
-    let gray = opts.gray.clamp(0.0, 1.0);
-
-    let mut updates: Vec<(lopdf::ObjectId, lopdf::ObjectId)> = Vec::new();
-
+    let mut by_page: BTreeMap<u32, Vec<[f32; 4]>> = BTreeMap::new();
     for rect in &opts.rects {
-        let Some((_, page_id)) = page_ids.iter().find(|(n, _)| *n == rect.page) else {
+        let Some(&page_id) = pages.get(&rect.page) else {
             continue;
         };
-        let Some((w, h)) = media_box(&doc, *page_id) else {
-            continue;
-        };
-        let l = (w * rect.left_pct.clamp(0.0, 100.0) / 100.0).min(w);
-        let b = (h * rect.bottom_pct.clamp(0.0, 100.0) / 100.0).min(h);
-        let r = (w * rect.right_pct.clamp(0.0, 100.0) / 100.0).min(w);
-        let t = (h * rect.top_pct.clamp(0.0, 100.0) / 100.0).min(h);
-        let (x1, x2) = if l < r { (l, r) } else { (r, l) };
-        let (y1, y2) = if b < t { (b, t) } else { (t, b) };
-        if (x2 - x1) < 1.0 || (y2 - y1) < 1.0 {
-            continue;
-        }
-
-        // q g rect-fill Q
-        let ops = vec![
-            Operation::new("q", vec![]),
-            Operation::new("rg", vec![gray.into(), gray.into(), gray.into()]),
-            Operation::new(
-                "re",
-                vec![
-                    Object::Real(x1),
-                    Object::Real(y1),
-                    Object::Real(x2 - x1),
-                    Object::Real(y2 - y1),
-                ],
-            ),
-            Operation::new("f", vec![]),
-            Operation::new("Q", vec![]),
-        ];
-        let content = Content { operations: ops };
-        let stream_id = doc.add_object(Stream::new(
-            dictionary! {},
-            content
-                .encode()
-                .map_err(|e| PdfError::Other(format!("Failed to encode redact stream: {e}")))?,
-        ));
-        updates.push((*page_id, stream_id));
-        applied += 1;
+        let geometry = PageGeometry::of(&doc, page_id);
+        by_page
+            .entry(rect.page)
+            .or_default()
+            .push(geometry.percent_rect(
+                rect.left_pct,
+                rect.bottom_pct,
+                rect.right_pct,
+                rect.top_pct,
+            ));
     }
 
-    for (page_id, stream_id) in updates {
-        append_stream(&mut doc, page_id, stream_id)?;
+    let mut applied = 0u32;
+    for (page, rects) in by_page {
+        applied += paint_bars(&mut doc, pages[&page], &rects, opts.gray)?;
     }
 
     doc.compress();
@@ -103,47 +74,37 @@ pub fn redact(input: &Path, output: &Path, opts: RedactOpts) -> Result<u32, PdfE
     Ok(applied)
 }
 
-fn media_box(doc: &Document, page_id: lopdf::ObjectId) -> Option<(f32, f32)> {
-    let dict = doc.get_object(page_id).ok()?.as_dict().ok()?;
-    let mb = dict.get(b"MediaBox").ok()?.as_array().ok()?;
-    if mb.len() < 4 {
-        return None;
-    }
-    let nums: Vec<f32> = mb
-        .iter()
-        .filter_map(|o| match o {
-            Object::Integer(i) => Some(*i as f32),
-            Object::Real(r) => Some(*r),
-            _ => None,
-        })
-        .collect();
-    if nums.len() < 4 {
-        return None;
-    }
-    Some(((nums[2] - nums[0]).abs(), (nums[3] - nums[1]).abs()))
-}
-
-fn append_stream(
+/// Paint opaque bars over rectangles given in the page's user space. Returns
+/// how many were painted (slivers under one point are skipped).
+pub fn paint_bars(
     doc: &mut Document,
-    page_id: lopdf::ObjectId,
-    new_stream_id: lopdf::ObjectId,
-) -> Result<(), PdfError> {
-    let page = doc.get_object_mut(page_id)?;
-    if let Object::Dictionary(dict) = page {
-        let new_contents = match dict.get(b"Contents") {
-            Ok(Object::Reference(r)) => {
-                vec![Object::Reference(*r), Object::Reference(new_stream_id)]
-            }
-            Ok(Object::Array(arr)) => {
-                let mut v = arr.clone();
-                v.push(Object::Reference(new_stream_id));
-                v
-            }
-            _ => vec![Object::Reference(new_stream_id)],
-        };
-        dict.set("Contents", new_contents);
+    page_id: ObjectId,
+    rects: &[[f32; 4]],
+    gray: f32,
+) -> Result<u32, PdfError> {
+    let to_display = PageGeometry::of(doc, page_id).from_user();
+    let gray = Object::Real(gray.clamp(0.0, 1.0));
+    let mut ops = vec![Operation::new("g", vec![gray])];
+    let mut painted = 0u32;
+    for &rect in rects {
+        let [x1, y1, x2, y2] = transform_rect(to_display, rect);
+        if (x2 - x1) < 1.0 || (y2 - y1) < 1.0 {
+            continue;
+        }
+        ops.push(Operation::new(
+            "re",
+            [x1, y1, x2 - x1, y2 - y1]
+                .into_iter()
+                .map(Object::Real)
+                .collect(),
+        ));
+        ops.push(Operation::new("f", vec![]));
+        painted += 1;
     }
-    Ok(())
+    if painted > 0 {
+        overlay::add_overlay(doc, page_id, ops, &[], &[])?;
+    }
+    Ok(painted)
 }
 
 #[cfg(test)]

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { invoke } from '@tauri-apps/api/core';
+  import { invokeCmd } from '$lib/invoke';
   import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
   import { isInTauri } from '$lib/tauri';
 
@@ -50,12 +50,23 @@
     }
     busy = true;
     try {
-      const out = await invoke<string>('slab_redact', {
+      const report = await invokeCmd<{ text_runs_excised: number; images_redacted: number }>(
+        'slab_redact_true', {
         input: inputPath,
         output: outputPath,
-        opts: { rects }
+        // The fields are a box measured from the top-left corner.
+        opts: {
+          gray: 0,
+          rects: rects.map((r) => ({
+            page: r.page,
+            left_pct: r.x,
+            right_pct: r.x + r.w,
+            top_pct: 100 - r.y,
+            bottom_pct: 100 - r.y - r.h
+          }))
+        }
       });
-      result = out;
+      result = `${outputPath} (removed ${report.text_runs_excised} text run(s), ${report.images_redacted} image area(s))`;
     } catch (e) {
       error = String(e);
     } finally {
@@ -67,7 +78,7 @@
 <div class="panel">
   <header>
     <h2>Redact</h2>
-    <p class="hint">Paint solid black rectangles over sensitive regions. Coordinates in % of page size.</p>
+    <p class="hint">Remove what is under each box and cover it in black. Boxes are in % of page size, measured from the top left.</p>
   </header>
 
   <div class="row">
@@ -100,7 +111,7 @@
             <input type="number" min="0" max="100" step="0.5" bind:value={r.x} aria-label="X percent for rectangle {i + 1}" />
           </div>
           <div class="field">
-            <span class="lbl">Y %</span>
+            <span class="lbl">Y % (top)</span>
             <input type="number" min="0" max="100" step="0.5" bind:value={r.y} aria-label="Y percent for rectangle {i + 1}" />
           </div>
           <div class="field">
@@ -132,7 +143,8 @@
   {/if}
 
   <div class="note">
-    <strong>Note:</strong> This covers content visually. The underlying text/images remain in the file — true content-stream redaction is on the roadmap. For permanent removal, run the redacted PDF through Compress.
+    Text and image pixels under each box are removed from the saved copy, along with document
+    metadata. Your original file is not changed.
   </div>
 </div>
 

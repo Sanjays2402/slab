@@ -6,6 +6,7 @@
 // object-id collisions, then surgically grafts the donor's Page nodes into
 // the host's Pages tree at the requested index.
 
+use crate::pdf::split::flatten_page_tree;
 use crate::pdf::PdfError;
 use lopdf::{dictionary, Document, Object};
 use serde::{Deserialize, Serialize};
@@ -34,6 +35,7 @@ pub struct InsertOpts {
 /// Insert pages, return the new total page count.
 pub fn insert(input: &Path, output: &Path, opts: InsertOpts) -> Result<u32, PdfError> {
     let mut host = Document::load(input)?;
+    flatten_page_tree(&mut host)?;
 
     let donor_page_ids: Vec<lopdf::ObjectId> = match &opts.source {
         InsertSource::Blank {
@@ -101,6 +103,7 @@ pub fn insert(input: &Path, output: &Path, opts: InsertOpts) -> Result<u32, PdfE
         }
     }
 
+    host.prune_objects();
     host.compress();
     host.save(output)?;
     Ok(new_count as u32)
@@ -137,6 +140,9 @@ fn blank_pages(
 
 fn splice_in(host: &mut Document, donor_path: &Path) -> Result<Vec<lopdf::ObjectId>, PdfError> {
     let mut donor = Document::load(donor_path)?;
+    // Donor pages leave their page tree behind, so copy inherited size,
+    // resources and rotation onto each page first.
+    flatten_page_tree(&mut donor)?;
 
     // Shift donor's object IDs above the host's max so nothing collides.
     let max_id = host.objects.keys().map(|k| k.0).max().unwrap_or(0);

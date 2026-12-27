@@ -13,7 +13,7 @@
 // See `src-tauri/src/pdf/hopper/{registry,log,pipeline,watcher,cmds}.rs`
 // for canonical shapes.
 
-import { invoke } from "@tauri-apps/api/core";
+import { invokeCmd } from "./invoke";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 
 // ---------------------------------------------------------------------
@@ -67,29 +67,29 @@ export interface HopperStatus {
 // ---------------------------------------------------------------------
 
 export const slabHopperListWatches = (): Promise<Watch[]> =>
-  invoke("slab_hopper_list_watches");
+  invokeCmd("slab_hopper_list_watches");
 
 export const slabHopperAddWatch = (input: WatchInput): Promise<Watch> =>
-  invoke("slab_hopper_add_watch", { input });
+  invokeCmd("slab_hopper_add_watch", { input });
 
 export const slabHopperRemoveWatch = (id: number): Promise<void> =>
-  invoke("slab_hopper_remove_watch", { id });
+  invokeCmd("slab_hopper_remove_watch", { id });
 
 export const slabHopperSetEnabled = (
   id: number,
   enabled: boolean,
-): Promise<void> => invoke("slab_hopper_set_enabled", { id, enabled });
+): Promise<void> => invokeCmd("slab_hopper_set_enabled", { id, enabled });
 
 export const slabHopperListRuns = (limit: number): Promise<RunRecord[]> =>
-  invoke("slab_hopper_list_runs", { limit });
+  invokeCmd("slab_hopper_list_runs", { limit });
 
 export const slabHopperRunNow = (
   watch_id: number,
   path: string,
-): Promise<void> => invoke("slab_hopper_run_now", { watchId: watch_id, path });
+): Promise<void> => invokeCmd("slab_hopper_run_now", { watchId: watch_id, path });
 
 export const slabHopperDescribe = (): Promise<HopperStatus> =>
-  invoke("slab_hopper_describe");
+  invokeCmd("slab_hopper_describe");
 
 // ---------------------------------------------------------------------
 // Event listener — subscribe to `hopper://run-completed`.
@@ -195,14 +195,14 @@ export interface RuleTestResult {
 /** Load the persisted rule chain for a watch. Empty `[]` means
  *  "no conditional routing; use the watch defaults". */
 export const slabHopperGetRules = (watchId: number): Promise<Rule[]> =>
-  invoke("slab_hopper_get_rules", { watchId });
+  invokeCmd("slab_hopper_get_rules", { watchId });
 
 /** Atomically replace the rule chain for a watch. Takes effect on the
  *  next file the watcher dispatches; no restart needed. */
 export const slabHopperSetRules = (
   watchId: number,
   rules: Rule[],
-): Promise<void> => invoke("slab_hopper_set_rules", { watchId, rules });
+): Promise<void> => invokeCmd("slab_hopper_set_rules", { watchId, rules });
 
 /** Test how a candidate filename would be routed under a watch with
  *  (optionally) an in-flight, unsaved rule list. Used by the live
@@ -217,7 +217,7 @@ export const slabHopperTestRules = (
     candidateRules?: Rule[];
   } = {},
 ): Promise<RuleTestResult> =>
-  invoke("slab_hopper_test_rules", {
+  invokeCmd("slab_hopper_test_rules", {
     watchId,
     filename,
     sizeBytes: opts.sizeBytes ?? null,
@@ -278,7 +278,7 @@ export const slabHopperRuleCoverage = (
     sampleLimit?: number;
   } = {},
 ): Promise<RuleCoverageReport> =>
-  invoke("slab_hopper_rule_coverage", {
+  invokeCmd("slab_hopper_rule_coverage", {
     watchId,
     candidateRules: opts.candidateRules ?? null,
     samples: opts.samples ?? null,
@@ -2105,7 +2105,7 @@ export const slabHopperSampleDrilldown = (
     previewCap?: number;
   } = {},
 ): Promise<SampleDrilldown> =>
-  invoke("slab_hopper_sample_drilldown", {
+  invokeCmd("slab_hopper_sample_drilldown", {
     watchId,
     bucket,
     candidateRules: opts.candidateRules ?? null,
@@ -2176,7 +2176,7 @@ export async function slabHopperExportDrilldownCsv(
   // pulling the Tauri plugin chain just to type-check the helpers.
   const { isInTauri } = await import("$lib/tauri");
   if (!isInTauri()) return 0;
-  return invoke<number>("slab_hopper_export_drilldown_csv", {
+  return invokeCmd<number>("slab_hopper_export_drilldown_csv", {
     drilldown,
     ruleNames: [...ruleNames],
     path,
@@ -2204,7 +2204,7 @@ export async function slabHopperExportDrilldownJson(
   // Same lazy-import trick as the CSV wrapper.
   const { isInTauri } = await import("$lib/tauri");
   if (!isInTauri()) return 0;
-  return invoke<number>("slab_hopper_export_drilldown_json", {
+  return invokeCmd<number>("slab_hopper_export_drilldown_json", {
     drilldown,
     ruleNames: [...ruleNames],
     path,
@@ -2308,7 +2308,7 @@ export async function slabHopperExportCoverageCsv(
 ): Promise<number> {
   const { isInTauri } = await import("$lib/tauri");
   if (!isInTauri()) return 0;
-  return invoke<number>("slab_hopper_export_coverage_csv", { report, path });
+  return invokeCmd<number>("slab_hopper_export_coverage_csv", { report, path });
 }
 
 /** Write a [`RuleCoverageReport`] to `path` as a pretty-printed JSON
@@ -2326,7 +2326,7 @@ export async function slabHopperExportCoverageJson(
 ): Promise<number> {
   const { isInTauri } = await import("$lib/tauri");
   if (!isInTauri()) return 0;
-  return invoke<number>("slab_hopper_export_coverage_json", { report, path });
+  return invokeCmd<number>("slab_hopper_export_coverage_json", { report, path });
 }
 
 /** Slice 130 — narrow a coverage report to one diagnostic kind via
@@ -2350,7 +2350,7 @@ export async function slabHopperFilterCoverage(
 ): Promise<RuleCoverageReport> {
   const { isInTauri } = await import("$lib/tauri");
   if (!isInTauri()) return filterCoverageByDiagnostic(report, filter);
-  return invoke<RuleCoverageReport>("slab_hopper_filter_coverage", {
+  return invokeCmd<RuleCoverageReport>("slab_hopper_filter_coverage", {
     report,
     filter: { kind: filter },
   });
@@ -2376,7 +2376,7 @@ export async function slabHopperPlanDeadRuleReorder(
 ): Promise<ReorderProposal[]> {
   const { isInTauri } = await import("$lib/tauri");
   if (!isInTauri()) return planDeadRuleReorder(rules, report);
-  return invoke<ReorderProposal[]>("slab_hopper_plan_dead_rule_reorder", {
+  return invokeCmd<ReorderProposal[]>("slab_hopper_plan_dead_rule_reorder", {
     rules,
     report,
   });
@@ -2402,7 +2402,7 @@ export async function slabHopperBatchReorderDeadRules(
 ): Promise<BatchReorderOutcome> {
   const { isInTauri } = await import("$lib/tauri");
   if (!isInTauri()) return applyReorderProposalsBatch(rules, proposals);
-  return invoke<BatchReorderOutcome>("slab_hopper_batch_reorder_dead_rules", {
+  return invokeCmd<BatchReorderOutcome>("slab_hopper_batch_reorder_dead_rules", {
     rules,
     proposals,
   });
@@ -2428,7 +2428,7 @@ export async function slabHopperSummarizeReorderEffect(
 ): Promise<ReorderEffect> {
   const { isInTauri } = await import("$lib/tauri");
   if (!isInTauri()) return summarizeReorderEffect(before, after);
-  return invoke<ReorderEffect>("slab_hopper_summarize_reorder_effect", {
+  return invokeCmd<ReorderEffect>("slab_hopper_summarize_reorder_effect", {
     before,
     after,
   });
@@ -2453,7 +2453,7 @@ export async function slabHopperSummarizeUndoRing(
 ): Promise<UndoRingSummary> {
   const { isInTauri } = await import("$lib/tauri");
   if (!isInTauri()) return summarizeUndoRing(entries, capacity);
-  return invoke<UndoRingSummary>("slab_hopper_summarize_undo_ring", {
+  return invokeCmd<UndoRingSummary>("slab_hopper_summarize_undo_ring", {
     entries,
     capacity,
   });
@@ -2479,7 +2479,7 @@ export async function slabHopperComputeUndoJumpPlan(
 ): Promise<UndoJumpPlan> {
   const { isInTauri } = await import("$lib/tauri");
   if (!isInTauri()) return computeUndoJumpPlan(entries, targetIndex);
-  return invoke<UndoJumpPlan>("slab_hopper_compute_undo_jump_plan", {
+  return invokeCmd<UndoJumpPlan>("slab_hopper_compute_undo_jump_plan", {
     entries,
     targetIndex,
   });
@@ -2792,7 +2792,7 @@ export const slabHopperPlanBackfill = (
   folder?: string,
   opts?: PlanOptions,
 ): Promise<BackfillReport> =>
-  invoke("slab_hopper_plan_backfill", {
+  invokeCmd("slab_hopper_plan_backfill", {
     watchId,
     folder: folder ?? null,
     opts: opts ?? null,
@@ -2804,7 +2804,7 @@ export const slabHopperPlanBackfill = (
 export const slabHopperExecuteBackfill = (
   report: BackfillReport,
 ): Promise<BackfillRun> =>
-  invoke("slab_hopper_execute_backfill", { report });
+  invokeCmd("slab_hopper_execute_backfill", { report });
 
 /** Streaming variant of `slabHopperExecuteBackfill` — same return
  *  value (the final `BackfillRun`), but the backend broadcasts a
@@ -2818,7 +2818,7 @@ export const slabHopperExecuteBackfillAsync = (
   report: BackfillReport,
   runId: number,
 ): Promise<BackfillRun> =>
-  invoke("slab_hopper_execute_backfill_async", { report, runId });
+  invokeCmd("slab_hopper_execute_backfill_async", { report, runId });
 
 /** Flip the cancel token for an in-flight streaming backfill. The
  *  worker checks the token before each file, so cancellation is
@@ -2827,7 +2827,7 @@ export const slabHopperExecuteBackfillAsync = (
  *  `false` if the run had already completed — both are non-error
  *  outcomes from the user's perspective. */
 export const slabHopperCancelBackfill = (runId: number): Promise<boolean> =>
-  invoke("slab_hopper_cancel_backfill", { runId });
+  invokeCmd("slab_hopper_cancel_backfill", { runId });
 
 /** Subscribe to live backfill-progress events. Returns an unlisten
  *  function the caller stores and invokes on unmount. The handler
@@ -2852,7 +2852,7 @@ export const slabHopperListBackfillRuns = (
   limit?: number,
   sinceUnix?: number,
 ): Promise<BackfillRun[]> =>
-  invoke("slab_hopper_list_backfill_runs", {
+  invokeCmd("slab_hopper_list_backfill_runs", {
     folder: folder ?? null,
     sinceUnix: sinceUnix ?? null,
     limit: limit ?? null,
@@ -2877,7 +2877,7 @@ export const slabHopperExportBackfillCsv = (
   report: BackfillReport,
   path: string,
 ): Promise<number> =>
-  invoke("slab_hopper_export_backfill_csv", { report, path });
+  invokeCmd("slab_hopper_export_backfill_csv", { report, path });
 
 /** Suggest a default filename for the CSV export based on the
  *  scanned folder + plan timestamp. Pure — keeps the panel free of

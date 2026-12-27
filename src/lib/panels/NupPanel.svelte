@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { invoke } from '@tauri-apps/api/core';
+  import { invokeCmd } from '$lib/invoke';
   import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
   import { isInTauri } from '$lib/tauri';
 
@@ -48,12 +48,12 @@
     }
     busy = true;
     try {
-      const out = await invoke<string>('slab_nup', {
+      const sheets = await invokeCmd<number>('slab_nup', {
         input: inputPath,
         output: outputPath,
         opts: { n, gap_pt: gap, margin_pt: margin }
       });
-      result = out;
+      result = `${sheets} sheet${sheets === 1 ? '' : 's'} → ${outputPath}`;
     } catch (e) {
       error = String(e);
     } finally {

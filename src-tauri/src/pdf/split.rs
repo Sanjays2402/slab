@@ -133,6 +133,9 @@ pub fn extract_pages_to(input: &Path, pages: &[u32], output: &Path) -> Result<()
     if sorted_keep != pages {
         reorder_pages_inplace(&mut doc, pages, &sorted_keep)?;
     }
+    // Deleting a page only unlinks it: its content and images would still be
+    // written to the output, bloating it and leaving them recoverable.
+    doc.prune_objects();
 
     if let Some(parent) = output.parent() {
         if !parent.as_os_str().is_empty() {
@@ -156,7 +159,7 @@ const INHERITABLE: [&[u8]; 4] = [b"MediaBox", b"CropBox", b"Resources", b"Rotate
 /// intermediate page-tree nodes would lose pages (a 3-page PDF came back as 2).
 /// This copies inherited attributes down onto each leaf first, so pages render
 /// the same. Intermediate nodes are left as unreferenced objects.
-fn flatten_page_tree(doc: &mut Document) -> Result<(), PdfError> {
+pub(crate) fn flatten_page_tree(doc: &mut Document) -> Result<(), PdfError> {
     let root_id = doc
         .catalog()?
         .get(b"Pages")

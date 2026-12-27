@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { invoke } from '@tauri-apps/api/core';
+  import { invokeCmd } from '$lib/invoke';
   import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
   import { isInTauri } from '$lib/tauri';
 
@@ -23,6 +23,7 @@
     rects_painted: number;
     text_runs_excised: number;
     annotations_removed: number;
+    images_redacted: number;
     sanitize: SanitizeFlatReport;
   };
 
@@ -78,7 +79,7 @@
     }
     busy = true;
     try {
-      report = await invoke<TrueRedactReport>('slab_redact_true', {
+      report = await invokeCmd<TrueRedactReport>('slab_redact_true', {
         input: inputPath,
         output: outputPath,
         opts: { rects, gray }
@@ -222,6 +223,7 @@
         <div><strong>{report.rects_painted}</strong> rectangle{report.rects_painted === 1 ? '' : 's'} painted</div>
         <div><strong>{report.text_runs_excised}</strong> text run{report.text_runs_excised === 1 ? '' : 's'} excised</div>
         <div><strong>{report.annotations_removed}</strong> annotation{report.annotations_removed === 1 ? '' : 's'} removed</div>
+        <div><strong>{report.images_redacted}</strong> image{report.images_redacted === 1 ? '' : 's'} blanked</div>
         <div>
           <strong>{report.sanitize.info_fields_cleared}</strong> metadata field{report.sanitize.info_fields_cleared === 1 ? '' : 's'} cleared
           {#if report.sanitize.xmp_metadata_removed}, XMP packet stripped{/if}

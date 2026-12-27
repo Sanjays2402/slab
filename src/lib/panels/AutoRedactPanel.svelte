@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { invoke } from '@tauri-apps/api/core';
+  import { invokeCmd } from '$lib/invoke';
   import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
   import { isInTauri } from '$lib/tauri';
 
@@ -59,7 +59,7 @@
     }
     busy = true;
     try {
-      const n = await invoke<number>('slab_auto_redact', {
+      const n = await invokeCmd<number>('slab_auto_redact', {
         input: inputPath,
         output: outputPath,
         opts: { presets, patterns: customPatterns, gray }

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { invoke } from '@tauri-apps/api/core';
+  import { invokeCmd } from '$lib/invoke';
   import { save as saveDialog } from '@tauri-apps/plugin-dialog';
   import { isInTauri } from '$lib/tauri';
 
@@ -51,7 +51,7 @@ Try editing this and clicking **Convert**.
     }
     busy = true;
     try {
-      const n = await invoke<number>('slab_md2pdf', {
+      const n = await invokeCmd<number>('slab_md2pdf', {
         output: outputPath,
         opts: { markdown, page_size: pageSize }
       });

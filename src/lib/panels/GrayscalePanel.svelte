@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { invoke } from '@tauri-apps/api/core';
+  import { invokeCmd } from '$lib/invoke';
   import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
   import { isInTauri } from '$lib/tauri';
 
@@ -56,7 +56,7 @@
     busy = true;
     try {
       const pages = parsePages(pagesText);
-      const n = await invoke<number>('slab_grayscale', {
+      const n = await invokeCmd<number>('slab_grayscale', {
         input: inputPath,
         output: outputPath,
         opts: { pages }

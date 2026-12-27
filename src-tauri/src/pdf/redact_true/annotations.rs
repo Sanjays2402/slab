@@ -19,7 +19,7 @@ use lopdf::{Document, Object, ObjectId};
 pub fn scrub_annotations_on_page(
     doc: &mut Document,
     page_id: ObjectId,
-    rects_pts: &[(f32, f32, f32, f32)],
+    rects_pts: &[[f32; 4]],
 ) -> Result<u32, PdfError> {
     if rects_pts.is_empty() {
         return Ok(0);
@@ -60,7 +60,7 @@ pub fn scrub_annotations_on_page(
         let intersects = match rect_opt {
             Some((l, b, r, t)) => rects_pts
                 .iter()
-                .any(|(rl, rb, rr, rt)| !(r < *rl || l > *rr || t < *rb || b > *rt)),
+                .any(|[rl, rb, rr, rt]| !(r < *rl || l > *rr || t < *rb || b > *rt)),
             None => false,
         };
         if intersects {
@@ -71,6 +71,7 @@ pub fn scrub_annotations_on_page(
     }
 
     if removed > 0 {
+        let kept: Vec<ObjectId> = keep.iter().filter_map(|o| o.as_reference().ok()).collect();
         if let Ok(Object::Dictionary(dict)) = doc.get_object_mut(page_id) {
             if keep.is_empty() {
                 dict.remove(b"Annots");
@@ -78,8 +79,34 @@ pub fn scrub_annotations_on_page(
                 dict.set("Annots", keep);
             }
         }
+        // Unlinking from the page is not enough: form fields and popups still
+        // point at the annotation, and would keep its text in the file.
+        for id in annot_ids.into_iter().filter(|id| !kept.contains(id)) {
+            clear_field_values(doc, id);
+            doc.delete_object(id);
+        }
     }
     Ok(removed)
+}
+
+/// A widget's value may live on its parent field.
+fn clear_field_values(doc: &mut Document, annot_id: ObjectId) {
+    let mut node = annot_id;
+    for _ in 0..32 {
+        let Some(parent) = doc
+            .get_dictionary(node)
+            .ok()
+            .and_then(|d| d.get(b"Parent").ok())
+            .and_then(|p| p.as_reference().ok())
+        else {
+            break;
+        };
+        if let Ok(dict) = doc.get_object_mut(parent).and_then(Object::as_dict_mut) {
+            dict.remove(b"V");
+            dict.remove(b"DV");
+        }
+        node = parent;
+    }
 }
 
 fn annot_rect(doc: &Document, annot_id: ObjectId) -> Option<(f32, f32, f32, f32)> {
@@ -165,7 +192,7 @@ mod tests {
             (300.0, 500.0, 400.0, 530.0, "KEEP-NOTE"),
         ]);
         assert_eq!(annot_count(&doc, pid), 2);
-        let n = scrub_annotations_on_page(&mut doc, pid, &[(90.0, 90.0, 250.0, 150.0)]).unwrap();
+        let n = scrub_annotations_on_page(&mut doc, pid, &[[90.0, 90.0, 250.0, 150.0]]).unwrap();
         assert_eq!(n, 1);
         assert_eq!(annot_count(&doc, pid), 1);
     }
@@ -173,7 +200,7 @@ mod tests {
     #[test]
     fn keeps_annots_outside_rect() {
         let (mut doc, pid) = page_with_annots(&[(100.0, 100.0, 200.0, 130.0, "x")]);
-        let n = scrub_annotations_on_page(&mut doc, pid, &[(400.0, 400.0, 500.0, 500.0)]).unwrap();
+        let n = scrub_annotations_on_page(&mut doc, pid, &[[400.0, 400.0, 500.0, 500.0]]).unwrap();
         assert_eq!(n, 0);
         assert_eq!(annot_count(&doc, pid), 1);
     }
@@ -181,7 +208,7 @@ mod tests {
     #[test]
     fn removes_all_clears_annots_key() {
         let (mut doc, pid) = page_with_annots(&[(0.0, 0.0, 595.0, 842.0, "x")]);
-        let n = scrub_annotations_on_page(&mut doc, pid, &[(0.0, 0.0, 595.0, 842.0)]).unwrap();
+        let n = scrub_annotations_on_page(&mut doc, pid, &[[0.0, 0.0, 595.0, 842.0]]).unwrap();
         assert_eq!(n, 1);
         let dict = doc.get_object(pid).unwrap().as_dict().unwrap();
         assert!(dict.get(b"Annots").is_err());

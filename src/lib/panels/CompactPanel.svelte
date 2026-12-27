@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { invoke } from '@tauri-apps/api/core';
+  import { invokeCmd } from '$lib/invoke';
   import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
   import { isInTauri } from '$lib/tauri';
 
@@ -89,7 +89,7 @@
     estimate = null;
     estimating = true;
     try {
-      estimate = await invoke<EstimateReport>('slab_compactor_estimate', {
+      estimate = await invokeCmd<EstimateReport>('slab_compactor_estimate', {
         input: inputPath,
         preset,
         custom: null
@@ -110,7 +110,7 @@
     report = null;
     busy = true;
     try {
-      report = await invoke<CompactReport>('slab_compactor_compact', {
+      report = await invokeCmd<CompactReport>('slab_compactor_compact', {
         input: inputPath,
         output: outputPath,
         preset,

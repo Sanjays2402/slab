@@ -119,9 +119,9 @@
     exporting = true;
     try {
       // Lazy-import Tauri APIs so we keep the component tree light.
-      const [{ save }, { invoke }] = await Promise.all([
+      const [{ save }, { invokeCmd }] = await Promise.all([
         import("@tauri-apps/plugin-dialog"),
-        import("@tauri-apps/api/core"),
+        import("$lib/invoke"),
       ]);
       // Derive a default output path: "<orig stem>-annotated.pdf"
       const slash = Math.max(inputPath.lastIndexOf("/"), inputPath.lastIndexOf("\\"));
@@ -140,16 +140,12 @@
         return;
       }
       const strokes = annotations.getAllStrokes();
-      const res = (await invoke("slab_theater_export_annotated", {
+      const saved = await invokeCmd<number>("slab_theater_export_annotated", {
         input: inputPath,
         output: out,
         opts: { strokes },
-      })) as { status: "ok"; value: number } | { status: "err"; message: string };
-      if (res.status === "ok") {
-        flashExport("ok", `Saved ${res.value} stroke${res.value === 1 ? "" : "s"} → ${out}`);
-      } else {
-        flashExport("err", res.message || "Export failed.");
-      }
+      });
+      flashExport("ok", `Saved ${saved} stroke${saved === 1 ? "" : "s"} → ${out}`);
     } catch (e) {
       flashExport("err", String(e));
     } finally {

@@ -14,7 +14,7 @@
   //   - Each node gets a stable client-side `id` so the {#each} key is
   //     stable across edits (titles are not unique).
 
-  import { invoke } from "@tauri-apps/api/core";
+  import { invokeCmd } from "$lib/invoke";
   import { save as saveDialog } from "@tauri-apps/plugin-dialog";
   import { isInTauri } from "$lib/tauri";
 
@@ -102,7 +102,7 @@
     proposing = true;
     proposeError = null;
     try {
-      const result = await invoke<ProposedOutlineDto>("slab_beacon_propose_outline", {
+      const result = await invokeCmd<ProposedOutlineDto>("slab_beacon_propose_outline", {
         pdfPath: path,
       });
       proposal = result;
@@ -143,7 +143,7 @@
     loadError = null;
     try {
       if (isInTauri()) {
-        const raw = await invoke<RawNode[]>("slab_read_outline", { input: path });
+        const raw = await invokeCmd<RawNode[]>("slab_read_outline", { input: path });
         roots = raw.map(toEdit);
       } else {
         // Browser dev fallback: start with an empty tree so the UI is usable.
@@ -306,7 +306,7 @@
     saveError = null;
     try {
       const nodes = roots.map(toRaw);
-      await invoke<number>("slab_write_outline", { input: path, output, nodes });
+      await invokeCmd<number>("slab_write_outline", { input: path, output, nodes });
       onsaved(output);
     } catch (e) {
       saveError = String(e);

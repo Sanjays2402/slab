@@ -13,7 +13,7 @@
   // command, writing the input PDF to a chosen output path with the new
   // /Annot dicts attached.
 
-  import { invoke } from "@tauri-apps/api/core";
+  import { invokeCmd } from "$lib/invoke";
   import { save as saveDialog } from "@tauri-apps/plugin-dialog";
 
   export type AnnotMode = "off" | "highlight" | "note";
@@ -233,7 +233,7 @@
         saving = false;
         return;
       }
-      await invoke<number>("slab_append_annotations", {
+      await invokeCmd<number>("slab_append_annotations", {
         input: path,
         output: target,
         annotations: pending.map((a) =>

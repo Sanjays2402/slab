@@ -35,6 +35,7 @@
 -->
 <script lang="ts">
   import { invoke } from "@tauri-apps/api/core";
+  import { revealItemInDir } from "@tauri-apps/plugin-opener";
   import { listen, type UnlistenFn } from "@tauri-apps/api/event";
   import {
     type DocumentRecord,
@@ -377,23 +378,13 @@
   }
 
   // Reveal in Finder / Explorer — uses the cross-platform Tauri shell
-  // open command. Fails silently with a toast if the path vanished.
   async function reveal() {
     const source = doc;
     if (!source || busyReveal || interactionLocked) return;
     busyReveal = true;
     await enqueueMutation(async () => {
       try {
-        // Try the platform-specific reveal first via our own command if
-        // present; fall back to opening the path in the default opener.
-        const res = await invoke<CmdResult<null>>("slab_reveal_in_finder", {
-          path: source.path,
-        }).catch(() => ({ kind: "err", message: "no reveal command" }) as CmdResult<null>);
-        if (res.kind === "ok") return;
-        // Fallback: open the parent folder.
-        const idx = source.path.lastIndexOf("/");
-        const parent = idx >= 0 ? source.path.slice(0, idx) : source.path;
-        await invoke("slab_open_external", { path: parent });
+        await revealItemInDir(source.path);
       } catch (e) {
         if (doc?.id === source.id) error = `Reveal failed: ${String(e)}`;
       } finally {

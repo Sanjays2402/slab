@@ -35,6 +35,15 @@ impl SanitizeReport {
     }
 }
 
+fn scrub_names(names: &mut lopdf::Dictionary, report: &mut SanitizeReport) {
+    if names.remove(b"EmbeddedFiles").is_some() {
+        report.embedded_files_removed += 1;
+    }
+    if names.remove(b"JavaScript").is_some() {
+        report.javascript_removed += 1;
+    }
+}
+
 /// Strip every common document-level leak vector. Returns a report.
 pub fn sanitize_document(doc: &mut Document) -> Result<SanitizeReport, PdfError> {
     let mut report = SanitizeReport::default();
@@ -90,22 +99,17 @@ pub fn sanitize_document(doc: &mut Document) -> Result<SanitizeReport, PdfError>
             cat.remove(b"PieceInfo");
 
             // /Names sub-tree: clear EmbeddedFiles + JavaScript.
-            let names_obj = cat.get(b"Names").cloned().ok();
-            if let Some(names_obj) = names_obj {
-                let names_id = if let Object::Reference(r) = names_obj {
-                    Some(r)
-                } else {
+            let names_ref = match cat.get_mut(b"Names") {
+                Ok(Object::Reference(r)) => Some(*r),
+                Ok(Object::Dictionary(names)) => {
+                    scrub_names(names, &mut report);
                     None
-                };
-                if let Some(nid) = names_id {
-                    if let Ok(Object::Dictionary(names_dict)) = doc.get_object_mut(nid) {
-                        if names_dict.remove(b"EmbeddedFiles").is_some() {
-                            report.embedded_files_removed += 1;
-                        }
-                        if names_dict.remove(b"JavaScript").is_some() {
-                            report.javascript_removed += 1;
-                        }
-                    }
+                }
+                _ => None,
+            };
+            if let Some(id) = names_ref {
+                if let Ok(Object::Dictionary(names)) = doc.get_object_mut(id) {
+                    scrub_names(names, &mut report);
                 }
             }
 
@@ -116,6 +120,24 @@ pub fn sanitize_document(doc: &mut Document) -> Result<SanitizeReport, PdfError>
             }
         }
     }
+
+    // Pages and images can carry their own XMP and private application data.
+    for object in doc.objects.values_mut() {
+        let dict = match object {
+            Object::Dictionary(d) => d,
+            Object::Stream(s) => &mut s.dict,
+            _ => continue,
+        };
+        if dict.remove(b"Metadata").is_some() {
+            report.xmp_metadata_removed = true;
+        }
+        dict.remove(b"PieceInfo");
+    }
+
+    // Unlinking is not enough: every object left in the table is written out,
+    // so the XMP packet, structure tree (which repeats page text) and
+    // attachments would still be in the file.
+    doc.prune_objects();
 
     // --- Drop incremental-update history by forcing a full rewrite ---
     // `Document::compress` followed by `save_to(buffer)` regenerates the xref

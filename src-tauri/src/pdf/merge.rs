@@ -4,7 +4,7 @@
 // Approach: load all docs, renumber object IDs to avoid collisions,
 // concatenate page trees, write out.
 
-use crate::pdf::split::PageRange;
+use crate::pdf::split::{flatten_page_tree, PageRange};
 use crate::pdf::PdfError;
 use lopdf::{Document, Object, ObjectId};
 use std::collections::{BTreeMap, BTreeSet};
@@ -51,6 +51,9 @@ pub fn merge_selected(
     let mut docs: Vec<(Document, Vec<PageRange>)> = Vec::with_capacity(inputs.len());
     for (p, ranges) in inputs {
         let mut doc = Document::load(p)?;
+        // Each page must carry its own size, resources and rotation: the
+        // page-tree nodes it inherited them from are not kept apart below.
+        flatten_page_tree(&mut doc)?;
         doc.renumber_objects_with(max_id);
         max_id = doc.max_id + 1;
         docs.push((doc, ranges.clone()));
@@ -148,6 +151,11 @@ pub fn merge_selected(
             .map(|id| Object::Reference(*id))
             .collect();
         let count = kids.len() as i64;
+        // Nothing may be inherited from the shared root, or one file's
+        // defaults would apply to another file's pages.
+        for key in [&b"MediaBox"[..], b"CropBox", b"Resources", b"Rotate", b"Parent"] {
+            dict.remove(key);
+        }
         dict.set("Kids", kids);
         dict.set("Count", count);
         document.objects.insert(pages_id, Object::Dictionary(dict));
@@ -166,7 +174,9 @@ pub fn merge_selected(
     }
 
     document.trailer.set("Root", catalog_id);
-    document.max_id = document.objects.len() as u32;
+    // Unselected pages and the other files' catalogs are no longer reachable.
+    document.prune_objects();
+    document.max_id = document.objects.keys().map(|k| k.0).max().unwrap_or(0);
     document.renumber_objects();
     document.compress();
     document.save(output)?;

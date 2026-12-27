@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { invoke } from '@tauri-apps/api/core';
+  import { invokeCmd } from '$lib/invoke';
   import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
   import { isInTauri } from '$lib/tauri';
 
@@ -53,7 +53,7 @@
     }
     busy = true;
     try {
-      const n = await invoke<number>('slab_page_labels', {
+      const n = await invokeCmd<number>('slab_page_labels', {
         input: inputPath,
         output: outputPath,
         opts: { ranges }

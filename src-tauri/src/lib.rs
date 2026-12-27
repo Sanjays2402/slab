@@ -128,7 +128,7 @@ use pdf::pdfa::{
     ConformanceLevel as PdfAConformanceLevel,
 };
 use pdf::polyglot::{polyglot_to_pdf as do_polyglot, PolyglotOpts, PolyglotReport};
-use pdf::redact::{redact as do_redact, RedactOpts};
+use pdf::redact::RedactOpts;
 use pdf::redact_true::{redact_true as do_redact_true, TrueRedactReport};
 use pdf::repair::{repair as do_repair, RepairReport};
 use pdf::sanitize::{sanitize as do_sanitize, SanitizeOpts, SanitizeReport};
@@ -2008,11 +2008,6 @@ fn slab_insert(input: PathBuf, output: PathBuf, opts: InsertOpts) -> CmdResult<u
 #[tauri::command]
 fn slab_header_footer(input: PathBuf, output: PathBuf, opts: HFOpts) -> CmdResult<u32> {
     do_header_footer(&input, &output, opts).into()
-}
-
-#[tauri::command]
-fn slab_redact(input: PathBuf, output: PathBuf, opts: RedactOpts) -> CmdResult<u32> {
-    do_redact(&input, &output, opts).into()
 }
 
 #[tauri::command]
@@ -7824,7 +7819,6 @@ pub fn run() {
             slab_crop,
             slab_insert,
             slab_header_footer,
-            slab_redact,
             slab_redact_true,
             slab_nup,
             slab_md2pdf,

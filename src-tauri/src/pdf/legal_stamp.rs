@@ -12,9 +12,11 @@
 // Adobe Acrobat makes you script this in JavaScript or buy "Action
 // Wizard" (paid add-on).
 
+use crate::pdf::geometry::PageGeometry;
+use crate::pdf::overlay;
 use crate::pdf::PdfError;
-use lopdf::content::{Content, Operation};
-use lopdf::{dictionary, Document, Object, Stream};
+use lopdf::content::Operation;
+use lopdf::{Document, Object};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 use std::path::Path;
@@ -137,34 +139,19 @@ pub fn apply_legal_stamp(
         opts.pages.iter().copied().collect()
     };
 
-    let font_id = doc.add_object(dictionary! {
-        "Type" => "Font",
-        "Subtype" => "Type1",
-        "BaseFont" => "Helvetica-Bold",
-    });
-
-    let gs_id = doc.add_object(dictionary! {
-        "Type" => "ExtGState",
-        "ca" => opts.opacity as f64,
-        "CA" => opts.opacity as f64,
-    });
+    let encoded = overlay::encode_text(&text)?;
+    let font_id = overlay::add_helvetica(&mut doc, true);
+    let gs_id = overlay::add_opacity(&mut doc, opts.opacity);
+    let half_width = overlay::text_width(&encoded, opts.font_size, true) / 2.0;
+    let (sin_t, cos_t) = opts.rotation_deg.to_radians().sin_cos();
 
     let mut applied = 0u32;
-    let mut page_updates: Vec<(lopdf::ObjectId, lopdf::ObjectId)> = Vec::new();
-
     for (page_num, page_id) in &page_map {
         if !targets.contains(page_num) {
             continue;
         }
-        let (w, h) = page_size(&doc, *page_id).unwrap_or((612.0, 792.0));
-        let cx = w / 2.0;
-        let cy = h / 2.0;
-        let theta = opts.rotation_deg.to_radians();
-        let cos_t = theta.cos();
-        let sin_t = theta.sin();
-
+        let (w, h) = PageGeometry::of(&doc, *page_id).size();
         let ops = vec![
-            Operation::new("q", vec![]),
             Operation::new("gs", vec!["SlabStampGS".into()]),
             Operation::new(
                 "rg",
@@ -178,34 +165,29 @@ pub fn apply_legal_stamp(
             Operation::new("Tf", vec!["SlabStampF".into(), opts.font_size.into()]),
             Operation::new(
                 "Tm",
-                vec![
-                    Object::Real(cos_t),
-                    Object::Real(sin_t),
-                    Object::Real(-sin_t),
-                    Object::Real(cos_t),
-                    Object::Real(cx),
-                    Object::Real(cy),
-                ],
+                [cos_t, sin_t, -sin_t, cos_t, w / 2.0, h / 2.0]
+                    .into_iter()
+                    .map(Object::Real)
+                    .collect(),
             ),
             Operation::new(
                 "Td",
                 vec![
-                    Object::Real(-(text.len() as f32) * opts.font_size * 0.27),
-                    Object::Real(-opts.font_size * 0.3),
+                    Object::Real(-half_width),
+                    Object::Real(-opts.font_size * 0.35),
                 ],
             ),
-            Operation::new("Tj", vec![Object::string_literal(text.as_bytes())]),
+            Operation::new("Tj", vec![overlay::text_operand(encoded.clone())]),
             Operation::new("ET", vec![]),
-            Operation::new("Q", vec![]),
         ];
-        let content = Content { operations: ops };
-        let stream_id = doc.add_object(Stream::new(dictionary! {}, content.encode().unwrap()));
-        page_updates.push((*page_id, stream_id));
+        overlay::add_overlay(
+            &mut doc,
+            *page_id,
+            ops,
+            &[("SlabStampF", font_id)],
+            &[("SlabStampGS", gs_id)],
+        )?;
         applied += 1;
-    }
-
-    for (page_id, stream_id) in page_updates {
-        append_stamp(&mut doc, page_id, stream_id, font_id, gs_id)?;
     }
 
     if let Some(parent) = output.parent() {
@@ -220,79 +202,6 @@ pub fn apply_legal_stamp(
         pages_stamped: applied,
         text,
     })
-}
-
-fn page_size(doc: &Document, page_id: lopdf::ObjectId) -> Option<(f32, f32)> {
-    let page = doc.get_object(page_id).ok()?;
-    let dict = page.as_dict().ok()?;
-    let mb = dict.get(b"MediaBox").ok()?;
-    let arr = mb.as_array().ok()?;
-    if arr.len() < 4 {
-        return None;
-    }
-    let nums: Vec<f32> = arr
-        .iter()
-        .filter_map(|o| match o {
-            Object::Integer(i) => Some(*i as f32),
-            Object::Real(r) => Some(*r),
-            _ => None,
-        })
-        .collect();
-    if nums.len() < 4 {
-        return None;
-    }
-    Some(((nums[2] - nums[0]).abs(), (nums[3] - nums[1]).abs()))
-}
-
-fn append_stamp(
-    doc: &mut Document,
-    page_id: lopdf::ObjectId,
-    new_stream_id: lopdf::ObjectId,
-    font_id: lopdf::ObjectId,
-    gs_id: lopdf::ObjectId,
-) -> Result<(), PdfError> {
-    let page = doc.get_object_mut(page_id)?;
-    if let Object::Dictionary(dict) = page {
-        let new_contents = match dict.get(b"Contents") {
-            Ok(Object::Reference(r)) => {
-                vec![Object::Reference(*r), Object::Reference(new_stream_id)]
-            }
-            Ok(Object::Array(arr)) => {
-                let mut v = arr.clone();
-                v.push(Object::Reference(new_stream_id));
-                v
-            }
-            _ => vec![Object::Reference(new_stream_id)],
-        };
-        dict.set("Contents", new_contents);
-
-        let resources_value = dict.get(b"Resources").ok().cloned();
-        let mut resources = match resources_value {
-            Some(Object::Dictionary(d)) => d,
-            Some(Object::Reference(r)) => doc.get_object(r)?.as_dict()?.clone(),
-            _ => lopdf::Dictionary::new(),
-        };
-
-        let mut font = match resources.get(b"Font") {
-            Ok(Object::Dictionary(d)) => d.clone(),
-            _ => lopdf::Dictionary::new(),
-        };
-        font.set("SlabStampF", Object::Reference(font_id));
-        resources.set("Font", Object::Dictionary(font));
-
-        let mut gs = match resources.get(b"ExtGState") {
-            Ok(Object::Dictionary(d)) => d.clone(),
-            _ => lopdf::Dictionary::new(),
-        };
-        gs.set("SlabStampGS", Object::Reference(gs_id));
-        resources.set("ExtGState", Object::Dictionary(gs));
-
-        let page = doc.get_object_mut(page_id)?;
-        if let Object::Dictionary(dict) = page {
-            dict.set("Resources", Object::Dictionary(resources));
-        }
-    }
-    Ok(())
 }
 
 #[cfg(test)]

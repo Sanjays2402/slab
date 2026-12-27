@@ -32,9 +32,11 @@
 //
 // Returns the number of stamped strokes (NOT pages) on success.
 
+use crate::pdf::geometry::PageGeometry;
+use crate::pdf::overlay;
 use crate::pdf::PdfError;
-use lopdf::content::{Content, Operation};
-use lopdf::{dictionary, Document, Object, Stream};
+use lopdf::content::Operation;
+use lopdf::{dictionary, Document, Object};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -147,19 +149,15 @@ pub fn stamp_annotations(
     }
 
     let mut stamped: u32 = 0;
-    let mut page_updates: Vec<(lopdf::ObjectId, lopdf::ObjectId)> = Vec::new();
-
+    
     for (page_num, page_strokes) in &by_page {
         let page_id = match page_map.get(page_num) {
             Some(id) => *id,
             None => continue, // should be caught by validation, but be safe
         };
-        let (w, h) = page_size(&doc, page_id).unwrap_or((612.0, 792.0));
+        let (w, h) = PageGeometry::of(&doc, page_id).size();
 
         let mut ops: Vec<Operation> = Vec::with_capacity(page_strokes.len() * 8 + 4);
-        // Outer save-state so we leave the page graphics state untouched.
-        ops.push(Operation::new("q", vec![]));
-
         for stroke in page_strokes {
             ops.push(Operation::new("q", vec![]));
             // Select alpha state.
@@ -207,17 +205,13 @@ pub fn stamp_annotations(
             stamped += 1;
         }
 
-        ops.push(Operation::new("Q", vec![]));
-        let content = Content { operations: ops };
-        let bytes = content
-            .encode()
-            .map_err(|e| PdfError::Other(format!("encode content stream: {e}")))?;
-        let stream_id = doc.add_object(Stream::new(dictionary! {}, bytes));
-        page_updates.push((page_id, stream_id));
-    }
-
-    for (page_id, stream_id) in page_updates {
-        append_overlay_stream(&mut doc, page_id, stream_id, gs_opaque_id, gs_hl_id)?;
+        overlay::add_overlay(
+            &mut doc,
+            page_id,
+            ops,
+            &[],
+            &[("SlabAnnOp", gs_opaque_id), ("SlabAnnHL", gs_hl_id)],
+        )?;
     }
 
     if let Some(parent) = output.parent() {
@@ -233,75 +227,6 @@ pub fn stamp_annotations(
 #[inline]
 fn clamp01(v: f32) -> f32 {
     v.clamp(0.0, 1.0)
-}
-
-fn page_size(doc: &Document, page_id: lopdf::ObjectId) -> Option<(f32, f32)> {
-    let page = doc.get_object(page_id).ok()?;
-    let dict = page.as_dict().ok()?;
-    let mb = dict.get(b"MediaBox").ok()?;
-    let arr = mb.as_array().ok()?;
-    if arr.len() < 4 {
-        return None;
-    }
-    let nums: Vec<f32> = arr
-        .iter()
-        .filter_map(|o| match o {
-            Object::Integer(i) => Some(*i as f32),
-            Object::Real(r) => Some(*r),
-            _ => None,
-        })
-        .collect();
-    if nums.len() < 4 {
-        return None;
-    }
-    Some(((nums[2] - nums[0]).abs(), (nums[3] - nums[1]).abs()))
-}
-
-fn append_overlay_stream(
-    doc: &mut Document,
-    page_id: lopdf::ObjectId,
-    new_stream_id: lopdf::ObjectId,
-    gs_opaque_id: lopdf::ObjectId,
-    gs_hl_id: lopdf::ObjectId,
-) -> Result<(), PdfError> {
-    let page = doc.get_object_mut(page_id)?;
-    if let Object::Dictionary(dict) = page {
-        let new_contents = match dict.get(b"Contents") {
-            Ok(Object::Reference(r)) => {
-                vec![Object::Reference(*r), Object::Reference(new_stream_id)]
-            }
-            Ok(Object::Array(arr)) => {
-                let mut v = arr.clone();
-                v.push(Object::Reference(new_stream_id));
-                v
-            }
-            _ => vec![Object::Reference(new_stream_id)],
-        };
-        dict.set("Contents", new_contents);
-
-        // Make sure Resources has /ExtGState /SlabAnnOp + /SlabAnnHL.
-        let resources_value = dict.get(b"Resources").ok().cloned();
-        let resources_dict = match resources_value {
-            Some(Object::Dictionary(d)) => d,
-            Some(Object::Reference(r)) => doc.get_object(r)?.as_dict()?.clone(),
-            _ => lopdf::Dictionary::new(),
-        };
-        let mut resources = resources_dict;
-
-        let mut gs = match resources.get(b"ExtGState") {
-            Ok(Object::Dictionary(d)) => d.clone(),
-            _ => lopdf::Dictionary::new(),
-        };
-        gs.set("SlabAnnOp", Object::Reference(gs_opaque_id));
-        gs.set("SlabAnnHL", Object::Reference(gs_hl_id));
-        resources.set("ExtGState", Object::Dictionary(gs));
-
-        let page = doc.get_object_mut(page_id)?;
-        if let Object::Dictionary(dict) = page {
-            dict.set("Resources", Object::Dictionary(resources));
-        }
-    }
-    Ok(())
 }
 
 #[cfg(test)]

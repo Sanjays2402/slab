@@ -1,12 +1,10 @@
-// Auto-Redact: find regex matches across a PDF's text and paint black
-// bars over the bounding boxes.
+// Auto-Redact: find regex matches in a PDF's text and destroy them.
 //
-// True text-level redaction (removing glyphs from content streams) is hard
-// and risky. We take the safer, more conservative approach used by 99% of
-// "consumer" PDF tools: extract text with positions, run a regex, then
-// overlay opaque rectangles on the matching regions. The text remains in
-// the underlying content stream (recoverable by a determined attacker)
-// but rendered output everywhere looks redacted.
+// Each page is walked glyph by glyph, glyphs are grouped into lines by their
+// baseline, and the patterns run over those lines. Every match becomes a
+// redaction region at its real position and goes through the same pipeline as
+// hand-drawn true redaction: the characters are removed from the file, not
+// just covered.
 //
 // Built-in regex presets:
 //   "email"   — RFC-ish email addresses
@@ -16,11 +14,13 @@
 //
 // Custom patterns can be passed in. We compile them with the `regex` crate.
 
-use crate::pdf::redact::{redact, RedactOpts, RedactRect};
+use crate::pdf::geometry::resolve;
+use crate::pdf::redact_true::{page_glyphs, redact_regions, Glyph};
 use crate::pdf::PdfError;
-use lopdf::{Document, Object};
+use lopdf::{Document, Object, ObjectId};
 use regex::Regex;
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use std::path::Path;
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -71,90 +71,174 @@ pub fn auto_redact(input: &Path, output: &Path, opts: AutoRedactOpts) -> Result<
         ));
     }
 
-    let doc = Document::load(input)?;
-    let page_ids: Vec<(u32, lopdf::ObjectId)> = doc.get_pages().into_iter().collect();
+    let mut doc = Document::load(input)?;
+    let pages = doc.get_pages();
 
-    // Walk each page, extract text per-page, find matches, convert match
-    // positions to approximate rectangles. lopdf's text extraction returns
-    // a single string per page; without per-glyph positions we don't have
-    // exact bounding boxes. We compromise: for each match, redact a band
-    // across the full text region (a horizontal stripe at the line
-    // containing the match).
-    //
-    // To get something close to per-line, we approximate by counting line
-    // breaks before/after the match in the extracted text. This is rough
-    // but it's the best we can do with just lopdf — and it's typically
-    // safer (over-redacts rather than under).
-
-    let mut rects: Vec<RedactRect> = Vec::new();
+    let mut regions: BTreeMap<u32, Vec<[f32; 4]>> = BTreeMap::new();
     let mut match_count = 0u32;
-
-    for (page_num, _) in &page_ids {
-        let text = match doc.extract_text(&[*page_num]) {
-            Ok(t) => t,
-            Err(_) => continue,
-        };
-        if text.is_empty() {
-            continue;
-        }
-        let lines: Vec<&str> = text.lines().collect();
-        if lines.is_empty() {
-            continue;
-        }
-        let n_lines = lines.len() as f32;
-
-        for re in &regexes {
-            for m in re.find_iter(&text) {
-                match_count += 1;
-                // Find which line contains the match.
-                let mut idx = 0usize;
-                let mut line_idx = 0usize;
-                for (i, line) in lines.iter().enumerate() {
-                    let len = line.len() + 1; // +1 for the newline
-                    if m.start() < idx + len {
-                        line_idx = i;
-                        break;
+    for (&page_num, &page_id) in &pages {
+        let glyphs = page_glyphs(&doc, page_id)?;
+        for line in lines(&glyphs) {
+            let (text, owners) = line_text(&line);
+            for re in &regexes {
+                for m in re.find_iter(&text).filter(|m| !m.is_empty()) {
+                    match_count += 1;
+                    let hit = &owners[m.start()..m.end()];
+                    // One box per glyph keeps rotated text tight.
+                    let mut last = None;
+                    for index in hit.iter().copied().flatten() {
+                        if last != Some(index) {
+                            regions
+                                .entry(page_num)
+                                .or_default()
+                                .push(line[index].bbox);
+                            last = Some(index);
+                        }
                     }
-                    idx += len;
                 }
-                // Convert to bottom-up % (PDF y-axis grows upward).
-                // Top of page = 100%, bottom = 0%.
-                let line_top_pct = 100.0 - (line_idx as f32 / n_lines) * 100.0;
-                let line_bot_pct = 100.0 - ((line_idx + 1) as f32 / n_lines) * 100.0;
-                let top = line_top_pct.clamp(0.0, 100.0);
-                let bot = line_bot_pct.clamp(0.0, 100.0);
-                rects.push(RedactRect {
-                    page: *page_num,
-                    left_pct: 5.0,
-                    right_pct: 95.0,
-                    bottom_pct: bot,
-                    top_pct: top,
-                });
             }
         }
     }
 
-    if rects.is_empty() {
+    if regions.is_empty() {
         // Nothing matched. Still produce a copy of the input as output so
         // callers can swap files predictably.
         std::fs::copy(input, output)?;
         return Ok(0);
     }
 
-    redact(
-        input,
-        output,
-        RedactOpts {
-            rects,
-            gray: opts.gray.clamp(0.0, 1.0),
-        },
-    )?;
+    // Links and notes can repeat a match (mailto:, comment text).
+    for &page_id in pages.values() {
+        remove_matching_annotations(&mut doc, page_id, &regexes);
+    }
+    for rects in regions.values_mut() {
+        *rects = merge_boxes(rects);
+    }
+    redact_regions(&mut doc, &regions, opts.gray.clamp(0.0, 1.0))?;
+
+    if let Some(parent) = output.parent() {
+        if !parent.as_os_str().is_empty() {
+            std::fs::create_dir_all(parent)?;
+        }
+    }
+    doc.compress();
+    doc.save(output)?;
     Ok(match_count)
 }
 
-/// Strip the silly "_ = obj" warning suppression idiom — used internally.
-#[allow(dead_code)]
-fn _force_use(_o: &Object) {}
+/// Group glyphs that share a baseline, each line ordered along its direction.
+fn lines(glyphs: &[Glyph]) -> Vec<Vec<&Glyph>> {
+    // (direction in whole degrees, distance of the baseline from the origin)
+    let place = |g: &Glyph| {
+        let angle = g.direction.1.atan2(g.direction.0).to_degrees().round() as i32;
+        let offset = g.direction.0 * g.origin.1 - g.direction.1 * g.origin.0;
+        (angle, offset)
+    };
+    let along = |g: &Glyph| g.direction.0 * g.origin.0 + g.direction.1 * g.origin.1;
+
+    let mut sorted: Vec<&Glyph> = glyphs.iter().collect();
+    sorted.sort_by(|a, b| {
+        let (a, b) = (place(a), place(b));
+        a.0.cmp(&b.0).then(b.1.total_cmp(&a.1))
+    });
+
+    let mut out: Vec<Vec<&Glyph>> = Vec::new();
+    let mut current = (i32::MIN, 0.0f32);
+    for glyph in sorted {
+        let (angle, offset) = place(glyph);
+        let same = angle == current.0 && (offset - current.1).abs() <= glyph.height.max(1.0) * 0.3;
+        match out.last_mut() {
+            Some(line) if same => line.push(glyph),
+            _ => {
+                current = (angle, offset);
+                out.push(vec![glyph]);
+            }
+        }
+    }
+    for line in &mut out {
+        line.sort_by(|a, b| along(a).total_cmp(&along(b)));
+    }
+    out
+}
+
+/// A line as text, plus which glyph produced each byte (`None` for the spaces
+/// inferred from gaps).
+fn line_text(line: &[&Glyph]) -> (String, Vec<Option<usize>>) {
+    let mut text = String::new();
+    let mut owners = Vec::new();
+    let mut end: Option<(f32, f32)> = None;
+    for (index, g) in line.iter().enumerate() {
+        if let Some((x, y)) = end {
+            let gap = (g.origin.0 - x) * g.direction.0 + (g.origin.1 - y) * g.direction.1;
+            if gap > g.height * 0.18 && !text.ends_with(' ') && g.text != " " {
+                text.push(' ');
+                owners.push(None);
+            }
+        }
+        text.push_str(&g.text);
+        owners.resize(text.len(), Some(index));
+        end = Some((
+            g.origin.0 + g.direction.0 * g.advance,
+            g.origin.1 + g.direction.1 * g.advance,
+        ));
+    }
+    (text, owners)
+}
+
+/// Join boxes that touch on the same line into one bar.
+fn merge_boxes(boxes: &[[f32; 4]]) -> Vec<[f32; 4]> {
+    let mut out: Vec<[f32; 4]> = Vec::new();
+    for &b in boxes {
+        match out.last_mut() {
+            Some(last)
+                if (last[1] - b[1]).abs() < 0.5
+                    && (last[3] - b[3]).abs() < 0.5
+                    && b[0] <= last[2] + 1.0
+                    && b[0] >= last[0] =>
+            {
+                last[2] = last[2].max(b[2]);
+            }
+            _ => out.push(b),
+        }
+    }
+    out
+}
+
+fn remove_matching_annotations(doc: &mut Document, page_id: ObjectId, regexes: &[Regex]) {
+    let Some(annots) = doc
+        .get_dictionary(page_id)
+        .ok()
+        .and_then(|d| d.get(b"Annots").ok())
+        .map(|o| resolve(doc, o))
+        .and_then(|o| o.as_array().ok())
+    else {
+        return;
+    };
+    let matches = |object: Option<&Object>| {
+        object
+            .and_then(crate::pdf::metadata::decode_text)
+            .is_some_and(|t| regexes.iter().any(|re| re.is_match(&t)))
+    };
+    let doomed: Vec<ObjectId> = annots
+        .iter()
+        .filter_map(|a| a.as_reference().ok())
+        .filter(|&id| {
+            let Ok(annot) = doc.get_dictionary(id) else {
+                return false;
+            };
+            let uri = annot
+                .get(b"A")
+                .ok()
+                .map(|o| resolve(doc, o))
+                .and_then(|o| o.as_dict().ok())
+                .and_then(|a| a.get(b"URI").ok());
+            matches(annot.get(b"Contents").ok()) || matches(annot.get(b"V").ok()) || matches(uri)
+        })
+        .collect();
+    for id in doomed {
+        doc.delete_object(id);
+    }
+}
 
 #[cfg(test)]
 mod tests {

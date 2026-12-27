@@ -16,9 +16,11 @@
 // threads `start_at` through multiple files to keep the counter
 // monotonic across a production set.
 
+use crate::pdf::geometry::PageGeometry;
+use crate::pdf::overlay;
 use crate::pdf::PdfError;
-use lopdf::content::{Content, Operation};
-use lopdf::{dictionary, Document, Object, Stream};
+use lopdf::content::Operation;
+use lopdf::{Document, Object};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 
@@ -140,16 +142,11 @@ pub fn apply_bates(input: &Path, output: &Path, opts: &BatesOpts) -> Result<Bate
         });
     }
 
-    let font_id = doc.add_object(dictionary! {
-        "Type" => "Font",
-        "Subtype" => "Type1",
-        "BaseFont" => "Helvetica",
-    });
+    let font_id = overlay::add_helvetica(&mut doc, false);
 
     let mut entries: Vec<(u32, lopdf::ObjectId)> = page_map.iter().map(|(k, v)| (*k, *v)).collect();
     entries.sort_by_key(|(k, _)| *k);
 
-    let mut updates: Vec<(lopdf::ObjectId, lopdf::ObjectId)> = Vec::new();
     let mut first_label: Option<String> = None;
     let mut last_label: Option<String> = None;
 
@@ -161,10 +158,11 @@ pub fn apply_bates(input: &Path, output: &Path, opts: &BatesOpts) -> Result<Bate
         }
         last_label = Some(label.clone());
 
-        let (w, h) = page_size(&doc, *page_id).unwrap_or((612.0, 792.0));
+        let (w, h) = PageGeometry::of(&doc, *page_id).size();
         let margin = 24.0_f32.max(opts.font_size * 1.4);
         let (x, y) = opts.position.xy(w, h, margin);
-        let text_width = label.len() as f32 * opts.font_size * 0.5;
+        let label = overlay::encode_text(&label)?;
+        let text_width = overlay::text_width(&label, opts.font_size, false);
         let tx = match opts.position.align() {
             Align::Left => x,
             Align::Center => x - text_width / 2.0,
@@ -172,7 +170,6 @@ pub fn apply_bates(input: &Path, output: &Path, opts: &BatesOpts) -> Result<Bate
         };
 
         let ops = vec![
-            Operation::new("q", vec![]),
             Operation::new("g", vec![Object::Real(opts.gray)]),
             Operation::new("BT", vec![]),
             Operation::new("Tf", vec!["SlabBates".into(), opts.font_size.into()]),
@@ -180,17 +177,10 @@ pub fn apply_bates(input: &Path, output: &Path, opts: &BatesOpts) -> Result<Bate
                 "Td",
                 vec![Object::Real(tx), Object::Real(y - opts.font_size * 0.3)],
             ),
-            Operation::new("Tj", vec![Object::string_literal(label.as_bytes())]),
+            Operation::new("Tj", vec![overlay::text_operand(label)]),
             Operation::new("ET", vec![]),
-            Operation::new("Q", vec![]),
         ];
-        let content = Content { operations: ops };
-        let stream_id = doc.add_object(Stream::new(dictionary! {}, content.encode().unwrap()));
-        updates.push((*page_id, stream_id));
-    }
-
-    for (page_id, stream_id) in updates {
-        append_with_font(&mut doc, page_id, stream_id, font_id)?;
+        overlay::add_overlay(&mut doc, *page_id, ops, &[("SlabBates", font_id)], &[])?;
     }
 
     if let Some(parent) = output.parent() {
@@ -207,70 +197,6 @@ pub fn apply_bates(input: &Path, output: &Path, opts: &BatesOpts) -> Result<Bate
         last_label: last_label.unwrap_or_default(),
         next_start: opts.start_at + total as u64,
     })
-}
-
-fn page_size(doc: &Document, page_id: lopdf::ObjectId) -> Option<(f32, f32)> {
-    let page = doc.get_object(page_id).ok()?;
-    let dict = page.as_dict().ok()?;
-    let mb = dict.get(b"MediaBox").ok()?;
-    let arr = mb.as_array().ok()?;
-    if arr.len() < 4 {
-        return None;
-    }
-    let nums: Vec<f32> = arr
-        .iter()
-        .filter_map(|o| match o {
-            Object::Integer(i) => Some(*i as f32),
-            Object::Real(r) => Some(*r),
-            _ => None,
-        })
-        .collect();
-    if nums.len() < 4 {
-        return None;
-    }
-    Some(((nums[2] - nums[0]).abs(), (nums[3] - nums[1]).abs()))
-}
-
-fn append_with_font(
-    doc: &mut Document,
-    page_id: lopdf::ObjectId,
-    new_stream_id: lopdf::ObjectId,
-    font_id: lopdf::ObjectId,
-) -> Result<(), PdfError> {
-    let page = doc.get_object_mut(page_id)?;
-    if let Object::Dictionary(dict) = page {
-        let new_contents = match dict.get(b"Contents") {
-            Ok(Object::Reference(r)) => {
-                vec![Object::Reference(*r), Object::Reference(new_stream_id)]
-            }
-            Ok(Object::Array(arr)) => {
-                let mut v = arr.clone();
-                v.push(Object::Reference(new_stream_id));
-                v
-            }
-            _ => vec![Object::Reference(new_stream_id)],
-        };
-        dict.set("Contents", new_contents);
-
-        let resources_value = dict.get(b"Resources").ok().cloned();
-        let mut resources = match resources_value {
-            Some(Object::Dictionary(d)) => d,
-            Some(Object::Reference(r)) => doc.get_object(r)?.as_dict()?.clone(),
-            _ => lopdf::Dictionary::new(),
-        };
-        let mut font = match resources.get(b"Font") {
-            Ok(Object::Dictionary(d)) => d.clone(),
-            _ => lopdf::Dictionary::new(),
-        };
-        font.set("SlabBates", Object::Reference(font_id));
-        resources.set("Font", Object::Dictionary(font));
-
-        let page = doc.get_object_mut(page_id)?;
-        if let Object::Dictionary(dict) = page {
-            dict.set("Resources", Object::Dictionary(resources));
-        }
-    }
-    Ok(())
 }
 
 #[cfg(test)]

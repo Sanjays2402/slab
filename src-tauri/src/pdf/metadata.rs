@@ -51,13 +51,30 @@ fn read_metadata_doc(doc: &Document) -> Metadata {
 }
 
 fn read_str(dict: &lopdf::Dictionary, key: &[u8]) -> Option<String> {
-    dict.get(key)
+    dict.get(key).ok().and_then(decode_text)
+}
+
+/// Decode a PDF text string (UTF-16BE or UTF-8 with a byte-order mark,
+/// otherwise PDFDocEncoding). Returns `None` for empty or non-string objects.
+pub fn decode_text(object: &Object) -> Option<String> {
+    let Object::String(bytes, _) = object else {
+        return None;
+    };
+    lopdf::decode_text_string(object)
         .ok()
-        .and_then(|o| match o {
-            Object::String(bytes, _) => Some(String::from_utf8_lossy(bytes).into_owned()),
-            _ => None,
-        })
+        .or_else(|| Some(String::from_utf8_lossy(bytes).into_owned()))
         .filter(|s| !s.is_empty())
+}
+
+/// Encode a PDF text string: plain ASCII stays literal, anything else is
+/// written as UTF-16BE so every reader shows it correctly.
+pub fn encode_text(value: &str) -> Object {
+    if value.is_ascii() {
+        return Object::string_literal(value);
+    }
+    let mut bytes = vec![0xFE, 0xFF];
+    bytes.extend(value.encode_utf16().flat_map(u16::to_be_bytes));
+    Object::String(bytes, lopdf::StringFormat::Hexadecimal)
 }
 
 /// Overwrite the Info dictionary with the provided values. Empty/None fields
@@ -78,6 +95,13 @@ pub fn write_metadata(input: &Path, output: &Path, meta: &Metadata) -> Result<()
         set_or_remove(dict, b"Producer", meta.producer.as_deref());
     }
 
+    // The XMP packet repeats these fields and many readers prefer it, so a
+    // stale one would hide the edit and keep the old values in the file.
+    if let Ok(catalog) = doc.catalog_mut() {
+        catalog.remove(b"Metadata");
+    }
+    doc.prune_objects();
+
     save(doc, output)
 }
 
@@ -93,32 +117,23 @@ pub fn strip_metadata(input: &Path, output: &Path) -> Result<(), PdfError> {
 
     let info_id = ensure_info_id(&mut doc);
     if let Ok(Object::Dictionary(dict)) = doc.get_object_mut(info_id) {
-        for key in [
-            &b"Title"[..],
-            &b"Author"[..],
-            &b"Subject"[..],
-            &b"Keywords"[..],
-            &b"Creator"[..],
-            &b"Producer"[..],
-            &b"CreationDate"[..],
-            &b"ModDate"[..],
-        ] {
-            dict.remove(key);
-        }
+        // Every entry, including dates and application-specific keys.
+        *dict = lopdf::Dictionary::new();
     }
 
-    // Drop /Metadata (XMP stream) from the catalog if present.
-    if let Ok(catalog_id) = doc.catalog().map(|c| c as *const _) {
-        // We need a mutable borrow — re-fetch through trailer.
-        let _ = catalog_id; // silence unused
-        if let Ok(root_ref) = doc.trailer.get(b"Root") {
-            if let Ok(root_id) = root_ref.as_reference() {
-                if let Ok(Object::Dictionary(dict)) = doc.get_object_mut(root_id) {
-                    dict.remove(b"Metadata");
-                }
-            }
-        }
+    // XMP packets and private application data can hang off the catalog,
+    // pages and images. Unlink them all.
+    for object in doc.objects.values_mut() {
+        let dict = match object {
+            Object::Dictionary(d) => d,
+            Object::Stream(s) => &mut s.dict,
+            _ => continue,
+        };
+        dict.remove(b"Metadata");
+        dict.remove(b"PieceInfo");
     }
+    // Unlinked objects are still written unless removed.
+    doc.prune_objects();
 
     save(doc, output)
 }
@@ -137,10 +152,7 @@ fn ensure_info_id(doc: &mut Document) -> lopdf::ObjectId {
 fn set_or_remove(dict: &mut lopdf::Dictionary, key: &[u8], value: Option<&str>) {
     match value {
         Some(v) if !v.is_empty() => {
-            dict.set(
-                std::str::from_utf8(key).unwrap_or(""),
-                Object::string_literal(v),
-            );
+            dict.set(key.to_vec(), encode_text(v));
         }
         _ => {
             dict.remove(key);

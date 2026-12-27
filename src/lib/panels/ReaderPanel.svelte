@@ -3,6 +3,7 @@
   import { open, save as saveDialog } from "@tauri-apps/plugin-dialog";
   import { readFile, writeFile } from "@tauri-apps/plugin-fs";
   import { invoke } from "@tauri-apps/api/core";
+  import { invokeCmd } from "$lib/invoke";
   import { join, tempDir } from "@tauri-apps/api/path";
   import { basename, formatBytes, stripExt } from "$lib/types";
   import { isInTauri } from "$lib/tauri";
@@ -313,7 +314,7 @@
     ocrStatus = `Converting ${basename(path)}…`;
     try {
       const out = await polyglotTmpOutput(path);
-      await invoke("slab_polyglot", {
+      await invokeCmd("slab_polyglot", {
         input: path,
         output: out,
         opts: { page_size: "A4" },
@@ -436,7 +437,7 @@
     ocrRunning = true;
     ocrStatus = "Running OCR (this can take a while)…";
     try {
-      const report = await invoke<{ pages: number; lang: string; dpi: number }>(
+      const report = await invokeCmd<{ pages: number; lang: string; dpi: number }>(
         "slab_ocr",
         {
           input: doc.path,
@@ -470,7 +471,7 @@
     if (!out) return;
     ocrStatus = "Exporting annotations…";
     try {
-      const count = await invoke<number>("slab_export_annotations_md", {
+      const count = await invokeCmd<number>("slab_export_annotations_md", {
         input: doc.path,
         output: out,
         label: basename(doc.path),

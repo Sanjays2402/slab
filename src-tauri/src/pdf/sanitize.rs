@@ -72,6 +72,8 @@ pub fn sanitize(
     }
     let mut doc = Document::load(input)?;
     let report = sanitize_doc(&mut doc, &opts);
+    // Scripts and attachments that were only unlinked would still be saved.
+    doc.prune_objects();
 
     if let Some(parent) = output.parent() {
         if !parent.as_os_str().is_empty() {

@@ -8,6 +8,7 @@
 // passes percentages (0..100) of the page's current MediaBox so the user can
 // crop without knowing point math; we resolve to absolute coords here.
 
+use crate::pdf::geometry::PageGeometry;
 use crate::pdf::PdfError;
 use lopdf::{Document, Object};
 use serde::{Deserialize, Serialize};
@@ -47,17 +48,14 @@ pub fn crop(input: &Path, output: &Path, opts: CropOpts, pages: &[u32]) -> Resul
 
     let mut applied = 0u32;
     for page_id in wanted {
-        let Some((w, h)) = media_box(&doc, page_id) else {
-            continue;
-        };
-        let l = w * (opts.left_pct.clamp(0.0, 100.0) / 100.0);
-        let b = h * (opts.bottom_pct.clamp(0.0, 100.0) / 100.0);
-        let r = w * (opts.right_pct.clamp(0.0, 100.0) / 100.0);
-        let t = h * (opts.top_pct.clamp(0.0, 100.0) / 100.0);
-
-        // Validate ordering — frontend may swap if user drags backwards.
-        let (x1, x2) = if l < r { (l, r) } else { (r, l) };
-        let (y1, y2) = if b < t { (b, t) } else { (t, b) };
+        // Percentages refer to the page as displayed (rotated and already
+        // cropped), which is what the user sees when choosing them.
+        let [x1, y1, x2, y2] = PageGeometry::of(&doc, page_id).percent_rect(
+            opts.left_pct,
+            opts.bottom_pct,
+            opts.right_pct,
+            opts.top_pct,
+        );
         if (x2 - x1) < 1.0 || (y2 - y1) < 1.0 {
             continue;
         }
@@ -88,26 +86,6 @@ pub fn crop(input: &Path, output: &Path, opts: CropOpts, pages: &[u32]) -> Resul
     doc.compress();
     doc.save(output)?;
     Ok(applied)
-}
-
-fn media_box(doc: &Document, page_id: lopdf::ObjectId) -> Option<(f32, f32)> {
-    let dict = doc.get_object(page_id).ok()?.as_dict().ok()?;
-    let mb = dict.get(b"MediaBox").ok()?.as_array().ok()?;
-    if mb.len() < 4 {
-        return None;
-    }
-    let nums: Vec<f32> = mb
-        .iter()
-        .filter_map(|o| match o {
-            Object::Integer(i) => Some(*i as f32),
-            Object::Real(r) => Some(*r),
-            _ => None,
-        })
-        .collect();
-    if nums.len() < 4 {
-        return None;
-    }
-    Some(((nums[2] - nums[0]).abs(), (nums[3] - nums[1]).abs()))
 }
 
 #[cfg(test)]

@@ -59,11 +59,7 @@ pub fn info(input: &Path) -> Result<PdfInfo, PdfError> {
 fn read_str(dict: &lopdf::Dictionary, key: &[u8]) -> Option<String> {
     dict.get(key)
         .ok()
-        .and_then(|o| match o {
-            lopdf::Object::String(bytes, _) => Some(String::from_utf8_lossy(bytes).into_owned()),
-            _ => None,
-        })
-        .filter(|s| !s.is_empty())
+        .and_then(crate::pdf::metadata::decode_text)
 }
 
 #[cfg(test)]
