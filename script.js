@@ -173,6 +173,32 @@
       .catch(function () {});
   }
 
+  // Total installer downloads across every release (checksum files not counted).
+  var dlCount = document.getElementById("dlCount");
+  if (dlCount) {
+    var total = 0;
+    var addPage = function (page) {
+      return fetch("https://api.github.com/repos/Sanjays2402/slab/releases?per_page=100&page=" + page)
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (releases) {
+          releases.forEach(function (release) {
+            release.assets.forEach(function (asset) {
+              if (/\.(dmg|msi|exe|deb|appimage|rpm)$/i.test(asset.name)) total += asset.download_count;
+            });
+          });
+          if (releases.length === 100) return addPage(page + 1);
+        });
+    };
+    addPage(1)
+      .then(function () {
+        if (!total) return;
+        dlCount.textContent = "\u2193 " + total.toLocaleString("en-US") + " downloads";
+        dlCount.hidden = false;
+      })
+      // A partial total would be wrong, so show nothing when GitHub is unavailable.
+      .catch(function () {});
+  }
+
   // Count-up stats
   document.querySelectorAll(".num[data-count]").forEach(function (el) {
     var target = parseInt(el.dataset.count, 10) || 0;
