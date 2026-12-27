@@ -34,6 +34,7 @@ pub mod header_footer;
 pub mod hopper;
 pub mod info;
 pub mod insert;
+pub mod interleave;
 pub mod invert;
 pub mod legal_stamp;
 pub mod library;

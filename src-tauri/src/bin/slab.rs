@@ -29,6 +29,7 @@ use slab_lib::pdf::flatten::{flatten as do_flatten, FlattenMode, FlattenOpts};
 use slab_lib::pdf::grayscale::{grayscale, GrayscaleOpts};
 use slab_lib::pdf::info::info;
 use slab_lib::pdf::insert::{insert as do_insert, InsertOpts, InsertSource};
+use slab_lib::pdf::interleave::interleave;
 use slab_lib::pdf::invert::{invert_colors, InvertOpts};
 use slab_lib::pdf::library::{
     auto_tag_run_one, default_db_path as library_db_path, ocr_queue_list_pending,
@@ -74,6 +75,7 @@ fn main() -> ExitCode {
         "info" => cmd_info(rest),
         "page-count" => cmd_page_count(rest),
         "merge" => cmd_merge(rest),
+        "interleave" => cmd_interleave(rest),
         "split-every" => cmd_split_every(rest),
         "split-ranges" => cmd_split_ranges(rest),
         "split-odd-even" => cmd_split_odd_even(rest),
@@ -143,6 +145,9 @@ Commands:
   info <file>                        Print page count, version, encryption status
   page-count <file>                  Print page count only
   merge <in1> <in2> ... -o <out>     Concatenate PDFs
+  interleave <front> <back> -o <out> [--reverse-second]
+                                     Alternate the pages of two scans;
+                                     --reverse-second reads <back> last to first.
   split-every <file> <n> <out-dir>   Split into N-page chunks
   split-ranges <file> <r1,r2..> <dir>   e.g. 1-3,5,7-9
   split-odd-even <file> <out-dir>    Separate odd and even pages
@@ -291,6 +296,16 @@ fn cmd_page_count(args: &[String]) -> Result<(), CliError> {
     let input = require_arg(args, 0, "<file>")?;
     let n = page_count(&input)?;
     println!("{n}");
+    Ok(())
+}
+
+fn cmd_interleave(args: &[String]) -> Result<(), CliError> {
+    let front = require_arg(args, 0, "<front>")?;
+    let back = require_arg(args, 1, "<back>")?;
+    let output = output_path(args)?;
+    let reverse = args.iter().any(|a| a == "--reverse-second");
+    let pages = interleave(&front, &back, &output, reverse)?;
+    println!("✓ interleaved {pages} page(s) → {}", output.display());
     Ok(())
 }
 

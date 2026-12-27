@@ -5,6 +5,7 @@
   import ReaderPanel from "$lib/panels/ReaderPanel.svelte";
   import ToolboxPanel from "$lib/panels/ToolboxPanel.svelte";
   import MergePanel from "$lib/panels/MergePanel.svelte";
+  import InterleavePanel from "$lib/panels/InterleavePanel.svelte";
   import SplitPanel from "$lib/panels/SplitPanel.svelte";
   import SplitPatternPanel from "$lib/panels/SplitPatternPanel.svelte";
   import PagesVisualPanel from "$lib/panels/PagesVisualPanel.svelte";
@@ -127,6 +128,7 @@
     { id: "glossary", group: "beacon", label: "Glossary", icon: "⌥", ready: true },
     { id: "voice", group: "beacon", label: "Voice", icon: "◊", ready: true },
     { id: "merge", group: "assemble", label: "Merge", icon: "⧉", ready: true },
+    { id: "interleave", group: "assemble", label: "Interleave", icon: "⇵", ready: true },
     { id: "split", group: "assemble", label: "Split", icon: "⎯", ready: true },
     { id: "split-chapter", group: "assemble", label: "Split by Chapter", icon: "✂", ready: true },
     { id: "pages", group: "assemble", label: "Pages", icon: "▦", ready: true },
@@ -1166,6 +1168,8 @@
     <BeaconVoicePanel />
   {:else if active === "merge"}
     <MergePanel />
+  {:else if active === "interleave"}
+    <InterleavePanel />
   {:else if active === "split"}
     <SplitPanel />
   {:else if active === "split-chapter"}

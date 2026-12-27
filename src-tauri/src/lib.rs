@@ -103,6 +103,7 @@ use pdf::library::{
     OcrQueueStats, ScanReport, TagRecord,
 };
 use pdf::md2pdf::{render as do_md2pdf, Md2PdfOpts};
+use pdf::interleave::interleave;
 use pdf::merge::{merge_pdfs, merge_selected};
 use pdf::metadata::{
     read_metadata as do_read_metadata, strip_metadata as do_strip_metadata,
@@ -198,6 +199,18 @@ fn app_info() -> AppInfo {
 fn slab_merge(inputs: Vec<PathBuf>, output: PathBuf) -> CmdResult<PathBuf> {
     let out = output.clone();
     merge_pdfs(&inputs, output).map(|_| out).into()
+}
+
+#[tauri::command]
+fn slab_interleave(
+    front: PathBuf,
+    back: PathBuf,
+    output: PathBuf,
+    reverse_back: bool,
+) -> CmdResult<PathBuf> {
+    interleave(&front, &back, &output, reverse_back)
+        .map(|_| output)
+        .into()
 }
 
 /// One input for a ranged merge: the file plus the 1-indexed page ranges
@@ -7740,6 +7753,7 @@ pub fn run() {
             slab_first_launch_skip,
             slab_merge,
             slab_merge_ranges,
+            slab_interleave,
             slab_split_ranges,
             slab_bates_apply,
             slab_bates_batch,

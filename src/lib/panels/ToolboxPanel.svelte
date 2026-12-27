@@ -22,6 +22,7 @@
   const tools: Tool[] = [
     // ORGANIZE
     { id: "merge",         cat: "organize", label: "Merge",            blurb: "Combine PDFs in the order you want — drag, drop, done." },
+    { id: "interleave",    cat: "organize", label: "Interleave",       blurb: "Zip front and back scans into reading order." },
     { id: "split",         cat: "organize", label: "Split",            blurb: "Split by ranges, balanced files, chunks, or odd and even pages." },
     { id: "split-chapter", cat: "organize", label: "Split by chapter", blurb: "Auto-detect chapter boundaries from the outline." },
     { id: "pages",         cat: "organize", label: "Pages",            blurb: "Visual page grid — reorder, delete, insert by drag and drop." },
