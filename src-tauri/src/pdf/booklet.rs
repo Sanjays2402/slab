@@ -21,6 +21,8 @@
 // Pages beyond the source count are emitted as blank slots — same
 // dimensions as a source page, just no `Do` invocation.
 
+use crate::pdf::geometry::PageGeometry;
+use crate::pdf::nup::page_to_xobject;
 use crate::pdf::PdfError;
 use lopdf::content::{Content, Operation};
 use lopdf::{dictionary, Document, Object, Stream};
@@ -82,22 +84,21 @@ pub fn impose_booklet(
     let signature = total.div_ceil(4) * 4;
     let _blanks = signature - total;
 
-    // Source page dimensions (assume uniform; use page 1).
-    let (src_w, src_h) = media_box(&src, src_pages[0])
-        .ok_or_else(|| PdfError::Other("source page has no MediaBox".into()))?;
+    // Panel size comes from page 1 as displayed; other sizes are scaled to fit.
+    let (src_w, src_h) = PageGeometry::of(&src, src_pages[0]).size();
 
     // Landscape sheet: two panels side by side.
     let sheet_w = src_w * 2.0 + opts.gap + opts.margin * 2.0;
     let sheet_h = src_h + opts.margin * 2.0;
 
     // Convert every source page into a Form XObject once; reuse across sheets.
-    let xobjects: Vec<lopdf::ObjectId> = src_pages
+    let xobjects: Vec<(lopdf::ObjectId, (f32, f32))> = src_pages
         .iter()
-        .map(|pid| {
-            let (w, h) = media_box(&src, *pid).unwrap_or((src_w, src_h));
-            page_to_xobject(&mut src, *pid, w, h)
+        .map(|&pid| {
+            let size = PageGeometry::of(&src, pid).size();
+            (page_to_xobject(&mut src, pid), size)
         })
-        .collect::<Result<_, PdfError>>()?;
+        .collect();
 
     // Build the signature ordering as a flat list of (logical_page_1based_or_zero_for_blank).
     let mut order: Vec<u32> = Vec::with_capacity(signature as usize);
@@ -149,7 +150,8 @@ pub fn impose_booklet(
                 // Blank slot — nothing to draw, panel stays white.
                 continue;
             }
-            let xid = xobjects[(logical - 1) as usize];
+            let (xid, (w, h)) = xobjects[(logical - 1) as usize];
+            let scale = (src_w / w).min(src_h / h);
             let name = format!("X{slot_idx}");
             xres.set(name.clone(), Object::Reference(xid));
 
@@ -157,12 +159,12 @@ pub fn impose_booklet(
             ops.push(Operation::new(
                 "cm",
                 vec![
-                    Object::Real(1.0),
+                    Object::Real(scale),
                     Object::Real(0.0),
                     Object::Real(0.0),
-                    Object::Real(1.0),
-                    Object::Real(panel_x),
-                    Object::Real(panel_y),
+                    Object::Real(scale),
+                    Object::Real(panel_x + (src_w - w * scale) / 2.0),
+                    Object::Real(panel_y + (src_h - h * scale) / 2.0),
                 ],
             ));
             ops.push(Operation::new("Do", vec![name.into()]));
@@ -204,6 +206,8 @@ pub fn impose_booklet(
             std::fs::create_dir_all(parent)?;
         }
     }
+    // The original page objects are no longer drawn or listed.
+    src.prune_objects();
     src.compress();
     src.save(output)?;
 
@@ -213,93 +217,6 @@ pub fn impose_booklet(
         sheets,
         output_pages: new_count as u32,
     })
-}
-
-fn media_box(doc: &Document, page_id: lopdf::ObjectId) -> Option<(f32, f32)> {
-    let dict = doc.get_object(page_id).ok()?.as_dict().ok()?;
-    let mb = dict.get(b"MediaBox").ok()?.as_array().ok()?;
-    if mb.len() < 4 {
-        return None;
-    }
-    let nums: Vec<f32> = mb
-        .iter()
-        .filter_map(|o| match o {
-            Object::Integer(i) => Some(*i as f32),
-            Object::Real(r) => Some(*r),
-            _ => None,
-        })
-        .collect();
-    if nums.len() < 4 {
-        return None;
-    }
-    Some(((nums[2] - nums[0]).abs(), (nums[3] - nums[1]).abs()))
-}
-
-fn page_to_xobject(
-    doc: &mut Document,
-    page_id: lopdf::ObjectId,
-    w: f32,
-    h: f32,
-) -> Result<lopdf::ObjectId, PdfError> {
-    let body = collect_contents(doc, page_id)?;
-    let resources = collect_resources(doc, page_id);
-
-    let mut dict = dictionary! {
-        "Type" => "XObject",
-        "Subtype" => "Form",
-        "FormType" => 1,
-        "BBox" => vec![0.into(), 0.into(), Object::Real(w), Object::Real(h)],
-        "Resources" => resources,
-    };
-    if !body.is_empty() {
-        dict.set("Length", body.len() as i64);
-    }
-    let stream = Stream::new(dict, body);
-    Ok(doc.add_object(stream))
-}
-
-fn collect_contents(doc: &Document, page_id: lopdf::ObjectId) -> Result<Vec<u8>, PdfError> {
-    let page = doc.get_object(page_id)?.as_dict()?;
-    let mut out: Vec<u8> = Vec::new();
-    match page.get(b"Contents") {
-        Ok(Object::Reference(r)) => {
-            if let Ok(Object::Stream(s)) = doc.get_object(*r) {
-                out.extend_from_slice(
-                    &s.decompressed_content()
-                        .unwrap_or_else(|_| s.content.clone()),
-                );
-            }
-        }
-        Ok(Object::Array(arr)) => {
-            for item in arr {
-                if let Object::Reference(r) = item {
-                    if let Ok(Object::Stream(s)) = doc.get_object(*r) {
-                        out.extend_from_slice(
-                            &s.decompressed_content()
-                                .unwrap_or_else(|_| s.content.clone()),
-                        );
-                        out.push(b'\n');
-                    }
-                }
-            }
-        }
-        _ => {}
-    }
-    Ok(out)
-}
-
-fn collect_resources(doc: &Document, page_id: lopdf::ObjectId) -> Object {
-    let Ok(Object::Dictionary(d)) = doc.get_object(page_id) else {
-        return Object::Dictionary(lopdf::Dictionary::new());
-    };
-    match d.get(b"Resources") {
-        Ok(Object::Dictionary(dd)) => Object::Dictionary(dd.clone()),
-        Ok(Object::Reference(r)) => match doc.get_object(*r) {
-            Ok(Object::Dictionary(dd)) => Object::Dictionary(dd.clone()),
-            _ => Object::Dictionary(lopdf::Dictionary::new()),
-        },
-        _ => Object::Dictionary(lopdf::Dictionary::new()),
-    }
 }
 
 #[cfg(test)]

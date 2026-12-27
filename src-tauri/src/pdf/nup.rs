@@ -6,9 +6,10 @@
 // a new page that places those XObjects via "cm" transformation matrices
 // at scaled, gridded positions.
 //
-// We only support 2/4/6/9 to keep the grid math sane. The output sheet
-// inherits MediaBox from the first source page.
+// We only support 2/4/6/9 to keep the grid math sane. The output sheet takes
+// the displayed size of the first source page.
 
+use crate::pdf::geometry::{page_content, page_resources, PageGeometry};
 use crate::pdf::PdfError;
 use lopdf::content::{Content, Operation};
 use lopdf::{dictionary, Document, Object, Stream};
@@ -44,19 +45,17 @@ pub fn nup(input: &Path, output: &Path, opts: NupOpts) -> Result<u32, PdfError> 
         return Err(PdfError::Other("Source PDF has no pages.".into()));
     }
 
-    // Use first page's MediaBox for the output sheet (assume uniform pages).
-    let (sheet_w, sheet_h) = media_box(&src, src_pages[0])
-        .ok_or_else(|| PdfError::Other("Source page has no MediaBox.".into()))?;
+    // The sheet takes the first page's displayed size.
+    let (sheet_w, sheet_h) = PageGeometry::of(&src, src_pages[0]).size();
 
     // Convert each source page into an XObject form.
     let xobjects: Vec<(lopdf::ObjectId, (f32, f32))> = src_pages
         .iter()
-        .map(|pid| {
-            let (w, h) = media_box(&src, *pid).unwrap_or((sheet_w, sheet_h));
-            let xid = page_to_xobject(&mut src, *pid, w, h)?;
-            Ok((xid, (w, h)))
+        .map(|&pid| {
+            let size = PageGeometry::of(&src, pid).size();
+            (page_to_xobject(&mut src, pid), size)
         })
-        .collect::<Result<_, PdfError>>()?;
+        .collect();
 
     // Compose new output document, replacing the page tree with new sheets.
     let inner_w = sheet_w - 2.0 * opts.margin;
@@ -128,8 +127,7 @@ pub fn nup(input: &Path, output: &Path, opts: NupOpts) -> Result<u32, PdfError> 
         new_pages.push(new_page);
     }
 
-    // Replace the old page list with the new one. Old page objects can stay
-    // (they're referenced by the XObjects) — only the Pages.Kids list changes.
+    // Replace the old page list with the new one.
     let new_count = new_pages.len() as i64;
     if let Object::Dictionary(d) = src.get_object_mut(pages_root_id)? {
         let kids: Vec<Object> = new_pages.iter().map(|id| Object::Reference(*id)).collect();
@@ -137,98 +135,31 @@ pub fn nup(input: &Path, output: &Path, opts: NupOpts) -> Result<u32, PdfError> 
         d.set("Count", new_count);
     }
 
+    // The original page objects are no longer drawn or listed.
+    src.prune_objects();
     src.compress();
     src.save(output)?;
     Ok(new_count as u32)
 }
 
-fn media_box(doc: &Document, page_id: lopdf::ObjectId) -> Option<(f32, f32)> {
-    let dict = doc.get_object(page_id).ok()?.as_dict().ok()?;
-    let mb = dict.get(b"MediaBox").ok()?.as_array().ok()?;
-    if mb.len() < 4 {
-        return None;
-    }
-    let nums: Vec<f32> = mb
-        .iter()
-        .filter_map(|o| match o {
-            Object::Integer(i) => Some(*i as f32),
-            Object::Real(r) => Some(*r),
-            _ => None,
-        })
-        .collect();
-    if nums.len() < 4 {
-        return None;
-    }
-    Some(((nums[2] - nums[0]).abs(), (nums[3] - nums[1]).abs()))
-}
-
 /// Turn a page into a Form XObject so it can be placed via `Do`.
-fn page_to_xobject(
-    doc: &mut Document,
-    page_id: lopdf::ObjectId,
-    w: f32,
-    h: f32,
-) -> Result<lopdf::ObjectId, PdfError> {
-    // Concatenate page content streams into one bytes blob.
-    let body = collect_contents(doc, page_id)?;
-    let resources = collect_resources(doc, page_id);
-
-    let mut dict = dictionary! {
+///
+/// The form's matrix maps the page's user space to its displayed orientation
+/// with the origin at the bottom-left, so callers can ignore crop and rotation.
+pub(crate) fn page_to_xobject(doc: &mut Document, page_id: lopdf::ObjectId) -> lopdf::ObjectId {
+    let geometry = PageGeometry::of(doc, page_id);
+    let numbers = |v: &[f32]| v.iter().map(|n| Object::Real(*n)).collect::<Vec<_>>();
+    let dict = dictionary! {
         "Type" => "XObject",
         "Subtype" => "Form",
         "FormType" => 1,
-        "BBox" => vec![0.into(), 0.into(), Object::Real(w), Object::Real(h)],
-        "Resources" => resources,
+        "BBox" => numbers(&geometry.view),
+        "Matrix" => numbers(&geometry.from_user()),
+        "Resources" => page_resources(doc, page_id),
     };
-    if !body.is_empty() {
-        dict.set("Length", body.len() as i64);
-    }
-    let stream = Stream::new(dict, body);
-    Ok(doc.add_object(stream))
-}
-
-fn collect_contents(doc: &Document, page_id: lopdf::ObjectId) -> Result<Vec<u8>, PdfError> {
-    let page = doc.get_object(page_id)?.as_dict()?;
-    let mut out: Vec<u8> = Vec::new();
-    match page.get(b"Contents") {
-        Ok(Object::Reference(r)) => {
-            if let Ok(Object::Stream(s)) = doc.get_object(*r) {
-                out.extend_from_slice(
-                    &s.decompressed_content()
-                        .unwrap_or_else(|_| s.content.clone()),
-                );
-            }
-        }
-        Ok(Object::Array(arr)) => {
-            for item in arr {
-                if let Object::Reference(r) = item {
-                    if let Ok(Object::Stream(s)) = doc.get_object(*r) {
-                        out.extend_from_slice(
-                            &s.decompressed_content()
-                                .unwrap_or_else(|_| s.content.clone()),
-                        );
-                        out.push(b'\n');
-                    }
-                }
-            }
-        }
-        _ => {}
-    }
-    Ok(out)
-}
-
-fn collect_resources(doc: &Document, page_id: lopdf::ObjectId) -> Object {
-    let Ok(Object::Dictionary(d)) = doc.get_object(page_id) else {
-        return Object::Dictionary(lopdf::Dictionary::new());
-    };
-    match d.get(b"Resources") {
-        Ok(Object::Dictionary(dd)) => Object::Dictionary(dd.clone()),
-        Ok(Object::Reference(r)) => match doc.get_object(*r) {
-            Ok(Object::Dictionary(dd)) => Object::Dictionary(dd.clone()),
-            _ => Object::Dictionary(lopdf::Dictionary::new()),
-        },
-        _ => Object::Dictionary(lopdf::Dictionary::new()),
-    }
+    let mut stream = Stream::new(dict, page_content(doc, page_id));
+    let _ = stream.compress();
+    doc.add_object(stream)
 }
 
 #[cfg(test)]
@@ -304,6 +235,54 @@ mod tests {
         )
         .unwrap();
         assert_eq!(n, 2);
+    }
+
+    #[test]
+    fn handles_inherited_media_box_and_rotation() {
+        let tmp = tempfile::tempdir().unwrap();
+        let src = tmp.path().join("src.pdf");
+        let dst = tmp.path().join("out.pdf");
+        std::fs::write(&src, sample_pdf(2)).unwrap();
+        // Move the page size up to the tree and turn the first page sideways.
+        let mut doc = Document::load(&src).unwrap();
+        let pages: Vec<_> = doc.get_pages().into_values().collect();
+        let media = doc
+            .get_dictionary(pages[0])
+            .unwrap()
+            .get(b"MediaBox")
+            .unwrap()
+            .clone();
+        let parent = doc
+            .get_dictionary(pages[0])
+            .unwrap()
+            .get(b"Parent")
+            .unwrap()
+            .as_reference()
+            .unwrap();
+        for id in &pages {
+            doc.get_object_mut(*id)
+                .unwrap()
+                .as_dict_mut()
+                .unwrap()
+                .remove(b"MediaBox");
+        }
+        doc.get_object_mut(parent)
+            .unwrap()
+            .as_dict_mut()
+            .unwrap()
+            .set("MediaBox", media);
+        doc.get_object_mut(pages[0])
+            .unwrap()
+            .as_dict_mut()
+            .unwrap()
+            .set("Rotate", 90);
+        doc.save(&src).unwrap();
+        let (w, h) = PageGeometry::of(&doc, pages[0]).size();
+
+        assert_eq!(nup(&src, &dst, NupOpts { n: 2, gap: 8.0, margin: 18.0 }).unwrap(), 1);
+        let out = Document::load(&dst).unwrap();
+        let sheet = out.get_pages()[&1];
+        assert_eq!(PageGeometry::of(&out, sheet).size(), (w, h));
     }
 
     #[test]

@@ -51,7 +51,7 @@
       const sheets = await invokeCmd<number>('slab_nup', {
         input: inputPath,
         output: outputPath,
-        opts: { n, gap_pt: gap, margin_pt: margin }
+        opts: { n, gap, margin }
       });
       result = `${sheets} sheet${sheets === 1 ? '' : 's'} → ${outputPath}`;
     } catch (e) {
