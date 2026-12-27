@@ -121,6 +121,9 @@ a { color: inherit; }
 .cta-row { display: flex; gap: 0.9rem; justify-content: center; margin-top: 2.1rem; flex-wrap: wrap; }
 .dl-count { align-self: center; color: var(--muted); font-weight: 600; white-space: nowrap; }
 .dl-count[hidden] { display: none; }
+.dl-stats { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: 0.9rem; }
+.dl-stats a { text-decoration: none; }
+.dl-stats a:hover { color: var(--ink); }
 .stack-row {
   display: flex; align-items: center; justify-content: center; gap: 1.4rem;
   margin-top: 2.6rem; flex-wrap: wrap;

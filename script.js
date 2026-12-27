@@ -168,6 +168,11 @@
           var n = d.stargazers_count;
           var s = n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n);
           ghStar.textContent = "\u2605 " + s + " \u2014 Star on GitHub";
+          var dlStars = document.getElementById("dlStars");
+          if (dlStars) {
+            dlStars.textContent = "\u2605 " + s + " on GitHub";
+            dlStars.hidden = false;
+          }
         }
       })
       .catch(function () {});
@@ -192,8 +197,12 @@
     addPage(1)
       .then(function () {
         if (!total) return;
-        dlCount.textContent = "\u2193 " + total.toLocaleString("en-US") + " downloads";
-        dlCount.hidden = false;
+        // Shown under the hero buttons and again in the Download section.
+        [dlCount, document.getElementById("dlTotal")].forEach(function (el) {
+          if (!el) return;
+          el.textContent = "\u2193 " + total.toLocaleString("en-US") + " downloads";
+          el.hidden = false;
+        });
       })
       // A partial total would be wrong, so show nothing when GitHub is unavailable.
       .catch(function () {});
