@@ -399,7 +399,7 @@ const OPS: &[OpsDescriptor] = &[
         name: "encrypt",
         method: "POST",
         path: "/api/v1/encrypt",
-        description: "Encrypt the PDF with the given password (40-bit RC4 fallback for Acrobat compat).",
+        description: "Encrypt the PDF with the given password (AES-256).",
         fields: &["file", "password"],
     },
     OpsDescriptor {

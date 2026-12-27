@@ -1,12 +1,15 @@
-// PDF V1 (40-bit RC4) encryption + decryption.
+// PDF AES-256 encryption (security handler revision 6) and decryption.
 //
-// V1 is the broadest-compatible mode and avoids an AES dependency.
-// AES (V4/V5) lands in a later release once Aes128CryptFilter Arc plumbing is wired.
+// Decryption also opens files protected by the older RC4 and AES-128 handlers.
 
 use crate::pdf::PdfError;
-use lopdf::{Document, EncryptionState, EncryptionVersion, Object, Permissions};
+use lopdf::encryption::crypt_filters::{Aes256CryptFilter, CryptFilter};
+use lopdf::{dictionary, Document, EncryptionState, EncryptionVersion, Object, Permissions};
+use rand::RngCore;
 use sha2::{Digest, Sha256};
+use std::collections::BTreeMap;
 use std::path::Path;
+use std::sync::Arc;
 
 /// Encrypt `input` PDF with `password` (used as both owner + user) and write to `output`.
 pub fn encrypt(input: &Path, output: &Path, password: &str) -> Result<(), PdfError> {
@@ -21,7 +24,7 @@ pub fn encrypt(input: &Path, output: &Path, password: &str) -> Result<(), PdfErr
         return Err(PdfError::Other("input is already encrypted".into()));
     }
     // File IDs are optional in unencrypted PDFs (including pdf-lib output),
-    // but the V1 encryption key derivation requires the first trailer ID.
+    // but readers expect one on an encrypted file.
     let has_id = doc
         .trailer
         .get(b"ID")
@@ -35,8 +38,20 @@ pub fn encrypt(input: &Path, output: &Path, password: &str) -> Result<(), PdfErr
         let id = Object::String(id[..16].to_vec(), lopdf::StringFormat::Hexadecimal);
         doc.trailer.set("ID", Object::Array(vec![id.clone(), id]));
     }
-    let version = EncryptionVersion::V1 {
-        document: &doc,
+    // Object and cross-reference streams left over from loading are no longer
+    // referenced, and a cross-reference stream must never be encrypted.
+    doc.prune_objects();
+    declare_aes256(&mut doc)?;
+
+    let mut file_key = [0u8; 32];
+    rand::rngs::OsRng.fill_bytes(&mut file_key);
+    let filter: Arc<dyn CryptFilter> = Arc::new(Aes256CryptFilter);
+    let version = EncryptionVersion::V5 {
+        encrypt_metadata: true,
+        crypt_filters: BTreeMap::from([(b"StdCF".to_vec(), filter)]),
+        file_encryption_key: &file_key,
+        stream_filter: b"StdCF".to_vec(),
+        string_filter: b"StdCF".to_vec(),
         owner_password: password,
         user_password: password,
         permissions: Permissions::all(),
@@ -46,6 +61,21 @@ pub fn encrypt(input: &Path, output: &Path, password: &str) -> Result<(), PdfErr
     doc.encrypt(&state)
         .map_err(|e| PdfError::Other(format!("encrypt failed: {e:?}")))?;
     doc.save(output)?;
+    Ok(())
+}
+
+/// AES-256 belongs to PDF 2.0; older files declare it as an Adobe extension.
+fn declare_aes256(doc: &mut Document) -> Result<(), PdfError> {
+    if doc.version.as_str() >= "2.0" {
+        return Ok(());
+    }
+    doc.version = "1.7".to_string();
+    doc.catalog_mut()?.set(
+        "Extensions",
+        dictionary! {
+            "ADBE" => dictionary! { "BaseVersion" => "1.7", "ExtensionLevel" => 8 },
+        },
+    );
     Ok(())
 }
 
@@ -111,6 +141,24 @@ mod tests {
         assert!(probe.is_encrypted());
         let doc = Document::load_with_password(&enc, "slab").unwrap();
         assert_eq!(doc.get_pages().len(), 2);
+        assert!(doc.extract_text(&[2]).unwrap().contains("Slab page 2"));
+    }
+
+    #[test]
+    fn encrypt_uses_aes_256_with_a_fresh_key() {
+        let tmp = tempfile::tempdir().unwrap();
+        let src = tmp.path().join("src.pdf");
+        let first = tmp.path().join("first.pdf");
+        let second = tmp.path().join("second.pdf");
+        make_n_page_pdf(&src, 1);
+        encrypt(&src, &first, "slab").unwrap();
+        encrypt(&src, &second, "slab").unwrap();
+
+        let bytes = std::fs::read(&first).unwrap();
+        let text = String::from_utf8_lossy(&bytes);
+        assert!(text.contains("/AESV3"), "not AES-256");
+        assert!(!text.contains("Slab page 1"), "content left in the clear");
+        assert_ne!(bytes, std::fs::read(&second).unwrap());
     }
 
     #[test]

@@ -72,7 +72,7 @@
 
 <header class="content-header">
   <h1>Encrypt & Unlock</h1>
-  <p class="subtitle">Add or remove a password with legacy RC4-40 encryption. This compatibility mode is unsuitable for sensitive documents.</p>
+  <p class="subtitle">Lock a PDF with AES-256 and a password, or remove the password from one you can open. Readers from 2010 onwards can open it.</p>
 </header>
 
 <section class="panel">

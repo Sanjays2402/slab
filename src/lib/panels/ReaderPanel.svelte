@@ -603,9 +603,8 @@
         return;
       }
       // pdf.js raises a `PasswordException` for both `NEED_PASSWORD` (no
-      // password supplied) and `INCORRECT_PASSWORD`. We can't supply one
-      // through pdf.js V1/RC4 documents directly without bridging the
-      // password callback API, so we delegate to the Rust side: pop the
+      // password supplied) and `INCORRECT_PASSWORD`. We don't bridge
+      // pdf.js's password callback API, so we delegate to the Rust side: pop the
       // DecryptModal, run `slab_decrypt`, then reopen the plaintext copy.
       if (e?.name === "PasswordException") {
         loadError = null;
