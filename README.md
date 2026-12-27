@@ -32,7 +32,7 @@ Core tools run locally; optional AI uses your configured provider.
 
 | Feature | What you can do |
 |---|---|
-| Merge & split | Combine PDFs, split by page ranges or chapters, or divide into balanced files. |
+| Merge & split | Combine PDFs, split by page ranges or chapters, divide into balanced files, separate odd and even pages, or interleave two scans. |
 | Arrange pages | Reorder, rotate, delete, duplicate, or insert blank pages, with undo and redo. |
 | Convert | Convert PDF content to Word, Excel, Markdown, or HTML; create PDFs from other formats. |
 | OCR & extraction | Make scans searchable and extract text, images, or tables to CSV. |
@@ -133,7 +133,7 @@ Full API, configuration and Compose example: [docs/server.md](docs/server.md).
 | Group | Tools |
 |---|---|
 | Read & organize | Reader · Library · Search Library · Pages · Pages (list) · Slides · Theater |
-| Assemble | Merge · Split (balanced N files, live preview, overlap validation) · Split by Chapter · Insert · N-up · Flatten · Bind (PDF → EPUB) |
+| Assemble | Merge · Interleave · Split (balanced N files, odd/even pages, live preview, overlap validation) · Split by Chapter · Insert · N-up · Flatten · Bind (PDF → EPUB) |
 | Convert | PDF → Images · Convert · Reflow (PDF → Word) · Tabulate (PDF → Excel) · Markdown (PDF → MD/HTML) · Markdown → PDF · Compress · Compact · Streamline (Fast Web View) · Archive (PDF/A) · Press (PDF/X-4) · Grayscale |
 | Edit | Remove Blank Pages · Edit Text · Crop · Watermark · Header/Footer · Page Labels · Numbers · Bates · Legal Stamp · Metadata |
 | Protect | Encrypt · Redact · Auto-Redact · Veil · Sanitize · Sign · Signet · Batch Sign |
@@ -144,9 +144,21 @@ Full API, configuration and Compose example: [docs/server.md](docs/server.md).
 
 </details>
 
+## Odd, even and interleave
+
+In Split, choose **Odd / even** to save `<name>-odd.pdf` and `<name>-even.pdf`.
+**Interleave** does the reverse: it takes the fronts and the backs of a
+double-sided stack scanned on a one-sided scanner and puts the pages back in
+order, including backs that came out last-to-first.
+
+```bash
+slab split-odd-even report.pdf ./output/
+slab interleave fronts.pdf backs.pdf -o document.pdf --reverse-second
+```
+
 ## Also in the box
 
-- **Standalone CLI** — a separate `slab` binary ships in every bundle: `slab autoredact in.pdf out.pdf --preset email,ssn`, no GUI needed.
+- **Standalone CLI** — a separate `slab` binary ships in every bundle: `slab auto-redact in.pdf -o out.pdf --presets email,ssn`, no GUI needed.
 - **Polyglot** — point Slab at `.docx` `.xlsx` `.pptx` `.epub` `.csv` `.json` `.html` `.rtf` `.odt`, images (EXIF + OCR text), even audio (EXIF + transcription) and get PDFs out.
 - **Detachable panels** — pop any panel into its own window. Beacon on the second monitor, two Readers side by side.
 - **Vim mode** — modal keybindings (`gg`/`G`/`j`/`k`, counts, `/` search, `:42`) in Reader, Library, and Beacon.
