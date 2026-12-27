@@ -70,7 +70,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="wrap hero-inner">
-        <p class="pill reveal"><span class="dot"></span>v3.40&ensp;·&ensp;Balanced Split</p>
+        <p class="pill reveal"><span class="dot"></span>v3.43&ensp;·&ensp;Safer Redaction</p>
         <p class="display reveal" aria-hidden="true">SLAB</p>
         <h1 class="reveal">Every PDF tool you&rsquo;ll<br><em class="grad">ever</em> need.</h1>
         <p class="lede reveal">A complete PDF toolkit for macOS, Windows, and Linux that runs entirely on your computer. Merge, OCR, redact, sign, and automate — with on-device AI and zero telemetry. Free forever, open source, no accounts.</p>
@@ -256,20 +256,21 @@
       </div>
     </section>
 
-    <!-- BALANCED SPLIT -->
-    <section class="section" id="balanced-split">
+    <!-- WHAT'S NEW -->
+    <section class="section" id="whats-new">
       <div class="wrap">
-        <p class="sec-label reveal">New in v3.40</p>
-        <h2 class="sec-title reveal">Pick the file count.<br>Skip the <em class="grad">page math.</em></h2>
+        <p class="sec-label reveal">New in v3.43</p>
+        <h2 class="sec-title reveal">Redact for real.<br>Lock it <em class="grad">properly.</em></h2>
         <div class="split">
           <div class="reveal">
-            <p class="sec-sub">Split a report into an exact number of PDFs. Slab divides every page into balanced, consecutive parts, with extra pages in the first files. Ten pages into three files? Four, three, three.</p>
-            <ul class="chips"><li>Exact file count</li><li>Live page preview</li><li>Source stays unchanged</li></ul>
-            <p class="sec-sub">Open Split, choose <strong>Into N files</strong>, and review the filenames and page ranges before saving. The preview also works with custom ranges and every-N-page chunks.</p>
-            <a class="btn outline" href="https://github.com/Sanjays2402/slab/releases/tag/v3.40.0">See what&rsquo;s new &rarr;</a>
+            <p class="sec-sub">Redaction now removes the text under each box even on scaled or rotated pages, and blanks the covered pixels of images. Password protection now uses AES-256.</p>
+            <ul class="chips"><li>Safer redaction</li><li>AES-256 encryption</li><li>Interleave scans</li></ul>
+            <p class="sec-sub">Scanned a double-sided stack one side at a time? Open <strong>Interleave</strong>, choose the fronts and the backs, and get every page back in reading order.</p>
+            <p class="preview-note">Redacted a file or stripped its metadata with an earlier version? Run the original through v3.43.0 before sharing it.</p>
+            <a class="btn outline" href="https://github.com/Sanjays2402/slab/releases/tag/v3.43.0">See what&rsquo;s new &rarr;</a>
           </div>
           <figure class="frame reveal">
-            <img src="screenshots/balanced-split.png" alt="Slab Split preview dividing a ten-page PDF into three files of four, three, and three pages" loading="lazy" width="620" height="696">
+            <img src="screenshots/interleave.png" alt="Slab Interleave panel with front-side and back-side scans chosen" loading="lazy" width="620" height="405">
           </figure>
         </div>
       </div>
