@@ -35,7 +35,7 @@ Core tools run locally; optional AI uses your configured provider.
 | Merge & split | Combine PDFs, split by page ranges or chapters, divide into balanced files or under a file size, separate odd and even pages, or interleave two scans. |
 | Arrange pages | Reorder, rotate, delete, duplicate, or insert blank pages, with undo and redo. |
 | Convert | Convert PDF content to Word, Excel, Markdown, or HTML; create PDFs from other formats. |
-| OCR & extraction | Make scans searchable and extract text, images, or tables to CSV. |
+| OCR & extraction | Make scans searchable; extract text, embedded images, attachments, or tables to CSV. |
 | Edit & format | Edit text, crop or resize pages, add watermarks, headers, footers, page labels, and Bates numbers. |
 | Sign & redact | Place signatures, remove sensitive content, and sanitize hidden data. |
 | Compare | Inspect text and visual differences between document versions. |
@@ -67,7 +67,7 @@ OCR requires Poppler and Tesseract. AI uses your configured local or cloud provi
 
 ![Merge, Sign, Redact, Auto-Redact](docs/screenshots/showcase-craft.png)
 
-**Find anything, instantly.** A browsable library across every PDF you've imported, line-level diff between any two documents, and one `⌘K` palette to reach all 69 tools.
+**Find anything, instantly.** A browsable library across every PDF you've imported, line-level diff between any two documents, and one `⌘K` palette to reach all 74 tools.
 
 ![Library, Pages, Command palette](docs/screenshots/showcase-flow.png)
 
@@ -125,7 +125,7 @@ docker run --rm -p 8080:8080 -e SLAB_API_KEY=change-me ghcr.io/sanjays2402/slab:
 
 Full API, configuration and Compose example: [docs/server.md](docs/server.md).
 
-## 69 tools, one palette
+## 74 tools, one palette
 
 <details>
 <summary><strong>See every tool</strong> — press <kbd>⌘K</kbd> anywhere in the app to jump to any of them</summary>
@@ -134,8 +134,8 @@ Full API, configuration and Compose example: [docs/server.md](docs/server.md).
 |---|---|
 | Read & organize | Reader · Library · Search Library · Pages · Pages (list) · Slides · Theater |
 | Assemble | Merge · Interleave · Split (balanced N files, odd/even pages, live preview, overlap validation) · Split by Chapter · Insert · N-up · Booklet · Flatten · Bind (PDF → EPUB) |
-| Convert | PDF → Images · Convert · Reflow (PDF → Word) · Tabulate (PDF → Excel) · Markdown (PDF → MD/HTML) · Markdown → PDF · Compress · Compact · Streamline (Fast Web View) · Archive (PDF/A) · Press (PDF/X-4) · Grayscale |
-| Edit | Remove Blank Pages · Edit Text · Crop · Resize Pages · Watermark · Header/Footer · Page Labels · Numbers · Bates · Legal Stamp · Metadata |
+| Convert | PDF → Images · Extract Images · Attachments · Convert · Reflow (PDF → Word) · Tabulate (PDF → Excel) · Markdown (PDF → MD/HTML) · Markdown → PDF · Compress · Compact · Streamline (Fast Web View) · Archive (PDF/A) · Press (PDF/X-4) · Grayscale |
+| Edit | Remove Blank Pages · Edit Text · Crop · Rotate · Resize Pages · Invert Colors · Watermark · Header/Footer · Page Labels · Numbers · Bates · Legal Stamp · Metadata |
 | Protect | Encrypt · Redact · Auto-Redact · Veil · Sanitize · Sign · Signet · Batch Sign |
 | Analyze | OCR · Extract · Tables → CSV · Diff · Compare · Compare 3-way · Repair |
 | Beacon AI | Beacon AI · Beacon Search · PII Redact · Citations · Study · Glossary · Voice |
@@ -167,6 +167,19 @@ folds into reading order (print with *flip on short edge*).
 slab resize scans.pdf --paper a4 --margin 18 -o scans-a4.pdf
 slab split-size report.pdf --max-mb 10 -o ./parts/
 slab booklet zine.pdf -o zine-booklet.pdf
+```
+
+## Attachments, images and dark mode
+
+**Attachments** shows the files carried inside a PDF so you can save them, add
+more, or take them out before sharing. **Extract Images** saves the pictures
+inside a PDF at their original resolution. **Invert Colors** makes a dark-mode
+copy for night reading.
+
+```bash
+slab attachments invoice.pdf --save ./files/
+slab extract-images brochure.pdf -o ./images/
+slab invert paper.pdf -o paper-dark.pdf
 ```
 
 ## Also in the box

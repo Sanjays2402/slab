@@ -12,6 +12,18 @@ in this file too.
 ---
 
 
+## [3.45.0] — 2026-12-28 — Attachments, Extract Images & Invert Colors
+
+### Fixed
+- **Fax (CCITT), JBIG2 and JPEG 2000 images drew as blank space** in the Reader, page grid, presenter and theater views, and PDF → Images: pdf.js was never told where its decoders are.
+- **`slab invert`** recoloured only explicit colour operators, so default black text was left alone and other text could turn white on a white page. It now inverts the finished page.
+- `slab help` showed the `interleave` description under `split-size`.
+
+### Added
+- **Attachments**: list, save, add and remove embedded files (app panel and `slab attachments`).
+- **Extract images** at original resolution (app panel and `slab extract-images`).
+- **Invert colors** panel.
+
 ## [3.44.0] — 2026-12-27 — Resize, Split by Size & Booklets
 
 ### Added
