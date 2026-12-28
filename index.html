@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400..600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400..600&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Slab","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","description":"Free, open-source PDF toolkit that runs on your computer.","license":"https://www.gnu.org/licenses/gpl-3.0.html","url":"https://sanjays2402.github.io/slab/","downloadUrl":"https://github.com/Sanjays2402/slab/releases/latest","softwareVersion":"3.43.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Slab","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","description":"Free, open-source PDF toolkit that runs on your computer.","license":"https://www.gnu.org/licenses/gpl-3.0.html","url":"https://sanjays2402.github.io/slab/","downloadUrl":"https://github.com/Sanjays2402/slab/releases/latest","softwareVersion":"3.44.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
   <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
@@ -69,7 +69,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="wrap hero-inner">
-        <p class="pill reveal"><span class="dot"></span>v3.43&ensp;·&ensp;Safer Redaction</p>
+        <p class="pill reveal"><span class="dot"></span>v3.44&ensp;·&ensp;Resize, Split by Size &amp; Booklets</p>
         <p class="display reveal" aria-hidden="true">SLAB</p>
         <h1 class="reveal">Every PDF tool you&rsquo;ll<br><em class="grad">ever</em> need.</h1>
         <p class="lede reveal">A complete PDF toolkit for macOS, Windows, and Linux that runs entirely on your computer. Merge, OCR, redact, sign, and automate — with on-device AI and zero telemetry. Free forever, open source, no accounts.</p>
@@ -115,7 +115,7 @@
     </div>
     <div class="stats">
       <div class="wrap stats-grid reveal">
-        <div class="stat"><span class="num" data-count="69">0</span><span class="lbl">PDF tools</span></div>
+        <div class="stat"><span class="num" data-count="71">0</span><span class="lbl">PDF tools</span></div>
         <div class="stat"><span class="num" data-count="3">0</span><span class="lbl">Platforms</span></div>
         <div class="stat"><span class="num" data-count="0">0</span><span class="lbl">Trackers</span></div>
         <div class="stat"><span class="free">$0</span><span class="lbl">Forever</span></div>
@@ -127,9 +127,9 @@
       <div class="wrap">
         <p class="sec-label reveal">01 — The toolkit</p>
         <h2 class="sec-title reveal">Everything a PDF suite does.<br>None of what it <em class="grad">costs.</em></h2>
-        <p class="sec-sub reveal">Sixty-nine tools, one <kbd>⌘K</kbd> palette to reach them all. The short list:</p>
+        <p class="sec-sub reveal">Seventy-one tools, one <kbd>⌘K</kbd> palette to reach them all. The short list:</p>
         <div class="toolwall reveal">
-          <span>Merge</span><span>Split</span><span>Compress</span><span>OCR</span><span>Redact</span><span>Sign</span><span>Encrypt</span><span>Watermark</span><span>Flatten</span><span>Sanitize</span><span>Bates numbering</span><span>N-up</span><span>Diff</span><span>Crop</span><span>Extract text</span><span>Extract tables</span><span>Grayscale</span><span>Page labels</span><span>Headers &amp; footers</span><span>Repair</span><span>Markdown → PDF</span><span>Office → PDF</span><span>ePub → PDF</span><span>Edit text</span><span>Presenter mode</span><span>Vim mode</span><span>Library &amp; tags</span><span>+ more</span>
+          <span>Merge</span><span>Split</span><span>Resize pages</span><span>Booklet</span><span>Compress</span><span>OCR</span><span>Redact</span><span>Sign</span><span>Encrypt</span><span>Watermark</span><span>Flatten</span><span>Sanitize</span><span>Bates numbering</span><span>N-up</span><span>Diff</span><span>Crop</span><span>Extract text</span><span>Extract tables</span><span>Grayscale</span><span>Page labels</span><span>Headers &amp; footers</span><span>Repair</span><span>Markdown → PDF</span><span>Office → PDF</span><span>ePub → PDF</span><span>Edit text</span><span>Presenter mode</span><span>Vim mode</span><span>Library &amp; tags</span><span>+ more</span>
         </div>
       </div>
     </section>
@@ -164,7 +164,7 @@
           </article>
           <article class="panel feature-card" data-feature-category="organize">
             <span class="feature-category">Organize</span><h3>Split without the page math</h3>
-            <p>Choose an exact number of balanced files, custom ranges, or every-N-page chunks. Preview the outputs before saving.</p>
+            <p>Choose an exact number of balanced files, custom ranges, every-N-page chunks, or a largest file size. Preview the outputs before saving.</p>
             <ul class="feature-tools" aria-label="Tools"><li>Split</li><li>Split by Chapter</li></ul>
           </article>
           <article class="panel feature-card" data-feature-category="organize">
@@ -259,18 +259,18 @@
     <!-- WHAT'S NEW -->
     <section class="section" id="whats-new">
       <div class="wrap">
-        <p class="sec-label reveal">New in v3.43</p>
-        <h2 class="sec-title reveal">Redact for real.<br>Lock it <em class="grad">properly.</em></h2>
+        <p class="sec-label reveal">New in v3.44</p>
+        <h2 class="sec-title reveal">Fit the paper.<br>Fit the <em class="grad">inbox.</em></h2>
         <div class="split">
           <div class="reveal">
-            <p class="sec-sub">Redaction now removes the text under each box even on scaled or rotated pages, and blanks the covered pixels of images. Password protection now uses AES-256.</p>
-            <ul class="chips"><li>Safer redaction</li><li>AES-256 encryption</li><li>Interleave scans</li></ul>
-            <p class="sec-sub">Scanned a double-sided stack one side at a time? Open <strong>Interleave</strong>, choose the fronts and the backs, and get every page back in reading order.</p>
-            <p class="preview-note">Redacted a file or stripped its metadata with an earlier version? Run the original through v3.43.0 before sharing it.</p>
-            <a class="btn outline" href="https://github.com/Sanjays2402/slab/releases/tag/v3.43.0">See what&rsquo;s new &rarr;</a>
+            <p class="sec-sub">Put every page on A4, Letter, Legal, A3 or A5, with an optional margin. Nothing is cut off or stretched, and links move with the content.</p>
+            <ul class="chips"><li>Resize pages</li><li>Split by file size</li><li>Booklets</li></ul>
+            <p class="sec-sub">Too big to email? Open <strong>Split</strong>, pick <strong>By file size</strong> and set a limit. <strong>Booklet</strong> now has its own screen for fold-and-staple printing.</p>
+            <p class="preview-note">Redacted a file or stripped its metadata with a version older than v3.43.0? Run the original through the current release before sharing it.</p>
+            <a class="btn outline" href="https://github.com/Sanjays2402/slab/releases/tag/v3.44.0">See what&rsquo;s new &rarr;</a>
           </div>
           <figure class="frame reveal">
-            <img src="screenshots/interleave.png" alt="Slab Interleave panel with front-side and back-side scans chosen" loading="lazy" width="620" height="405">
+            <img src="screenshots/resize.png" alt="Slab Resize pages panel set to A4 with a 10 mm margin" loading="lazy" width="740" height="482">
           </figure>
         </div>
       </div>
@@ -281,14 +281,14 @@
       <div class="wrap">
         <p class="sec-label reveal">Try it</p>
         <h2 class="sec-title reveal">One palette.<br><em class="grad">Every tool.</em></h2>
-        <p class="sec-sub reveal">The real <kbd>&#8984;K</kbd> palette from the app, running right here. Type to filter all 69 tools.</p>
+        <p class="sec-sub reveal">The real <kbd>&#8984;K</kbd> palette from the app, running right here. Type to filter all 71 tools.</p>
         <div class="palette reveal">
           <div class="palette-input">
             <kbd>&#8984;K</kbd>
             <input id="paletteInput" type="text" placeholder="Type a tool name&hellip;  (try &ldquo;redact&rdquo;)" autocomplete="off" spellcheck="false" aria-label="Filter Slab tools">
           </div>
           <ul class="palette-list" id="paletteList"></ul>
-          <p class="palette-count" id="paletteCount">69 tools</p>
+          <p class="palette-count" id="paletteCount">71 tools</p>
         </div>
       </div>
     </section>
@@ -368,7 +368,7 @@
             <p class="sec-sub">The new Glass appearance pairs translucent panels with nine accent colors. Choose a warm Orange, a quiet Slate, or a fresh Teal, with comfortable and compact spacing.</p>
             <ul class="chips"><li>Glass theme</li><li>Nine accent colors</li><li>Keyboard-friendly settings</li></ul>
             <p class="sec-sub">Split and Merge also get clearer output previews, saved-file confirmations, and a <strong>Show in folder</strong> action to take you straight to the results.</p>
-            <p class="preview-note">The current download is v3.43.0 and includes these improvements.</p>
+            <p class="preview-note">The current download is v3.44.0 and includes these improvements.</p>
             <a class="btn outline" href="https://github.com/Sanjays2402/slab#glass-theme--make-it-yours">Explore the Glass theme &rarr;</a>
           </div>
           <figure class="frame reveal">
@@ -408,7 +408,7 @@
               <tr><td>Files stay on your machine</td><td class="hl">Yes</td><td>Cloud round-trips</td><td>Yes</td></tr>
               <tr><td>Offline AI inside PDFs</td><td class="hl">Yes, on-device</td><td>—</td><td>Can&rsquo;t read PDFs</td></tr>
               <tr><td>Watched-folder PDF automation</td><td class="hl">Hopper, free</td><td>Enterprise license</td><td>Rules, no PDF content</td></tr>
-              <tr><td>69 PDF tools</td><td class="hl">Yes</td><td>Yes</td><td>—</td></tr>
+              <tr><td>71 PDF tools</td><td class="hl">Yes</td><td>Yes</td><td>—</td></tr>
               <tr><td>Plugin marketplace</td><td class="hl">Foundry, signed</td><td>—</td><td>—</td></tr>
               <tr><td>Telemetry</td><td class="hl">None</td><td>Yes</td><td>None</td></tr>
             </tbody>
@@ -457,29 +457,29 @@
       <div class="wrap">
         <p class="sec-label reveal">Download</p>
         <h2 class="sec-title reveal">Free. <em class="grad">Take it.</em></h2>
-        <p class="sec-sub reveal">v3.43.0 — safer redaction, AES-256 &amp; Interleave. <a href="https://github.com/Sanjays2402/slab/releases/latest" target="_blank" rel="noopener">Release notes &rarr;</a></p>
+        <p class="sec-sub reveal">v3.44.0 — resize pages, split by file size &amp; booklets. <a href="https://github.com/Sanjays2402/slab/releases/latest" target="_blank" rel="noopener">Release notes &rarr;</a></p>
         <p class="dl-stats reveal"><a class="dl-count" id="dlStars" href="https://github.com/Sanjays2402/slab" target="_blank" rel="noopener" hidden></a><span class="dl-count" id="dlTotal" hidden></span></p>
         <div class="grid dl">
           <article class="panel dl-card reveal">
             <h3>macOS</h3><p>Apple Silicon &amp; Intel</p>
             <div class="dl-btns">
-              <a class="btn white" href="https://github.com/Sanjays2402/slab/releases/download/v3.43.0/Slab_3.43.0_aarch64.dmg">.dmg — Apple Silicon</a>
-              <a class="btn outline" href="https://github.com/Sanjays2402/slab/releases/download/v3.43.0/Slab_3.43.0_x64.dmg">.dmg — Intel</a>
+              <a class="btn white" href="https://github.com/Sanjays2402/slab/releases/download/v3.44.0/Slab_3.44.0_aarch64.dmg">.dmg — Apple Silicon</a>
+              <a class="btn outline" href="https://github.com/Sanjays2402/slab/releases/download/v3.44.0/Slab_3.44.0_x64.dmg">.dmg — Intel</a>
             </div>
           </article>
           <article class="panel dl-card reveal">
             <h3>Windows</h3><p>Installer &amp; MSI</p>
             <div class="dl-btns">
-              <a class="btn white" href="https://github.com/Sanjays2402/slab/releases/download/v3.43.0/Slab_3.43.0_x64-setup.exe">.exe — Setup</a>
-              <a class="btn outline" href="https://github.com/Sanjays2402/slab/releases/download/v3.43.0/Slab_3.43.0_x64_en-US.msi">.msi — Installer</a>
+              <a class="btn white" href="https://github.com/Sanjays2402/slab/releases/download/v3.44.0/Slab_3.44.0_x64-setup.exe">.exe — Setup</a>
+              <a class="btn outline" href="https://github.com/Sanjays2402/slab/releases/download/v3.44.0/Slab_3.44.0_x64_en-US.msi">.msi — Installer</a>
             </div>
           </article>
           <article class="panel dl-card reveal">
             <h3>Linux</h3><p>AppImage, Debian &amp; RPM</p>
             <div class="dl-btns">
-              <a class="btn white" href="https://github.com/Sanjays2402/slab/releases/download/v3.43.0/Slab_3.43.0_amd64.AppImage">.AppImage</a>
-              <a class="btn outline" href="https://github.com/Sanjays2402/slab/releases/download/v3.43.0/Slab_3.43.0_amd64.deb">.deb</a>
-              <a class="btn outline" href="https://github.com/Sanjays2402/slab/releases/download/v3.43.0/Slab-3.43.0-1.x86_64.rpm">.rpm</a>
+              <a class="btn white" href="https://github.com/Sanjays2402/slab/releases/download/v3.44.0/Slab_3.44.0_amd64.AppImage">.AppImage</a>
+              <a class="btn outline" href="https://github.com/Sanjays2402/slab/releases/download/v3.44.0/Slab_3.44.0_amd64.deb">.deb</a>
+              <a class="btn outline" href="https://github.com/Sanjays2402/slab/releases/download/v3.44.0/Slab-3.44.0-1.x86_64.rpm">.rpm</a>
             </div>
           </article>
           <article class="panel dl-card reveal">
