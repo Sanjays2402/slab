@@ -2,7 +2,7 @@
   import { revealItemInDir } from "@tauri-apps/plugin-opener";
   import { basename } from "$lib/types";
 
-  let { paths }: { paths: string[] } = $props();
+  let { paths, noun = "PDF" }: { paths: string[]; noun?: string } = $props();
   let error = $state("");
   let revealing = $state(false);
 
@@ -19,7 +19,7 @@
 {#if paths.length > 0}
   <div class="saved-files">
     <div class="saved-heading">
-      <span role="status">✓ {paths.length} PDF{paths.length === 1 ? "" : "s"} saved</span>
+      <span role="status">✓ {paths.length} {noun}{paths.length === 1 ? "" : "s"} saved</span>
       <button onclick={() => reveal(paths[0])} disabled={revealing}>Show in folder</button>
     </div>
     <details>

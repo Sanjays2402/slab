@@ -64,6 +64,9 @@ use pdf::annot_export::{
     extract as do_extract_annots, to_markdown as do_annots_to_md, ExtractedAnnotation,
 };
 use pdf::annotations::{append as do_append_annotations, Annotation};
+use pdf::attachments::{
+    add_attachments, list_attachments, remove_attachments, save_attachments, Attachment,
+};
 use pdf::auto_redact::{auto_redact as do_auto_redact, AutoRedactOpts};
 use pdf::bates::{apply_bates as do_apply_bates, BatesOpts, BatesReport};
 use pdf::bates_batch::{
@@ -84,12 +87,14 @@ use pdf::edit_text::{
 };
 use pdf::encrypt::{decrypt as do_decrypt, encrypt as do_encrypt};
 use pdf::extract::{extract_text as do_extract_text, extract_text_concat};
+use pdf::extract_images::{extract_images, ImageReport};
 use pdf::flatten::{flatten as do_flatten, FlattenOpts, FlattenReport};
 use pdf::grayscale::{grayscale as do_grayscale, GrayscaleOpts};
 use pdf::header_footer::{apply as do_header_footer, HFOpts};
 use pdf::info::{info as do_info, PdfInfo};
 use pdf::insert::{insert as do_insert, InsertOpts};
 use pdf::interleave::interleave;
+use pdf::invert::{invert_colors, InvertOpts};
 use pdf::legal_stamp::{
     apply_legal_stamp as do_apply_legal_stamp, LegalStampOpts, LegalStampReport,
 };
@@ -212,6 +217,40 @@ fn slab_resize_pages(input: PathBuf, output: PathBuf, opts: ResizeOpts) -> CmdRe
 #[tauri::command]
 fn slab_split_size(input: PathBuf, max_bytes: u64, out_dir: PathBuf) -> CmdResult<SizeSplitReport> {
     split_by_size(&input, max_bytes, &out_dir).into()
+}
+
+#[tauri::command]
+fn slab_attachments_list(input: PathBuf) -> CmdResult<Vec<Attachment>> {
+    list_attachments(&input).into()
+}
+
+#[tauri::command]
+fn slab_attachments_add(input: PathBuf, files: Vec<PathBuf>, output: PathBuf) -> CmdResult<u32> {
+    add_attachments(&input, &files, &output).into()
+}
+
+#[tauri::command]
+fn slab_attachments_save(
+    input: PathBuf,
+    names: Vec<String>,
+    out_dir: PathBuf,
+) -> CmdResult<Vec<PathBuf>> {
+    save_attachments(&input, &names, &out_dir).into()
+}
+
+#[tauri::command]
+fn slab_attachments_remove(input: PathBuf, names: Vec<String>, output: PathBuf) -> CmdResult<u32> {
+    remove_attachments(&input, &names, &output).into()
+}
+
+#[tauri::command]
+async fn slab_extract_images(input: PathBuf, out_dir: PathBuf) -> CmdResult<ImageReport> {
+    extract_images(&input, &out_dir).into()
+}
+
+#[tauri::command]
+fn slab_invert_colors(input: PathBuf, output: PathBuf, opts: InvertOpts) -> CmdResult<u32> {
+    invert_colors(&input, &output, opts).into()
 }
 
 #[tauri::command]
@@ -7775,6 +7814,12 @@ pub fn run() {
             slab_resize_pages,
             slab_split_size,
             slab_booklet,
+            slab_attachments_list,
+            slab_attachments_add,
+            slab_attachments_save,
+            slab_attachments_remove,
+            slab_extract_images,
+            slab_invert_colors,
             slab_split_ranges,
             slab_bates_apply,
             slab_bates_batch,

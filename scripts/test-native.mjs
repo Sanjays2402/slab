@@ -49,6 +49,25 @@ try {
   run(["resize","input.pdf","--paper","b9","-o",join(dir,"bad.pdf")],2);
   run(["split-size","input.pdf","--max-mb","1","-o",join(dir,"sized")]);
   assert.deepEqual(readdirSync(join(dir,"sized")),["input-part-01.pdf"]); await pdf(join("sized","input-part-01.pdf"),3);
+  // Attachments written by another library must be readable, and vice versa.
+  const host=await PDFDocument.load(await fixture(2)); await host.attach(Buffer.from("col\n1\n"),"data.csv",{mimeType:"text/csv"});
+  writeFileSync(join(dir,"host.pdf"),await host.save()); writeFileSync(join(dir,"note.txt"),"attach me");
+  assert.match(run(["attachments","host.pdf"]),/data\.csv\t6 bytes/); checks++;
+  run(["attachments","host.pdf","--add","note.txt","-o",join(dir,"attached.pdf")]);
+  run(["attachments","attached.pdf","--save",join(dir,"saved")]);
+  assert.deepEqual(readdirSync(join(dir,"saved")).sort(),["data.csv","note.txt"]);
+  assert.equal(readFileSync(join(dir,"saved","note.txt"),"utf8"),"attach me"); checks+=2;
+  run(["attachments","attached.pdf","--remove","-o",join(dir,"bare.pdf")],2);
+  run(["attachments","attached.pdf","--remove","--all","-o",join(dir,"bare.pdf")]);
+  assert.match(run(["attachments","bare.pdf"]),/no attachments/); await pdf("bare.pdf",2); checks++;
+  // A real PNG with transparency must come back pixel for pixel.
+  const picture=await PDFDocument.create(); const png=await picture.embedPng(Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DQDwAFhQGAhj0bsgAAAABJRU5ErkJggg==","base64"));
+  picture.addPage().drawImage(png,{x:10,y:10,width:50,height:50}); writeFileSync(join(dir,"picture.pdf"),await picture.save());
+  run(["extract-images","picture.pdf","-o",join(dir,"images")]);
+  assert.deepEqual(readdirSync(join(dir,"images")),["picture-p1-1.png"]);
+  assert.equal(readFileSync(join(dir,"images","picture-p1-1.png")).subarray(1,4).toString(),"PNG"); checks+=2;
+  run(["invert","input.pdf","-o",join(dir,"inverted.pdf")]); await pdf("inverted.pdf",3);
+  run(["invert","input.pdf","--pages","9","-o",join(dir,"bad-invert.pdf")],1);
   writeFileSync(join(dir,"single.pdf"),await fixture(1));
   run(["split-odd-even","single.pdf",join(dir,"single-parity")]);
   assert.deepEqual(readdirSync(join(dir,"single-parity")),["single-odd.pdf"]);

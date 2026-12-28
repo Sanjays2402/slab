@@ -18,6 +18,9 @@
 use slab_lib::ai::auto_tag::AutoTagOpts;
 use slab_lib::ai::config::{load as load_ai_config, make_provider};
 use slab_lib::pdf::annot_export::{extract as extract_annots, to_markdown as annots_to_md};
+use slab_lib::pdf::attachments::{
+    add_attachments, list_attachments, remove_attachments, save_attachments,
+};
 use slab_lib::pdf::auto_redact::{auto_redact, AutoRedactOpts};
 use slab_lib::pdf::bates::{apply_bates, BatesOpts, BatesPosition};
 use slab_lib::pdf::blank_pages::{remove_blank_pages, scan_blank_pages, DEFAULT_THRESHOLD};
@@ -25,6 +28,7 @@ use slab_lib::pdf::booklet::{impose_booklet, BookletOpts};
 use slab_lib::pdf::compress::compress;
 use slab_lib::pdf::encrypt::{decrypt, encrypt};
 use slab_lib::pdf::extract::{extract_text, extract_text_concat};
+use slab_lib::pdf::extract_images::extract_images;
 use slab_lib::pdf::flatten::{flatten as do_flatten, FlattenMode, FlattenOpts};
 use slab_lib::pdf::grayscale::{grayscale, GrayscaleOpts};
 use slab_lib::pdf::info::info;
@@ -110,6 +114,8 @@ fn main() -> ExitCode {
         "repair" => cmd_repair(rest),
         "export-annots" => cmd_export_annots(rest),
         "bates" => cmd_bates(rest),
+        "attachments" => cmd_attachments(rest),
+        "extract-images" => cmd_extract_images(rest),
         "invert" => cmd_invert(rest),
         "reverse" => cmd_reverse(rest),
         "to-images" => cmd_to_images(rest),
@@ -157,10 +163,22 @@ Commands:
   page-count <file>                  Print page count only
   merge <in1> <in2> ... -o <out>     Concatenate PDFs
   interleave <front> <back> -o <out> [--reverse-second]
-  resize <file> --paper a4|letter|legal|a3|a5 -o <out> [--margin <pt>] [--orientation auto|portrait|landscape]
-  split-size <file> --max-mb <n> -o <dir>
                                      Alternate the pages of two scans;
                                      --reverse-second reads <back> last to first.
+  resize <file> --paper a4|letter|legal|a3|a5 -o <out> [--margin <pt>] [--orientation auto|portrait|landscape]
+                                     Fit every page onto one paper size.
+  split-size <file> --max-mb <n> -o <dir>
+                                     Split into parts no larger than <n> MB.
+  attachments <file>                 List the files attached to a PDF
+  attachments <file> --add <path> [--add <path> ...] -o <out>
+  attachments <file> --save <dir> [--name <name> ...]
+                                     Save all attachments, or only those named.
+  attachments <file> --remove (--name <name> ... | --all) -o <out>
+  extract-images <file> -o <dir>     Save the images embedded in a PDF
+  invert <file> -o <out> [--pages 1,3]
+                                     Invert colors (dark mode).
+  reverse <file> -o <out>            Put the pages in the opposite order
+  booklet <file> -o <out>            Impose pages for a folded booklet
   split-every <file> <n> <out-dir>   Split into N-page chunks
   split-ranges <file> <r1,r2..> <dir>   e.g. 1-3,5,7-9
   split-odd-even <file> <out-dir>    Separate odd and even pages
@@ -476,6 +494,82 @@ fn cmd_resize(args: &[String]) -> Result<(), CliError> {
     };
     let pages = resize_pages(&input, &output, opts)?;
     println!("✓ resized {pages} page(s) → {}", output.display());
+    Ok(())
+}
+
+fn find_flags(args: &[String], flag: &str) -> Vec<String> {
+    args.windows(2)
+        .filter(|pair| pair[0] == flag)
+        .map(|pair| pair[1].clone())
+        .collect()
+}
+
+fn cmd_attachments(args: &[String]) -> Result<(), CliError> {
+    let input = require_arg(args, 0, "<file>")?;
+    let has = |flag: &str| args.iter().any(|a| a == flag);
+    let names = find_flags(args, "--name");
+    let actions = [has("--add"), has("--save"), has("--remove")];
+    if actions.iter().filter(|&&on| on).count() > 1 {
+        return Err(CliError::Usage(
+            "use only one of --add, --save and --remove".into(),
+        ));
+    }
+
+    if has("--add") {
+        let files: Vec<PathBuf> = find_flags(args, "--add")
+            .iter()
+            .map(PathBuf::from)
+            .collect();
+        if files.is_empty() {
+            return Err(CliError::Usage("missing --add <path>".into()));
+        }
+        let output = output_path(args)?;
+        let n = add_attachments(&input, &files, &output)?;
+        println!("✓ attached {n} file(s) → {}", output.display());
+    } else if has("--save") {
+        let out_dir = PathBuf::from(require_flag(args, "--save")?);
+        for path in save_attachments(&input, &names, &out_dir)? {
+            println!("✓ {}", path.display());
+        }
+    } else if has("--remove") {
+        // Removing everything has to be asked for by name.
+        if names.is_empty() != has("--all") {
+            return Err(CliError::Usage(
+                "say what to remove: --name <name> (repeatable) or --all".into(),
+            ));
+        }
+        let output = output_path(args)?;
+        let n = remove_attachments(&input, &names, &output)?;
+        println!("✓ removed {n} attachment(s) → {}", output.display());
+    } else {
+        let list = list_attachments(&input)?;
+        if list.is_empty() {
+            println!("no attachments");
+        }
+        for item in list {
+            let size = item
+                .size
+                .map_or_else(|| "unreadable".into(), |n| format!("{n} bytes"));
+            let page = item
+                .page
+                .map_or_else(String::new, |p| format!("  page {p}"));
+            println!("{}\t{size}{page}", item.name);
+        }
+    }
+    Ok(())
+}
+
+fn cmd_extract_images(args: &[String]) -> Result<(), CliError> {
+    let input = require_arg(args, 0, "<file>")?;
+    let out_dir = output_path(args)?;
+    let report = extract_images(&input, &out_dir)?;
+    for file in &report.files {
+        println!("✓ {}", file.display());
+    }
+    for skipped in &report.skipped {
+        eprintln!("warning: skipped {skipped}");
+    }
+    println!("{} image(s) saved", report.files.len());
     Ok(())
 }
 
@@ -1042,7 +1136,7 @@ fn cmd_invert(args: &[String]) -> Result<(), CliError> {
         None => vec![],
     };
     let n = invert_colors(&input, &output, InvertOpts { pages })?;
-    println!("✓ inverted {n} stream(s) → {}", output.display());
+    println!("✓ inverted {n} page(s) → {}", output.display());
     Ok(())
 }
 

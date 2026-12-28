@@ -41,9 +41,12 @@
     { id: "metadata",      cat: "optimize", label: "Metadata",         blurb: "Title, author, subject, keywords, dates." },
     { id: "repair",        cat: "optimize", label: "Repair",           blurb: "Recover content from corrupt PDFs — rebuild xref tables." },
     { id: "grayscale",     cat: "optimize", label: "Grayscale",        blurb: "Convert color pages to grayscale to shrink and ink-save." },
+    { id: "invert",        cat: "optimize", label: "Invert colors",    blurb: "A dark-mode copy for night reading." },
 
     // CONVERT
     { id: "extract",       cat: "convert",  label: "Extract text",     blurb: "Pull plain text or structured blocks out." },
+    { id: "extract-images", cat: "convert", label: "Extract images",   blurb: "Save the pictures inside a PDF at full resolution." },
+    { id: "attachments",   cat: "convert",  label: "Attachments",      blurb: "Save, add or remove files carried inside a PDF." },
     { id: "tables",        cat: "convert",  label: "Tables → CSV",     blurb: "Auto-detect tables, stitch multi-page, export CSV." },
     { id: "markdown",      cat: "convert",  label: "Markdown → PDF",   blurb: "Typeset Markdown with code blocks, tables, headings." },
     { id: "convert",       cat: "convert",  label: "Convert",          blurb: "PDF ↔ images, raster, vector exports." },

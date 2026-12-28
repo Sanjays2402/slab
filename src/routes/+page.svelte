@@ -8,6 +8,9 @@
   import InterleavePanel from "$lib/panels/InterleavePanel.svelte";
   import ResizePanel from "$lib/panels/ResizePanel.svelte";
   import BookletPanel from "$lib/panels/BookletPanel.svelte";
+  import AttachmentsPanel from "$lib/panels/AttachmentsPanel.svelte";
+  import ExtractImagesPanel from "$lib/panels/ExtractImagesPanel.svelte";
+  import InvertPanel from "$lib/panels/InvertPanel.svelte";
   import SplitPanel from "$lib/panels/SplitPanel.svelte";
   import SplitPatternPanel from "$lib/panels/SplitPatternPanel.svelte";
   import PagesVisualPanel from "$lib/panels/PagesVisualPanel.svelte";
@@ -138,6 +141,8 @@
     { id: "edit-text", group: "refine", label: "Edit Text", icon: "✎", ready: true },
     { id: "compress", group: "convert", label: "Compress", icon: "▼", ready: true },
     { id: "extract", group: "convert", label: "Extract", icon: "❡", ready: true },
+    { id: "extract-images", group: "convert", label: "Extract Images", icon: "🖼", ready: true },
+    { id: "attachments", group: "convert", label: "Attachments", icon: "📎", ready: true },
     { id: "encrypt", group: "sign", label: "Encrypt", icon: "▣", ready: true },
     { id: "watermark", group: "refine", label: "Watermark", icon: "○", ready: true },
     { id: "convert", group: "convert", label: "Convert", icon: "↔", ready: true },
@@ -169,6 +174,7 @@
     { id: "resize", group: "refine", label: "Resize Pages", icon: "⤢", ready: true },
     { id: "markdown", group: "convert", label: "Markdown → PDF", icon: "Ⓜ", ready: true },
     { id: "grayscale", group: "refine", label: "Grayscale", icon: "◐", ready: true },
+    { id: "invert", group: "refine", label: "Invert Colors", icon: "◑", ready: true },
     { id: "labels", group: "refine", label: "Page Labels", icon: "ⅰ", ready: true },
     { id: "flatten", group: "refine", label: "Flatten", icon: "▤", ready: true },
     { id: "sanitize", group: "refine", label: "Sanitize", icon: "⊗", ready: true },
@@ -1246,6 +1252,12 @@
     <BookletPanel />
   {:else if active === "resize"}
     <ResizePanel />
+  {:else if active === "attachments"}
+    <AttachmentsPanel />
+  {:else if active === "extract-images"}
+    <ExtractImagesPanel />
+  {:else if active === "invert"}
+    <InvertPanel />
   {:else if active === "markdown"}
     <MarkdownPanel />
   {:else if active === "grayscale"}
