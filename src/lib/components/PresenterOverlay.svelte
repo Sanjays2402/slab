@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { pdfAssets } from "$lib/pdfAssets";
   // Presenter overlay (v0.15.0 Theater Slice 2)
   //
   // Single-window presenter UX: current slide rendered big, next slide
@@ -207,7 +208,7 @@
       // gives us a usable URL that pdf.js can fetch.
       const { convertFileSrc } = await import("@tauri-apps/api/core");
       const url = convertFileSrc(path);
-      const task = pdfjsLib.getDocument({ url, isEvalSupported: false });
+      const task = pdfjsLib.getDocument({ ...pdfAssets, url, isEvalSupported: false });
       const doc = await task.promise;
       pdf = doc;
       pageCount = doc.numPages;

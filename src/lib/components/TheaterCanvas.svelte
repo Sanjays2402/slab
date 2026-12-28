@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { pdfAssets } from "$lib/pdfAssets";
   /*
     TheaterCanvas.svelte (v2.3.0 Slice 5)
 
@@ -94,7 +95,7 @@
     if (loadedPath === p && pdf) return;
     try {
       const url = convertFileSrc(p);
-      const task = pdfjsLib.getDocument({ url, isEvalSupported: false });
+      const task = pdfjsLib.getDocument({ ...pdfAssets, url, isEvalSupported: false });
       const doc = await task.promise;
       pdf = doc;
       pageCount = doc.numPages;

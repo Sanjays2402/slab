@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { pdfAssets } from "$lib/pdfAssets";
   import type { PDFDocumentLoadingTask } from "pdfjs-dist";
   // Convert panel — two flows:
   //   1) PDF → Images: render every (or selected) page of a PDF to PNG/JPEG/WebP
@@ -103,7 +104,7 @@
     // Peek page count
     if (pdfjsLib && pdfBytes) {
       try {
-        const task = pdfjsLib.getDocument({ data: pdfBytes.slice() });
+        const task = pdfjsLib.getDocument({ ...pdfAssets, data: pdfBytes.slice() });
         const doc = await task.promise;
         pdfPageCount = doc.numPages;
         await task.destroy();
@@ -134,7 +135,7 @@
     let doc: any = null;
     let task: PDFDocumentLoadingTask | null = null;
     try {
-      task = pdfjsLib.getDocument({ data: pdfBytes.slice() });
+      task = pdfjsLib.getDocument({ ...pdfAssets, data: pdfBytes.slice() });
       doc = await task.promise;
       const built: PreviewThumb[] = [];
       for (const n of pages) {
@@ -224,7 +225,7 @@
     let doc: any = null;
     let task: PDFDocumentLoadingTask | null = null;
     try {
-      task = pdfjsLib.getDocument({ data: pdfBytes.slice() });
+      task = pdfjsLib.getDocument({ ...pdfAssets, data: pdfBytes.slice() });
       doc = await task.promise;
       const zip = new JSZip();
       const stem = stripExt(basename(pdfInput));

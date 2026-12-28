@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { pdfAssets } from "$lib/pdfAssets";
   import { onMount, onDestroy } from "svelte";
   import { open, save as saveDialog } from "@tauri-apps/plugin-dialog";
   import { readFile, writeFile } from "@tauri-apps/plugin-fs";
@@ -511,7 +512,7 @@
     try {
       tearDownDoc();
       gen = ++loadGen;
-      const task = pdfjsLib.getDocument({ data, isEvalSupported: false });
+      const task = pdfjsLib.getDocument({ ...pdfAssets, data, isEvalSupported: false });
       loadTask = task;
       const pdf = await task.promise;
       loadTask = null;

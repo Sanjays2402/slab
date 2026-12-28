@@ -206,3 +206,10 @@ for (const total of [7, 6, 1]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("the image decoders pdf.js needs are served", async ({ request }) => {
+  for (const name of ["jbig2.wasm", "openjpeg.wasm"]) {
+    const response = await request.get(`/pdfjs-wasm/${name}`);
+    expect((await response.body()).subarray(0, 4), name).toEqual(Buffer.from("\0asm"));
+  }
+});

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { pdfAssets } from "$lib/pdfAssets";
   import { onMount } from "svelte";
   import { loadSample, SAMPLES } from "$lib/try/samples";
   import {
@@ -59,7 +60,7 @@
     // Configure worker — same-origin only.
     (pdfjs as any).GlobalWorkerOptions.workerSrc =
       new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url).href;
-    const doc = await (pdfjs as any).getDocument({ data: bytes.slice() }).promise;
+    const doc = await (pdfjs as any).getDocument({ ...pdfAssets, data: bytes.slice() }).promise;
     pageCount = doc.numPages;
     order = Array.from({ length: pageCount }, (_, i) => i);
     selected = new Set();

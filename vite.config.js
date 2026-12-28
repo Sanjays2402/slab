@@ -1,6 +1,18 @@
 import { defineConfig } from "vite";
 import { sveltekit } from "@sveltejs/kit/vite";
 import pkg from "./package.json" with { type: "json" };
+import { cpSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+// pdf.js fetches its image decoders by file name while drawing, so they are
+// served as plain files. Copying them from the installed package keeps their
+// version in step with the library. (quickjs runs PDF scripts, which Slab
+// does not do.)
+cpSync(
+  fileURLToPath(new URL("./node_modules/pdfjs-dist/wasm", import.meta.url)),
+  fileURLToPath(new URL("./static/pdfjs-wasm", import.meta.url)),
+  { recursive: true, filter: (source) => !source.includes("quickjs") },
+);
 
 const host = process.env.TAURI_DEV_HOST;
 

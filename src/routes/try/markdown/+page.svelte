@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { pdfAssets } from "$lib/pdfAssets";
   import { onMount, onDestroy } from "svelte";
   import { mdToPdf, type MdToPdfOptions } from "$lib/try/mdToPdf";
   import DownloadWall from "$lib/try/DownloadWall.svelte";
@@ -76,7 +77,7 @@ When you want **image embedding**, **custom fonts**, **footnotes**, or **math ty
       "pdfjs-dist/build/pdf.worker.min.mjs",
       import.meta.url,
     ).href;
-    const doc = await (pdfjs as any).getDocument({ data: bytes.slice() })
+    const doc = await (pdfjs as any).getDocument({ ...pdfAssets, data: bytes.slice() })
       .promise;
     pageCount = doc.numPages;
     // Render only page 1 for the live preview — keeps re-render fast.

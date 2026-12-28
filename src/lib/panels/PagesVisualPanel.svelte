@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { pdfAssets } from "$lib/pdfAssets";
   // PagesVisualPanel — drag-and-drop visual page manager.
   //
   // Renders every page of the open PDF as a small thumbnail via pdfjs-dist,
@@ -107,7 +108,7 @@
   async function renderAllThumbs() {
     if (!pdfjsLib || !pdfBytes) return;
     status = { kind: "working", msg: "Rendering thumbnails…" };
-    const task = pdfjsLib.getDocument({ data: pdfBytes.slice() });
+    const task = pdfjsLib.getDocument({ ...pdfAssets, data: pdfBytes.slice() });
     const doc = await task.promise;
     pageCount = doc.numPages;
 
