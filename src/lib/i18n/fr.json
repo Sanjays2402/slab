@@ -45,6 +45,8 @@
   "features.pii": "Caviardage PII",
   "features.merge": "Fusionner",
   "features.interleave": "Intercaler",
+  "features.booklet": "Livret",
+  "features.resize": "Redimensionner",
   "features.split": "Diviser",
   "features.split-chapter": "Diviser par chapitre",
   "features.pages": "Pages",

@@ -81,6 +81,8 @@
   "features.voice": "Voice",
   "features.merge": "Merge",
   "features.interleave": "Interleave",
+  "features.booklet": "Booklet",
+  "features.resize": "Resize Pages",
   "features.split": "Split",
   "features.split-chapter": "Split by Chapter",
   "features.pages": "Pages",

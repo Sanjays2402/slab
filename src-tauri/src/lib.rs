@@ -70,6 +70,7 @@ use pdf::bates_batch::{
     apply_bates_batch as do_apply_bates_batch, BatchInput as BatesBatchInput,
     BatchReport as BatesBatchReport,
 };
+use pdf::booklet::{impose_booklet, BookletOpts, BookletReport};
 use pdf::compactor::{
     compact as do_compact, estimate as do_compactor_estimate, CompactOptions, CompactPreset,
     CompactReport, EstimateReport,
@@ -132,6 +133,7 @@ use pdf::polyglot::{polyglot_to_pdf as do_polyglot, PolyglotOpts, PolyglotReport
 use pdf::redact::RedactOpts;
 use pdf::redact_true::{redact_true as do_redact_true, TrueRedactReport};
 use pdf::repair::{repair as do_repair, RepairReport};
+use pdf::resize::{resize_pages, ResizeOpts};
 use pdf::sanitize::{sanitize as do_sanitize, SanitizeOpts, SanitizeReport};
 use pdf::scan_audit::{audit as do_scan_audit, ScanAuditReport};
 use pdf::slides::{analyze as do_slides_analyze, SlideReport};
@@ -141,6 +143,7 @@ use pdf::split::{
 use pdf::split_pattern::{
     find_matching_pages, outline_top_level_pages, split_by_pattern as do_split_by_pattern,
 };
+use pdf::split_size::{split_by_size, SizeSplitReport};
 use pdf::stamp_annotations::{stamp_annotations as do_stamp_annotations, StampAnnotationsOpts};
 use pdf::table_extract::{
     extract_tables as do_extract_tables, to_csv as do_table_to_csv, Table as TableDto, TableOpts,
@@ -199,6 +202,21 @@ fn app_info() -> AppInfo {
 fn slab_merge(inputs: Vec<PathBuf>, output: PathBuf) -> CmdResult<PathBuf> {
     let out = output.clone();
     merge_pdfs(&inputs, output).map(|_| out).into()
+}
+
+#[tauri::command]
+fn slab_resize_pages(input: PathBuf, output: PathBuf, opts: ResizeOpts) -> CmdResult<u32> {
+    resize_pages(&input, &output, opts).into()
+}
+
+#[tauri::command]
+fn slab_split_size(input: PathBuf, max_bytes: u64, out_dir: PathBuf) -> CmdResult<SizeSplitReport> {
+    split_by_size(&input, max_bytes, &out_dir).into()
+}
+
+#[tauri::command]
+fn slab_booklet(input: PathBuf, output: PathBuf, opts: BookletOpts) -> CmdResult<BookletReport> {
+    impose_booklet(&input, &output, opts).into()
 }
 
 #[tauri::command]
@@ -7754,6 +7772,9 @@ pub fn run() {
             slab_merge,
             slab_merge_ranges,
             slab_interleave,
+            slab_resize_pages,
+            slab_split_size,
+            slab_booklet,
             slab_split_ranges,
             slab_bates_apply,
             slab_bates_batch,

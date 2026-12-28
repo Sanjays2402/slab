@@ -6,6 +6,8 @@
   import ToolboxPanel from "$lib/panels/ToolboxPanel.svelte";
   import MergePanel from "$lib/panels/MergePanel.svelte";
   import InterleavePanel from "$lib/panels/InterleavePanel.svelte";
+  import ResizePanel from "$lib/panels/ResizePanel.svelte";
+  import BookletPanel from "$lib/panels/BookletPanel.svelte";
   import SplitPanel from "$lib/panels/SplitPanel.svelte";
   import SplitPatternPanel from "$lib/panels/SplitPatternPanel.svelte";
   import PagesVisualPanel from "$lib/panels/PagesVisualPanel.svelte";
@@ -163,6 +165,8 @@
     { id: "bind", group: "assemble", label: "Bind (PDF → EPUB)", icon: "📖", ready: true },
     { id: "autoredact", group: "refine", label: "Auto-Redact", icon: "⊘", ready: true },
     { id: "nup", group: "assemble", label: "N-up", icon: "▦", ready: true },
+    { id: "booklet", group: "assemble", label: "Booklet", icon: "📓", ready: true },
+    { id: "resize", group: "refine", label: "Resize Pages", icon: "⤢", ready: true },
     { id: "markdown", group: "convert", label: "Markdown → PDF", icon: "Ⓜ", ready: true },
     { id: "grayscale", group: "refine", label: "Grayscale", icon: "◐", ready: true },
     { id: "labels", group: "refine", label: "Page Labels", icon: "ⅰ", ready: true },
@@ -1238,6 +1242,10 @@
     <AutoRedactPanel />
   {:else if active === "nup"}
     <NupPanel />
+  {:else if active === "booklet"}
+    <BookletPanel />
+  {:else if active === "resize"}
+    <ResizePanel />
   {:else if active === "markdown"}
     <MarkdownPanel />
   {:else if active === "grayscale"}

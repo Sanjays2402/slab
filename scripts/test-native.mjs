@@ -44,6 +44,11 @@ try {
   assert.match(oddText,/Fixture page 1/); assert.match(oddText,/Fixture page 3/); assert.doesNotMatch(oddText,/Fixture page 2/);
   const evenText=run(["extract-text",join("parity","input-even.pdf")]);
   assert.match(evenText,/Fixture page 2/); assert.doesNotMatch(evenText,/Fixture page [13]/);
+  run(["resize","input.pdf","--paper","a4","-o",join(dir,"a4.pdf")]);
+  for(const page of (await pdf("a4.pdf",3)).getPages()) { assert.deepEqual([page.getWidth(),page.getHeight()].map(Math.round),[595,842]); checks++; }
+  run(["resize","input.pdf","--paper","b9","-o",join(dir,"bad.pdf")],2);
+  run(["split-size","input.pdf","--max-mb","1","-o",join(dir,"sized")]);
+  assert.deepEqual(readdirSync(join(dir,"sized")),["input-part-01.pdf"]); await pdf(join("sized","input-part-01.pdf"),3);
   writeFileSync(join(dir,"single.pdf"),await fixture(1));
   run(["split-odd-even","single.pdf",join(dir,"single-parity")]);
   assert.deepEqual(readdirSync(join(dir,"single-parity")),["single-odd.pdf"]);

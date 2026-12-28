@@ -1,5 +1,6 @@
 <script lang="ts">
   import { invoke } from "@tauri-apps/api/core";
+  import { invokeCmd } from "$lib/invoke";
   import SavedFiles from "$lib/components/SavedFiles.svelte";
   import { open } from "@tauri-apps/plugin-dialog";
   import { idle, basename, stripExt, type CmdResult, type Status } from "$lib/types";
@@ -10,13 +11,18 @@
   let rangeText = $state("");
   let chunkSize = $state(1);
   let partCount = $state(2);
-  let mode = $state<SplitMode | "parity">("parts");
+  let mode = $state<SplitMode | "parity" | "size">("parts");
+  let maxMb = $state(10);
+  let sizeWarning = $state("");
+  const sizeError = $derived(Number.isFinite(maxMb) && maxMb >= 0.1 ? "" : "Enter a size of at least 0.1 MB.");
   let outDir = $state<string | null>(null);
   let status = $state<Status>(idle);
   let outputs = $state<string[]>([]);
   let loading = $state(false);
   const busy = $derived(loading || status.kind === "working");
   const plan = $derived.by((): { ranges: SplitRange[]; groups: OddEvenOutput[]; error: string } => {
+    // Parts by size depend on what each page weighs, so there is nothing to preview.
+    if (mode === "size") return { ranges: [], groups: [], error: "" };
     try {
       return mode === "parity"
         ? { ranges: [], groups: oddEvenSplitPlan(pageCount), error: "" }
@@ -62,11 +68,15 @@
   async function runSplit() {
     if (!input || busy) return;
     if (plan.error) { status = { kind: "err", msg: plan.error }; return; }
+    const bySize = mode === "size";
+    if (bySize && sizeError) { status = { kind: "err", msg: sizeError }; return; }
+    const maxBytes = Math.round(maxMb * 1_000_000);
     const ranges = plan.ranges;
     const byParity = mode === "parity";
     const source = input;
     outputs = [];
-    status = { kind: "working", msg: `Splitting into ${outputCount} PDF${outputCount === 1 ? "" : "s"}…` };
+    sizeWarning = "";
+    status = { kind: "working", msg: bySize ? "Splitting by file size…" : `Splitting into ${outputCount} PDF${outputCount === 1 ? "" : "s"}…` };
     try {
       let dest = outDir;
       if (!dest) {
@@ -74,6 +84,16 @@
         if (typeof picked !== "string") { status = idle; return; }
         dest = picked;
         outDir = dest;
+      }
+      if (bySize) {
+        const report = await invokeCmd<{ parts: string[]; oversize_pages: number[] }>("slab_split_size", { input: source, maxBytes, outDir: dest });
+        outputs = report.parts;
+        const over = report.oversize_pages;
+        sizeWarning = over.length
+          ? `Page${over.length === 1 ? "" : "s"} ${over.join(", ")} ${over.length === 1 ? "is" : "are"} larger than the limit on ${over.length === 1 ? "its" : "their"} own; try Compress first.`
+          : "";
+        status = { kind: "ok", msg: `Wrote ${report.parts.length} file(s) to ${dest}` };
+        return;
       }
       const res = byParity
         ? await invoke<CmdResult<string[]>>("slab_split_odd_even", { input: source, outDir: dest })
@@ -88,7 +108,7 @@
 
 <header class="content-header">
   <h1>Split PDF</h1>
-  <p class="subtitle">Split by range, every N pages, into balanced files, or into odd and even pages.</p>
+  <p class="subtitle">Split by range, every N pages, into balanced files, under a file size, or into odd and even pages.</p>
 </header>
 
 <section class="panel" aria-busy={busy}>
@@ -118,6 +138,9 @@
       </button>
       <button aria-pressed={mode === "every"} class:tab-active={mode === "every"} onclick={() => (mode = "every")} disabled={busy}>
         Every N pages
+      </button>
+      <button aria-pressed={mode === "size"} class:tab-active={mode === "size"} onclick={() => (mode = "size")} disabled={busy}>
+        By file size
       </button>
       <button aria-pressed={mode === "parity"} class:tab-active={mode === "parity"} onclick={() => (mode = "parity")} disabled={busy}>
         Odd / even
@@ -155,10 +178,17 @@
         <input id="split-parts" aria-describedby={`split-parts-hint${plan.error ? " split-validation" : ""}`} aria-invalid={!!plan.error} type="number" min="1" max={pageCount ?? 1} step="1" bind:value={partCount} disabled={busy} />
         <span class="field-hint" id="split-parts-hint">Every page appears once. Extra pages go into the first files, so file lengths differ by at most one page.</span>
       </div>
+    {:else if mode === "size"}
+      <div class="field">
+        <label class="field-label" for="split-size">Largest file size (MB)</label>
+        <input id="split-size" aria-describedby="split-size-hint" aria-invalid={!!sizeError} type="number" min="0.1" step="any" bind:value={maxMb} disabled={busy} />
+        <span class="field-hint" id="split-size-hint">{sizeError || "Each part stays under this, ready to email or upload. Pages stay in order."}</span>
+      </div>
     {:else}
       <p class="field-hint">Save odd and even pages as separate PDFs for manual duplex printing or scan processing. Pages stay in their original order. Counting starts at the first page, regardless of printed page labels.</p>
     {/if}
 
+    {#if mode !== "size"}
     <div class="split-preview">
       <h2>Output preview</h2>
       {#if loading && pageCount === null}
@@ -187,6 +217,7 @@
         {#if plan.ranges.length > 20}<p>…and {plan.ranges.length - 20} more files.</p>{/if}
       {/if}
     </div>
+    {/if}
 
     <div class="field">
       <label class="field-label" for="split-folder">Output folder</label>
@@ -200,9 +231,9 @@
       <button
         class="primary"
         onclick={runSplit}
-        disabled={busy || !!plan.error}
+        disabled={busy || !!plan.error || (mode === "size" && !!sizeError)}
       >
-        {status.kind === "working" ? "Splitting…" : plan.error ? "Split PDF" : `Create ${outputCount} PDF${outputCount === 1 ? "" : "s"}`}
+        {status.kind === "working" ? "Splitting…" : plan.error || mode === "size" ? "Split PDF" : `Create ${outputCount} PDF${outputCount === 1 ? "" : "s"}`}
       </button>
     </div>
   {/if}
@@ -211,6 +242,9 @@
     <div class="status" role="status">{status.msg}</div>
   {:else if status.kind === "err"}
     <div class="status err" role="alert">✕ {status.msg}</div>
+  {/if}
+  {#if sizeWarning && outputs.length}
+    <div class="status" role="alert">{sizeWarning}</div>
   {/if}
   <SavedFiles paths={outputs} />
 </section>

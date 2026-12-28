@@ -12,6 +12,13 @@ in this file too.
 ---
 
 
+## [3.44.0] — 2026-12-27 — Resize, Split by Size & Booklets
+
+### Added
+- **Resize pages** to A4, Letter, Legal, A3 or A5, with an optional margin. Pages are scaled to fit, links and form fields move with them, and cropped content stays hidden (app panel and `slab resize`).
+- **Split by file size** into parts that each stay under a limit, for email and upload forms (Split panel and `slab split-size`).
+- **Booklet** panel: fold-and-staple imposition, previously only in the CLI.
+
 ## [3.43.0] — 2026-12-27 — Safer Redaction, AES-256 & Interleave
 
 If you used an earlier version to redact a file, strip its metadata or remove pages from it, run the original through this version again before sharing it.

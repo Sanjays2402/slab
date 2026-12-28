@@ -49,6 +49,8 @@
   "features.voice": "వాయిస్",
   "features.merge": "విలీనం",
   "features.interleave": "ఇంటర్‌లీవ్",
+  "features.booklet": "చిన్న పుస్తకం",
+  "features.resize": "పేజీ పరిమాణం మార్చు",
   "features.split": "విభజన",
   "features.split-chapter": "అధ్యాయం వారీగా విభజించు",
   "features.pages": "పేజీలు",

@@ -32,11 +32,11 @@ Core tools run locally; optional AI uses your configured provider.
 
 | Feature | What you can do |
 |---|---|
-| Merge & split | Combine PDFs, split by page ranges or chapters, divide into balanced files, separate odd and even pages, or interleave two scans. |
+| Merge & split | Combine PDFs, split by page ranges or chapters, divide into balanced files or under a file size, separate odd and even pages, or interleave two scans. |
 | Arrange pages | Reorder, rotate, delete, duplicate, or insert blank pages, with undo and redo. |
 | Convert | Convert PDF content to Word, Excel, Markdown, or HTML; create PDFs from other formats. |
 | OCR & extraction | Make scans searchable and extract text, images, or tables to CSV. |
-| Edit & format | Edit text, crop pages, add watermarks, headers, footers, page labels, and Bates numbers. |
+| Edit & format | Edit text, crop or resize pages, add watermarks, headers, footers, page labels, and Bates numbers. |
 | Sign & redact | Place signatures, remove sensitive content, and sanitize hidden data. |
 | Compare | Inspect text and visual differences between document versions. |
 | Forms | Create, fill, and flatten interactive PDF forms. |
@@ -133,9 +133,9 @@ Full API, configuration and Compose example: [docs/server.md](docs/server.md).
 | Group | Tools |
 |---|---|
 | Read & organize | Reader · Library · Search Library · Pages · Pages (list) · Slides · Theater |
-| Assemble | Merge · Interleave · Split (balanced N files, odd/even pages, live preview, overlap validation) · Split by Chapter · Insert · N-up · Flatten · Bind (PDF → EPUB) |
+| Assemble | Merge · Interleave · Split (balanced N files, odd/even pages, live preview, overlap validation) · Split by Chapter · Insert · N-up · Booklet · Flatten · Bind (PDF → EPUB) |
 | Convert | PDF → Images · Convert · Reflow (PDF → Word) · Tabulate (PDF → Excel) · Markdown (PDF → MD/HTML) · Markdown → PDF · Compress · Compact · Streamline (Fast Web View) · Archive (PDF/A) · Press (PDF/X-4) · Grayscale |
-| Edit | Remove Blank Pages · Edit Text · Crop · Watermark · Header/Footer · Page Labels · Numbers · Bates · Legal Stamp · Metadata |
+| Edit | Remove Blank Pages · Edit Text · Crop · Resize Pages · Watermark · Header/Footer · Page Labels · Numbers · Bates · Legal Stamp · Metadata |
 | Protect | Encrypt · Redact · Auto-Redact · Veil · Sanitize · Sign · Signet · Batch Sign |
 | Analyze | OCR · Extract · Tables → CSV · Diff · Compare · Compare 3-way · Repair |
 | Beacon AI | Beacon AI · Beacon Search · PII Redact · Citations · Study · Glossary · Voice |
@@ -154,6 +154,19 @@ order, including backs that came out last-to-first.
 ```bash
 slab split-odd-even report.pdf ./output/
 slab interleave fronts.pdf backs.pdf -o document.pdf --reverse-second
+```
+
+## Resize, split by size and booklets
+
+**Resize Pages** fits every page onto one paper size without cutting or
+stretching anything. In Split, **By file size** makes parts that each stay under
+a limit, ready to email. **Booklet** orders pages so a double-sided printout
+folds into reading order (print with *flip on short edge*).
+
+```bash
+slab resize scans.pdf --paper a4 --margin 18 -o scans-a4.pdf
+slab split-size report.pdf --max-mb 10 -o ./parts/
+slab booklet zine.pdf -o zine-booklet.pdf
 ```
 
 ## Also in the box

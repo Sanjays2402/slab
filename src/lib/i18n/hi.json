@@ -49,6 +49,8 @@
   "features.voice": "वॉइस",
   "features.merge": "मर्ज",
   "features.interleave": "इंटरलीव",
+  "features.booklet": "पुस्तिका",
+  "features.resize": "पृष्ठ आकार बदलें",
   "features.split": "स्प्लिट",
   "features.split-chapter": "अध्याय के अनुसार स्प्लिट",
   "features.pages": "पृष्ठ",

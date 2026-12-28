@@ -48,10 +48,12 @@ use slab_lib::pdf::rasterize::{pdf_to_images, ImageFormat};
 use slab_lib::pdf::redact::{RedactOpts, RedactRect};
 use slab_lib::pdf::redact_true::redact_true;
 use slab_lib::pdf::repair::repair as do_repair;
+use slab_lib::pdf::resize::{resize_pages, Orientation, Paper, ResizeOpts};
 use slab_lib::pdf::reverse::reverse_pages;
 use slab_lib::pdf::sanitize::{sanitize as do_sanitize, SanitizeOpts};
 use slab_lib::pdf::scan_audit::{audit as scan_audit, PageClassification, Recommendation};
 use slab_lib::pdf::split::{page_count, split_by_ranges, split_every, split_odd_even, PageRange};
+use slab_lib::pdf::split_size::split_by_size;
 use slab_lib::pdf::table_extract::{extract_tables, to_csv as table_to_csv, TableOpts};
 use slab_lib::pdf::watermark::{watermark, WatermarkOpts};
 use slab_lib::pdf::PdfError;
@@ -80,6 +82,8 @@ fn main() -> ExitCode {
         "page-count" => cmd_page_count(rest),
         "merge" => cmd_merge(rest),
         "interleave" => cmd_interleave(rest),
+        "resize" => cmd_resize(rest),
+        "split-size" => cmd_split_size(rest),
         "watermark" => cmd_watermark(rest),
         "page-numbers" => cmd_page_numbers(rest),
         "redact" => cmd_redact(rest),
@@ -153,6 +157,8 @@ Commands:
   page-count <file>                  Print page count only
   merge <in1> <in2> ... -o <out>     Concatenate PDFs
   interleave <front> <back> -o <out> [--reverse-second]
+  resize <file> --paper a4|letter|legal|a3|a5 -o <out> [--margin <pt>] [--orientation auto|portrait|landscape]
+  split-size <file> --max-mb <n> -o <dir>
                                      Alternate the pages of two scans;
                                      --reverse-second reads <back> last to first.
   split-every <file> <n> <out-dir>   Split into N-page chunks
@@ -440,6 +446,58 @@ fn cmd_redact(args: &[String]) -> Result<(), CliError> {
         report.images_redacted,
         output.display()
     );
+    Ok(())
+}
+
+fn cmd_resize(args: &[String]) -> Result<(), CliError> {
+    let input = require_arg(args, 0, "<file>")?;
+    let output = output_path(args)?;
+    let name = require_flag(args, "--paper")?;
+    let paper = Paper::parse(&name).ok_or_else(|| {
+        CliError::Usage(format!(
+            "unknown paper {name:?} (use a3, a4, a5, letter or legal)"
+        ))
+    })?;
+    let orientation = match find_flag(args, "--orientation").unwrap_or("auto") {
+        "auto" => Orientation::Auto,
+        "portrait" => Orientation::Portrait,
+        "landscape" => Orientation::Landscape,
+        other => {
+            return Err(CliError::Usage(format!(
+                "unknown orientation {other:?} (use auto, portrait or landscape)"
+            )))
+        }
+    };
+    let margin = number_flag(args, "--margin", 0.0f32)?;
+    let opts = ResizeOpts {
+        paper,
+        orientation,
+        margin,
+    };
+    let pages = resize_pages(&input, &output, opts)?;
+    println!("✓ resized {pages} page(s) → {}", output.display());
+    Ok(())
+}
+
+fn cmd_split_size(args: &[String]) -> Result<(), CliError> {
+    let input = require_arg(args, 0, "<file>")?;
+    let out_dir = output_path(args)?;
+    let max_mb: f64 = require_flag(args, "--max-mb")?
+        .parse()
+        .map_err(|_| CliError::Usage("--max-mb must be a number".into()))?;
+    if !max_mb.is_finite() || max_mb <= 0.0 {
+        return Err(CliError::Usage("--max-mb must be above 0".into()));
+    }
+    let report = split_by_size(&input, (max_mb * 1_000_000.0) as u64, &out_dir)?;
+    for part in &report.parts {
+        println!("✓ {}", part.display());
+    }
+    if !report.oversize_pages.is_empty() {
+        eprintln!(
+            "warning: page(s) {:?} are over the limit on their own",
+            report.oversize_pages
+        );
+    }
     Ok(())
 }
 

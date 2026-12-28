@@ -70,10 +70,27 @@ pub fn add_overlay(
         .encode()
         .map_err(|e| PdfError::Other(format!("Failed to encode overlay: {e}")))?;
 
-    // Balance the original content's own q/Q (and BT/ET) so the overlay
-    // starts from the page's initial graphics state.
+    wrap_content(doc, page_id, "", &body)?;
+
+    let page = doc.get_object_mut(page_id)?.as_dict_mut()?;
+    page.set("Resources", Object::Dictionary(resources));
+    Ok(())
+}
+
+/// Put `lead` before a page's existing content and `tail` after it, without
+/// rewriting the content itself.
+///
+/// The original content's own q/Q (and BT/ET) are balanced first, so it
+/// cannot undo whatever `lead` set up, and `tail` starts from a clean state.
+pub(crate) fn wrap_content(
+    doc: &mut Document,
+    page_id: ObjectId,
+    lead: &str,
+    tail: &[u8],
+) -> Result<(), PdfError> {
     let balance = Balance::of(&page_content(doc, page_id));
-    let before = "q\n".repeat(balance.missing_q + 1);
+    let mut before = lead.to_string();
+    before.push_str(&"q\n".repeat(balance.missing_q + 1));
     let mut after = String::from("\n");
     if balance.open_text {
         after.push_str("ET\n");
@@ -82,7 +99,7 @@ pub fn add_overlay(
 
     let before = doc.add_object(Stream::new(dictionary! {}, before.into_bytes()));
     let mut after = after.into_bytes();
-    after.extend(body);
+    after.extend_from_slice(tail);
     let mut after = Stream::new(dictionary! {}, after);
     let _ = after.compress();
     let after = doc.add_object(after);
@@ -95,7 +112,6 @@ pub fn add_overlay(
 
     let page = doc.get_object_mut(page_id)?.as_dict_mut()?;
     page.set("Contents", Object::Array(contents));
-    page.set("Resources", Object::Dictionary(resources));
     Ok(())
 }
 

@@ -23,7 +23,7 @@
     // ORGANIZE
     { id: "merge",         cat: "organize", label: "Merge",            blurb: "Combine PDFs in the order you want — drag, drop, done." },
     { id: "interleave",    cat: "organize", label: "Interleave",       blurb: "Zip front and back scans into reading order." },
-    { id: "split",         cat: "organize", label: "Split",            blurb: "Split by ranges, balanced files, chunks, or odd and even pages." },
+    { id: "split",         cat: "organize", label: "Split",            blurb: "Split by ranges, chunks, file size, or odd and even pages." },
     { id: "split-chapter", cat: "organize", label: "Split by chapter", blurb: "Auto-detect chapter boundaries from the outline." },
     { id: "pages",         cat: "organize", label: "Pages",            blurb: "Visual page grid — reorder, delete, insert by drag and drop." },
     { id: "pages-list",    cat: "organize", label: "Pages (list)",     blurb: "List-view page editor for big documents." },
@@ -31,6 +31,8 @@
     { id: "labels",        cat: "organize", label: "Page labels",      blurb: "Roman front matter, Arabic body, custom prefixes." },
     { id: "numbers",       cat: "organize", label: "Page numbers",     blurb: "Stamp page numbers — position, font, restart per section." },
     { id: "nup",           cat: "organize", label: "N-up layout",      blurb: "2, 4, 6, or 9 pages per sheet for handouts." },
+    { id: "booklet",       cat: "organize", label: "Booklet",          blurb: "Order pages for fold-and-staple double-sided printing." },
+    { id: "resize",        cat: "organize", label: "Resize pages",     blurb: "Fit every page onto A4, Letter and other paper sizes." },
 
     // OPTIMIZE
     { id: "compress",      cat: "optimize", label: "Compress",         blurb: "Real image downsampling + stream re-encoding. 80 MB → 12 MB." },
