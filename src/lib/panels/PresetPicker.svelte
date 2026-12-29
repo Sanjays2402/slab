@@ -15,6 +15,7 @@
   All work is local — no network, no AI. Perfect for offline demos.
 -->
 <script lang="ts">
+  import { keys } from "$lib/platform";
   import { onMount } from "svelte";
   import {
     presetList,
@@ -317,7 +318,7 @@
         <button class="pp-link" onclick={importPackClick}>Import pack…</button>
         <button class="pp-link" onclick={exportPack}>Export pack…</button>
       </div>
-      <span class="pp-hint">Esc to close · ⌘⇧P</span>
+      <span class="pp-hint">Esc to close · {keys("⌘⇧P")}</span>
       <button class="pp-done" onclick={onClose}>Done</button>
     </footer>
   </div>
@@ -345,9 +346,9 @@
     max-height: 80vh;
     display: flex;
     flex-direction: column;
-    background: var(--surface-1, #181a1f);
-    color: var(--text-1, #e8e8ec);
-    border: 1px solid var(--border-1, rgba(255,255,255,0.08));
+    background: var(--bg-2);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 14px;
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
     overflow: hidden;
@@ -368,13 +369,13 @@
   .pp-sub {
     margin: 4px 0 0;
     font-size: 12.5px;
-    color: var(--text-3, #8e94a3);
+    color: var(--text-3);
     max-width: 540px;
   }
   .pp-close {
     background: transparent;
     border: none;
-    color: var(--text-3, #8e94a3);
+    color: var(--text-3);
     font-size: 22px;
     line-height: 1;
     cursor: pointer;
@@ -382,8 +383,8 @@
     border-radius: 6px;
   }
   .pp-close:hover {
-    background: rgba(255,255,255,0.06);
-    color: var(--text-1);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+    color: var(--text);
   }
   .pp-search {
     padding: 4px 20px 12px;
@@ -391,22 +392,22 @@
   .pp-search input {
     width: 100%;
     padding: 9px 12px;
-    background: var(--surface-2, #11131a);
-    border: 1px solid var(--border-1, rgba(255,255,255,0.08));
+    background: var(--bg-3);
+    border: 1px solid var(--border);
     border-radius: 8px;
-    color: var(--text-1);
+    color: var(--text);
     font-size: 13px;
     outline: none;
   }
   .pp-search input:focus {
-    border-color: var(--accent, #7cc4ff);
+    border-color: var(--accent);
   }
   .pp-error {
     margin: 0 20px 12px;
     padding: 8px 10px;
-    background: rgba(248, 113, 113, 0.12);
-    border: 1px solid rgba(248, 113, 113, 0.35);
-    color: #fca5a5;
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+    color: var(--danger);
     border-radius: 6px;
     font-size: 12.5px;
   }
@@ -432,13 +433,13 @@
     align-items: center;
     gap: 12px;
     padding: 10px 12px;
-    background: var(--surface-2, #11131a);
-    border: 1px solid var(--border-1, rgba(255,255,255,0.06));
+    background: var(--bg-3);
+    border: 1px solid var(--border);
     border-radius: 10px;
     transition: border-color 120ms, background 120ms, transform 120ms;
   }
   .pp-card:hover {
-    border-color: var(--border-2, rgba(255,255,255,0.14));
+    border-color: var(--border-strong);
     transform: translateY(-1px);
   }
   .pp-card.added {
@@ -455,17 +456,17 @@
   .pp-name {
     font-size: 13.5px;
     font-weight: 600;
-    color: var(--text-1);
+    color: var(--text);
   }
   .pp-desc {
     font-size: 11.5px;
-    color: var(--text-3, #8e94a3);
+    color: var(--text-3);
     line-height: 1.35;
     margin-top: 2px;
   }
   .pp-add {
-    background: var(--accent, #7cc4ff);
-    color: #0a0d14;
+    background: var(--accent);
+    color: var(--accent-ink);
     border: none;
     padding: 6px 12px;
     border-radius: 6px;
@@ -478,7 +479,7 @@
     filter: brightness(1.1);
   }
   .pp-add:disabled {
-    background: var(--surface-3, rgba(255,255,255,0.08));
+    background: var(--bg-3);
     color: var(--text-3);
     cursor: default;
   }
@@ -487,7 +488,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 10px 18px 14px;
-    border-top: 1px solid var(--border-1, rgba(255,255,255,0.06));
+    border-top: 1px solid var(--border);
     margin-top: 6px;
   }
   .pp-hint {
@@ -496,14 +497,14 @@
   }
   .pp-done {
     background: transparent;
-    border: 1px solid var(--border-2, rgba(255,255,255,0.14));
-    color: var(--text-1);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
     padding: 6px 14px;
     border-radius: 6px;
     cursor: pointer;
     font-size: 12.5px;
   }
   .pp-done:hover {
-    background: rgba(255,255,255,0.05);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
   }
 </style>

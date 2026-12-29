@@ -1,6 +1,6 @@
 <script lang="ts">
   import { invokeCmd } from '$lib/invoke';
-  import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
+  import { open as openDialog, save as saveDialog } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
 
   type Range = { start_page: number; style: string; prefix: string; start: number };
@@ -97,8 +97,8 @@
 
 <div class="panel">
   <header>
-    <h2>Page Labels</h2>
-    <p class="hint">
+    <h1 class="tool-title">Page Labels</h1>
+    <p class="subtitle">
       Set how page numbers display in PDF readers — roman numerals for front matter, arabic for body, prefixes for chapters.
       The actual page positions don't change; only the labels shown in viewers do.
     </p>
@@ -175,18 +175,14 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    padding: 1.5rem;
-    max-width: 1000px;
   }
-  header h2 { margin: 0 0 0.25rem 0; font-size: 1.5rem; color: var(--text); }
-  .hint { margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
   .row { display: flex; flex-direction: column; gap: 0.375rem; }
   label { color: var(--muted); font-size: 0.8125rem; font-weight: 500; }
   .path-row { display: flex; gap: 0.5rem; }
   .path-row input { flex: 1; }
   input[type="text"], input[type="number"], select {
     padding: 0.5rem 0.75rem;
-    background: var(--bg-input);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
@@ -196,7 +192,7 @@
   input[type="number"] { width: 100%; }
   button {
     padding: 0.5rem 1rem;
-    background: var(--bg-input);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
@@ -204,15 +200,15 @@
     font-size: 0.875rem;
     transition: background 0.1s;
   }
-  button:hover { background: var(--bg-hover); }
+  button:hover { background: var(--bg-3); }
   button:disabled { opacity: 0.5; cursor: not-allowed; }
   button.primary {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
     font-weight: 500;
   }
-  button.primary:hover { background: var(--accent-hover); }
+  button.primary:hover { background: var(--accent-2); }
   .range-list { display: flex; flex-direction: column; gap: 0.5rem; }
   .range-row {
     display: grid;
@@ -234,30 +230,30 @@
     margin-bottom: 0.5rem;
   }
   .preview code {
-    background: var(--bg-input);
+    background: var(--bg-2);
     padding: 0.125rem 0.375rem;
     border-radius: 3px;
     font-family: ui-monospace, monospace;
     color: var(--text);
   }
   .del { padding: 0.5rem 0.75rem; color: var(--muted); }
-  .del:hover { color: #ff6b6b; }
+  .del:hover { color: var(--danger); }
   .add {
     align-self: flex-start;
     background: transparent;
-    color: var(--accent);
+    color: var(--accent-text);
     border-style: dashed;
   }
   .actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
   .result { padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.875rem; }
   .ok {
-    background: rgba(34, 197, 94, 0.1);
-    color: rgb(74, 222, 128);
-    border: 1px solid rgba(34, 197, 94, 0.3);
+    background: color-mix(in srgb, var(--success) 10%, transparent);
+    color: var(--success);
+    border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
   }
   .err {
-    background: rgba(239, 68, 68, 0.1);
-    color: rgb(248, 113, 113);
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
+    color: var(--danger);
+    border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
   }
 </style>

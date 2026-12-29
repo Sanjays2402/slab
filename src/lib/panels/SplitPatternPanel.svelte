@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
   // SplitPatternPanel — chapter-aware PDF splitting.
   //
   // Two modes:
@@ -13,7 +14,7 @@
   // so the user can adjust their regex before committing to a file write.
 
   import { invoke } from "@tauri-apps/api/core";
-  import { open } from "@tauri-apps/plugin-dialog";
+  import { open } from "$lib/dialog";
   import { idle, basename, type CmdResult, type Status } from "$lib/types";
 
   type Mode = "regex" | "outline";
@@ -183,7 +184,7 @@
 <section class="panel">
   {#if !input}
     <button class="dropzone" onclick={pickInput}>
-      <span class="dz-icon">+</span>
+      <span class="dz-icon"><ToolIcon id="choose-file" size={24} /></span>
       <span class="dz-title">Choose a PDF</span>
       <span class="dz-hint">A book, a report, anything multi-chapter.</span>
     </button>
@@ -339,7 +340,7 @@
     padding: 3px 8px;
     border-radius: 4px;
     font-size: 11px;
-    font-family: var(--mono, monospace);
+    font-family: var(--font-mono);
   }
   .page-chip-implicit {
     color: var(--text-3);

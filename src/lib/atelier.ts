@@ -145,29 +145,23 @@ export function stepLabel(s: Step): string {
   }
 }
 
-/** Compact two-letter glyph for the matrix header. */
-export function stepGlyph(s: Step): string {
-  switch (s.kind) {
-    case "ocr":
-      return "◉";
+/** The tool whose line icon stands for this step. */
+export function stepTool(kind: Step["kind"]): string {
+  switch (kind) {
     case "auto-redact":
-      return "⊘";
-    case "bates":
-      return "№";
-    case "watermark":
-      return "○";
-    case "flatten":
-      return "▤";
+      return "autoredact";
     case "compactor":
-      return "▣";
+      return "compact";
     case "linearize":
-      return "⚡";
+      return "streamline";
     case "convert-to-docx":
-      return "📝";
+      return "reflow";
     case "convert-to-xlsx":
-      return "📊";
+      return "tabulate";
     case "convert-to-pptx":
-      return "🎞";
+      return "slides";
+    default:
+      return kind;
   }
 }
 

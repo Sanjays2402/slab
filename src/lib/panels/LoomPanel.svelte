@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { keys } from "$lib/platform";
   // Loom panel — PDF/UA-1 accessibility workbench.
   //
   // Slice 1 surface: the panel exposes three tabs.
@@ -27,7 +28,7 @@
   // slice will enable it.
 
   import { invoke } from "@tauri-apps/api/core";
-  import { open } from "@tauri-apps/plugin-dialog";
+  import { open } from "$lib/dialog";
   import { onMount } from "svelte";
   import { basename, idle, type CmdResult, type Status } from "$lib/types";
 
@@ -420,10 +421,10 @@
 <section class="loom">
   <header class="loom__head">
     <div>
-      <h1>Loom <span class="badge">PDF/UA-1</span></h1>
-      <p class="sub">
-        Accessibility workbench. Slice 1 of v3.1.0 — layout extraction live;
-        structure tagging + validation land in subsequent slices.
+      <h1 class="tool-title">Loom <span class="tool-tag">PDF/UA-1</span></h1>
+      <p class="subtitle">
+        Make documents work with screen readers: inspect the structure, add alt text, tag the
+        PDF, then check it against PDF/UA.
       </p>
     </div>
   </header>
@@ -545,24 +546,12 @@
           <h2>Pick a PDF to begin</h2>
           <p>
             Loom parses every content stream and reports the text runs, image
-            placements, and font sizes the engine sees on each page. This is
-            the input to the structure tagger (Slice 4).
+            placements, and font sizes the engine sees on each page. Use the
+            other tabs to add alt text, tag the file and validate it.
           </p>
         </div>
       {/if}
 
-      <div class="cta-row">
-        <button class="cta" disabled title="Tag-this-PDF arrives in v3.1.0 Slice 4 (StructTreeRoot writer)">
-          Tag this PDF for accessibility…
-        </button>
-        <span class="cta-hint">
-          Enabled in v3.1.0 Slice 4 — see <a
-            href="https://github.com/Sanjays2402/slab"
-            target="_blank"
-            rel="noreferrer">roadmap</a
-          >.
-        </span>
-      </div>
     </div>
   {:else if tab === "outline"}
     <div class="outline">
@@ -669,8 +658,7 @@
             artifacts so screen readers skip them.
           </p>
           <p class="dim">
-            This is the heuristic pass — Slice 5 ships the StructTreeRoot
-            writer that turns these decisions into a real tagged PDF.
+            These are best guesses. Use the Tag PDF tab to write them into a tagged file.
           </p>
         </div>
       {/if}
@@ -814,7 +802,7 @@
             ? "Generating…"
             : "Generate alt-text"}
         </button>
-        <kbd class="shortcut" aria-hidden="true">⌘⇧A</kbd>
+        <kbd class="shortcut" aria-hidden="true">{keys("⌘⇧A")}</kbd>
       </div>
 
       {#if altStatus.kind !== "idle"}
@@ -906,7 +894,7 @@
             (Ollama llava by default). Your file stays on this machine. The
             result is cached by image content hash, so re-running on the
             same document is instant. Press
-            <kbd>⌘⇧A</kbd> on the loaded PDF to start.
+            <kbd>{keys("⌘⇧A")}</kbd> on the loaded PDF to start.
           </p>
         </div>
       {/if}
@@ -928,7 +916,7 @@
             ? "Tagging…"
             : "Tag Document for PDF/UA"}
         </button>
-        <kbd class="shortcut" aria-hidden="true">⌘⇧T</kbd>
+        <kbd class="shortcut" aria-hidden="true">{keys("⌘⇧T")}</kbd>
       </div>
 
       {#if tagStatus.kind !== "idle"}
@@ -1014,7 +1002,7 @@
             marked-content rewrite — without your file leaving this Mac.
           </p>
           <p>
-            Press <kbd>⌘⇧T</kbd> on the loaded PDF to tag it. The result
+            Press <kbd>{keys("⌘⇧T")}</kbd> on the loaded PDF to tag it. The result
             lands next to the original as <code>&lt;name&gt;.tagged.pdf</code>.
           </p>
         </div>
@@ -1037,7 +1025,7 @@
             ? "Validating…"
             : "Validate against ISO 14289-1"}
         </button>
-        <kbd class="shortcut" aria-hidden="true">⌘⇧V</kbd>
+        <kbd class="shortcut" aria-hidden="true">{keys("⌘⇧V")}</kbd>
       </div>
 
       {#if validateStatus.kind !== "idle"}
@@ -1101,7 +1089,7 @@
             require a JVM and a CLI. Slab's runs in this panel.
           </p>
           <p>
-            Press <kbd>⌘⇧V</kbd> on the loaded PDF to validate. After a Tag
+            Press <kbd>{keys("⌘⇧V")}</kbd> on the loaded PDF to validate. After a Tag
             run, the verdict already shows next to the success badge —
             you don't need to come here for tagged output.
           </p>
@@ -1172,50 +1160,24 @@
         CommonLook charges $1,800/seat for a tagging tool. Loom is free,
         runs entirely on your machine, and never uploads your file.
       </p>
-      <h3>What ships today</h3>
+      <h3>What it does</h3>
       <ul>
         <li><strong>Matterhorn registry</strong> — every failure condition, with verdict, sourced from the PDF Association protocol.</li>
         <li><strong>Layout extraction</strong> — every text run + image placement, with bbox + font size, ready for downstream tagging.</li>
         <li><strong>Structure classification</strong> — heuristic detection of headings (H1–H6), paragraphs, lists, figures + captions, and page artifacts.</li>
         <li><strong>Reading order</strong> — column-aware serpentine traversal so multi-column papers read left column top-to-bottom then right column, not row-by-row across both. Covers Matterhorn 09-001.</li>
+        <li><strong>Alt text, tagging and validation</strong> — describe figures, write a tagged PDF, and check it against the Matterhorn rules.</li>
       </ul>
-      <h3>What's next (v3.1.0)</h3>
-      <ol>
-        <li>Alt text — Beacon-generated descriptions for figures (cached per image hash).</li>
-        <li>Tag — emit StructTreeRoot + Alt text + Lang into a real tagged PDF.</li>
-        <li>Validate — run the auto-decidable Matterhorn checks against the tagged output.</li>
-        <li>Review — surface human-judgement checks in the UI.</li>
-      </ol>
     </div>
   {/if}
 </section>
 
 <style>
   .loom {
-    padding: 24px 28px 48px;
-    max-width: 1100px;
-    margin: 0 auto;
-    color: var(--text, #e6e9ef);
-  }
-  .loom__head h1 {
-    margin: 0 0 4px;
-    font-size: 26px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .badge {
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(120, 180, 255, 0.16);
-    color: #9bbcff;
-    font-weight: 500;
-    letter-spacing: 0.04em;
+    color: var(--text);
   }
   .sub {
-    color: var(--text-dim, #9aa3b3);
+    color: var(--text-2);
     font-size: 13px;
     margin: 0 0 14px;
     max-width: 680px;
@@ -1224,7 +1186,7 @@
   .tabs {
     display: flex;
     gap: 2px;
-    background: rgba(255, 255, 255, 0.04);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
     border-radius: 8px;
     padding: 4px;
     margin: 14px 0 20px;
@@ -1233,7 +1195,7 @@
   .tabs button {
     background: transparent;
     border: 0;
-    color: var(--text-dim, #9aa3b3);
+    color: var(--text-2);
     padding: 6px 14px;
     font-size: 13px;
     border-radius: 6px;
@@ -1241,22 +1203,22 @@
     font-weight: 500;
   }
   .tabs button.active {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--text, #e6e9ef);
+    background: color-mix(in srgb, var(--text) 8%, transparent);
+    color: var(--text);
   }
   .picker {
     display: flex;
     align-items: center;
     gap: 10px;
     padding: 12px;
-    background: rgba(255, 255, 255, 0.03);
+    background: color-mix(in srgb, var(--text) 3%, transparent);
     border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
   }
   .primary {
-    background: rgba(120, 180, 255, 0.16);
-    color: #cfe0ff;
-    border: 1px solid rgba(120, 180, 255, 0.28);
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--accent-text);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
     border-radius: 7px;
     padding: 7px 14px;
     cursor: pointer;
@@ -1270,7 +1232,7 @@
   .path {
     flex: 1;
     font-size: 13px;
-    color: var(--text-dim, #9aa3b3);
+    color: var(--text-2);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1280,13 +1242,13 @@
     font-size: 13px;
   }
   .status[data-kind="ok"] {
-    color: #8fd6a4;
+    color: var(--success);
   }
   .status[data-kind="err"] {
-    color: #ff8d8d;
+    color: var(--danger);
   }
   .status[data-kind="working"] {
-    color: #9bbcff;
+    color: var(--accent-text);
   }
   .totals {
     display: flex;
@@ -1299,29 +1261,29 @@
   .totals__item {
     flex: 1;
     min-width: 130px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 3%, transparent);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 14px 16px;
   }
   .totals__item .n {
     font-size: 22px;
     font-weight: 600;
-    color: var(--text, #e6e9ef);
+    color: var(--text);
   }
   .totals__item .k {
     font-size: 11px;
-    color: var(--text-dim, #9aa3b3);
+    color: var(--text-2);
     text-transform: uppercase;
     letter-spacing: 0.07em;
     margin-top: 4px;
   }
   .page-table {
     margin-top: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
     border-radius: 10px;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.02);
+    background: color-mix(in srgb, var(--text) 2%, transparent);
   }
   .row {
     display: grid;
@@ -1330,7 +1292,7 @@
     padding: 9px 14px;
     font-size: 13px;
     align-items: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid var(--border);
   }
   .row:last-child {
     border-bottom: 0;
@@ -1339,8 +1301,8 @@
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.07em;
-    color: var(--text-dim, #9aa3b3);
-    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-2);
+    background: color-mix(in srgb, var(--text) 3%, transparent);
   }
   .sizes {
     display: flex;
@@ -1351,24 +1313,24 @@
     display: inline-block;
     padding: 2px 7px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
     font-size: 11px;
-    color: var(--text-dim, #cfd6e3);
+    color: var(--text-2);
   }
   .sub-h {
     margin: 22px 2px 8px;
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--text-dim, #9aa3b3);
+    color: var(--text-2);
     font-weight: 600;
   }
   .outline-list {
     list-style: none;
     padding: 0;
     margin: 0 0 6px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 2%, transparent);
+    border: 1px solid var(--border);
     border-radius: 10px;
     overflow: hidden;
   }
@@ -1376,8 +1338,8 @@
     list-style: none;
     padding: 0;
     margin: 0 0 6px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 2%, transparent);
+    border: 1px solid var(--border);
     border-radius: 10px;
     overflow: hidden;
     counter-reset: flow;
@@ -1389,14 +1351,14 @@
     gap: 12px;
     padding: 7px 14px;
     font-size: 13px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid var(--border);
   }
   .flow-item:last-child {
     border-bottom: 0;
   }
   .flow-item .flow-idx {
     font-variant-numeric: tabular-nums;
-    color: var(--text-dim, #9aa3b3);
+    color: var(--text-2);
     font-size: 11px;
     text-align: right;
     font-weight: 600;
@@ -1407,22 +1369,22 @@
     letter-spacing: 0.04em;
     padding: 2px 6px;
     border-radius: 6px;
-    background: rgba(160, 160, 255, 0.14);
-    color: #c0c0ff;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent-text);
     text-align: center;
   }
   .flow-item[data-tag^="H"] .flow-tag {
-    background: rgba(180, 140, 255, 0.18);
-    color: #d3bcff;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent-text);
   }
   .flow-item[data-tag="Figure"] .flow-tag,
   .flow-item[data-tag="Caption"] .flow-tag {
-    background: rgba(140, 220, 180, 0.18);
-    color: #a4e3c2;
+    background: color-mix(in srgb, var(--success) 18%, transparent);
+    color: var(--success);
   }
   .flow-item[data-tag="Artifact"] .flow-tag {
-    background: rgba(255, 200, 120, 0.16);
-    color: #ffd49a;
+    background: color-mix(in srgb, var(--warning) 16%, transparent);
+    color: var(--warning);
   }
   .flow-item .flow-text {
     overflow: hidden;
@@ -1431,7 +1393,7 @@
   }
   .flow-item .flow-pg {
     font-variant-numeric: tabular-nums;
-    color: var(--text-dim, #9aa3b3);
+    color: var(--text-2);
     font-size: 12px;
     text-align: right;
   }
@@ -1442,7 +1404,7 @@
     gap: 12px;
     padding: 8px 14px;
     font-size: 13px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid var(--border);
   }
   .outline-item:last-child {
     border-bottom: 0;
@@ -1453,23 +1415,23 @@
     letter-spacing: 0.04em;
     padding: 2px 6px;
     border-radius: 6px;
-    background: rgba(120, 180, 255, 0.16);
-    color: #9bbcff;
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--accent-text);
     text-align: center;
   }
   .outline-item[data-level="2"] .lvl {
-    background: rgba(180, 140, 255, 0.16);
-    color: #c3a8ff;
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--accent-text);
   }
   .outline-item[data-level="3"] .lvl {
-    background: rgba(140, 220, 180, 0.16);
-    color: #99d9ba;
+    background: color-mix(in srgb, var(--success) 16%, transparent);
+    color: var(--success);
   }
   .outline-item[data-level="4"] .lvl,
   .outline-item[data-level="5"] .lvl,
   .outline-item[data-level="6"] .lvl {
-    background: rgba(255, 200, 140, 0.16);
-    color: #ffc792;
+    background: color-mix(in srgb, var(--warning) 16%, transparent);
+    color: var(--warning);
   }
   .outline-item[data-level="2"] {
     padding-left: 32px;
@@ -1487,13 +1449,13 @@
     padding-left: 112px;
   }
   .outline-item .ot {
-    color: var(--text, #e6e9ef);
+    color: var(--text);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
   .outline-item .pg {
-    color: var(--text-dim, #9aa3b3);
+    color: var(--text-2);
     font-size: 11px;
     text-align: right;
   }
@@ -1504,13 +1466,13 @@
     font-size: 11px;
   }
   .dim {
-    color: var(--text-dim, #6b7384);
+    color: var(--text-2);
   }
   .empty {
     margin-top: 22px;
     padding: 28px;
-    background: rgba(255, 255, 255, 0.025);
-    border: 1px dashed rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--text) 2.5%, transparent);
+    border: 1px dashed var(--border);
     border-radius: 12px;
     text-align: center;
   }
@@ -1522,31 +1484,9 @@
   .empty p {
     margin: 0 auto;
     max-width: 560px;
-    color: var(--text-dim, #9aa3b3);
+    color: var(--text-2);
     font-size: 13px;
     line-height: 1.55;
-  }
-  .cta-row {
-    margin-top: 28px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .cta {
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: var(--text-dim, #9aa3b3);
-    padding: 8px 14px;
-    border-radius: 7px;
-    cursor: not-allowed;
-    font-size: 13px;
-  }
-  .cta-hint {
-    color: var(--text-dim, #6b7384);
-    font-size: 12px;
-  }
-  .cta-hint a {
-    color: #9bbcff;
   }
   .bar {
     display: flex;
@@ -1554,16 +1494,16 @@
     border-radius: 999px;
     overflow: hidden;
     margin: 12px 0 6px;
-    background: rgba(255, 255, 255, 0.04);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
   }
   .bar__seg--auto {
-    background: #5cc88a;
+    background: var(--success);
   }
   .bar__seg--human {
-    background: #f1c34a;
+    background: var(--warning);
   }
   .bar__seg--oos {
-    background: #8a93a5;
+    background: var(--bg-3);
   }
   .legend {
     list-style: none;
@@ -1572,7 +1512,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    color: var(--text-dim, #9aa3b3);
+    color: var(--text-2);
     font-size: 12px;
   }
   .legend li {
@@ -1587,13 +1527,13 @@
     display: inline-block;
   }
   .dot--auto {
-    background: #5cc88a;
+    background: var(--success);
   }
   .dot--human {
-    background: #f1c34a;
+    background: var(--warning);
   }
   .dot--oos {
-    background: #8a93a5;
+    background: var(--bg-3);
   }
   .conformance h2 {
     margin: 4px 0 6px;
@@ -1606,21 +1546,20 @@
     font-size: 15px;
     font-weight: 500;
   }
-  .about ul,
-  .about ol {
-    color: var(--text-dim, #cfd6e3);
+  .about ul {
+    color: var(--text-2);
     font-size: 13px;
     line-height: 1.6;
     padding-left: 22px;
   }
   .about strong {
-    color: var(--text, #e6e9ef);
+    color: var(--text);
   }
   code {
     font-family: "JetBrains Mono", ui-monospace, monospace;
     font-size: 12px;
-    color: #cfe0ff;
-    background: rgba(120, 180, 255, 0.1);
+    color: var(--accent-text);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
     padding: 1px 5px;
     border-radius: 4px;
   }
@@ -1643,7 +1582,7 @@
     align-items: center;
     gap: 8px;
     font-size: 11px;
-    color: var(--text-dim);
+    color: var(--text-2);
     margin-bottom: 6px;
   }
   .alt-idx {
@@ -1655,7 +1594,7 @@
     padding: 0 6px;
     border-radius: 999px;
     background: var(--accent);
-    color: white;
+    color: var(--accent-ink);
     font-weight: 600;
     font-size: 11px;
   }
@@ -1678,7 +1617,7 @@
     color: var(--text);
   }
   .err-inline {
-    color: var(--err, #dc2626);
+    color: var(--danger);
     font-weight: 600;
   }
   .shortcut {
@@ -1687,25 +1626,25 @@
     padding: 2px 6px;
     border-radius: 6px;
     background: var(--bg-3);
-    color: var(--text-dim);
+    color: var(--text-2);
     font-size: 11px;
     font-family: ui-monospace, SFMono-Regular, monospace;
     border: 1px solid var(--border);
     margin-left: 4px;
   }
   .tag-cta {
-    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
-    color: white;
+    background: var(--accent);
+    color: var(--accent-ink);
     border: none;
     font-weight: 600;
-    box-shadow: 0 1px 2px rgba(124, 58, 237, 0.2);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--accent) 20%, transparent);
   }
   .tag-cta:hover:not([disabled]) {
-    background: linear-gradient(135deg, #6d28d9 0%, #9333ea 100%);
-    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+    background: var(--accent);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent);
   }
   .tag-cta[disabled] {
-    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+    background: var(--accent);
     opacity: 0.55;
     cursor: not-allowed;
   }
@@ -1721,13 +1660,13 @@
     gap: 8px;
     padding: 8px 14px;
     border-radius: 999px;
-    background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
-    color: #6d28d9;
+    background: var(--bg-2);
+    color: var(--accent-text);
     font-weight: 600;
     font-size: 0.92rem;
     width: max-content;
-    border: 1px solid #ddd6fe;
-    box-shadow: 0 0 0 0 rgba(124, 58, 237, 0);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent);
     opacity: 0;
     transform: translateY(4px) scale(0.96);
     transition:
@@ -1738,16 +1677,8 @@
   .tag-badge.reveal {
     opacity: 1;
     transform: translateY(0) scale(1);
-    box-shadow: 0 0 0 6px rgba(124, 58, 237, 0.12);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 12%, transparent);
   }
-  @media (prefers-color-scheme: dark) {
-    .tag-badge {
-      background: linear-gradient(135deg, #2e1065 0%, #4c1d95 100%);
-      color: #ddd6fe;
-      border-color: #5b21b6;
-    }
-  }
-
   /* Slice 6 — Validate sub-badge + Validate tab styles ------------------- */
   .tag-subbadge {
     display: inline-flex;
@@ -1770,28 +1701,15 @@
     transform: translateY(0);
   }
   .tag-subbadge[data-overall="ok"] {
-    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-    color: #065f46;
-    border: 1px solid #a7f3d0;
+    background: var(--bg-2);
+    color: var(--success);
+    border: 1px solid color-mix(in srgb, var(--success) 45%, transparent);
   }
   .tag-subbadge[data-overall="fail"] {
-    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
-    color: #991b1b;
-    border: 1px solid #fecaca;
+    background: var(--bg-2);
+    color: var(--danger);
+    border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
   }
-  @media (prefers-color-scheme: dark) {
-    .tag-subbadge[data-overall="ok"] {
-      background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
-      color: #a7f3d0;
-      border-color: #047857;
-    }
-    .tag-subbadge[data-overall="fail"] {
-      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
-      color: #fecaca;
-      border-color: #b91c1c;
-    }
-  }
-
   .validate {
     display: flex;
     flex-direction: column;
@@ -1803,17 +1721,17 @@
     align-items: flex-start;
     padding: 14px 18px;
     border-radius: 14px;
-    border: 1px solid var(--border, #e5e7eb);
+    border: 1px solid var(--border);
   }
   .validate-verdict[data-overall="ok"] {
-    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-    color: #065f46;
-    border-color: #a7f3d0;
+    background: var(--bg-2);
+    color: var(--success);
+    border-color: color-mix(in srgb, var(--success) 45%, transparent);
   }
   .validate-verdict[data-overall="fail"] {
-    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
-    color: #991b1b;
-    border-color: #fecaca;
+    background: var(--bg-2);
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
   }
   .verdict-icon {
     font-size: 1.6rem;
@@ -1839,14 +1757,14 @@
     align-items: flex-start;
     padding: 8px 12px;
     border-radius: 10px;
-    border: 1px solid var(--border, #e5e7eb);
-    background: var(--bg-elevated, #fafafa);
+    border: 1px solid var(--border);
+    background: var(--bg-2);
   }
   .check-row[data-passed="1"] .check-dot {
-    color: #16a34a;
+    color: var(--success);
   }
   .check-row[data-passed="0"] .check-dot {
-    color: #dc2626;
+    color: var(--danger);
   }
   .check-dot {
     font-weight: 700;
@@ -1856,7 +1774,7 @@
     font-size: 0.88rem;
   }
   .check-title code {
-    background: rgba(0, 0, 0, 0.06);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
     padding: 1px 5px;
     border-radius: 5px;
     margin-right: 4px;
@@ -1864,25 +1782,6 @@
   .check-detail {
     margin-top: 3px;
     font-size: 0.8rem;
-    color: var(--text-dim, #6b7280);
-  }
-  @media (prefers-color-scheme: dark) {
-    .validate-verdict[data-overall="ok"] {
-      background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
-      color: #a7f3d0;
-      border-color: #047857;
-    }
-    .validate-verdict[data-overall="fail"] {
-      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
-      color: #fecaca;
-      border-color: #b91c1c;
-    }
-    .check-row {
-      background: rgba(255, 255, 255, 0.04);
-      border-color: rgba(255, 255, 255, 0.08);
-    }
-    .check-title code {
-      background: rgba(255, 255, 255, 0.1);
-    }
+    color: var(--text-2);
   }
 </style>

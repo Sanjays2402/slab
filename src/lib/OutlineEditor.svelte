@@ -15,7 +15,7 @@
   //     stable across edits (titles are not unique).
 
   import { invokeCmd } from "$lib/invoke";
-  import { save as saveDialog } from "@tauri-apps/plugin-dialog";
+  import { save as saveDialog } from "$lib/dialog";
   import { isInTauri } from "$lib/tauri";
 
   type Props = {
@@ -451,10 +451,10 @@
     transform: translate(-50%, -50%);
     width: min(820px, 92vw);
     max-height: 86vh;
-    background: var(--bg-1, #111);
-    color: var(--text, #eee);
+    background: var(--bg-2);
+    color: var(--text);
     border-radius: 14px;
-    border: 1px solid var(--border, #2a2a2a);
+    border: 1px solid var(--border);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
     display: flex;
     flex-direction: column;
@@ -467,15 +467,15 @@
     align-items: center;
     justify-content: space-between;
     padding: 14px 18px;
-    border-bottom: 1px solid var(--border, #2a2a2a);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0));
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
   }
   .oe-head h2 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: 0.1px; }
   .oe-close {
-    border: 0; background: transparent; color: var(--muted, #aaa);
+    border: 0; background: transparent; color: var(--muted);
     font-size: 22px; line-height: 1; cursor: pointer; padding: 4px 8px; border-radius: 6px;
   }
-  .oe-close:hover { background: var(--bg-2, #1a1a1a); color: var(--text, #eee); }
+  .oe-close:hover { background: var(--bg-2); color: var(--text); }
 
   .oe-body {
     overflow: auto;
@@ -485,17 +485,17 @@
 
   .oe-status {
     padding: 10px 12px;
-    background: var(--bg-2, #1a1a1a);
+    background: var(--bg-2);
     border-radius: 8px;
     font-size: 13px;
-    color: var(--muted, #aaa);
+    color: var(--muted);
   }
-  .oe-status.err { color: #ff8a8a; }
+  .oe-status.err { color: var(--danger); }
 
   .oe-empty {
     text-align: center;
     padding: 28px 8px;
-    color: var(--muted, #aaa);
+    color: var(--muted);
   }
   .oe-empty p { margin: 0 0 12px; }
 
@@ -510,30 +510,30 @@
     padding: 6px 6px;
     border-radius: 8px;
   }
-  .oe-row:hover { background: var(--bg-2, #1a1a1a); }
+  .oe-row:hover { background: var(--bg-2); }
 
   .oe-title {
     flex: 1;
     min-width: 0;
     background: transparent;
     border: 1px solid transparent;
-    color: var(--text, #eee);
+    color: var(--text);
     padding: 6px 8px;
     border-radius: 6px;
     font-size: 13px;
   }
   .oe-title:focus {
     outline: none;
-    border-color: var(--accent, #6ea9ff);
-    background: var(--bg-0, #0c0c0c);
+    border-color: var(--accent);
+    background: var(--bg);
   }
 
   .oe-page-wrap { display: inline-flex; align-items: center; }
   .oe-page {
     width: 64px;
-    background: var(--bg-0, #0c0c0c);
-    color: var(--text, #eee);
-    border: 1px solid var(--border, #2a2a2a);
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 6px;
     padding: 4px 6px;
     font-size: 12px;
@@ -541,7 +541,7 @@
   }
   .oe-page:focus {
     outline: none;
-    border-color: var(--accent, #6ea9ff);
+    border-color: var(--accent);
   }
 
   .oe-actions { display: inline-flex; gap: 2px; }
@@ -549,9 +549,9 @@
   .oe-proposal {
     margin: 0 16px 12px;
     padding: 12px;
-    border: 1px solid var(--border, #2a2a2a);
+    border: 1px solid var(--border);
     border-radius: 8px;
-    background: var(--bg-elev, #1c1c1c);
+    background: var(--bg-2);
   }
   .oe-proposal-head {
     display: flex;
@@ -560,7 +560,7 @@
     margin-bottom: 8px;
   }
   .oe-proposal-meta {
-    color: var(--muted, #888);
+    color: var(--muted);
     font-size: 12px;
   }
   .oe-proposal-list {
@@ -578,15 +578,15 @@
   .oe-icon {
     background: transparent;
     border: 1px solid transparent;
-    color: var(--muted, #aaa);
+    color: var(--muted);
     cursor: pointer;
     width: 28px; height: 28px;
     border-radius: 6px;
     font-size: 13px;
     display: inline-flex; align-items: center; justify-content: center;
   }
-  .oe-icon:hover { background: var(--bg-1, #111); color: var(--text, #eee); border-color: var(--border, #2a2a2a); }
-  .oe-icon.danger:hover { color: #ff8a8a; border-color: #5a2222; }
+  .oe-icon:hover { background: var(--bg-2); color: var(--text); border-color: var(--border); }
+  .oe-icon.danger:hover { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
 
   .oe-row-actions {
     margin-top: 6px;
@@ -598,25 +598,25 @@
     align-items: center;
     gap: 8px;
     padding: 12px 16px;
-    border-top: 1px solid var(--border, #2a2a2a);
-    background: linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0));
+    border-top: 1px solid var(--border);
+    background: color-mix(in srgb, var(--text) 3%, transparent);
   }
   .oe-spacer { flex: 1; }
 
   .oe-btn {
-    background: var(--bg-2, #1a1a1a);
-    color: var(--text, #eee);
-    border: 1px solid var(--border, #2a2a2a);
+    background: var(--bg-2);
+    color: var(--text);
+    border: 1px solid var(--border);
     padding: 7px 14px;
     border-radius: 8px;
     font-size: 13px;
     cursor: pointer;
   }
-  .oe-btn:hover { background: var(--bg-1, #222); }
+  .oe-btn:hover { background: var(--bg-2); }
   .oe-btn.primary {
-    background: var(--accent, #6ea9ff);
-    border-color: var(--accent, #6ea9ff);
-    color: #0a0a0a;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
     font-weight: 600;
   }
   .oe-btn.primary:hover { filter: brightness(1.06); }

@@ -17,7 +17,7 @@
    * Backend: src-tauri/src/pdf/forms_detect.rs (15 unit tests).
    */
   import { invoke } from "@tauri-apps/api/core";
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import { idle, basename, type CmdResult, type Status } from "$lib/types";
   import { setInput as quillSetInput, recordDetection as quillRecordDetection } from "$lib/quill";
 
@@ -317,8 +317,8 @@
 
 <section class="panel" aria-labelledby="quill-autodetect-heading">
   <header class="head">
-    <h1 id="quill-autodetect-heading">Quill Auto-Detect</h1>
-    <p class="sub">
+    <h1 id="quill-autodetect-heading" class="tool-title">Quill Auto-Detect</h1>
+    <p class="subtitle">
       Drag a flat PDF in. Watch it become fillable. Slab scans every page for
       underline-blanks, checkbox glyphs, and labeled rules — then proposes
       AcroForm fields you curate and ship.
@@ -469,20 +469,6 @@
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
-    padding: 1.25rem 1.5rem 2rem;
-    max-width: 1100px;
-  }
-  .head h1 {
-    margin: 0;
-    font-size: 1.45rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .head .sub {
-    margin: 0.2rem 0 0;
-    color: var(--text-muted, #6b7280);
-    font-size: 0.92rem;
-    max-width: 70ch;
   }
   .row {
     display: flex;
@@ -490,8 +476,8 @@
     gap: 0.75rem;
   }
   .btn {
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
-    background: var(--surface-2, rgba(255, 255, 255, 0.04));
+    border: 1px solid var(--border);
+    background: var(--bg-3);
     color: inherit;
     border-radius: 8px;
     padding: 0.45rem 0.85rem;
@@ -500,11 +486,11 @@
     transition: background 120ms ease, transform 80ms ease;
   }
   .btn:hover {
-    background: var(--surface-3, rgba(255, 255, 255, 0.08));
+    background: var(--bg-3);
   }
   .btn.primary {
-    background: var(--accent, #4f46e5);
-    color: white;
+    background: var(--accent);
+    color: var(--accent-ink);
     border-color: transparent;
   }
   .btn.primary:hover {
@@ -518,7 +504,7 @@
     cursor: not-allowed;
   }
   .path {
-    color: var(--text-muted, #6b7280);
+    color: var(--text-2);
     font-size: 0.9rem;
     font-family: ui-monospace, SFMono-Regular, monospace;
   }
@@ -529,23 +515,23 @@
     font-size: 0.9rem;
   }
   .status.working {
-    background: rgba(99, 102, 241, 0.1);
-    color: var(--accent, #4f46e5);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    color: var(--accent-text);
   }
   .status.ok {
-    background: rgba(34, 197, 94, 0.1);
-    color: #16a34a;
+    background: color-mix(in srgb, var(--success) 10%, transparent);
+    color: var(--success);
   }
   .status.err {
-    background: rgba(239, 68, 68, 0.1);
-    color: #dc2626;
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
+    color: var(--danger);
   }
   .warn {
     margin: 0;
     padding: 0.5rem 0.75rem;
     border-radius: 8px;
-    background: rgba(234, 179, 8, 0.12);
-    color: #b45309;
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
+    color: var(--warning);
     font-size: 0.88rem;
   }
   .summary-cards {
@@ -559,8 +545,8 @@
     align-items: flex-start;
     padding: 0.7rem 0.9rem;
     border-radius: 10px;
-    background: var(--surface-2, rgba(255, 255, 255, 0.04));
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+    background: var(--bg-3);
+    border: 1px solid var(--border);
   }
   .summary-card .big {
     font-size: 1.6rem;
@@ -569,7 +555,7 @@
   }
   .summary-card .small {
     font-size: 0.78rem;
-    color: var(--text-muted, #6b7280);
+    color: var(--text-2);
     text-transform: uppercase;
     letter-spacing: 0.06em;
   }
@@ -581,8 +567,8 @@
     flex-wrap: wrap;
     padding: 0.6rem 0.85rem;
     border-radius: 10px;
-    background: var(--surface-2, rgba(255, 255, 255, 0.04));
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+    background: var(--bg-3);
+    border: 1px solid var(--border);
   }
   .controls .threshold {
     display: flex;
@@ -615,13 +601,13 @@
     gap: 0.6rem;
     padding: 0.55rem 0.7rem;
     border-radius: 10px;
-    background: var(--surface-2, rgba(255, 255, 255, 0.04));
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+    background: var(--bg-3);
+    border: 1px solid var(--border);
     transition: background 120ms ease, border-color 120ms ease;
   }
   .cand.kept {
-    border-color: var(--accent, #4f46e5);
-    background: rgba(99, 102, 241, 0.06);
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
   }
   .keep {
     display: flex;
@@ -650,7 +636,7 @@
     flex: 1 1 220px;
     min-width: 160px;
     background: transparent;
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+    border: 1px solid var(--border);
     border-radius: 6px;
     color: inherit;
     padding: 0.32rem 0.5rem;
@@ -659,7 +645,7 @@
     font-size: 0.85rem;
   }
   .name-input:focus {
-    outline: 2px solid var(--accent, #4f46e5);
+    outline: 2px solid var(--accent);
     outline-offset: 1px;
   }
   .kind-pill {
@@ -668,19 +654,19 @@
     letter-spacing: 0.05em;
     padding: 0.15rem 0.45rem;
     border-radius: 999px;
-    background: var(--surface-3, rgba(255, 255, 255, 0.08));
+    background: var(--bg-3);
   }
   .kind-text {
-    color: #2563eb;
-    background: rgba(37, 99, 235, 0.12);
+    color: var(--accent-text);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
   }
   .kind-checkbox {
-    color: #059669;
-    background: rgba(5, 150, 105, 0.12);
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 12%, transparent);
   }
   .kind-signature {
-    color: #b45309;
-    background: rgba(180, 83, 9, 0.12);
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
   }
   .conf {
     font-size: 0.72rem;
@@ -690,16 +676,16 @@
     font-variant-numeric: tabular-nums;
   }
   .conf-high {
-    background: rgba(34, 197, 94, 0.14);
-    color: #16a34a;
+    background: color-mix(in srgb, var(--success) 14%, transparent);
+    color: var(--success);
   }
   .conf-med {
-    background: rgba(234, 179, 8, 0.16);
-    color: #b45309;
+    background: color-mix(in srgb, var(--warning) 16%, transparent);
+    color: var(--warning);
   }
   .conf-low {
-    background: rgba(239, 68, 68, 0.14);
-    color: #dc2626;
+    background: color-mix(in srgb, var(--danger) 14%, transparent);
+    color: var(--danger);
   }
   .line2 {
     display: flex;
@@ -707,7 +693,7 @@
     align-items: center;
     flex-wrap: wrap;
     font-size: 0.78rem;
-    color: var(--text-muted, #6b7280);
+    color: var(--text-2);
   }
   .line2 .page {
     font-weight: 600;
@@ -728,8 +714,8 @@
   .result-card {
     padding: 0.8rem 1rem;
     border-radius: 10px;
-    background: var(--surface-2, rgba(255, 255, 255, 0.04));
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+    background: var(--bg-3);
+    border: 1px solid var(--border);
   }
   .result-card h3 {
     margin: 0 0 0.4rem;
@@ -741,11 +727,11 @@
     font-size: 0.88rem;
   }
   .result-card .err {
-    color: #dc2626;
+    color: var(--danger);
   }
   .empty {
     margin: 0.5rem 0 0;
-    color: var(--text-muted, #6b7280);
+    color: var(--text-2);
     font-size: 0.9rem;
   }
 </style>

@@ -12,7 +12,7 @@
   // Data Merge. We ship it free + offline + cross-platform.
 
   import { invoke } from "@tauri-apps/api/core";
-  import { open } from "@tauri-apps/plugin-dialog";
+  import { open } from "$lib/dialog";
   import { homeDir, join } from "@tauri-apps/api/path";
   import { idle, basename, type Status } from "$lib/types";
 
@@ -234,13 +234,12 @@
 <section class="quill-batch">
   <header>
     <div class="title">
-      <h1>Quill Batch</h1>
-      <p>
+      <h1 class="tool-title">Quill Batch</h1>
+      <p class="subtitle">
         Mail-merge a fillable PDF over a CSV. Drop a template + spreadsheet,
         get one named PDF per row.
       </p>
     </div>
-    <span class="badge">v3.25.0 · Quill Pro</span>
   </header>
 
   <div class="grid">
@@ -413,37 +412,13 @@
 
 <style>
   .quill-batch {
-    padding: 24px 28px 48px;
-    max-width: 1080px;
-    margin: 0 auto;
-    color: var(--fg, #1d1d1f);
+    color: var(--text);
   }
   header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     margin-bottom: 28px;
-  }
-  h1 {
-    font-size: 28px;
-    font-weight: 600;
-    margin: 0 0 4px;
-    letter-spacing: -0.02em;
-  }
-  header p {
-    margin: 0;
-    color: var(--muted, #6e6e73);
-    font-size: 14px;
-    max-width: 560px;
-  }
-  .badge {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    background: var(--surface-2, rgba(0, 0, 0, 0.05));
-    padding: 6px 10px;
-    border-radius: 999px;
-    color: var(--muted, #6e6e73);
   }
   .grid {
     display: grid;
@@ -452,10 +427,10 @@
     margin-bottom: 20px;
   }
   .card {
-    background: var(--surface, rgba(255, 255, 255, 0.7));
+    background: var(--bg-2);
     backdrop-filter: blur(20px) saturate(180%);
     -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+    border: 1px solid var(--border);
     border-radius: 14px;
     padding: 18px 18px 16px;
     display: flex;
@@ -466,7 +441,7 @@
     font-size: 13px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--muted, #6e6e73);
+    color: var(--muted);
     margin: 0 0 4px;
     display: flex;
     align-items: center;
@@ -477,8 +452,8 @@
     width: 20px;
     height: 20px;
     border-radius: 999px;
-    background: var(--accent, #007aff);
-    color: #fff;
+    background: var(--accent);
+    color: var(--accent-ink);
     font-size: 11px;
     display: inline-flex;
     align-items: center;
@@ -494,16 +469,16 @@
   }
   .hint {
     margin: 0;
-    color: var(--muted, #6e6e73);
+    color: var(--muted);
     font-size: 13px;
   }
   .muted {
-    color: var(--muted, #6e6e73);
+    color: var(--muted);
     font-weight: 400;
   }
   button {
-    background: var(--surface-2, rgba(0, 0, 0, 0.05));
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+    background: var(--bg-3);
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 6px 12px;
     font-size: 13px;
@@ -512,7 +487,7 @@
     transition: background 80ms ease;
   }
   button:hover:not(:disabled) {
-    background: var(--surface-3, rgba(0, 0, 0, 0.08));
+    background: var(--bg-3);
   }
   button:disabled {
     opacity: 0.5;
@@ -520,8 +495,8 @@
   }
   button.primary {
     align-self: flex-start;
-    background: var(--accent, #007aff);
-    color: #fff;
+    background: var(--accent);
+    color: var(--accent-ink);
     border-color: transparent;
   }
   button.primary:hover:not(:disabled) {
@@ -537,8 +512,8 @@
     font-size: 11px;
     padding: 3px 8px;
     border-radius: 999px;
-    background: var(--surface-2, rgba(0, 0, 0, 0.05));
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+    background: var(--bg-3);
+    border: 1px solid var(--border);
     cursor: pointer;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
@@ -548,7 +523,7 @@
   }
   .preview summary {
     cursor: pointer;
-    color: var(--muted, #6e6e73);
+    color: var(--muted);
   }
   .preview table {
     margin-top: 8px;
@@ -559,7 +534,7 @@
   }
   .preview th,
   .preview td {
-    border-bottom: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+    border-bottom: 1px solid var(--border);
     padding: 4px 6px;
     text-align: left;
     white-space: nowrap;
@@ -568,7 +543,7 @@
     text-overflow: ellipsis;
   }
   .preview th {
-    color: var(--muted, #6e6e73);
+    color: var(--muted);
     font-weight: 500;
   }
   .field {
@@ -578,7 +553,7 @@
     font-size: 13px;
   }
   .field span {
-    color: var(--muted, #6e6e73);
+    color: var(--muted);
     font-size: 12px;
   }
   .field.nested {
@@ -587,18 +562,18 @@
   .field input[type="text"] {
     padding: 6px 8px;
     border-radius: 6px;
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
-    background: var(--surface-input, rgba(255, 255, 255, 0.6));
+    border: 1px solid var(--border);
+    background: var(--bg-2);
     font-size: 13px;
     font-family: inherit;
     color: inherit;
   }
   .field small {
-    color: var(--muted, #6e6e73);
+    color: var(--muted);
     font-size: 11px;
   }
   .field code {
-    background: var(--surface-2, rgba(0, 0, 0, 0.05));
+    background: var(--bg-3);
     padding: 1px 4px;
     border-radius: 4px;
     font-size: 11px;
@@ -625,8 +600,8 @@
     margin: 24px 0;
   }
   button.cta {
-    background: linear-gradient(180deg, #007aff 0%, #0066d6 100%);
-    color: #fff;
+    background: var(--accent);
+    color: var(--accent-ink);
     border: none;
     border-radius: 12px;
     padding: 12px 28px;
@@ -634,7 +609,7 @@
     font-weight: 500;
     min-width: 240px;
     box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset,
-      0 4px 14px rgba(0, 122, 255, 0.25);
+      0 4px 14px color-mix(in srgb, var(--accent) 25%, transparent);
   }
   button.cta:hover:not(:disabled) {
     filter: brightness(1.06);
@@ -644,8 +619,8 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.4);
-    border-top-color: #fff;
+    border: 2px solid var(--border-strong);
+    border-top-color: var(--border);
     animation: spin 0.7s linear infinite;
     vertical-align: -1px;
     margin-right: 6px;
@@ -656,7 +631,7 @@
     }
   }
   .err {
-    color: #d93b3b;
+    color: var(--danger);
     font-size: 13px;
     margin: 0;
   }
@@ -664,23 +639,15 @@
     margin-top: 24px;
     padding: 24px;
     border-radius: 16px;
-    background: linear-gradient(
-      135deg,
-      rgba(52, 199, 89, 0.12) 0%,
-      rgba(52, 199, 89, 0.04) 100%
-    );
-    border: 1px solid rgba(52, 199, 89, 0.3);
+    background: color-mix(in srgb, var(--success) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
     position: relative;
     overflow: hidden;
     animation: hero-in 0.5s ease-out;
   }
   .hero.err {
-    background: linear-gradient(
-      135deg,
-      rgba(255, 159, 10, 0.12) 0%,
-      rgba(255, 159, 10, 0.04) 100%
-    );
-    border-color: rgba(255, 159, 10, 0.3);
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
+    border-color: color-mix(in srgb, var(--warning) 30%, transparent);
   }
   @keyframes hero-in {
     from {
@@ -702,7 +669,7 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: #34c759;
+    background: var(--success);
     color: #fff;
     display: inline-flex;
     align-items: center;
@@ -711,7 +678,7 @@
     font-weight: 700;
   }
   .hero.err .check {
-    background: #ff9f0a;
+    background: var(--warning);
   }
   .hero-head h2 {
     margin: 0;
@@ -720,7 +687,7 @@
   }
   .hero-head p {
     margin: 2px 0 0;
-    color: var(--muted, #6e6e73);
+    color: var(--muted);
     font-size: 13px;
   }
   .hero-grid {
@@ -730,11 +697,11 @@
     margin-bottom: 16px;
   }
   .stat {
-    background: var(--surface, rgba(255, 255, 255, 0.5));
+    background: var(--bg-2);
     border-radius: 10px;
     padding: 12px;
     text-align: center;
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.06));
+    border: 1px solid var(--border);
   }
   .stat .num {
     font-size: 22px;
@@ -745,7 +712,7 @@
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--muted, #6e6e73);
+    color: var(--muted);
     margin-top: 2px;
   }
   .hero-actions {

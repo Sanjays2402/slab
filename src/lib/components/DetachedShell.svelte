@@ -32,8 +32,8 @@
     flex-direction: column;
     height: 100vh;
     width: 100vw;
-    background: var(--bg-0, #0e0f12);
-    color: var(--fg-0, #e6e8eb);
+    background: var(--bg);
+    color: var(--text);
     font-family: ui-sans-serif, system-ui, -apple-system, "SF Pro Text", sans-serif;
     overflow: hidden;
   }
@@ -42,8 +42,8 @@
     align-items: center;
     justify-content: space-between;
     padding: 6px 12px;
-    border-bottom: 1px solid var(--border, #1c1f24);
-    background: var(--bg-1, #14161a);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-2);
     height: 32px;
     flex-shrink: 0;
     user-select: none;
@@ -63,12 +63,13 @@
   .detached-body {
     flex: 1;
     min-height: 0;
-    overflow: hidden;
+    overflow-y: auto;
+    padding: 22px 28px 28px;
     display: flex;
     flex-direction: column;
   }
   /* Make sure the single hosted panel can fill the body cleanly. */
-  .detached-body :global(> *) {
+  .detached-body :global(> *:not(header)) {
     flex: 1;
     min-height: 0;
   }

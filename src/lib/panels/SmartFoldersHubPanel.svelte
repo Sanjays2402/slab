@@ -35,7 +35,7 @@
     personalPresetDelete,
     type SmartFolderEntry,
   } from "$lib/library";
-  import { save as saveDialog } from "@tauri-apps/plugin-dialog";
+  import { save as saveDialog } from "$lib/dialog";
   import { writeTextFile } from "@tauri-apps/plugin-fs";
   import SuggestedFolders from "./SuggestedFolders.svelte";
 
@@ -599,9 +599,9 @@
     max-height: 88vh;
     display: flex;
     flex-direction: column;
-    background: var(--panel-bg, #181826);
-    color: var(--text, #e7e7f0);
-    border: 1px solid color-mix(in srgb, white 8%, transparent);
+    background: var(--bg-2);
+    color: var(--text);
+    border: 1px solid color-mix(in srgb, var(--border) 8%, transparent);
     border-radius: 16px;
     box-shadow:
       0 24px 64px rgba(0, 0, 0, 0.55),
@@ -620,7 +620,7 @@
     justify-content: space-between;
     gap: 16px;
     padding: 18px 22px 14px;
-    border-bottom: 1px solid color-mix(in srgb, white 7%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 7%, transparent);
     background: linear-gradient(
       180deg,
       color-mix(in srgb, white 4%, transparent),
@@ -659,8 +659,8 @@
 
   .hub-search {
     appearance: none;
-    border: 1px solid color-mix(in srgb, white 10%, transparent);
-    background: color-mix(in srgb, white 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 10%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 4%, transparent);
     color: inherit;
     border-radius: 8px;
     padding: 6px 10px;
@@ -670,14 +670,14 @@
     transition: border-color 120ms, background 120ms;
   }
   .hub-search:focus {
-    border-color: color-mix(in srgb, #7c8cff 70%, transparent);
-    background: color-mix(in srgb, white 7%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 70%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 7%, transparent);
   }
 
   .hub-btn {
     appearance: none;
-    border: 1px solid color-mix(in srgb, white 12%, transparent);
-    background: color-mix(in srgb, white 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 12%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 6%, transparent);
     color: inherit;
     padding: 6px 12px;
     border-radius: 8px;
@@ -686,7 +686,7 @@
     transition: background 120ms, transform 80ms;
   }
   .hub-btn:hover:not(:disabled) {
-    background: color-mix(in srgb, white 11%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 11%, transparent);
   }
   .hub-btn:active:not(:disabled) {
     transform: translateY(1px);
@@ -702,9 +702,9 @@
   .hub-error {
     margin: 10px 22px 0;
     padding: 8px 12px;
-    background: color-mix(in srgb, #ff5d6c 18%, transparent);
-    border: 1px solid color-mix(in srgb, #ff5d6c 40%, transparent);
-    color: #ffb8be;
+    background: color-mix(in srgb, var(--danger) 18%, transparent);
+    border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--danger) 45%, transparent) 40%, transparent);
+    color: var(--danger);
     border-radius: 8px;
     font-size: 12px;
   }
@@ -744,9 +744,9 @@
   .sf-skel-bar {
     background: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--text-1, #fff) 8%, transparent) 0%,
-      color-mix(in srgb, var(--accent, #7c8cff) 16%, transparent) 50%,
-      color-mix(in srgb, var(--text-1, #fff) 8%, transparent) 100%
+      color-mix(in srgb, var(--text) 8%, transparent) 0%,
+      color-mix(in srgb, var(--accent) 16%, transparent) 50%,
+      color-mix(in srgb, var(--text) 8%, transparent) 100%
     );
     background-size: 200% 100%;
     animation: sf-shimmer 1.4s ease-in-out infinite;
@@ -785,10 +785,10 @@
     margin-top: 2px;
   }
   .hub-row:hover {
-    background: color-mix(in srgb, white 5%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 5%, transparent);
   }
   .hub-row.menu-open {
-    background: color-mix(in srgb, white 6%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 6%, transparent);
   }
   .hub-row.row-busy {
     opacity: 0.7;
@@ -799,8 +799,8 @@
     cursor: grabbing;
   }
   .hub-row.dragover {
-    border-color: color-mix(in srgb, #7c8cff 55%, transparent);
-    background: color-mix(in srgb, #7c8cff 12%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 55%, transparent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
   }
 
   .drag-handle {
@@ -815,8 +815,8 @@
     height: 36px;
     display: grid;
     place-items: center;
-    background: color-mix(in srgb, var(--row-color, #777) 22%, transparent);
-    border: 1px solid color-mix(in srgb, var(--row-color, #777) 50%, transparent);
+    background: color-mix(in srgb, var(--row-color, var(--bg-3)) 22%, transparent);
+    border: 1px solid color-mix(in srgb, var(--row-color, var(--border)) 50%, transparent);
     border-radius: 9px;
     font-size: 18px;
   }
@@ -842,12 +842,12 @@
     letter-spacing: 0.04em;
     padding: 2px 6px;
     border-radius: 4px;
-    background: color-mix(in srgb, white 8%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 8%, transparent);
     color: color-mix(in srgb, white 70%, transparent);
   }
   .hub-row.personal .row-kind {
-    background: color-mix(in srgb, #f0b86e 22%, transparent);
-    color: #f7d39a;
+    background: color-mix(in srgb, var(--warning) 22%, transparent);
+    color: var(--warning);
   }
   .row-desc {
     margin-top: 2px;
@@ -870,17 +870,17 @@
     cursor: pointer;
     transition: color 120ms, background 120ms, transform 120ms;
   }
-  .row-pin:hover { background: color-mix(in srgb, white 8%, transparent); }
+  .row-pin:hover { background: color-mix(in srgb, var(--bg-2) 8%, transparent); }
   .row-pin.pinned {
-    color: #ffcf66;
+    color: var(--warning);
     transform: scale(1.05);
   }
 
   .row-apply {
     appearance: none;
-    border: 1px solid color-mix(in srgb, #7c8cff 60%, transparent);
-    background: color-mix(in srgb, #7c8cff 22%, transparent);
-    color: #d9deff;
+    border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 60%, transparent);
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: var(--accent-text);
     padding: 5px 12px;
     border-radius: 7px;
     font-size: 12px;
@@ -888,7 +888,7 @@
     transition: background 120ms, transform 80ms;
   }
   .row-apply:hover:not(:disabled) {
-    background: color-mix(in srgb, #7c8cff 32%, transparent);
+    background: color-mix(in srgb, var(--accent) 32%, transparent);
   }
   .row-apply:active:not(:disabled) { transform: translateY(1px); }
   .row-apply:disabled { opacity: 0.55; cursor: progress; }
@@ -915,12 +915,12 @@
     opacity: 1;
   }
   .row-menu-btn:hover:not(:disabled) {
-    background: color-mix(in srgb, white 9%, transparent);
-    color: var(--text, #e7e7f0);
+    background: color-mix(in srgb, var(--bg-2) 9%, transparent);
+    color: var(--text);
   }
   .row-menu-btn[aria-expanded="true"] {
-    color: var(--text, #e7e7f0);
-    background: color-mix(in srgb, white 8%, transparent);
+    color: var(--text);
+    background: color-mix(in srgb, var(--bg-2) 8%, transparent);
   }
   .row-menu-btn:disabled {
     opacity: 0.4;
@@ -938,8 +938,8 @@
     right: 56px; /* nudge so it sits over the ⋯ glyph */
     margin-top: 4px;
     min-width: 168px;
-    background: color-mix(in srgb, #11111c 96%, transparent);
-    border: 1px solid color-mix(in srgb, white 12%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 96%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 12%, transparent);
     border-radius: 9px;
     padding: 4px;
     z-index: 20;
@@ -968,18 +968,18 @@
     transition: background 100ms, color 100ms;
   }
   .row-popover button:hover {
-    background: color-mix(in srgb, white 8%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 8%, transparent);
   }
   .row-popover button.danger {
-    color: #ff9aa3;
+    color: var(--danger);
   }
   .row-popover button.danger:hover {
-    background: color-mix(in srgb, #ff5d6c 18%, transparent);
-    color: #ffd0d4;
+    background: color-mix(in srgb, var(--danger) 18%, transparent);
+    color: var(--danger);
   }
   .row-popover hr {
     border: 0;
-    border-top: 1px solid color-mix(in srgb, white 8%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--border) 8%, transparent);
     margin: 3px 4px;
   }
 
@@ -991,8 +991,8 @@
   }
   .row-rename-input {
     appearance: none;
-    background: color-mix(in srgb, white 6%, transparent);
-    border: 1px solid color-mix(in srgb, #7c8cff 60%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 6%, transparent);
+    border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 60%, transparent);
     color: inherit;
     padding: 5px 9px;
     border-radius: 7px;
@@ -1003,16 +1003,16 @@
     outline: none;
   }
   .row-rename-input:focus {
-    border-color: color-mix(in srgb, #7c8cff 85%, transparent);
-    background: color-mix(in srgb, white 9%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 85%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 9%, transparent);
   }
   .row-rename-input.invalid {
-    border-color: color-mix(in srgb, #ff5d6c 70%, transparent);
-    background: color-mix(in srgb, #ff5d6c 10%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--danger) 45%, transparent) 70%, transparent);
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
   }
   .row-rename-error {
     font-size: 11px;
-    color: #ffb8be;
+    color: var(--danger);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1025,9 +1025,9 @@
     left: 50%;
     transform: translateX(-50%);
     padding: 8px 16px;
-    background: color-mix(in srgb, #1f1f2e 92%, transparent);
-    color: #e7e7f0;
-    border: 1px solid color-mix(in srgb, white 12%, transparent);
+    background: color-mix(in srgb, var(--bg-3) 92%, transparent);
+    color: var(--text);
+    border: 1px solid color-mix(in srgb, var(--border) 12%, transparent);
     border-radius: 999px;
     font-size: 12px;
     box-shadow: 0 8px 24px rgba(0,0,0,.4);

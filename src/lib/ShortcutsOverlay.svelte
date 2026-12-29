@@ -517,7 +517,7 @@
     font-size: 9px;
     text-transform: uppercase;
     letter-spacing: 0.4px;
-    color: var(--accent);
+    color: var(--accent-text);
     background: color-mix(in srgb, var(--accent) 14%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
     border-radius: 3px;
@@ -527,9 +527,9 @@
     font-size: 9px;
     text-transform: uppercase;
     letter-spacing: 0.4px;
-    color: #ffb648;
-    background: color-mix(in srgb, #ffb648 16%, transparent);
-    border: 1px solid color-mix(in srgb, #ffb648 36%, transparent);
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 16%, transparent);
+    border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--warning) 45%, transparent) 36%, transparent);
     border-radius: 3px;
     padding: 1px 4px;
   }
@@ -540,14 +540,14 @@
     padding: 8px 18px;
     font-size: 11px;
     color: var(--text-2);
-    background: color-mix(in srgb, #ffb648 10%, var(--bg));
-    border-bottom: 1px solid color-mix(in srgb, #ffb648 28%, var(--border));
+    background: color-mix(in srgb, var(--warning) 10%, var(--bg));
+    border-bottom: 1px solid color-mix(in srgb, color-mix(in srgb, var(--warning) 45%, transparent) 28%, var(--border));
   }
   .conflict-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #ffb648;
+    background: var(--warning);
     flex-shrink: 0;
   }
   kbd {

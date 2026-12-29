@@ -1,4 +1,6 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
+  import { keys } from "$lib/platform";
   import { onMount, onDestroy } from "svelte";
   import { listRecent, formatRelTime, getRecentThumb, type RecentFile } from "$lib/recent";
   import { setUiConfig, ACCENT_COLORS, BUILT_IN_THEMES, type Density } from "$lib/theme";
@@ -65,6 +67,8 @@
   ]);
 
   type Action = {
+    /** Tool whose line icon to show instead of `icon`. */
+    tool?: string;
     id: string;
     title: string;
     subtitle?: string;
@@ -81,7 +85,7 @@
 
   type Props = {
     open: boolean;
-    panels: { id: string; label: string; icon: string; ready: boolean }[];
+    panels: { id: string; label: string; ready: boolean }[];
     activePanel: string;
     onClose: () => void;
     onSelectPanel: (id: string) => void;
@@ -174,7 +178,8 @@
         id: `panel:${p.id}`,
         title: p.label,
         subtitle: p.id === activePanel ? "Current panel" : `Switch to ${p.label}`,
-        icon: p.icon,
+        icon: "",
+        tool: p.id,
         group: "Panels",
         run: () => onSelectPanel(p.id),
         keywords: `${p.label} panel ${p.id}`,
@@ -399,7 +404,7 @@
     out.push({
       id: "library:search",
       title: "Search library",
-      subtitle: "Find a word across every PDF you've added (⇧⌘F)",
+      subtitle: keys("Find a word across every PDF you've added (⇧⌘F)"),
       icon: "🔎",
       group: "Library",
       run: () => {
@@ -418,7 +423,7 @@
     out.push({
       id: "library:preset-picker",
       title: "Add smart collection from preset…",
-      subtitle: "Tax 2025, Invoices, Contracts pending, Receipts… (⇧⌘P)",
+      subtitle: keys("Tax 2025, Invoices, Contracts pending, Receipts… (⇧⌘P)"),
       icon: "★",
       group: "Library",
       run: () => {
@@ -434,7 +439,7 @@
     out.push({
       id: "library:smart-folders-hub",
       title: "Smart Folders Hub…",
-      subtitle: "Manage built-in + personal smart folders — pin, reorder, export pack (⇧⌘F)",
+      subtitle: keys("Manage built-in + personal smart folders — pin, reorder, export pack (⇧⌘F)"),
       icon: "▦",
       group: "Library",
       run: () => {
@@ -451,7 +456,7 @@
     out.push({
       id: "library:ocr-queue",
       title: "OCR Queue…",
-      subtitle: "Pending docs, failure inbox with reasons, re-queue (⇧⌘O)",
+      subtitle: keys("Pending docs, failure inbox with reasons, re-queue (⇧⌘O)"),
       icon: "◳",
       group: "Library",
       run: () => {
@@ -482,7 +487,7 @@
     out.push({
       id: "library:new-smart",
       title: "New smart collection…",
-      subtitle: "Build a custom rule with the advanced builder (⇧⌘N)",
+      subtitle: keys("Build a custom rule with the advanced builder (⇧⌘N)"),
       icon: "✦",
       group: "Library",
       run: () => {
@@ -501,7 +506,7 @@
     out.push({
       id: "hopper:backfill",
       title: "Hopper: Backfill folder with rules",
-      subtitle: "Apply your routing rules to PDFs already in a watched folder (⇧⌘H)",
+      subtitle: keys("Apply your routing rules to PDFs already in a watched folder (⇧⌘H)"),
       icon: "📂",
       group: "Hopper",
       run: () => {
@@ -519,7 +524,7 @@
     out.push({
       id: "stack:compare",
       title: "Stack: Compare two PDFs",
-      subtitle: "Word-level redline + side-by-side visual diff (⇧⌘D)",
+      subtitle: keys("Word-level redline + side-by-side visual diff (⇧⌘D)"),
       icon: "≢",
       group: "Stack",
       run: () => onSelectPanel("diff"),
@@ -574,7 +579,7 @@
     out.push({
       id: "stack:diff3",
       title: "Stack Pro: Three-way compare (base / mine / theirs)",
-      subtitle: "Merge two divergent PDF revisions against a common ancestor (⇧⌘3)",
+      subtitle: keys("Merge two divergent PDF revisions against a common ancestor (⇧⌘3)"),
       icon: "⫲",
       group: "Stack",
       run: () => onSelectPanel("diff3"),
@@ -600,7 +605,7 @@
     out.push({
       id: "theater:open",
       title: "Start Theater (presenter mode)",
-      subtitle: "Turn the current PDF into slides — laser, ink, blackout (⇧⌘T)",
+      subtitle: keys("Turn the current PDF into slides — laser, ink, blackout (⇧⌘T)"),
       icon: "◳",
       group: "Theater",
       run: () => onSelectPanel("theater"),
@@ -1150,7 +1155,7 @@
   <div class="palette-scrim" onclick={onClose} role="presentation"></div>
   <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette" bind:this={dialogEl}>
     <div class="palette-input-row">
-      <span class="palette-kbd-leading">⌘K</span>
+      <span class="palette-kbd-leading">{keys("⌘K")}</span>
       {#if scopeParse.scope !== "all"}
         <span class="palette-scope-pill" aria-label={`Scoped to ${describePaletteScope(scopeParse.scope)}`}>
           {describePaletteScope(scopeParse.scope)}
@@ -1188,7 +1193,7 @@
                 runFallback(a);
               }}
             >
-              <span class="palette-icon">{#if a.thumb}<img class="palette-thumb" src={a.thumb} alt="" loading="lazy" />{:else}{a.icon}{/if}</span>
+              <span class="palette-icon">{#if a.thumb}<img class="palette-thumb" src={a.thumb} alt="" loading="lazy" />{:else if a.tool}<ToolIcon id={a.tool} size={17} />{:else}{a.icon}{/if}</span>
               <span class="palette-text">
                 <span class="palette-title">{a.title}</span>
                 {#if a.subtitle}<span class="palette-subtitle">{a.subtitle}</span>{/if}
@@ -1233,7 +1238,7 @@
                 runSelected();
               }}
             >
-              <span class="palette-icon">{#if a.thumb}<img class="palette-thumb" src={a.thumb} alt="" loading="lazy" />{:else}{a.icon}{/if}</span>
+              <span class="palette-icon">{#if a.thumb}<img class="palette-thumb" src={a.thumb} alt="" loading="lazy" />{:else if a.tool}<ToolIcon id={a.tool} size={17} />{:else}{a.icon}{/if}</span>
               <span class="palette-text">
                 <span class="palette-title">{#each titleSegments(a) as seg}{#if seg.hit}<mark class="palette-hl">{seg.text}</mark>{:else}{seg.text}{/if}{/each}</span>
                 {#if a.subtitle}<span class="palette-subtitle">{a.subtitle}</span>{/if}
@@ -1278,7 +1283,7 @@
               toggleAllGroups();
               scrollSelectedIntoView();
             }}
-            title={allCollapsed ? "Expand all sections (⌘E)" : "Collapse all sections (⌘E)"}
+            title={keys(allCollapsed ? "Expand all sections (⌘E)" : "Collapse all sections (⌘E)")}
             aria-label={allCollapsed ? "Expand all sections" : "Collapse all sections"}
           >
             <span class="palette-foldall-glyph" aria-hidden="true">{allCollapsed ? "▸" : "▾"}</span>
@@ -1293,8 +1298,8 @@
       {/if}
       <span class="palette-footer-keys">
         <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
-        <span><kbd>⌘</kbd><kbd>↑</kbd><kbd>↓</kbd> section</span>
-        {#if collapseActive}<span><kbd>⌘</kbd><kbd>E</kbd> fold all</span>{:else}<span><kbd>⇞</kbd><kbd>⇟</kbd> page</span>{/if}
+        <span><kbd>{keys("⌘")}</kbd><kbd>↑</kbd><kbd>↓</kbd> section</span>
+        {#if collapseActive}<span><kbd>{keys("⌘")}</kbd><kbd>E</kbd> fold all</span>{:else}<span><kbd>⇞</kbd><kbd>⇟</kbd> page</span>{/if}
         <span><kbd>↵</kbd> {enterVerb || "select"}</span>
         <span><kbd>esc</kbd> close</span>
       </span>
@@ -1334,6 +1339,7 @@
     border-bottom: 1px solid var(--border);
   }
   .palette-input-row input {
+    box-shadow: none;
     flex: 1;
     background: transparent;
     border: 0;
@@ -1357,7 +1363,7 @@
      the implicit "all" so the active class is unmistakable. */
   .palette-scope-pill {
     font-size: 11px;
-    color: var(--accent);
+    color: var(--accent-text);
     background: color-mix(in srgb, var(--accent) 14%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
     padding: 3px 8px;
@@ -1397,7 +1403,7 @@
     line-height: 1.45;
   }
   .palette-fallback-relax {
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 600;
   }
   .palette-group-label {
@@ -1495,7 +1501,7 @@
     opacity: 1;
   }
   .palette-pin.pinned {
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .palette-pin:hover {
     color: var(--text);
@@ -1503,7 +1509,7 @@
   .palette-icon {
     width: 20px;
     text-align: center;
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: 14px;
     flex-shrink: 0;
     display: inline-flex;
@@ -1515,8 +1521,8 @@
     height: 26px;
     object-fit: cover;
     border-radius: 2px;
-    box-shadow: 0 0 0 1px var(--border, rgba(255, 255, 255, 0.1));
-    background: var(--bg-subtle, rgba(255, 255, 255, 0.04));
+    box-shadow: 0 0 0 1px var(--border);
+    background: var(--bg-3);
   }
   .palette-text {
     flex: 1;
@@ -1537,7 +1543,7 @@
      so the matched substring reads as "this is why it ranked". */
   .palette-hl {
     background: color-mix(in srgb, var(--accent) 22%, transparent);
-    color: var(--accent);
+    color: var(--accent-text);
     border-radius: 2px;
     padding: 0 0.5px;
     font-weight: 600;
@@ -1554,7 +1560,7 @@
   }
   .palette-enter {
     font-size: 12px;
-    color: var(--accent);
+    color: var(--accent-text);
   }
   /* Lumen II Slice 4: recent-file reading-progress chip. A thin accent
      track + percent label so a recent PDF reads as "continue at p.12/80".
@@ -1647,7 +1653,7 @@
     transition: color 80ms;
   }
   .palette-foldall:hover {
-    color: var(--accent, #7c8cff);
+    color: var(--accent-text);
   }
   .palette-foldall-glyph {
     font-size: 9px;
@@ -1665,7 +1671,7 @@
   .palette-foldall-count {
     font-size: 10px;
     letter-spacing: 0.4px;
-    color: var(--text-3, var(--text-2));
+    color: var(--text-3);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
   // v3.4.0 "Discovery" Slice 5 — Legal stamp panel.
   //
   // Four canonical legal presets (CONFIDENTIAL / ATTORNEY EYES ONLY /
@@ -6,7 +7,7 @@
   // a rotated semi-transparent diagonal stamp on every page (or a chosen
   // subset). Live preview re-renders on every keystroke / slider drag.
   import { invoke } from "@tauri-apps/api/core";
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import { idle, basename, stripExt, type CmdResult, type Status } from "$lib/types";
 
   type PresetKind = "confidential" | "attorney-eyes-only" | "privileged" | "draft" | "custom";
@@ -264,7 +265,7 @@
   <!-- File pick / apply -->
   {#if !input}
     <button class="dropzone" onclick={pickInput} type="button">
-      <span class="dz-icon">+</span>
+      <span class="dz-icon"><ToolIcon id="choose-file" size={24} /></span>
       <span class="dz-title">Choose a PDF</span>
       <span class="dz-hint">Vector stamp, every page (or a subset).</span>
     </button>
@@ -303,7 +304,7 @@
     margin-bottom: 14px;
   }
   .chip {
-    background: var(--bg-1);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 999px;
     padding: 6px 14px 6px 10px;
@@ -317,7 +318,7 @@
   }
   .chip:hover {
     background: var(--bg-2);
-    color: var(--text-1);
+    color: var(--text);
   }
   .chip.active {
     background: var(--chip-tint, var(--accent));
@@ -350,7 +351,7 @@
   }
 
   .preview-wrap {
-    background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
+    background: linear-gradient(180deg, var(--bg-2), var(--bg-2));
     border: 1px solid var(--border);
     border-radius: var(--r-md);
     padding: 16px;

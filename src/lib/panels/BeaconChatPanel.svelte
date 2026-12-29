@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
   // Beacon chat panel — Q&A against the currently picked PDF.
   //
   // Architecture:
@@ -15,7 +16,7 @@
   // arrives in v0.10.1 once the Tauri event channel is wired.
 
   import { invoke } from "@tauri-apps/api/core";
-  import { open } from "@tauri-apps/plugin-dialog";
+  import { open } from "$lib/dialog";
   import { onMount, tick } from "svelte";
   import { basename, idle, type CmdResult, type Status } from "$lib/types";
   import { matches } from "$lib/keymap";
@@ -709,7 +710,7 @@
 </script>
 
 <header class="content-header">
-  <h1>Beacon <span class="beta-tag">beta · v0.10.0</span></h1>
+  <h1>Beacon <span class="tool-tag">beta</span></h1>
   <p class="subtitle">
     Chat with your PDF locally. Beacon runs on Ollama by default —
     your document never leaves the machine.
@@ -719,7 +720,7 @@
 <section class="beacon">
   {#if !pdfPath}
     <button class="dropzone" onclick={pickPdf}>
-      <span class="dz-icon">✨</span>
+      <span class="dz-icon"><ToolIcon id="choose-file" size={24} /></span>
       <span class="dz-title">Pick a PDF to chat with</span>
       <span class="dz-hint">
         Beacon reads the full text, lets you ask questions, and cites
@@ -946,19 +947,6 @@
     min-height: 0;
     flex: 1;
   }
-  .beta-tag {
-    font-size: 10px;
-    color: var(--accent);
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 1px 6px;
-    margin-left: 8px;
-    font-weight: 500;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-    vertical-align: middle;
-  }
 
   .card-actions {
     display: flex;
@@ -990,7 +978,7 @@
   }
   .qa-chip:hover:not(:disabled) {
     background: var(--bg-3);
-    color: var(--accent);
+    color: var(--accent-text);
     border-color: var(--accent);
   }
   .qa-chip:disabled {
@@ -1005,7 +993,7 @@
   }
   .qa-chip.vision.active {
     background: var(--bg-3);
-    color: var(--accent);
+    color: var(--accent-text);
     border-color: var(--accent);
   }
 
@@ -1060,7 +1048,7 @@
     align-items: center;
     gap: 4px;
     background: color-mix(in srgb, var(--accent) 12%, transparent);
-    color: var(--accent);
+    color: var(--accent-text);
     border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
     border-radius: 12px;
     padding: 2px 4px 2px 9px;
@@ -1199,7 +1187,7 @@
     font-weight: 600;
     letter-spacing: 0.4px;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--accent-text);
     background: color-mix(in srgb, var(--accent) 14%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
     border-radius: 3px;
@@ -1245,14 +1233,14 @@
     border-radius: 10px;
     padding: 2px 9px;
     font-size: 11px;
-    color: var(--accent);
+    color: var(--accent-text);
     cursor: pointer;
     font-variant-numeric: tabular-nums;
     transition: all 80ms ease;
   }
   .cite-chip:hover {
     background: var(--accent);
-    color: var(--bg);
+    color: var(--accent-ink);
     border-color: var(--accent);
   }
 
@@ -1305,25 +1293,25 @@
   .composer .mic:hover:not(:disabled) {
     background: var(--bg-3);
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .composer .mic:disabled {
     opacity: 0.55;
     cursor: not-allowed;
   }
   .composer .mic.recording {
-    background: #ef4444;
-    border-color: #ef4444;
+    background: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
     color: white;
     animation: mic-pulse 1.4s ease-in-out infinite;
   }
   @keyframes mic-pulse {
     0%,
     100% {
-      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 60%, transparent);
     }
     50% {
-      box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--danger) 0%, transparent);
     }
   }
 </style>

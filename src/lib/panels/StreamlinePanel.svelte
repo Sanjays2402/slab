@@ -1,6 +1,6 @@
 <script lang="ts">
   import { invokeCmd } from '$lib/invoke';
-  import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
+  import { open as openDialog, save as saveDialog } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
 
   type Status = 'linearized' | 'not_linearized' | 'damaged';
@@ -254,8 +254,8 @@
 
 <div class="panel">
   <header>
-    <h2>Streamline <span class="codename">Fast Web View</span></h2>
-    <p class="sub">
+    <h1 class="tool-title">Streamline <span class="tool-tag">Fast Web View</span></h1>
+    <p class="subtitle">
       Optimize PDFs so a streaming reader can render page 1 before the rest of the file
       finishes downloading. Acrobat Pro charges $239/yr for this and ships your files to
       their cloud. Slab does it offline.
@@ -483,28 +483,7 @@
 
 <style>
   .panel {
-    padding: 20px 24px;
-    max-width: 760px;
-    color: var(--text-primary, #1f2937);
-  }
-  header h2 {
-    margin: 0 0 4px;
-    font-size: 22px;
-    font-weight: 600;
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-  }
-  .codename {
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--text-secondary, #6b7280);
-  }
-  .sub {
-    margin: 0 0 18px;
-    color: var(--text-secondary, #6b7280);
-    line-height: 1.5;
-    font-size: 13px;
+    color: var(--text);
   }
   .row {
     margin-bottom: 14px;
@@ -513,7 +492,7 @@
     display: block;
     font-size: 13px;
     font-weight: 500;
-    color: var(--text-secondary, #6b7280);
+    color: var(--text-2);
   }
   .input-row {
     display: flex;
@@ -523,36 +502,36 @@
   input[type='text'] {
     flex: 1;
     padding: 7px 10px;
-    border: 1px solid var(--border, #e5e7eb);
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background: var(--bg-input, #fff);
+    background: var(--bg-2);
     color: inherit;
     font-size: 13px;
   }
   button {
     padding: 7px 12px;
-    border: 1px solid var(--border, #e5e7eb);
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background: var(--bg-elev, #f9fafb);
+    background: var(--bg-2);
     color: inherit;
     cursor: pointer;
     font-size: 13px;
     transition: background 120ms;
   }
   button:hover:not(:disabled) {
-    background: var(--bg-hover, #f3f4f6);
+    background: var(--bg-3);
   }
   button:disabled {
     opacity: 0.45;
     cursor: not-allowed;
   }
   button.primary {
-    background: var(--accent-primary, #2563eb);
-    color: white;
-    border-color: var(--accent-primary, #2563eb);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
   }
   button.primary:hover:not(:disabled) {
-    background: var(--accent-primary-hover, #1d4ed8);
+    background: var(--accent-2);
   }
   button.ghost {
     background: transparent;
@@ -565,17 +544,17 @@
   .error {
     padding: 10px 12px;
     border-radius: 6px;
-    background: rgba(220, 38, 38, 0.08);
-    border: 1px solid rgba(220, 38, 38, 0.2);
-    color: #b91c1c;
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger) 20%, transparent);
+    color: var(--danger);
     font-size: 13px;
     margin-bottom: 14px;
   }
   .report {
-    border: 1px solid var(--border, #e5e7eb);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 16px;
-    background: var(--bg-elev, #fafafa);
+    background: var(--bg-2);
   }
   .status-row {
     display: flex;
@@ -590,7 +569,7 @@
     padding: 4px 10px;
     border-radius: 999px;
     background: color-mix(in srgb, var(--accent) 15%, transparent);
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 600;
     font-size: 13px;
   }
@@ -599,7 +578,7 @@
   }
   .page-count {
     font-size: 12px;
-    color: var(--text-secondary, #6b7280);
+    color: var(--text-2);
   }
   .stats-grid {
     display: grid;
@@ -608,8 +587,8 @@
     margin-bottom: 14px;
   }
   .stat {
-    background: var(--bg-input, #fff);
-    border: 1px solid var(--border, #e5e7eb);
+    background: var(--bg-2);
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 10px 12px;
   }
@@ -617,7 +596,7 @@
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: var(--text-secondary, #6b7280);
+    color: var(--text-2);
   }
   .stat-value {
     font-size: 18px;
@@ -627,26 +606,26 @@
   }
   .stat-hint {
     font-size: 11px;
-    color: var(--text-tertiary, #9ca3af);
+    color: var(--text-3);
   }
   .hint-block {
     font-size: 13px;
     line-height: 1.55;
     padding: 10px 12px;
     border-radius: 6px;
-    background: rgba(217, 119, 6, 0.08);
-    border-left: 3px solid #d97706;
+    background: color-mix(in srgb, var(--warning) 8%, transparent);
+    border-left: 3px solid color-mix(in srgb, var(--warning) 45%, transparent);
   }
   .hint-block.ok {
-    background: rgba(22, 163, 74, 0.08);
-    border-left-color: #16a34a;
+    background: color-mix(in srgb, var(--success) 8%, transparent);
+    border-left-color: color-mix(in srgb, var(--success) 45%, transparent);
   }
   .mode-tabs {
     display: flex;
     gap: 4px;
     margin-bottom: 16px;
     padding: 3px;
-    background: var(--bg-elev, #f3f4f6);
+    background: var(--bg-2);
     border-radius: 8px;
     width: fit-content;
   }
@@ -659,8 +638,8 @@
     font-weight: 500;
   }
   .mode-tabs button.active {
-    background: var(--bg-input, #fff);
-    border-color: var(--border, #e5e7eb);
+    background: var(--bg-2);
+    border-color: var(--border);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   }
   .checkbox-row {
@@ -682,20 +661,20 @@
   .summary-stat {
     padding: 10px 12px;
     border-radius: 8px;
-    border: 1px solid var(--border, #e5e7eb);
-    background: var(--bg-input, #fff);
+    border: 1px solid var(--border);
+    background: var(--bg-2);
   }
   .summary-stat.ok {
-    border-left: 3px solid #16a34a;
+    border-left: 3px solid color-mix(in srgb, var(--success) 45%, transparent);
   }
   .summary-stat.warn {
-    border-left: 3px solid #d97706;
+    border-left: 3px solid color-mix(in srgb, var(--warning) 45%, transparent);
   }
   .summary-stat.err {
-    border-left: 3px solid #dc2626;
+    border-left: 3px solid color-mix(in srgb, var(--danger) 45%, transparent);
   }
   .summary-stat.info {
-    border-left: 3px solid #2563eb;
+    border-left: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
   }
   .summary-num {
     font-size: 20px;
@@ -706,7 +685,7 @@
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: var(--text-secondary, #6b7280);
+    color: var(--text-2);
     margin-top: 2px;
   }
   .filter-row {
@@ -715,26 +694,26 @@
     justify-content: space-between;
     margin-bottom: 8px;
     font-size: 13px;
-    color: var(--text-secondary, #6b7280);
+    color: var(--text-2);
   }
   .filter-row select {
     margin-left: 6px;
     padding: 4px 8px;
     border-radius: 6px;
-    border: 1px solid var(--border, #e5e7eb);
-    background: var(--bg-input, #fff);
+    border: 1px solid var(--border);
+    background: var(--bg-2);
     color: inherit;
     font-size: 13px;
   }
   .row-count {
     font-size: 12px;
-    color: var(--text-tertiary, #9ca3af);
+    color: var(--text-3);
   }
   .table-wrap {
-    border: 1px solid var(--border, #e5e7eb);
+    border: 1px solid var(--border);
     border-radius: 8px;
     overflow: hidden;
-    background: var(--bg-input, #fff);
+    background: var(--bg-2);
     max-height: 480px;
     overflow-y: auto;
   }
@@ -746,13 +725,13 @@
   .audit-table th {
     text-align: left;
     padding: 8px 12px;
-    background: var(--bg-elev, #f9fafb);
-    border-bottom: 1px solid var(--border, #e5e7eb);
+    background: var(--bg-2);
+    border-bottom: 1px solid var(--border);
     font-weight: 600;
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: var(--text-secondary, #6b7280);
+    color: var(--text-2);
     position: sticky;
     top: 0;
   }
@@ -761,7 +740,7 @@
     user-select: none;
   }
   .audit-table th.sortable:hover {
-    background: var(--bg-hover, #f3f4f6);
+    background: var(--bg-3);
   }
   .audit-table th.num,
   .audit-table td.num {
@@ -770,33 +749,33 @@
   }
   .audit-table td {
     padding: 7px 12px;
-    border-bottom: 1px solid var(--border, #f3f4f6);
+    border-bottom: 1px solid var(--border);
   }
   .audit-table tbody tr:last-child td {
     border-bottom: none;
   }
   .audit-table tbody tr:hover {
-    background: var(--bg-hover, #fafafa);
+    background: var(--bg-3);
   }
   .pill {
     display: inline-block;
     padding: 2px 8px;
     border-radius: 999px;
     background: color-mix(in srgb, var(--accent) 15%, transparent);
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 600;
     font-size: 11px;
   }
   .empty {
     padding: 14px 16px;
-    background: var(--bg-elev, #fafafa);
-    border: 1px dashed var(--border, #e5e7eb);
+    background: var(--bg-2);
+    border: 1px dashed var(--border);
     border-radius: 8px;
     font-size: 13px;
-    color: var(--text-secondary, #6b7280);
+    color: var(--text-2);
   }
   .empty code {
-    background: var(--bg-input, #fff);
+    background: var(--bg-2);
     padding: 1px 5px;
     border-radius: 4px;
     font-size: 12px;

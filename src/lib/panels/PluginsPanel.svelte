@@ -1578,17 +1578,13 @@
 
 <style>
   .plugins-panel {
-    max-width: 820px;
-    padding: 32px 36px 48px;
-    overflow-y: auto;
+    width: 100%;
   }
   .content-header {
     margin-bottom: 18px;
   }
   .content-header h1 {
     margin: 0 0 4px;
-    font-size: 20px;
-    color: var(--text);
   }
   .subtitle {
     margin: 0;
@@ -1647,7 +1643,7 @@
     border: none;
     padding: 0;
     text-align: left;
-    color: var(--text-1);
+    color: var(--text);
     font-size: 13px;
     font-family: inherit;
     cursor: pointer;
@@ -1662,14 +1658,14 @@
     line-height: 1;
   }
   .updates-arrow {
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: 13px;
     font-weight: 600;
     line-height: 1;
   }
   .updates-headline {
     font-weight: 600;
-    color: var(--text-1);
+    color: var(--text);
   }
   .updates-meta {
     color: var(--text-3);
@@ -1691,7 +1687,7 @@
     border: 1px solid var(--accent);
     border-radius: var(--r-sm);
     background: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
     font-size: 12px;
     font-weight: 600;
     font-family: inherit;
@@ -1723,7 +1719,7 @@
   }
   .updates-dismiss:hover {
     background: var(--bg-3);
-    color: var(--text-1);
+    color: var(--text);
   }
   .updates-list {
     list-style: none;
@@ -1750,7 +1746,7 @@
     min-width: 0;
   }
   .updates-row-name {
-    color: var(--text-1);
+    color: var(--text);
     font-size: 13px;
     font-weight: 500;
     overflow: hidden;
@@ -1774,7 +1770,7 @@
     color: var(--text-3);
   }
   .updates-row-next {
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 600;
   }
   .updates-row-size {
@@ -1789,8 +1785,8 @@
     padding: 4px 10px;
     border: 1px solid var(--border);
     border-radius: var(--r-sm);
-    background: var(--bg-1);
-    color: var(--text-1);
+    background: var(--bg-2);
+    color: var(--text);
     font-size: 12px;
     font-family: inherit;
     line-height: 1;
@@ -1857,7 +1853,7 @@
     border-color: var(--border-strong);
   }
   .plugin-row.has-error {
-    border-color: rgba(255, 90, 90, 0.45);
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
   }
   .plugin-head {
     display: grid;
@@ -1893,8 +1889,8 @@
     font-family: var(--font-mono);
   }
   .chip.err {
-    background: rgba(255, 90, 90, 0.1);
-    border-color: rgba(255, 90, 90, 0.35);
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
+    border-color: color-mix(in srgb, var(--danger) 35%, transparent);
     color: var(--danger);
   }
   .chip.count {
@@ -1919,7 +1915,7 @@
   .linkish {
     background: transparent;
     border: none;
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: 12px;
     cursor: pointer;
     padding: 4px 6px;
@@ -1998,13 +1994,13 @@
     font-size: 12px;
   }
   .permissions-actions .linkish.danger {
-    color: var(--danger, #e54);
+    color: var(--danger);
   }
   .error-detail {
     margin-top: 12px;
     padding: 10px 12px;
-    background: rgba(255, 90, 90, 0.08);
-    border: 1px solid rgba(255, 90, 90, 0.25);
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent);
     border-radius: 6px;
   }
   .error-detail summary {
@@ -2119,13 +2115,13 @@
     margin-bottom: 14px;
   }
   .banner-warn {
-    background: rgba(255, 180, 60, 0.08);
-    border-color: rgba(255, 180, 60, 0.32);
+    background: color-mix(in srgb, var(--warning) 8%, transparent);
+    border-color: color-mix(in srgb, var(--warning) 32%, transparent);
     color: var(--text);
   }
   .banner-info {
-    background: rgba(96, 165, 250, 0.08);
-    border-color: rgba(96, 165, 250, 0.32);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 32%, transparent);
     color: var(--text);
   }
 
@@ -2156,7 +2152,7 @@
     padding: 9px 36px 9px 34px;
     border: 1px solid var(--border);
     border-radius: var(--r-md);
-    background: var(--bg-1);
+    background: var(--bg-2);
     color: var(--text);
     font: inherit;
     font-size: 13px;
@@ -2186,7 +2182,7 @@
     padding: 8px 10px;
     border: 1px solid var(--border);
     border-radius: var(--r-md);
-    background: var(--bg-1);
+    background: var(--bg-2);
     color: var(--text);
     font: inherit;
     font-size: 13px;
@@ -2201,7 +2197,7 @@
   }
   .browse-chip {
     border: 1px solid var(--border);
-    background: var(--bg-1);
+    background: var(--bg-2);
     color: var(--text-2);
     padding: 5px 12px;
     border-radius: 999px;
@@ -2216,7 +2212,7 @@
   .browse-chip.active {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
   }
   .browse-count {
     margin: 0 0 10px;
@@ -2353,8 +2349,8 @@
     border-color: color-mix(in oklab, var(--accent) 22%, var(--border));
   }
   .market-card.status-update {
-    border-color: rgba(255, 180, 60, 0.45);
-    box-shadow: 0 0 0 1px rgba(255, 180, 60, 0.15);
+    border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--warning) 15%, transparent);
   }
   .market-card-head {
     display: flex;
@@ -2434,7 +2430,7 @@
   }
   .market-card-actions .ghost.danger:hover:not(:disabled) {
     color: var(--danger);
-    border-color: rgba(255, 90, 90, 0.45);
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
   }
 
   /* ===== Slice 8 — interactive market cards + update badge ===== */
@@ -2459,8 +2455,8 @@
    * a newer version. Matches the .status-update card styling so the
    * two surfaces visually agree on "this needs attention." */
   .update-badge {
-    background: rgba(255, 180, 60, 0.12);
-    border-color: rgba(255, 180, 60, 0.45);
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
+    border-color: color-mix(in srgb, var(--warning) 45%, transparent);
     color: var(--text);
     cursor: pointer;
     font-family: inherit;
@@ -2472,8 +2468,8 @@
       border-color 0.12s;
   }
   .update-badge:hover {
-    background: rgba(255, 180, 60, 0.22);
-    border-color: rgba(255, 180, 60, 0.6);
+    background: color-mix(in srgb, var(--warning) 22%, transparent);
+    border-color: color-mix(in srgb, var(--warning) 60%, transparent);
   }
   .update-badge:focus-visible {
     outline: 2px solid var(--accent);
@@ -2492,7 +2488,7 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     vertical-align: middle;
-    color: var(--accent);
+    color: var(--accent-text);
     background: color-mix(in srgb, var(--accent) 12%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
     border-radius: 999px;

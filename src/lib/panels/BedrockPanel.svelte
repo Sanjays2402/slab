@@ -13,7 +13,7 @@
   // a tiny strata animation that sweeps gold across the card on success.
 
   import { invoke } from "@tauri-apps/api/core";
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import { idle, basename, stripExt, type CmdResult, type Status } from "$lib/types";
 
   // ---- Types mirror the Rust DTOs (src-tauri/src/pdf/pdfa/{convert,validate,font_audit}.rs)
@@ -182,8 +182,7 @@
 <section class="bedrock">
   <header class="hdr">
     <div class="title">
-      <span class="icon" aria-hidden="true">📐</span>
-      <h2>Archive as PDF/A</h2>
+      <h1 class="tool-title">Archive as PDF/A</h1>
     </div>
     <p class="subtitle">
       ISO 19005-2 conversion for legal, government, and long-term archival.
@@ -328,10 +327,7 @@
 
 <style>
   .bedrock {
-    padding: 24px 32px;
-    max-width: 1100px;
-    margin: 0 auto;
-    color: var(--text, #e9eaee);
+    color: var(--text);
   }
   .hdr {
     margin-bottom: 20px;
@@ -344,26 +340,14 @@
   .icon {
     font-size: 26px;
   }
-  h2 {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
-  .subtitle {
-    margin: 6px 0 0;
-    color: var(--text-muted, #98a0ad);
-    font-size: 13px;
-    max-width: 640px;
-  }
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 14px;
   }
   .card {
-    background: var(--surface, #181a20);
-    border: 1px solid var(--border, #2a2e38);
+    background: var(--bg-2);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 16px;
     display: flex;
@@ -375,7 +359,7 @@
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--text-muted, #98a0ad);
+    color: var(--text-2);
   }
   .row {
     display: flex;
@@ -385,7 +369,7 @@
   .path {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12px;
-    color: var(--text-muted, #98a0ad);
+    color: var(--text-2);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -396,23 +380,23 @@
     border-radius: 8px;
     padding: 7px 12px;
     cursor: pointer;
-    border: 1px solid var(--border, #2a2e38);
-    background: var(--surface-2, #20232c);
-    color: var(--text, #e9eaee);
+    border: 1px solid var(--border);
+    background: var(--bg-3);
+    color: var(--text);
     transition: background 0.12s, border-color 0.12s;
   }
   .btn-secondary:hover {
-    background: var(--surface-3, #262932);
-    border-color: var(--border-strong, #3a3f4d);
+    background: var(--bg-3);
+    border-color: var(--border-strong);
   }
   .btn-primary {
-    background: linear-gradient(180deg, #d4a017, #b88c10);
-    color: #1a1300;
+    background: var(--accent);
+    color: var(--accent-ink);
     font-weight: 600;
     border-color: transparent;
   }
   .btn-primary:hover:not(:disabled) {
-    background: linear-gradient(180deg, #e0ad1f, #c69510);
+    background: var(--accent-2);
   }
   .btn-primary:disabled,
   .btn-secondary:disabled {
@@ -431,8 +415,8 @@
     text-align: left;
     padding: 10px 12px;
     border-radius: 8px;
-    border: 1px solid var(--border, #2a2e38);
-    background: var(--surface-2, #20232c);
+    border: 1px solid var(--border);
+    background: var(--bg-3);
     color: inherit;
     cursor: pointer;
     display: flex;
@@ -445,22 +429,22 @@
   }
   .seg button span {
     font-size: 11px;
-    color: var(--text-muted, #98a0ad);
+    color: var(--text-2);
   }
   .seg button.active {
-    border-color: #d4a017;
-    background: rgba(212, 160, 23, 0.08);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
   }
   .ti {
     font: inherit;
-    background: var(--surface-2, #20232c);
-    border: 1px solid var(--border, #2a2e38);
+    background: var(--bg-3);
+    border: 1px solid var(--border);
     color: inherit;
     padding: 7px 10px;
     border-radius: 8px;
   }
   .ti:focus {
-    outline: 2px solid #d4a017;
+    outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
     outline-offset: -1px;
   }
   .chk {
@@ -468,30 +452,30 @@
     align-items: center;
     gap: 8px;
     font-size: 12px;
-    color: var(--text-muted, #98a0ad);
+    color: var(--text-2);
     user-select: none;
   }
   .status {
     font-size: 12px;
     padding: 6px 10px;
     border-radius: 6px;
-    background: var(--surface-2, #20232c);
+    background: var(--bg-3);
   }
   .status-ok {
-    color: #6fdc8c;
+    color: var(--success);
   }
   .status-warn {
-    color: #f1c40f;
+    color: var(--warning);
   }
   .status-err {
-    color: #ff7a7a;
+    color: var(--danger);
   }
   .status-working {
-    color: #98a0ad;
+    color: var(--text-2);
   }
   .warn {
-    background: rgba(241, 196, 15, 0.06);
-    border: 1px solid rgba(241, 196, 15, 0.25);
+    background: color-mix(in srgb, var(--warning) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--warning) 25%, transparent);
     border-radius: 8px;
     padding: 8px 12px;
     font-size: 12px;
@@ -499,7 +483,7 @@
   .warn summary {
     cursor: pointer;
     font-weight: 600;
-    color: #f1c40f;
+    color: var(--warning);
   }
   .font-list {
     list-style: none;
@@ -512,18 +496,18 @@
     display: flex;
     justify-content: space-between;
     padding: 3px 0;
-    border-bottom: 1px solid var(--border, #2a2e38);
+    border-bottom: 1px solid var(--border);
   }
   .font-name {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   .font-sub {
-    color: var(--text-muted, #98a0ad);
+    color: var(--text-2);
     font-size: 11px;
   }
   .hint {
     margin: 8px 0 0;
-    color: var(--text-muted, #98a0ad);
+    color: var(--text-2);
     font-size: 11px;
   }
 
@@ -533,15 +517,15 @@
     position: relative;
     border-radius: 14px;
     overflow: hidden;
-    border: 1px solid var(--border, #2a2e38);
-    background: var(--surface, #181a20);
+    border: 1px solid var(--border);
+    background: var(--bg-2);
   }
   .hero.passed {
-    border-color: rgba(212, 160, 23, 0.55);
-    box-shadow: 0 0 0 1px rgba(212, 160, 23, 0.2);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent);
   }
   .hero.failed {
-    border-color: rgba(255, 122, 122, 0.5);
+    border-color: color-mix(in srgb, var(--danger) 50%, transparent);
   }
   .hero-badge {
     position: relative;
@@ -561,15 +545,15 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #d4a017;
-    color: #1a1300;
+    background: var(--accent);
+    color: var(--accent-ink);
     font-weight: 800;
     font-size: 22px;
     flex-shrink: 0;
   }
   .hero.failed .hero-mark {
-    background: #ff7a7a;
-    color: #2a0808;
+    background: var(--danger);
+    color: var(--danger);
   }
   .hero-title {
     font-size: 16px;
@@ -578,7 +562,7 @@
   }
   .hero-meta {
     font-size: 12px;
-    color: var(--text-muted, #98a0ad);
+    color: var(--text-2);
     margin-top: 2px;
   }
   /* Strata sweep — gold band sweeping L→R on mount */
@@ -618,28 +602,28 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1px;
-    background: var(--border, #2a2e38);
+    background: var(--border);
   }
   .stat {
     padding: 14px;
     text-align: center;
-    background: var(--surface, #181a20);
+    background: var(--bg-2);
   }
   .stat-num {
     font-size: 22px;
     font-weight: 600;
-    color: #d4a017;
+    color: var(--accent-text);
   }
   .stat-cap {
     margin-top: 2px;
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--text-muted, #98a0ad);
+    color: var(--text-2);
   }
   .findings {
     padding: 14px 22px;
-    border-top: 1px solid var(--border, #2a2e38);
+    border-top: 1px solid var(--border);
   }
   .findings summary {
     cursor: pointer;
@@ -662,21 +646,21 @@
     font-size: 12px;
     padding: 6px 8px;
     border-radius: 6px;
-    background: var(--surface-2, #20232c);
+    background: var(--bg-3);
   }
   .finding-error .sev {
-    color: #ff7a7a;
+    color: var(--danger);
     font-weight: 600;
   }
   .finding-warning .sev {
-    color: #f1c40f;
+    color: var(--warning);
     font-weight: 600;
   }
   .finding-info .sev {
-    color: #6fdc8c;
+    color: var(--success);
   }
   .iso {
-    color: var(--text-muted, #98a0ad);
+    color: var(--text-2);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 </style>

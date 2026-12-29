@@ -288,7 +288,7 @@
   .add-btn {
     font-weight: 600;
     background: var(--card-color);
-    color: white;
+    color: var(--text);
     border-color: transparent;
   }
   .add-btn:hover:not(:disabled) {

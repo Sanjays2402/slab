@@ -826,9 +826,9 @@
     max-height: 88vh;
     display: flex;
     flex-direction: column;
-    background: var(--panel-bg, #181826);
-    color: var(--text, #e7e7f0);
-    border: 1px solid color-mix(in srgb, white 8%, transparent);
+    background: var(--bg-2);
+    color: var(--text);
+    border: 1px solid color-mix(in srgb, var(--border) 8%, transparent);
     border-radius: 16px;
     box-shadow:
       0 24px 64px rgba(0, 0, 0, 0.55),
@@ -847,7 +847,7 @@
     justify-content: space-between;
     gap: 16px;
     padding: 18px 22px 14px;
-    border-bottom: 1px solid color-mix(in srgb, white 7%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 7%, transparent);
     background: linear-gradient(
       180deg,
       color-mix(in srgb, white 4%, transparent),
@@ -864,8 +864,8 @@
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #7ee787;
-    box-shadow: 0 0 0 3px color-mix(in srgb, #7ee787 22%, transparent);
+    background: var(--success);
+    box-shadow: 0 0 0 3px color-mix(in srgb, color-mix(in srgb, var(--success) 40%, transparent) 22%, transparent);
   }
   .bc-title h2 {
     margin: 0;
@@ -879,7 +879,7 @@
     opacity: 0.62;
   }
   .bc-subtitle-warn {
-    color: #f5c518;
+    color: var(--warning);
     opacity: 0.92;
   }
   .bc-actions {
@@ -889,8 +889,8 @@
   }
   .bc-btn {
     appearance: none;
-    border: 1px solid color-mix(in srgb, white 12%, transparent);
-    background: color-mix(in srgb, white 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 12%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 6%, transparent);
     color: inherit;
     padding: 6px 12px;
     border-radius: 8px;
@@ -899,7 +899,7 @@
     transition: background 120ms, transform 80ms;
   }
   .bc-btn:hover:not(:disabled) {
-    background: color-mix(in srgb, white 11%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 11%, transparent);
   }
   .bc-btn:active:not(:disabled) {
     transform: translateY(1px);
@@ -909,19 +909,19 @@
     cursor: not-allowed;
   }
   .bc-btn-danger {
-    border-color: color-mix(in srgb, #ff5d6c 40%, transparent);
-    background: color-mix(in srgb, #ff5d6c 14%, transparent);
-    color: #ffd1d5;
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--danger) 45%, transparent) 40%, transparent);
+    background: color-mix(in srgb, var(--danger) 14%, transparent);
+    color: var(--danger);
   }
   .bc-btn-danger:hover:not(:disabled) {
-    background: color-mix(in srgb, #ff5d6c 22%, transparent);
+    background: color-mix(in srgb, var(--danger) 22%, transparent);
   }
   .bc-error {
     margin: 10px 22px 0;
     padding: 8px 12px;
-    background: color-mix(in srgb, #ff5d6c 18%, transparent);
-    border: 1px solid color-mix(in srgb, #ff5d6c 40%, transparent);
-    color: #ffb8be;
+    background: color-mix(in srgb, var(--danger) 18%, transparent);
+    border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--danger) 45%, transparent) 40%, transparent);
+    color: var(--danger);
     border-radius: 8px;
     font-size: 12px;
   }
@@ -933,8 +933,8 @@
     padding: 14px 22px 10px;
   }
   .bc-tile {
-    border: 1px solid color-mix(in srgb, white 7%, transparent);
-    background: color-mix(in srgb, white 3%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 7%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 3%, transparent);
     border-radius: 10px;
     padding: 10px 12px;
     display: flex;
@@ -942,8 +942,8 @@
     gap: 2px;
   }
   .bc-tile-model {
-    border-color: color-mix(in srgb, #79c0ff 22%, transparent);
-    background: color-mix(in srgb, #79c0ff 6%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 22%, transparent);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
   }
   .bc-tile-facet {
     position: relative;
@@ -955,16 +955,16 @@
     transition: background 120ms, border-color 120ms, transform 80ms;
   }
   .bc-tile-facet:hover {
-    background: color-mix(in srgb, #79c0ff 12%, transparent);
-    border-color: color-mix(in srgb, #79c0ff 38%, transparent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 38%, transparent);
   }
   .bc-tile-facet:active {
     transform: translateY(1px);
   }
   .bc-tile-facet.active {
-    background: color-mix(in srgb, #79c0ff 22%, transparent);
-    border-color: color-mix(in srgb, #79c0ff 60%, transparent);
-    box-shadow: 0 0 0 1px color-mix(in srgb, #79c0ff 40%, transparent);
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 60%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, color-mix(in srgb, var(--accent) 40%, transparent) 40%, transparent);
   }
   .bc-tile-facet-pill {
     position: absolute;
@@ -975,8 +975,8 @@
     letter-spacing: 0.06em;
     padding: 2px 6px;
     border-radius: 999px;
-    background: color-mix(in srgb, #79c0ff 30%, transparent);
-    color: #d6e9ff;
+    background: color-mix(in srgb, var(--accent) 30%, transparent);
+    color: var(--accent-text);
   }
   .bc-tile-wrap {
     position: relative;
@@ -1006,7 +1006,7 @@
     opacity: 1;
   }
   .bc-tile-pin.pinned {
-    color: #79c0ff;
+    color: var(--accent-text);
   }
   .bc-pinned {
     display: flex;
@@ -1026,20 +1026,20 @@
     appearance: none;
     font: inherit;
     font-size: 11px;
-    color: #d6e9ff;
-    border: 1px solid color-mix(in srgb, #79c0ff 30%, transparent);
-    background: color-mix(in srgb, #79c0ff 8%, transparent);
+    color: var(--accent-text);
+    border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 30%, transparent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
     border-radius: 999px;
     padding: 3px 10px;
     cursor: pointer;
     transition: background 120ms, border-color 120ms;
   }
   .bc-pinned-chip:hover {
-    background: color-mix(in srgb, #79c0ff 16%, transparent);
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
   }
   .bc-pinned-chip.active {
-    background: color-mix(in srgb, #79c0ff 26%, transparent);
-    border-color: color-mix(in srgb, #79c0ff 60%, transparent);
+    background: color-mix(in srgb, var(--accent) 26%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 60%, transparent);
   }
   .bc-pinned-chip[draggable="true"] { cursor: grab; }
   .bc-pinned-chip.dragging {
@@ -1047,8 +1047,8 @@
     cursor: grabbing;
   }
   .bc-pinned-chip.dragover {
-    border-color: color-mix(in srgb, #79c0ff 80%, transparent);
-    box-shadow: -2px 0 0 0 #79c0ff;
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 80%, transparent);
+    box-shadow: -2px 0 0 0 color-mix(in srgb, var(--accent) 40%, transparent);
   }
   .bc-tile-num {
     font-size: 20px;
@@ -1068,9 +1068,9 @@
   .bc-warn {
     margin: 0 22px 10px;
     padding: 10px 12px;
-    background: color-mix(in srgb, #f5c518 12%, transparent);
-    border: 1px solid color-mix(in srgb, #f5c518 36%, transparent);
-    color: #fff2b8;
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
+    border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--warning) 45%, transparent) 36%, transparent);
+    color: var(--warning);
     border-radius: 8px;
     font-size: 12px;
     line-height: 1.5;
@@ -1079,31 +1079,31 @@
     margin-left: 6px;
     padding: 2px 9px;
     border-radius: 999px;
-    border: 1px solid color-mix(in srgb, #f5c518 50%, transparent);
+    border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--warning) 45%, transparent) 50%, transparent);
     background: transparent;
-    color: #fff2b8;
+    color: var(--warning);
     font-size: 11px;
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
     transition: background 0.12s ease, border-color 0.12s ease;
   }
-  .bc-deadweight-chip:hover { background: color-mix(in srgb, #f5c518 18%, transparent); }
+  .bc-deadweight-chip:hover { background: color-mix(in srgb, var(--warning) 18%, transparent); }
   .bc-deadweight-chip.active {
-    background: color-mix(in srgb, #f5c518 30%, transparent);
-    border-color: #f5c518;
-    color: #fffbe6;
+    background: color-mix(in srgb, var(--warning) 30%, transparent);
+    border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+    color: var(--text);
   }
   .bc-deadweight-reclaim {
     margin-left: 7px;
     font-size: 11px;
     font-weight: 500;
-    color: color-mix(in srgb, #f5c518 70%, var(--text-2, #b8b8b8));
+    color: color-mix(in srgb, #f5c518 70%, var(--text-2));
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
   .bc-warn strong {
-    color: #f5c518;
+    color: var(--warning);
     font-weight: 600;
   }
 
@@ -1112,7 +1112,7 @@
     padding-top: 8px;
   }
   .bc-section + .bc-section {
-    border-top: 1px solid color-mix(in srgb, white 6%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--border) 6%, transparent);
     margin-top: 10px;
     padding-top: 12px;
   }
@@ -1134,7 +1134,7 @@
   .bc-sort {
     display: flex;
     gap: 2px;
-    border: 1px solid color-mix(in srgb, white 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 10%, transparent);
     border-radius: 8px;
     overflow: hidden;
   }
@@ -1149,12 +1149,12 @@
     opacity: 0.6;
   }
   .bc-sort-btn:hover {
-    background: color-mix(in srgb, white 6%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 6%, transparent);
     opacity: 0.9;
   }
   .bc-sort-btn.active {
-    background: color-mix(in srgb, #79c0ff 22%, transparent);
-    color: #c5e0ff;
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: var(--accent-text);
     opacity: 1;
   }
   .bc-caret {
@@ -1172,8 +1172,8 @@
   .bc-search-input {
     flex: 1;
     appearance: none;
-    background: color-mix(in srgb, white 4%, transparent);
-    border: 1px solid color-mix(in srgb, white 10%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 10%, transparent);
     color: inherit;
     font-size: 12px;
     padding: 7px 11px;
@@ -1187,8 +1187,8 @@
     opacity: 0.4;
   }
   .bc-search-input:focus {
-    border-color: color-mix(in srgb, #79c0ff 50%, transparent);
-    background: color-mix(in srgb, #79c0ff 6%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 50%, transparent);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
   }
   .bc-search-clear {
     position: absolute;
@@ -1205,16 +1205,16 @@
   }
   .bc-search-clear:hover {
     opacity: 1;
-    background: color-mix(in srgb, white 8%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 8%, transparent);
   }
   .bc-hl {
-    background: color-mix(in srgb, #79c0ff 30%, transparent);
-    color: #d6e9ff;
+    background: color-mix(in srgb, var(--accent) 30%, transparent);
+    color: var(--accent-text);
     border-radius: 3px;
     padding: 0 1px;
   }
   .bc-empty-q {
-    color: #c5e0ff;
+    color: var(--accent-text);
     font-style: italic;
   }
 
@@ -1234,7 +1234,7 @@
     align-items: center;
     padding: 6px 10px;
     border-radius: 8px;
-    background: color-mix(in srgb, #ff5d6c 6%, transparent);
+    background: color-mix(in srgb, var(--danger) 6%, transparent);
     font-size: 12px;
   }
   .bc-stale-name {
@@ -1285,7 +1285,7 @@
   }
   .bc-link:hover { opacity: 1; }
   .bc-sep { opacity: 0.4; }
-  .bc-sel-count { color: #79c0ff; }
+  .bc-sel-count { color: var(--accent-text); }
   .bc-kbd-hint {
     margin-left: auto;
     opacity: 0.4;
@@ -1300,8 +1300,8 @@
     font-size: 9px;
     padding: 1px 4px;
     border-radius: 4px;
-    border: 1px solid color-mix(in srgb, white 16%, transparent);
-    background: color-mix(in srgb, white 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 16%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 6%, transparent);
     line-height: 1.4;
   }
   .bc-pdf-list {
@@ -1326,15 +1326,15 @@
     border: 1px solid transparent;
   }
   .bc-row:hover {
-    background: color-mix(in srgb, white 4%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 4%, transparent);
   }
   .bc-row.selected {
-    background: color-mix(in srgb, #79c0ff 12%, transparent);
-    border-color: color-mix(in srgb, #79c0ff 30%, transparent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 30%, transparent);
   }
   .bc-row.cursor {
-    border-color: color-mix(in srgb, #79c0ff 70%, transparent);
-    box-shadow: 0 0 0 1px color-mix(in srgb, #79c0ff 55%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 70%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, color-mix(in srgb, var(--accent) 40%, transparent) 55%, transparent);
   }
   .bc-row-check {
     display: flex;
@@ -1386,7 +1386,7 @@
   .bc-row-forget {
     appearance: none;
     background: transparent;
-    border: 1px solid color-mix(in srgb, white 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 10%, transparent);
     color: inherit;
     padding: 4px 10px;
     border-radius: 6px;
@@ -1395,9 +1395,9 @@
     opacity: 0.7;
   }
   .bc-row-forget:hover:not(:disabled) {
-    border-color: color-mix(in srgb, #ff5d6c 40%, transparent);
-    background: color-mix(in srgb, #ff5d6c 12%, transparent);
-    color: #ffd1d5;
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--danger) 45%, transparent) 40%, transparent);
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    color: var(--danger);
     opacity: 1;
   }
   .bc-row-forget:disabled {
@@ -1421,8 +1421,8 @@
     align-items: center;
     gap: 14px;
     padding: 8px 14px;
-    background: color-mix(in srgb, var(--panel-bg, #181826) 92%, transparent);
-    border: 1px solid color-mix(in srgb, white 14%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 92%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 14%, transparent);
     border-radius: 999px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     font-size: 12px;
@@ -1447,7 +1447,7 @@
     gap: 12px;
     margin-top: 8px;
     padding-top: 8px;
-    border-top: 1px solid color-mix(in srgb, white 6%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--border) 6%, transparent);
     font-size: 11px;
     opacity: 0.7;
   }
@@ -1459,7 +1459,7 @@
   }
   .bc-footer-impact {
     flex-shrink: 0;
-    color: #79c0ff;
+    color: var(--accent-text);
     font-variant-numeric: tabular-nums;
   }
 
@@ -1468,8 +1468,8 @@
     bottom: 18px;
     right: 22px;
     padding: 8px 12px;
-    background: color-mix(in srgb, var(--panel-bg, #181826) 92%, transparent);
-    border: 1px solid color-mix(in srgb, white 14%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 92%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 14%, transparent);
     color: inherit;
     border-radius: 8px;
     font-size: 12px;

@@ -314,15 +314,15 @@
   }
   .pill.active {
     background: var(--accent);
-    color: #0b0b14;
+    color: var(--accent-ink);
   }
   .pill.or.active {
     /* slight teal-shift for OR so AND vs OR is instantly readable */
-    background: color-mix(in srgb, var(--accent) 70%, #34d399 30%);
+    background: color-mix(in srgb, var(--accent) 70%, var(--success) 30%);
   }
   .hint {
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--text);
     flex: 1;
   }
 
@@ -330,7 +330,7 @@
   .delete-row {
     background: transparent;
     border: 0;
-    color: rgba(255, 255, 255, 0.4);
+    color: var(--text);
     cursor: pointer;
     padding: 2px 6px;
     border-radius: 6px;
@@ -339,8 +339,8 @@
   }
   .delete-group:hover,
   .delete-row:hover {
-    color: #fb7185;
-    background: rgba(251, 113, 133, 0.12);
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
   }
 
   .clauses {
@@ -351,7 +351,7 @@
 
   .empty {
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.4);
+    color: var(--text);
     padding: 8px 4px;
     font-style: italic;
   }
@@ -362,21 +362,21 @@
     gap: 6px;
     padding: 6px 8px;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 3%, transparent);
+    border: 1px solid var(--border);
   }
   .row.negated {
-    background: rgba(251, 113, 133, 0.08);
-    border-color: rgba(251, 113, 133, 0.25);
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
+    border-color: color-mix(in srgb, var(--danger) 25%, transparent);
   }
   .row.negated .op {
-    color: #fb7185;
+    color: var(--danger);
   }
 
   .not-toggle {
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: rgba(255, 255, 255, 0.4);
+    border: 1px solid var(--border);
+    color: var(--text);
     border-radius: 6px;
     padding: 2px 6px;
     font-size: 10px;
@@ -385,16 +385,16 @@
     cursor: pointer;
   }
   .not-toggle.on {
-    background: #fb7185;
-    border-color: #fb7185;
+    background: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
     color: #1a0a10;
   }
 
   select,
   input[type="text"] {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #fff;
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    border: 1px solid var(--border);
+    color: var(--text);
     border-radius: 6px;
     padding: 4px 8px;
     font-size: 12px;
@@ -413,7 +413,7 @@
 
   .op {
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--text);
     white-space: nowrap;
   }
 
@@ -426,12 +426,12 @@
     gap: 8px;
     margin-top: 10px;
     padding-top: 8px;
-    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+    border-top: 1px dashed var(--border);
   }
   .add {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px dashed rgba(255, 255, 255, 0.18);
-    color: rgba(255, 255, 255, 0.7);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    border: 1px dashed var(--border-strong);
+    color: var(--text);
     border-radius: 6px;
     padding: 4px 10px;
     font-size: 11px;
@@ -442,6 +442,6 @@
   .add:hover {
     background: color-mix(in srgb, var(--accent) 14%, transparent);
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-text);
   }
 </style>

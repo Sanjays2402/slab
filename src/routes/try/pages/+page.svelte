@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { keys } from "$lib/platform";
   import { pdfAssets } from "$lib/pdfAssets";
   import { onMount } from "svelte";
   import { loadSample, SAMPLES } from "$lib/try/samples";
@@ -221,11 +222,11 @@
     ✕ Remove
   </button>
   <button disabled={selected.size !== 1 || busy} on:click={doMoveUp}
-          title="Move up (⌘↑)">
+          title={keys("Move up (⌘↑)")}>
     ↑ Up
   </button>
   <button disabled={selected.size !== 1 || busy} on:click={doMoveDown}
-          title="Move down (⌘↓)">
+          title={keys("Move down (⌘↓)")}>
     ↓ Down
   </button>
 
@@ -257,7 +258,7 @@
 
 <p class="hint">
   Click to select · shift-click for range · <kbd>R</kbd> rotate · <kbd>Del</kbd>
-  remove · <kbd>⌘↑</kbd>/<kbd>⌘↓</kbd> reorder · <kbd>⌘S</kbd> save · <kbd>Esc</kbd> clear
+  remove · <kbd>{keys("⌘↑")}</kbd>/<kbd>{keys("⌘↓")}</kbd> reorder · <kbd>{keys("⌘S")}</kbd> save · <kbd>Esc</kbd> clear
 </p>
 
 <DownloadWall bind:open={wallOpen} feature={wallFeature} />

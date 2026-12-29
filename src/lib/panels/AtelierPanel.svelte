@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
   // AtelierPanel — v3.12.0 Atelier UI.
   //
   // Three-column Liquid Glass surface:
@@ -16,7 +17,7 @@
   // the wire-format types.
 
   import { onMount } from "svelte";
-  import { open as openDialog } from "@tauri-apps/plugin-dialog";
+  import { open as openDialog } from "$lib/dialog";
   import { isInTauri } from "$lib/tauri";
   import { matches, prettyBindingFor } from "$lib/keymap";
   import {
@@ -26,7 +27,7 @@
     runBatch,
     defaultStep,
     stepLabel,
-    stepGlyph,
+    stepTool,
     type Recipe,
     type Step,
     type StepKind,
@@ -276,8 +277,8 @@
 
 <section class="atelier">
   <header class="hdr">
-    <h2>Atelier</h2>
-    <p class="tagline">
+    <h1 class="tool-title">Atelier</h1>
+    <p class="subtitle">
       Chain OCR, redaction, Bates, watermarks, flatten &amp; compact into a
       named recipe. Drop a folder; Slab runs every PDF through every step in
       parallel — fully offline.
@@ -304,7 +305,7 @@
               onclick={() => addStep(p.kind)}
               title="Append {p.label} to the recipe"
             >
-              <span class="glyph">{stepGlyph(defaultStep(p.kind))}</span>
+              <span class="glyph"><ToolIcon id={stepTool(p.kind)} size={17} /></span>
               <span class="ttl">{p.label}</span>
               <span class="sub">{p.sub}</span>
             </button>
@@ -357,7 +358,7 @@
             <div class="step-head">
               <span class="grip" aria-hidden="true">⋮⋮</span>
               <span class="idx">{i + 1}</span>
-              <span class="glyph">{stepGlyph(s)}</span>
+              <span class="glyph"><ToolIcon id={stepTool(s.kind)} size={17} /></span>
               <span class="kind">{stepLabel(s)}</span>
               <span class="actions">
                 <button
@@ -722,7 +723,7 @@
               <tr>
                 <th class="sticky-l">File</th>
                 {#each recipe.steps as s, j (j)}
-                  <th class="step-col" title={stepLabel(s)}>{stepGlyph(s)}</th>
+                  <th class="step-col" title={stepLabel(s)}><ToolIcon id={stepTool(s.kind)} size={16} /></th>
                 {/each}
                 <th>Status</th>
               </tr>
@@ -765,21 +766,10 @@
 
 <style>
   .atelier {
-    padding: 16px 18px 28px;
-    color: var(--text-1);
-  }
-  .hdr h2 {
-    font-size: 19px;
-    margin: 0 0 4px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .hdr .tagline {
-    margin: 0 0 14px;
-    font-size: 13px;
-    color: var(--text-2);
-    max-width: 760px;
-    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: var(--text);
   }
   .banner {
     margin-bottom: 12px;
@@ -790,12 +780,12 @@
     background: var(--bg-2);
   }
   .banner.err {
-    border-color: rgba(220, 80, 80, 0.45);
-    background: rgba(220, 80, 80, 0.08);
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
   }
   .banner.ok {
-    border-color: rgba(80, 170, 110, 0.45);
-    background: rgba(80, 170, 110, 0.08);
+    border-color: color-mix(in srgb, var(--success) 45%, transparent);
+    background: color-mix(in srgb, var(--success) 8%, transparent);
   }
   .cols {
     display: grid;
@@ -813,7 +803,7 @@
     margin: 0 0 10px;
     font-size: 13px;
     font-weight: 600;
-    color: var(--text-1);
+    color: var(--text);
     letter-spacing: 0.02em;
     text-transform: uppercase;
     opacity: 0.78;
@@ -833,23 +823,23 @@
     grid-column-gap: 8px;
     width: 100%;
     text-align: left;
-    background: var(--bg-1);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: var(--r-sm);
     padding: 7px 9px;
-    color: var(--text-1);
+    color: var(--text);
     cursor: pointer;
     font: inherit;
   }
   .step-btn:hover {
-    background: var(--bg-3, var(--bg-1));
-    border-color: var(--accent, #5b8def);
+    background: var(--bg-3);
+    border-color: var(--accent);
   }
   .step-btn .glyph {
     grid-row: 1 / span 2;
     align-self: center;
     font-size: 16px;
-    color: var(--accent, #5b8def);
+    color: var(--accent-text);
   }
   .step-btn .ttl {
     font-size: 13px;
@@ -882,8 +872,8 @@
     padding: 6px 9px;
     border-radius: var(--r-sm);
     border: 1px solid var(--border);
-    background: var(--bg-1);
-    color: var(--text-1);
+    background: var(--bg-2);
+    color: var(--text);
     font: inherit;
     font-size: 13px;
   }
@@ -896,30 +886,30 @@
     padding: 6px 9px;
     border-radius: var(--r-sm);
     border: 1px solid var(--border);
-    background: var(--bg-1);
-    color: var(--text-1);
+    background: var(--bg-2);
+    color: var(--text);
   }
   button {
     padding: 6px 11px;
     border-radius: var(--r-sm);
     border: 1px solid var(--border);
-    background: var(--bg-1);
-    color: var(--text-1);
+    background: var(--bg-2);
+    color: var(--text);
     font: inherit;
     font-size: 13px;
     cursor: pointer;
   }
   button:hover:not(:disabled) {
-    border-color: var(--accent, #5b8def);
+    border-color: var(--accent);
   }
   button:disabled {
     opacity: 0.45;
     cursor: not-allowed;
   }
   button.primary {
-    background: var(--accent, #5b8def);
-    color: white;
-    border-color: var(--accent, #5b8def);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
   }
   button.primary.big {
     width: 100%;
@@ -929,10 +919,10 @@
     margin-top: 4px;
   }
   button.danger {
-    border-color: rgba(220, 80, 80, 0.45);
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
   }
   button.danger:hover:not(:disabled) {
-    background: rgba(220, 80, 80, 0.12);
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
   }
   .recipe-list {
     list-style: none;
@@ -955,7 +945,7 @@
   .step {
     border: 1px solid var(--border);
     border-radius: var(--r-sm);
-    background: var(--bg-1);
+    background: var(--bg-2);
     padding: 8px 10px;
     transition: border-color 120ms;
   }
@@ -980,7 +970,7 @@
     text-align: right;
   }
   .step-head .glyph {
-    color: var(--accent, #5b8def);
+    color: var(--accent-text);
   }
   .step-head .kind {
     flex: 1 1 auto;
@@ -1027,8 +1017,8 @@
     padding: 6px 9px;
     border-radius: var(--r-sm);
     border: 1px solid var(--border);
-    background: var(--bg-1);
-    color: var(--text-1);
+    background: var(--bg-2);
+    color: var(--text);
     font: inherit;
     font-size: 13px;
   }
@@ -1036,19 +1026,19 @@
     margin: 10px 0 4px;
     padding: 8px 12px;
     border-radius: var(--r-sm);
-    background: rgba(80, 170, 110, 0.1);
-    border: 1px solid rgba(80, 170, 110, 0.4);
+    background: color-mix(in srgb, var(--success) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--success) 40%, transparent);
     font-size: 13px;
   }
   .report.fail {
-    background: rgba(220, 80, 80, 0.08);
-    border-color: rgba(220, 80, 80, 0.45);
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
   }
   .matrix-wrap {
     margin-top: 10px;
     border: 1px solid var(--border);
     border-radius: var(--r-sm);
-    background: var(--bg-1);
+    background: var(--bg-2);
     overflow: auto;
     max-height: 360px;
   }
@@ -1088,7 +1078,7 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    background: var(--bg-1);
+    background: var(--bg-2);
   }
   th.step-col {
     min-width: 30px;
@@ -1101,30 +1091,30 @@
       color 220ms ease;
   }
   td.cell.running {
-    background: rgba(91, 141, 239, 0.18);
-    color: var(--accent, #5b8def);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent-text);
   }
   td.cell.done {
-    background: rgba(80, 170, 110, 0.18);
-    color: rgb(80, 170, 110);
+    background: color-mix(in srgb, var(--success) 18%, transparent);
+    color: var(--success);
     font-weight: 700;
   }
   td.cell.fail {
-    background: rgba(220, 80, 80, 0.18);
-    color: rgb(220, 80, 80);
+    background: color-mix(in srgb, var(--danger) 18%, transparent);
+    color: var(--danger);
     font-weight: 700;
   }
   td.status {
     font-weight: 500;
   }
   td.status.done {
-    color: rgb(80, 170, 110);
+    color: var(--success);
   }
   td.status.fail {
-    color: rgb(220, 80, 80);
+    color: var(--danger);
   }
   td.status.running {
-    color: var(--accent, #5b8def);
+    color: var(--accent-text);
   }
   .empty-matrix {
     margin-top: 12px;

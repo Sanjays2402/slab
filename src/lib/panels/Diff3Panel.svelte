@@ -10,7 +10,7 @@
   // Acrobat doesn't ship 3-way at all. We do, free + offline.
 
   import { invoke } from "@tauri-apps/api/core";
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import { idle, basename, type CmdResult, type Status } from "$lib/types";
 
   // --- Backend DTOs (mirror src-tauri/src/pdf/diff3.rs) ---
@@ -304,8 +304,8 @@
 
 <section class="diff3-panel">
   <header>
-    <h2>Three-way Compare <span class="badge">Stack Pro</span></h2>
-    <p class="hint">
+    <h1 class="tool-title">Three-way Compare <span class="tool-tag">Stack Pro</span></h1>
+    <p class="subtitle">
       Drop a common ancestor PDF plus two divergent revisions. Slab classifies
       every base line as unchanged, mine-only, theirs-only, agreement, or
       conflict — the feature Litera Compare charges $400/seat/yr for.
@@ -512,23 +512,17 @@
 
 <style>
   .diff3-panel {
-    padding: 20px 24px;
-    max-width: 1400px;
-  }
-  header h2 {
-    margin: 0 0 6px;
-    font-size: 18px;
     display: flex;
-    align-items: baseline;
-    gap: 10px;
+    flex-direction: column;
+    gap: 16px;
   }
   .badge {
     font-size: 11px;
     padding: 2px 8px;
     border-radius: 99px;
-    background: linear-gradient(180deg, rgba(120, 80, 220, 0.18), rgba(80, 60, 200, 0.12));
-    color: #b39df0;
-    border: 1px solid rgba(140, 100, 240, 0.35);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent-text);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
@@ -578,7 +572,7 @@
     padding: 7px 14px;
     border-radius: 8px;
     background: var(--accent);
-    color: white;
+    color: var(--accent-ink);
     border: 0;
     font-weight: 600;
     cursor: pointer;
@@ -590,13 +584,13 @@
   button.ghost {
     padding: 7px 12px;
     border-radius: 8px;
-    background: var(--bg-3, rgba(255, 255, 255, 0.05));
+    background: var(--bg-3);
     color: var(--text);
     border: 1px solid var(--border);
     cursor: pointer;
   }
   .err {
-    color: var(--err, #ff7676);
+    color: var(--danger);
     font-size: 13px;
   }
   .status {
@@ -608,8 +602,8 @@
     font-size: 13px;
     padding: 8px 12px;
     border-radius: 8px;
-    background: rgba(255, 200, 80, 0.08);
-    border: 1px solid rgba(255, 200, 80, 0.3);
+    background: color-mix(in srgb, var(--warning) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
     color: var(--text);
     margin: 6px 0 14px;
   }
@@ -635,13 +629,13 @@
     font-size: 11px;
     padding: 2px 8px;
     border-radius: 99px;
-    background: var(--bg-3, rgba(255, 255, 255, 0.06));
+    background: var(--bg-3);
     border: 1px solid var(--border);
   }
-  .chip-conflict { background: rgba(255, 100, 100, 0.16); border-color: rgba(255, 100, 100, 0.4); color: #ffb0b0; }
-  .chip-mine { background: rgba(110, 180, 255, 0.14); border-color: rgba(110, 180, 255, 0.4); color: #cfe2ff; }
-  .chip-theirs { background: rgba(180, 130, 255, 0.14); border-color: rgba(180, 130, 255, 0.4); color: #e2cfff; }
-  .chip-agree { background: rgba(120, 220, 140, 0.14); border-color: rgba(120, 220, 140, 0.4); color: #c4f5cf; }
+  .chip-conflict { background: color-mix(in srgb, var(--danger) 16%, transparent); border-color: color-mix(in srgb, var(--danger) 40%, transparent); color: var(--danger); }
+  .chip-mine { background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: var(--accent-text); }
+  .chip-theirs { background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); color: var(--accent-text); }
+  .chip-agree { background: color-mix(in srgb, var(--success) 14%, transparent); border-color: color-mix(in srgb, var(--success) 40%, transparent); color: var(--success); }
   .chip-equal { color: var(--text-2); }
 
   .grid-head, .grid-row {
@@ -671,11 +665,11 @@
     white-space: pre-wrap;
     word-break: break-word;
   }
-  .row-conflict { background: rgba(255, 100, 100, 0.08); }
-  .row-conflict .kind-cell { color: #ff8080; font-weight: 700; }
-  .row-mineonly { background: rgba(110, 180, 255, 0.06); }
-  .row-theirsonly { background: rgba(180, 130, 255, 0.06); }
-  .row-bothagree { background: rgba(120, 220, 140, 0.05); }
+  .row-conflict { background: color-mix(in srgb, var(--danger) 8%, transparent); }
+  .row-conflict .kind-cell { color: var(--danger); font-weight: 700; }
+  .row-mineonly { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+  .row-theirsonly { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+  .row-bothagree { background: color-mix(in srgb, var(--success) 5%, transparent); }
   .row-unchanged { color: var(--text-2); }
 
   .resolve {
@@ -696,7 +690,7 @@
   }
   .chip-btn.active {
     background: var(--accent);
-    color: white;
+    color: var(--accent-ink);
     border-color: var(--accent);
   }
 
@@ -716,7 +710,7 @@
     margin: 12px 0 24px;
     border: 1px solid var(--border);
     border-radius: 10px;
-    background: var(--surface);
+    background: var(--bg-2);
     padding: 10px 14px;
   }
   .merged-preview > summary {
@@ -759,13 +753,13 @@
     color: var(--text-2);
     text-align: right;
   }
-  .merged-line.src-mine .src-tag { color: #6eb4ff; }
-  .merged-line.src-theirs .src-tag { color: #b482ff; }
-  .merged-line.src-agreed .src-tag { color: #78dc8c; }
+  .merged-line.src-mine .src-tag { color: var(--accent-text); }
+  .merged-line.src-theirs .src-tag { color: var(--accent-text); }
+  .merged-line.src-agreed .src-tag { color: var(--success); }
   .merged-line.src-base .src-tag { color: var(--text-2); }
   .merged-line.was-conflict {
-    background: rgba(255, 200, 80, 0.06);
-    border-left: 2px solid rgba(255, 200, 80, 0.55);
+    background: color-mix(in srgb, var(--warning) 6%, transparent);
+    border-left: 2px solid color-mix(in srgb, var(--warning) 55%, transparent);
   }
   .line-text {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -786,18 +780,18 @@
     flex-direction: column;
     gap: 8px;
     padding: 12px 14px;
-    border: 1px solid var(--border-1, rgba(255, 255, 255, 0.08));
+    border: 1px solid var(--border);
     border-radius: var(--r-md, 8px);
-    background: var(--bg-1, rgba(255, 255, 255, 0.02));
+    background: var(--bg-2);
   }
   .d3-bar {
     height: 11px;
     border-radius: 4px;
     background: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--text-1, #fff) 7%, transparent) 0%,
-      color-mix(in srgb, var(--text-1, #fff) 14%, transparent) 50%,
-      color-mix(in srgb, var(--text-1, #fff) 7%, transparent) 100%
+      color-mix(in srgb, var(--text) 7%, transparent) 0%,
+      color-mix(in srgb, var(--text) 14%, transparent) 50%,
+      color-mix(in srgb, var(--text) 7%, transparent) 100%
     );
     background-size: 200% 100%;
     animation: d3-shimmer 1.4s ease-in-out infinite;

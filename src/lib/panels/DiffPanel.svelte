@@ -1,6 +1,7 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
   import { invoke } from "@tauri-apps/api/core";
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import { idle, basename, stripExt, type CmdResult, type Status } from "$lib/types";
 
   // --- Backend DTOs (mirror src-tauri/src/pdf/diff.rs) ---
@@ -290,7 +291,7 @@
       <div class="picker-label">Old (left)</div>
       {#if !oldPath}
         <button class="dropzone" onclick={pickOld}>
-          <span class="dz-icon">+</span>
+          <span class="dz-icon"><ToolIcon id="choose-file" size={24} /></span>
           <span class="dz-title">Pick the older PDF</span>
         </button>
       {:else}
@@ -311,7 +312,7 @@
       <div class="picker-label">New (right)</div>
       {#if !newPath}
         <button class="dropzone" onclick={pickNew}>
-          <span class="dz-icon">+</span>
+          <span class="dz-icon"><ToolIcon id="choose-file" size={24} /></span>
           <span class="dz-title">Pick the newer PDF</span>
         </button>
       {:else}
@@ -516,7 +517,7 @@
   }
   .filter-toggle button.active {
     background: var(--accent);
-    color: white;
+    color: var(--accent-ink);
   }
   .ctx-toggle {
     display: inline-flex;
@@ -543,21 +544,21 @@
   }
   .total-pill.ins,
   .pill.ins {
-    background: rgba(46, 160, 67, 0.18);
-    border-color: rgba(46, 160, 67, 0.4);
-    color: #5fce7a;
+    background: color-mix(in srgb, var(--success) 18%, transparent);
+    border-color: color-mix(in srgb, var(--success) 40%, transparent);
+    color: var(--success);
   }
   .total-pill.del,
   .pill.del {
-    background: rgba(248, 81, 73, 0.18);
-    border-color: rgba(248, 81, 73, 0.4);
-    color: #f57c75;
+    background: color-mix(in srgb, var(--danger) 18%, transparent);
+    border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+    color: var(--danger);
   }
   .total-pill.chg,
   .pill.chg {
-    background: rgba(214, 152, 0, 0.18);
-    border-color: rgba(214, 152, 0, 0.4);
-    color: #e2b455;
+    background: color-mix(in srgb, var(--warning) 18%, transparent);
+    border-color: color-mix(in srgb, var(--warning) 40%, transparent);
+    color: var(--warning);
   }
   .total-pill.eq,
   .pill.eq {
@@ -621,10 +622,10 @@
     padding: 0 12px;
   }
   .line.insert {
-    background: rgba(46, 160, 67, 0.08);
+    background: color-mix(in srgb, var(--success) 8%, transparent);
   }
   .line.delete {
-    background: rgba(248, 81, 73, 0.08);
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
   }
   .line .ln {
     color: var(--text-3);
@@ -637,15 +638,15 @@
     color: var(--text-3);
   }
   .line.insert .marker {
-    color: #5fce7a;
+    color: var(--success);
   }
   .line.delete .marker {
-    color: #f57c75;
+    color: var(--danger);
   }
   .line .text {
     white-space: pre-wrap;
     word-break: break-word;
-    color: var(--text-1);
+    color: var(--text);
   }
   .empty,
   .empty-lines {
@@ -661,8 +662,8 @@
     padding: 12px 14px;
   }
   .ai-card.ai-err {
-    border-color: rgba(248, 81, 73, 0.4);
-    background: rgba(248, 81, 73, 0.06);
+    border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+    background: color-mix(in srgb, var(--danger) 6%, transparent);
   }
   .ai-head {
     display: flex;
@@ -676,7 +677,7 @@
   }
   .ai-title {
     font-weight: 600;
-    color: var(--text-1);
+    color: var(--text);
   }
   .ai-meta {
     display: inline-flex;
@@ -693,13 +694,13 @@
     border: 1px solid var(--border);
   }
   .ai-trunc {
-    color: #e2b455;
-    border-color: rgba(214, 152, 0, 0.4);
+    color: var(--warning);
+    border-color: color-mix(in srgb, var(--warning) 40%, transparent);
   }
   .ai-body {
     font-size: 13px;
     line-height: 1.55;
-    color: var(--text-1);
+    color: var(--text);
     white-space: pre-wrap;
     word-break: break-word;
   }
@@ -714,8 +715,8 @@
     background: transparent;
   }
   .redline ins.word-ins {
-    background: color-mix(in oklab, var(--ok, #2ec27e) 24%, transparent);
-    color: var(--text-1);
+    background: color-mix(in oklab, var(--success) 24%, transparent);
+    color: var(--text);
     text-decoration: underline solid 1px;
     text-underline-offset: 2px;
     border-radius: 2px;
@@ -723,8 +724,8 @@
     margin: 0 0.5px;
   }
   .redline del.word-del {
-    background: color-mix(in oklab, var(--err, #e25c5c) 24%, transparent);
-    color: var(--text-1);
+    background: color-mix(in oklab, var(--danger) 24%, transparent);
+    color: var(--text);
     text-decoration: line-through 1.5px;
     border-radius: 2px;
     padding: 0 2px;
@@ -752,18 +753,18 @@
     flex-direction: column;
     gap: 8px;
     padding: 12px 14px;
-    border: 1px solid var(--border-1, rgba(255, 255, 255, 0.08));
+    border: 1px solid var(--border);
     border-radius: var(--r-md, 8px);
-    background: var(--bg-1, rgba(255, 255, 255, 0.02));
+    background: var(--bg-2);
   }
   .ds-bar {
     height: 11px;
     border-radius: 4px;
     background: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--text-1, #fff) 7%, transparent) 0%,
-      color-mix(in srgb, var(--text-1, #fff) 14%, transparent) 50%,
-      color-mix(in srgb, var(--text-1, #fff) 7%, transparent) 100%
+      color-mix(in srgb, var(--text) 7%, transparent) 0%,
+      color-mix(in srgb, var(--text) 14%, transparent) 50%,
+      color-mix(in srgb, var(--text) 7%, transparent) 100%
     );
     background-size: 200% 100%;
     animation: ds-shimmer 1.4s ease-in-out infinite;

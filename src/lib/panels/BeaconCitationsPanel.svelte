@@ -16,7 +16,7 @@
   //   references extraction so users without Ollama still get value.
 
   import { invoke } from "@tauri-apps/api/core";
-  import { open } from "@tauri-apps/plugin-dialog";
+  import { open } from "$lib/dialog";
   import { onMount } from "svelte";
   import { basename, idle, type CmdResult, type Status } from "$lib/types";
 
@@ -147,8 +147,8 @@
 
 <section class="panel citations">
   <header>
-    <h2>📑 Citations</h2>
-    <p class="hint">Find inline citations and link them to the bibliography.</p>
+    <h1 class="tool-title">Citations</h1>
+    <p class="subtitle">Find inline citations and link them to the bibliography.</p>
   </header>
 
   <div class="pdf-row">
@@ -240,20 +240,10 @@
 
 <style>
   .panel.citations {
-    padding: 16px;
     display: flex;
     flex-direction: column;
     gap: 12px;
     overflow: auto;
-  }
-  header h2 {
-    margin: 0;
-    font-size: 18px;
-  }
-  .hint {
-    color: var(--text-2, #888);
-    font-size: 13px;
-    margin: 4px 0 0;
   }
   .pdf-row {
     display: flex;
@@ -271,20 +261,20 @@
     font-weight: 600;
   }
   .err {
-    color: var(--err, #c33);
+    color: var(--danger);
     font-size: 13px;
     margin: 0;
   }
   .summary {
     font-size: 13px;
-    color: var(--text-2, #666);
+    color: var(--text-2);
     margin: 0;
   }
-  .summary .linked { color: var(--ok, #2a8); }
-  .summary .orphans { color: var(--warn, #c80); }
+  .summary .linked { color: var(--success); }
+  .summary .orphans { color: var(--warning); }
   .summary .model { opacity: 0.6; margin-left: 6px; }
   .empty {
-    color: var(--text-2, #888);
+    color: var(--text-2);
     font-size: 13px;
     margin-top: 12px;
   }
@@ -303,15 +293,15 @@
     gap: 8px;
     padding: 8px;
     background: transparent;
-    border: 1px solid var(--border, #2a2a2a);
+    border: 1px solid var(--border);
     border-radius: 6px;
     text-align: left;
     cursor: pointer;
   }
-  .ref-row:hover { background: var(--hover, #1a1a1a); }
+  .ref-row:hover { background: var(--bg-3); }
   .badge {
-    background: var(--accent, #4af);
-    color: white;
+    background: var(--accent);
+    color: var(--accent-ink);
     border-radius: 9999px;
     font-size: 11px;
     padding: 2px 8px;
@@ -323,25 +313,25 @@
     font-size: 13px;
   }
   .ref-text .year {
-    color: var(--text-2, #888);
+    color: var(--text-2);
     margin-left: 4px;
   }
   .ref-text .title {
     display: block;
-    color: var(--text-2, #aaa);
+    color: var(--text-2);
     font-size: 12px;
     margin-top: 2px;
   }
   .jump {
     font-size: 11px;
     padding: 2px 8px;
-    background: var(--hover, #222);
+    background: var(--bg-3);
     border: none;
     border-radius: 4px;
     cursor: pointer;
     color: inherit;
   }
-  .jump:hover { background: var(--accent, #4af); color: white; }
+  .jump:hover { background: var(--accent); color: var(--accent-ink); }
   ul.mentions {
     list-style: none;
     margin: 6px 0 6px 32px;
@@ -351,24 +341,24 @@
     gap: 6px;
   }
   .chip {
-    background: var(--hover, #222);
-    border: 1px solid var(--border, #2a2a2a);
+    background: var(--bg-3);
+    border: 1px solid var(--border);
     border-radius: 4px;
     padding: 4px 8px;
     cursor: pointer;
     font-size: 12px;
     color: inherit;
   }
-  .chip:hover { background: var(--accent, #4af); color: white; }
-  .chip.orphan { border-color: var(--warn, #c80); }
+  .chip:hover { background: var(--accent); color: var(--accent-ink); }
+  .chip.orphan { border-color: var(--warning); }
   .no-mentions {
     font-size: 12px;
-    color: var(--text-2, #888);
+    color: var(--text-2);
     padding: 4px 0;
   }
   .orphans-block summary {
     cursor: pointer;
     font-size: 13px;
-    color: var(--warn, #c80);
+    color: var(--warning);
   }
 </style>

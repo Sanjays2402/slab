@@ -1,6 +1,6 @@
 {
   "name": "slab",
-  "version": "3.45.0",
+  "version": "3.46.0",
   "description": "",
   "type": "module",
   "scripts": {
@@ -32,6 +32,7 @@
     "pdfjs-dist": "^6.0.227"
   },
   "devDependencies": {
+    "@lucide/svelte": "^1.96.0",
     "@playwright/test": "^1.63.0",
     "@sveltejs/adapter-static": "^3.0.6",
     "@sveltejs/kit": "^2.9.0",

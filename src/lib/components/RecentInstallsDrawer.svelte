@@ -27,7 +27,7 @@
   // the open state, toast wiring, and the post-prune refresh.
 
   import { onMount } from "svelte";
-  import { save as saveDialog } from "@tauri-apps/plugin-dialog";
+  import { save as saveDialog } from "$lib/dialog";
   import {
     ALL_INSTALL_ACTIONS,
     describeActionSet,
@@ -2484,7 +2484,7 @@
     }
   }
   .drawer {
-    background: var(--bg-1);
+    background: var(--bg-2);
     border-left: 1px solid var(--border);
     box-shadow: -8px 0 30px rgba(0, 0, 0, 0.32);
     width: min(460px, 100%);
@@ -2550,7 +2550,7 @@
     align-self: flex-start;
   }
   .window-strip button {
-    background: var(--bg-1);
+    background: var(--bg-2);
     color: var(--text-3);
     border: none;
     border-right: 1px solid var(--border);
@@ -2592,7 +2592,7 @@
     padding: 3px 9px;
     border-radius: 999px;
     border: 1px solid var(--border);
-    background: var(--bg-1);
+    background: var(--bg-2);
     color: var(--text-3);
     font: inherit;
     font-size: 11.5px;
@@ -2606,23 +2606,23 @@
     border-color: var(--text-3);
   }
   .chip.on {
-    background: color-mix(in srgb, var(--accent) 14%, var(--bg-1));
+    background: color-mix(in srgb, var(--accent) 14%, var(--bg-2));
     color: var(--text);
     border-color: var(--accent);
   }
   /* Action-specific glyph tint when chip is ON so the four chips
      read as four flavours, not a uniform "selected" block. */
   .chip.on[data-action="install"] .chip-glyph {
-    color: #3fc88c;
+    color: var(--success);
   }
   .chip.on[data-action="update"] .chip-glyph {
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .chip.on[data-action="uninstall"] .chip-glyph {
-    color: #e0b450;
+    color: var(--warning);
   }
   .chip.on[data-action="failed"] .chip-glyph {
-    color: #ff6b6b;
+    color: var(--danger);
   }
   .chip-glyph {
     font-size: 11px;
@@ -2640,7 +2640,7 @@
     padding: 4px 8px;
     border: 1px solid var(--border);
     border-radius: 6px;
-    background: var(--bg-1);
+    background: var(--bg-2);
   }
   .plugin-search:focus-within {
     border-color: var(--accent);
@@ -2651,6 +2651,7 @@
     line-height: 1;
   }
   .search-input {
+    box-shadow: none;
     flex: 1 1 auto;
     min-width: 0;
     background: transparent;
@@ -2767,13 +2768,13 @@
     text-align: center;
   }
   .event-row[data-action="failed"] .ev-glyph {
-    color: var(--danger, rgb(255, 100, 100));
+    color: var(--danger);
   }
   .event-row[data-action="update"] .ev-glyph {
-    color: rgb(245, 180, 70);
+    color: var(--warning);
   }
   .event-row[data-action="install"] .ev-glyph {
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .ev-body {
     display: flex;
@@ -2812,7 +2813,7 @@
     font-size: 11px;
   }
   .ev-err {
-    color: var(--danger, rgb(255, 100, 100));
+    color: var(--danger);
     font-size: 11px;
     line-height: 1.4;
     overflow: hidden;
@@ -2838,8 +2839,8 @@
     border-radius: 6px;
   }
   .err {
-    color: var(--danger, rgb(255, 100, 100));
-    border-color: rgba(255, 100, 100, 0.4);
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 40%, transparent);
   }
   .drawer-foot {
     margin-top: auto;
@@ -2867,12 +2868,12 @@
   }
   .drawer-foot .primary {
     background: var(--accent);
-    color: var(--accent-fg, white);
+    color: var(--accent-ink);
     border-color: var(--accent);
   }
   .drawer-foot .primary.danger {
-    background: var(--danger, rgb(255, 100, 100));
-    border-color: var(--danger, rgb(255, 100, 100));
+    background: var(--danger);
+    border-color: var(--danger);
   }
   .drawer-foot button:disabled {
     opacity: 0.6;
@@ -2892,7 +2893,7 @@
     bottom: calc(100% + 6px);
     left: 0;
     min-width: 260px;
-    background: var(--bg-1);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 8px;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
@@ -2955,7 +2956,7 @@
   .retention-block {
     border: 1px solid var(--border);
     border-radius: 6px;
-    background: var(--bg-1);
+    background: var(--bg-2);
     overflow: hidden;
   }
   .retention-toggle {
@@ -3069,7 +3070,7 @@
   }
   .retention-actions .primary {
     background: var(--accent);
-    color: var(--accent-fg, white);
+    color: var(--accent-ink);
     border-color: var(--accent);
   }
   .retention-actions button:disabled {
@@ -3117,7 +3118,7 @@
   }
   .overrides-label {
     font-size: 11.5px;
-    color: var(--text-1);
+    color: var(--text);
     font-weight: 500;
   }
   .overrides-meta {
@@ -3138,7 +3139,7 @@
     top: calc(100% + 4px);
     right: 0;
     z-index: 5;
-    background: var(--bg-1);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 4px;
@@ -3150,7 +3151,7 @@
   .overrides-export-menu button {
     background: transparent;
     border: 0;
-    color: var(--text-1);
+    color: var(--text);
     font-size: 12px;
     text-align: left;
     padding: 6px 8px;
@@ -3167,7 +3168,7 @@
     padding: 6px 8px;
     border: 1px dashed var(--border);
     border-radius: 5px;
-    background: var(--bg-1);
+    background: var(--bg-2);
   }
   .overrides-composer-field {
     display: flex;
@@ -3181,7 +3182,7 @@
     border: 1px solid var(--border);
     border-radius: 4px;
     padding: 4px 6px;
-    color: var(--text-1);
+    color: var(--text);
     font-size: 12px;
     font-family: inherit;
   }
@@ -3214,7 +3215,7 @@
     padding: 5px 6px;
     border: 1px solid var(--border);
     border-radius: 5px;
-    background: var(--bg-1);
+    background: var(--bg-2);
   }
   .overrides-row-id {
     flex: 1;
@@ -3224,7 +3225,7 @@
     white-space: nowrap;
     font-family: var(--font-mono, ui-monospace, monospace);
     font-size: 11.5px;
-    color: var(--text-1);
+    color: var(--text);
   }
   .overrides-row-badge {
     flex: 0 0 auto;
@@ -3238,13 +3239,13 @@
   }
   .overrides-row-badge.longer {
     background: color-mix(in srgb, var(--accent) 14%, var(--bg-2) 86%);
-    color: var(--accent);
+    color: var(--accent-text);
     border-color: color-mix(in srgb, var(--accent) 32%, var(--border) 68%);
   }
   .overrides-row-badge.shorter {
-    background: color-mix(in srgb, var(--warn, #d99) 14%, var(--bg-2) 86%);
-    color: var(--warn, #d99);
-    border-color: color-mix(in srgb, var(--warn, #d99) 32%, var(--border) 68%);
+    background: color-mix(in srgb, var(--warning) 14%, var(--bg-2) 86%);
+    color: var(--warning);
+    border-color: color-mix(in srgb, var(--warning) 32%, var(--border) 68%);
   }
   .overrides-row-edit {
     flex: 0 0 110px;
@@ -3269,7 +3270,7 @@
   }
   .prune-history-label {
     font-size: 11.5px;
-    color: var(--text-1);
+    color: var(--text);
     font-weight: 500;
   }
   .prune-history-meta {
@@ -3294,9 +3295,9 @@
   }
   .prune-history-confirm {
     padding: 8px 10px;
-    border: 1px solid color-mix(in srgb, var(--warn, #d99) 32%, var(--border) 68%);
+    border: 1px solid color-mix(in srgb, var(--warning) 32%, var(--border) 68%);
     border-radius: 5px;
-    background: color-mix(in srgb, var(--warn, #d99) 6%, var(--bg-1) 94%);
+    background: color-mix(in srgb, var(--warning) 6%, var(--bg-2) 94%);
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -3330,11 +3331,11 @@
     padding: 5px 6px;
     border: 1px solid var(--border);
     border-radius: 5px;
-    background: var(--bg-1);
+    background: var(--bg-2);
     font-size: 11.5px;
   }
   .prune-history-when {
-    color: var(--text-1);
+    color: var(--text);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -3359,7 +3360,7 @@
      are the story here"). */
   .prune-history-attribution.has-overrides {
     background: color-mix(in srgb, var(--accent) 14%, var(--bg-2) 86%);
-    color: var(--accent);
+    color: var(--accent-text);
     border-color: color-mix(in srgb, var(--accent) 32%, var(--border) 68%);
   }
   .prune-history-attribution.all-overrides {
@@ -3379,7 +3380,7 @@
   .top-plugins-block {
     border: 1px solid var(--border);
     border-radius: 6px;
-    background: var(--bg-1);
+    background: var(--bg-2);
     overflow: hidden;
     margin-top: 8px;
   }
@@ -3436,9 +3437,9 @@
   .top-plugins-error {
     margin: 0;
     padding: 6px 10px;
-    color: #ffb4b4;
-    background: rgba(240, 80, 80, 0.1);
-    border: 1px solid rgba(240, 80, 80, 0.3);
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
     border-radius: 5px;
     font-size: 11.5px;
   }
@@ -3470,20 +3471,20 @@
     transition: background 120ms ease, border-color 120ms ease;
   }
   .top-plugin-row:hover {
-    background: rgba(255, 255, 255, 0.025);
-    border-color: rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 2.5%, transparent);
+    border-color: var(--border);
   }
   .top-plugin-row:focus-visible {
     outline: none;
-    border-color: rgba(124, 140, 255, 0.42);
-    background: rgba(124, 140, 255, 0.06);
+    border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
   }
   .top-plugin-row.active {
-    background: rgba(124, 140, 255, 0.1);
-    border-color: rgba(124, 140, 255, 0.34);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 34%, transparent);
   }
   .top-plugin-row.active:hover {
-    background: rgba(124, 140, 255, 0.14);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
   }
   .tp-name {
     display: flex;
@@ -3506,7 +3507,7 @@
   .tp-bar {
     display: flex;
     height: 10px;
-    background: rgba(255, 255, 255, 0.04);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
     border-radius: 5px;
     overflow: hidden;
     min-width: 0;
@@ -3515,10 +3516,10 @@
     height: 100%;
     transition: width 220ms ease-out;
   }
-  .seg-install { background: color-mix(in srgb, #6dd49a 75%, transparent); color: #6dd49a; }
-  .seg-update  { background: color-mix(in srgb, #7c8cff 75%, transparent); color: #7c8cff; }
-  .seg-uninstall { background: color-mix(in srgb, #d9b04c 75%, transparent); color: #d9b04c; }
-  .seg-failed  { background: color-mix(in srgb, #ff5d6c 75%, transparent); color: #ff5d6c; }
+  .seg-install { background: color-mix(in srgb, var(--success) 75%, transparent); color: var(--success); }
+  .seg-update  { background: color-mix(in srgb, var(--accent) 75%, transparent); color: var(--accent-text); }
+  .seg-uninstall { background: color-mix(in srgb, var(--warning) 75%, transparent); color: var(--warning); }
+  .seg-failed  { background: color-mix(in srgb, var(--danger) 75%, transparent); color: var(--danger); }
   .tp-counts {
     display: flex;
     align-items: center;
@@ -3543,7 +3544,7 @@
     align-items: center;
     padding: 1px 4px;
     border-radius: 3px;
-    background: rgba(255, 255, 255, 0.04);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
     /* Color comes from .seg-*; background uses a faint neutral. */
   }
   .top-plugins-legend {
@@ -3570,9 +3571,9 @@
   }
   .top-plugins-sort-select {
     appearance: none;
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text-1);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 5px;
     padding: 3px 22px 3px 8px;
     font-size: 11.5px;
@@ -3590,12 +3591,12 @@
     background-repeat: no-repeat;
   }
   .top-plugins-sort-select:hover {
-    border-color: rgba(255, 255, 255, 0.16);
+    border-color: var(--border);
   }
   .top-plugins-sort-select:focus-visible {
-    outline: 2px solid rgba(124, 140, 255, 0.55);
+    outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
     outline-offset: 1px;
-    border-color: rgba(124, 140, 255, 0.55);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
   }
 
   /* Slice 102 — histogram Export… button + popover. The button lives
@@ -3612,9 +3613,9 @@
     margin-left: auto;
   }
   .top-plugins-export-btn {
-    background: rgba(255, 255, 255, 0.04);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
     color: var(--text-2);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
     border-radius: 5px;
     padding: 3px 10px;
     font: inherit;
@@ -3623,13 +3624,13 @@
     cursor: pointer;
   }
   .top-plugins-export-btn:hover:not(:disabled) {
-    border-color: rgba(255, 255, 255, 0.16);
+    border-color: var(--border);
     color: var(--text);
   }
   .top-plugins-export-btn:focus-visible {
-    outline: 2px solid rgba(124, 140, 255, 0.55);
+    outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
     outline-offset: 1px;
-    border-color: rgba(124, 140, 255, 0.55);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
   }
   .top-plugins-export-btn:disabled {
     opacity: 0.55;
@@ -3654,13 +3655,13 @@
      the install-log toast duration. */
   .histogram-export-toast {
     margin: 6px 0 4px;
-    color: rgb(170, 230, 195);
+    color: var(--success);
     font-size: 11.5px;
     line-height: 1.3;
     padding: 4px 10px;
-    border: 1px solid rgba(110, 220, 154, 0.36);
+    border: 1px solid color-mix(in srgb, var(--success) 36%, transparent);
     border-radius: 6px;
-    background: rgba(110, 220, 154, 0.06);
+    background: color-mix(in srgb, var(--success) 6%, transparent);
     animation: histogram-toast-in 0.16s ease-out;
   }
   @keyframes histogram-toast-in {
@@ -3684,7 +3685,7 @@
      bars. */
   .timeline-block {
     margin-top: 8px;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid var(--border);
     padding-top: 8px;
   }
   .timeline-toggle {
@@ -3704,7 +3705,7 @@
     border-radius: 5px;
   }
   .timeline-toggle:hover {
-    background: rgba(255, 255, 255, 0.03);
+    background: color-mix(in srgb, var(--text) 3%, transparent);
   }
   .timeline-chevron {
     color: var(--text-2);
@@ -3733,11 +3734,11 @@
     line-height: 1.4;
   }
   .timeline-error {
-    color: rgb(255, 160, 160);
+    color: var(--danger);
     font-size: 12px;
     padding: 6px 10px;
-    border: 1px solid rgba(255, 110, 110, 0.32);
-    background: rgba(255, 110, 110, 0.06);
+    border: 1px solid color-mix(in srgb, var(--danger) 32%, transparent);
+    background: color-mix(in srgb, var(--danger) 6%, transparent);
     border-radius: 6px;
     margin: 4px 4px;
   }
@@ -3761,9 +3762,9 @@
   .timeline-granularity-select {
     appearance: none;
     -webkit-appearance: none;
-    background-color: rgba(255, 255, 255, 0.04);
+    background-color: color-mix(in srgb, var(--text) 4%, transparent);
     color: var(--text);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
     border-radius: 5px;
     padding: 3px 22px 3px 8px;
     font: inherit;
@@ -3782,21 +3783,21 @@
     background-repeat: no-repeat;
   }
   .timeline-granularity-select:hover {
-    border-color: rgba(255, 255, 255, 0.16);
+    border-color: var(--border);
   }
   .timeline-granularity-select:focus-visible {
-    outline: 2px solid rgba(124, 140, 255, 0.55);
+    outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
     outline-offset: 1px;
-    border-color: rgba(124, 140, 255, 0.55);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
   }
   .timeline-export-anchor {
     position: relative;
     margin-left: auto;
   }
   .timeline-export-btn {
-    background: rgba(255, 255, 255, 0.04);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
     color: var(--text-2);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
     border-radius: 5px;
     padding: 3px 10px;
     font: inherit;
@@ -3805,13 +3806,13 @@
     cursor: pointer;
   }
   .timeline-export-btn:hover:not(:disabled) {
-    border-color: rgba(255, 255, 255, 0.16);
+    border-color: var(--border);
     color: var(--text);
   }
   .timeline-export-btn:focus-visible {
-    outline: 2px solid rgba(124, 140, 255, 0.55);
+    outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
     outline-offset: 1px;
-    border-color: rgba(124, 140, 255, 0.55);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
   }
   .timeline-export-btn:disabled {
     opacity: 0.55;
@@ -3826,13 +3827,13 @@
   }
   .timeline-export-toast {
     margin: 4px 0 2px;
-    color: rgb(170, 230, 195);
+    color: var(--success);
     font-size: 11.5px;
     line-height: 1.3;
     padding: 4px 10px;
-    border: 1px solid rgba(110, 220, 154, 0.36);
+    border: 1px solid color-mix(in srgb, var(--success) 36%, transparent);
     border-radius: 6px;
-    background: rgba(110, 220, 154, 0.06);
+    background: color-mix(in srgb, var(--success) 6%, transparent);
     animation: histogram-toast-in 0.16s ease-out;
   }
   /* The chart proper: a flex row of fixed-min-width vertical bars.
@@ -3846,9 +3847,9 @@
     height: 96px;
     padding: 6px 4px 4px;
     overflow-x: auto;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background: rgba(255, 255, 255, 0.015);
+    background: color-mix(in srgb, var(--text) 1.5%, transparent);
   }
   .timeline-bar {
     position: relative;
@@ -3873,10 +3874,10 @@
       box-shadow 0.12s ease;
   }
   .timeline-bar:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.03);
+    background: color-mix(in srgb, var(--text) 3%, transparent);
   }
   .timeline-bar:focus-visible {
-    outline: 1px solid rgb(124, 140, 255);
+    outline: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
     outline-offset: 1px;
   }
   .timeline-bar:disabled {
@@ -3886,27 +3887,27 @@
      bar so the user always knows which bucket the drilldown popover
      is anchored to as they scroll the chart. */
   .timeline-bar.active-bar {
-    background: rgba(124, 140, 255, 0.1);
-    box-shadow: 0 -2px 0 0 rgb(124, 140, 255) inset;
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    box-shadow: 0 -2px 0 0 color-mix(in srgb, var(--accent) 40%, transparent) inset;
   }
   .timeline-bar.active-bar:hover:not(:disabled) {
-    background: rgba(124, 140, 255, 0.16);
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
   }
   .timeline-bar .bar-seg {
     width: 100%;
     flex: none;
   }
   .timeline-bar .bar-seg.seg-install {
-    background: rgb(110, 220, 154);
+    background: var(--success);
   }
   .timeline-bar .bar-seg.seg-update {
-    background: rgb(124, 140, 255);
+    background: var(--accent);
   }
   .timeline-bar .bar-seg.seg-uninstall {
-    background: rgb(240, 178, 100);
+    background: var(--warning);
   }
   .timeline-bar .bar-seg.seg-failed {
-    background: rgb(240, 130, 130);
+    background: var(--danger);
   }
   /* Empty buckets get a hairline at the baseline so the time axis
      reads honestly — a gap of empty bars conveys "nothing happened
@@ -3914,7 +3915,7 @@
   .timeline-bar .bar-zero {
     width: 100%;
     height: 1px;
-    background: rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--text) 8%, transparent);
   }
   .timeline-bar.empty-bar {
     opacity: 0.6;
@@ -3952,12 +3953,8 @@
   .bucket-drilldown-popover {
     margin: 8px 4px 0;
     padding: 12px;
-    border: 1px solid rgba(124, 140, 255, 0.18);
-    background: linear-gradient(
-      180deg,
-      rgba(124, 140, 255, 0.06) 0%,
-      rgba(124, 140, 255, 0.02) 100%
-    );
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
     border-radius: 8px;
     animation: drilldown-fade-in 0.18s ease;
   }
@@ -3979,7 +3976,7 @@
   }
   .drilldown-error {
     margin: 0;
-    color: rgb(240, 130, 130);
+    color: var(--danger);
     font-size: 12px;
   }
   .drilldown-head {
@@ -3998,7 +3995,7 @@
   .drilldown-title {
     font-size: 13px;
     font-weight: 500;
-    color: var(--text-1);
+    color: var(--text);
     font-variant-numeric: tabular-nums;
   }
   .drilldown-sub {
@@ -4017,15 +4014,15 @@
   .drilldown-export-btn {
     padding: 4px 10px;
     border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text-1);
+    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    color: var(--text);
     cursor: pointer;
     font-size: 11.5px;
     transition: background-color 0.12s ease;
   }
   .drilldown-export-btn:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--text) 8%, transparent);
   }
   .drilldown-export-btn:disabled {
     opacity: 0.5;
@@ -4045,7 +4042,7 @@
     justify-content: center;
     padding: 0;
     border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
     background: transparent;
     color: var(--text-2);
     cursor: pointer;
@@ -4054,15 +4051,15 @@
     transition: background-color 0.12s ease;
   }
   .drilldown-close:hover {
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--text-1);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+    color: var(--text);
   }
   .drilldown-export-toast {
     margin: 0 0 8px;
     padding: 6px 10px;
-    color: rgb(170, 230, 195);
-    background: rgba(170, 230, 195, 0.08);
-    border: 1px solid rgba(170, 230, 195, 0.18);
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--success) 18%, transparent);
     border-radius: 6px;
     font-size: 11.5px;
     animation: drilldown-fade-in 0.16s ease;
@@ -4107,11 +4104,11 @@
       border-color 0.12s ease;
   }
   .drilldown-row:hover {
-    background: rgba(255, 255, 255, 0.03);
+    background: color-mix(in srgb, var(--text) 3%, transparent);
   }
   .drilldown-row.active {
-    border-color: rgba(124, 140, 255, 0.4);
-    background: rgba(124, 140, 255, 0.08);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
   }
   .dd-name {
     min-width: 0;
@@ -4120,14 +4117,14 @@
   }
   .dd-id {
     font-size: 11.5px;
-    color: var(--text-1);
+    color: var(--text);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   .dd-bar {
     height: 8px;
-    background: rgba(255, 255, 255, 0.04);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
     border-radius: 3px;
     overflow: hidden;
     display: flex;
@@ -4137,20 +4134,20 @@
     flex: none;
   }
   .dd-seg.seg-install {
-    background: rgb(110, 220, 154);
+    background: var(--success);
   }
   .dd-seg.seg-update {
-    background: rgb(124, 140, 255);
+    background: var(--accent);
   }
   .dd-seg.seg-uninstall {
-    background: rgb(240, 178, 100);
+    background: var(--warning);
   }
   .dd-seg.seg-failed {
-    background: rgb(240, 130, 130);
+    background: var(--danger);
   }
   .dd-counts {
     font-size: 11.5px;
-    color: var(--text-1);
+    color: var(--text);
     font-variant-numeric: tabular-nums;
     min-width: 24px;
     text-align: right;

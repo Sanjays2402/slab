@@ -16,6 +16,7 @@
   meaningful to highlight in place. The card itself names each feature.
 -->
 <script lang="ts">
+  import { keys } from "$lib/platform";
   import { onMount, onDestroy } from "svelte";
   import { setUiConfig } from "$lib/theme";
 
@@ -46,7 +47,7 @@
       title: "Open anything",
       body:
         "Drag a PDF, Office doc, EPUB, or webpage onto the Reader. Slab converts and renders it natively. Your last 12 files stay in the Recent tray — pin the ones you want to keep around.",
-      hint: "Tip: ⌘O opens the file picker.",
+      hint: keys("Tip: ⌘O opens the file picker."),
     },
     {
       icon: "✦",
@@ -67,7 +68,7 @@
       title: "Hopper — drop, and it's done",
       body:
         "Point Hopper at a folder — ~/Downloads, a scanner output, a shared inbox — and every PDF that lands gets your Atelier recipe run on it, an AI-suggested filename, and a final resting place. Hazel + Adobe AutoAction + an AI paralegal, locally, for free.",
-      hint: "⇧⌘H opens Hopper. Watch one folder; thousands of files later you'll wonder how you lived without it.",
+      hint: keys("⇧⌘H opens Hopper. Watch one folder; thousands of files later you'll wonder how you lived without it."),
     },
     {
       icon: "🎯",
@@ -297,7 +298,7 @@
   .onb-btn.primary {
     background: var(--accent);
     border-color: var(--accent);
-    color: white;
+    color: var(--accent-ink);
   }
   .onb-btn.primary:hover {
     filter: brightness(1.08);

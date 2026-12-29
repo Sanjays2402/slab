@@ -11,6 +11,7 @@
   view in v3.32.0).
 -->
 <script lang="ts">
+  import { keys } from "$lib/platform";
   import { onMount } from "svelte";
   import {
     collectionList,
@@ -664,19 +665,19 @@
         <button
           class="cs-add small hub"
           aria-label="Smart Folders Hub"
-          title="Smart Folders Hub (⌘⇧F)"
+          title={keys("Smart Folders Hub (⌘⇧F)")}
           onclick={openSmartHub}
         >🗂</button>
         <button
           class="cs-add small preset"
           aria-label="Add from preset"
-          title="Add from preset (⌘⇧P)"
+          title={keys("Add from preset (⌘⇧P)")}
           onclick={openPresetPicker}
         >★</button>
         <button
           class="cs-add small"
           aria-label="New smart collection"
-          title="New smart collection (⌘⇧N)"
+          title={keys("New smart collection (⌘⇧N)")}
           onclick={openNewSmart}
         >+</button>
       </div>
@@ -863,8 +864,8 @@
     transition: background 120ms ease, color 120ms ease;
   }
   .cs-add:hover {
-    background: var(--surface-2);
-    color: var(--text-1);
+    background: var(--bg-3);
+    color: var(--text);
   }
   .cs-new {
     display: flex;
@@ -873,11 +874,11 @@
   }
   .cs-input {
     flex: 1;
-    background: var(--surface-2);
-    border: 1px solid var(--border-1);
+    background: var(--bg-3);
+    border: 1px solid var(--border);
     border-radius: 6px;
     padding: 4px 8px;
-    color: var(--text-1);
+    color: var(--text);
     font-size: 12px;
     outline: none;
   }
@@ -886,7 +887,7 @@
   }
   .cs-save {
     background: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
     border: none;
     border-radius: 6px;
     padding: 0 10px;
@@ -917,12 +918,12 @@
     transition: background 120ms ease, color 120ms ease;
   }
   .cs-row:hover {
-    background: var(--surface-2);
-    color: var(--text-1);
+    background: var(--bg-3);
+    color: var(--text);
   }
   .cs-row.active {
     background: color-mix(in oklab, var(--accent) 18%, transparent);
-    color: var(--text-1);
+    color: var(--text);
   }
   .cs-dot {
     width: 8px;
@@ -956,9 +957,9 @@
   .cs-skel-bar {
     background: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--text-1, #fff) 8%, transparent) 0%,
-      color-mix(in srgb, var(--accent, #7c8cff) 16%, transparent) 50%,
-      color-mix(in srgb, var(--text-1, #fff) 8%, transparent) 100%
+      color-mix(in srgb, var(--text) 8%, transparent) 0%,
+      color-mix(in srgb, var(--accent) 16%, transparent) 50%,
+      color-mix(in srgb, var(--text) 8%, transparent) 100%
     );
     background-size: 200% 100%;
     animation: cs-shimmer 1.4s ease-in-out infinite;
@@ -982,7 +983,7 @@
     white-space: nowrap;
   }
   .cs-count {
-    background: var(--surface-2);
+    background: var(--bg-3);
     color: var(--text-3);
     border-radius: 999px;
     padding: 1px 8px;
@@ -995,7 +996,7 @@
   }
   .cs-count.pulse {
     background: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
     transform: scale(1.18);
   }
   .cs-x {
@@ -1013,7 +1014,7 @@
     opacity: 1;
   }
   .cs-x:hover {
-    color: var(--danger, #f87171);
+    color: var(--danger);
   }
   /* v3.53.0 Atlas Collections — Slice 23 inline rename */
   .cs-edit {
@@ -1031,7 +1032,7 @@
     opacity: 1;
   }
   .cs-edit:hover {
-    color: var(--text-1);
+    color: var(--text);
   }
   .cs-rename {
     display: flex;
@@ -1042,11 +1043,11 @@
   }
   .cs-rename-input {
     flex: 1;
-    background: var(--surface-2);
+    background: var(--bg-3);
     border: 1px solid var(--accent);
     border-radius: 6px;
     padding: 3px 8px;
-    color: var(--text-1);
+    color: var(--text);
     font-size: 13px;
     outline: none;
     min-width: 0;
@@ -1058,7 +1059,7 @@
   .cs-rename-err {
     margin: 2px 8px 4px 24px;
     font-size: 11px;
-    color: var(--danger, #f87171);
+    color: var(--danger);
   }
   .cs-row-wrap.renaming {
     background: color-mix(in oklab, var(--accent) 8%, transparent);
@@ -1099,7 +1100,7 @@
     transition: background 120ms ease, transform 120ms ease;
   }
   .cs-color-dot:hover {
-    background: var(--surface-2);
+    background: var(--bg-3);
     transform: scale(1.08);
   }
   .cs-row.no-dot {
@@ -1119,8 +1120,8 @@
     cursor: default;
   }
   .cs-modal {
-    background: var(--panel-bg, rgba(22, 24, 33, 0.98));
-    border: 1px solid var(--border-1, rgba(255, 255, 255, 0.08));
+    background: var(--bg-2);
+    border: 1px solid var(--border);
     border-radius: 14px;
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
     padding: 18px 18px 14px;
@@ -1143,14 +1144,14 @@
   .cs-modal-title {
     font-size: 14px;
     font-weight: 600;
-    color: var(--text-1);
+    color: var(--text);
   }
   .cs-color-preview {
     display: flex;
     align-items: center;
     gap: 10px;
     padding: 8px 10px;
-    background: var(--surface-2);
+    background: var(--bg-3);
     border-radius: 8px;
   }
   .cs-dot.preview {
@@ -1158,7 +1159,7 @@
     height: 14px;
   }
   .cs-color-preview-name {
-    color: var(--text-1);
+    color: var(--text);
     font-size: 13px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1182,7 +1183,7 @@
     transform: scale(1.1);
   }
   .cs-swatch.active {
-    border-color: var(--text-1);
+    border-color: var(--text);
   }
   .cs-swatch.default-swatch {
     background: transparent;
@@ -1194,10 +1195,10 @@
   }
   .cs-swatch.default-swatch.active {
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .cs-modal-error {
-    color: var(--danger, #f87171);
+    color: var(--danger);
     font-size: 12px;
   }
   .cs-modal-actions {
@@ -1207,7 +1208,7 @@
   }
   .cs-modal-actions .ghost {
     background: transparent;
-    border: 1px solid var(--border-1, rgba(255, 255, 255, 0.1));
+    border: 1px solid var(--border);
     color: var(--text-2);
     padding: 6px 14px;
     border-radius: 7px;
@@ -1215,12 +1216,12 @@
     font-size: 13px;
   }
   .cs-modal-actions .ghost:hover {
-    color: var(--text-1);
-    background: var(--surface-2);
+    color: var(--text);
+    background: var(--bg-3);
   }
   .cs-modal-actions .primary {
     background: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
     border: none;
     padding: 6px 16px;
     border-radius: 7px;
@@ -1258,11 +1259,11 @@
     gap: 2px;
   }
   .cs-add.small.preset {
-    color: #facc15;
+    color: var(--warning);
     font-size: 13px;
   }
   .cs-add.small.preset:hover {
-    color: #fde047;
+    color: var(--warning);
     filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.5));
   }
   .cs-row-wrap.drag-over,
@@ -1274,8 +1275,8 @@
   }
   .cs-row.smart.drag-blocked {
     cursor: not-allowed;
-    background: color-mix(in oklab, #fb7185 16%, transparent);
-    outline: 1px dashed color-mix(in oklab, #fb7185 50%, transparent);
+    background: color-mix(in oklab, var(--danger) 16%, transparent);
+    outline: 1px dashed color-mix(in oklab, color-mix(in srgb, var(--danger) 45%, transparent) 50%, transparent);
     outline-offset: -2px;
   }
   .cs-toast {
@@ -1284,8 +1285,8 @@
     left: 50%;
     transform: translateX(-50%);
     background: rgba(22, 24, 33, 0.96);
-    color: rgba(235, 238, 246, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text);
+    border: 1px solid var(--border);
     padding: 9px 16px;
     border-radius: 9px;
     font-size: 13px;
@@ -1306,7 +1307,7 @@
   .cs-menu {
     position: fixed;
     background: rgba(22, 24, 33, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
     border-radius: 9px;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
     z-index: 1300;
@@ -1318,7 +1319,7 @@
   .cs-menu button {
     background: transparent;
     border: none;
-    color: rgba(235, 238, 246, 0.92);
+    color: var(--text);
     text-align: left;
     padding: 7px 12px;
     border-radius: 6px;
@@ -1326,13 +1327,13 @@
     cursor: pointer;
   }
   .cs-menu button:hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
   }
   .cs-menu button.danger {
-    color: rgba(251, 113, 133, 0.95);
+    color: var(--danger);
   }
   .cs-menu button.danger:hover {
-    background: rgba(251, 113, 133, 0.12);
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
   }
   .cs-empty {
     padding: 8px;
@@ -1343,6 +1344,6 @@
   .cs-err {
     padding: 6px 8px;
     font-size: 11px;
-    color: var(--danger, #f87171);
+    color: var(--danger);
   }
 </style>

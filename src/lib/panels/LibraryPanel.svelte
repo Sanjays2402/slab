@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { keys } from "$lib/platform";
   // LibraryPanel — v0.12.0 "Atlas" Slice 3.
   //
   // Two-pane Library experience that finally makes the Slice 1 backend
@@ -21,7 +22,7 @@
   //     We accept that until we have a real workload to optimize against.
 
   import { onMount, onDestroy } from "svelte";
-  import { open as openDialog } from "@tauri-apps/plugin-dialog";
+  import { open as openDialog } from "$lib/dialog";
   import { invoke } from "@tauri-apps/api/core";
   import { listen, type UnlistenFn } from "@tauri-apps/api/event";
   import { isInTauri } from "$lib/tauri";
@@ -2905,7 +2906,7 @@
         <span class="desc-count" class:near-limit={editDescDraft.length > MAX_TAG_DESCRIPTION_LEN - 50}>
           {editDescDraft.length} / {MAX_TAG_DESCRIPTION_LEN}
         </span>
-        <span class="desc-hint">⌘↩ to save</span>
+        <span class="desc-hint">{keys("⌘↩")} to save</span>
       </div>
       {#if editDescError}
         <div class="desc-error" title={editDescError}>{editDescError}</div>
@@ -2978,7 +2979,7 @@
     flex-direction: column;
     flex: 1;
     min-height: 0;
-    padding: 12px 20px 20px;
+    padding: 0;
     gap: 12px;
   }
 
@@ -2992,7 +2993,7 @@
   .toolbar .primary {
     background: var(--accent);
     border: 1px solid var(--accent);
-    color: var(--bg);
+    color: var(--accent-ink);
     padding: 7px 14px;
     border-radius: var(--r-sm);
     font-size: 13px;
@@ -3024,6 +3025,7 @@
   }
   .search-icon { color: var(--text-3); font-size: 14px; }
   .search input {
+    box-shadow: none;
     flex: 1;
     background: transparent;
     border: 0;
@@ -3073,8 +3075,8 @@
     border-color: var(--text-3);
   }
   .untagged-toggle.active {
-    background: color-mix(in oklab, var(--accent, #7c3aed) 18%, transparent);
-    border-color: color-mix(in oklab, var(--accent, #7c3aed) 55%, transparent);
+    background: color-mix(in oklab, var(--accent) 18%, transparent);
+    border-color: color-mix(in oklab, var(--accent) 55%, transparent);
     color: var(--text);
   }
   .untagged-toggle .glyph {
@@ -3086,8 +3088,8 @@
   /* v3.41.0 Atlas Bulk Tag-Apply — Select toggle reuses untagged-toggle
      chrome; active state mirrors the accent treatment. */
   .select-toggle.active {
-    background: color-mix(in oklab, var(--accent, #7c3aed) 18%, transparent);
-    border-color: color-mix(in oklab, var(--accent, #7c3aed) 55%, transparent);
+    background: color-mix(in oklab, var(--accent) 18%, transparent);
+    border-color: color-mix(in oklab, var(--accent) 55%, transparent);
     color: var(--text);
   }
 
@@ -3166,7 +3168,7 @@
     padding: 0;
   }
   .rail-match:hover { color: var(--text); }
-  .rail-match.any { color: var(--accent, #6aa3ff); }
+  .rail-match.any { color: var(--accent-text); }
   /* v3.47.0 Atlas Tag-Cleanup — one-click prune of zero-document tags. Same
      muted uppercase chrome as the sort toggle, but a danger-tinted hover marks
      it destructive. `margin-left: auto` right-aligns the head group (cleanup +
@@ -3183,7 +3185,7 @@
     letter-spacing: 0.5px;
     padding: 0;
   }
-  .rail-cleanup:hover:not(:disabled) { color: var(--danger, #e54); }
+  .rail-cleanup:hover:not(:disabled) { color: var(--danger); }
   .rail-cleanup:disabled { opacity: 0.5; cursor: default; }
   /* v3.49.0 Atlas Tag-Filter-Clear — one-click reset of the whole tag filter
      (selected tags + untagged toggle + match mode). Same muted uppercase chrome
@@ -3233,7 +3235,7 @@
   .rail-icon {
     width: 14px;
     text-align: center;
-    color: var(--accent);
+    color: var(--accent-text);
     opacity: 0.85;
     flex-shrink: 0;
   }
@@ -3264,7 +3266,7 @@
     font-size: 14px;
   }
   .rail-row-wrap:hover .rail-row-x { opacity: 1; }
-  .rail-row-x:hover { color: var(--accent); }
+  .rail-row-x:hover { color: var(--accent-text); }
 
   /* Saved-views rail (v3.56.0 Atlas Saved-Views-Polish) — pin glyph +
      overflow menu, kept apart from the generic rail-row-x class so the
@@ -3285,9 +3287,9 @@
   }
   .rail-row-view:hover .rail-pin { opacity: 0.5; }
   .rail-pin.on,
-  .rail-row-view:hover .rail-pin.on { opacity: 1; color: #f7c948; }
+  .rail-row-view:hover .rail-pin.on { opacity: 1; color: var(--warning); }
   .rail-pin:hover:not(:disabled) { color: var(--text); }
-  .rail-pin.on:hover:not(:disabled) { color: #ffd966; }
+  .rail-pin.on:hover:not(:disabled) { color: var(--warning); }
   .rail-row-menu {
     background: transparent;
     border: 0;
@@ -3327,8 +3329,8 @@
     border-radius: 4px;
   }
   .rail-row-popover button:hover { background: var(--bg-3); color: var(--text); }
-  .rail-row-popover button.danger { color: var(--danger, #ec6b6b); }
-  .rail-row-popover button.danger:hover { background: rgba(236, 107, 107, 0.12); }
+  .rail-row-popover button.danger { color: var(--danger); }
+  .rail-row-popover button.danger:hover { background: color-mix(in srgb, var(--danger) 12%, transparent); }
   .rail-row-popover hr {
     border: 0;
     border-top: 1px solid var(--border);
@@ -3353,10 +3355,10 @@
     font-size: 13px;
     outline: 0;
   }
-  .rail-rename-input.invalid { border-color: var(--danger, #e54); }
+  .rail-rename-input.invalid { border-color: var(--danger); }
   .rail-rename-error {
     font-size: 11px;
-    color: var(--danger, #e54);
+    color: var(--danger);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -3404,16 +3406,16 @@
   }
   /* Glass II Vim adapter — currently-focused row gets a distinct ring. */
   .card.vim-focused {
-    border-color: var(--accent, #ff7a59);
-    box-shadow: 0 0 0 1px var(--accent, #ff7a59) inset;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent) inset;
   }
   /* v3.41.0 Atlas Bulk Tag-Apply — multi-select mode. */
   .card.selectable {
     cursor: default;
   }
   .card.selected {
-    border-color: color-mix(in oklab, var(--accent, #ff7a59) 60%, var(--border));
-    background: color-mix(in oklab, var(--accent, #ff7a59) 10%, var(--bg-2));
+    border-color: color-mix(in oklab, var(--accent) 60%, var(--border));
+    background: color-mix(in oklab, var(--accent) 10%, var(--bg-2));
   }
   .card-check {
     flex-shrink: 0;
@@ -3431,8 +3433,8 @@
     transition: background 80ms ease, border-color 80ms ease;
   }
   .card-check.on {
-    background: var(--accent, #ff7a59);
-    border-color: var(--accent, #ff7a59);
+    background: var(--accent);
+    border-color: var(--accent);
   }
   .card-head {
     display: flex;
@@ -3466,7 +3468,7 @@
   .card-menu:hover { color: var(--text); }
   /* v3.55.0 Atlas Doc-Inspector — star + notes-hint glyphs on the card head. */
   .card-star {
-    color: #f7c948;
+    color: var(--warning);
     font-size: 13px;
     line-height: 1;
     flex-shrink: 0;
@@ -3529,29 +3531,29 @@
     white-space: nowrap;
   }
   .ocr-badge-scanned {
-    background: rgba(245, 197, 24, 0.12);
-    color: #f5c518;
-    border-color: rgba(245, 197, 24, 0.35);
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
+    color: var(--warning);
+    border-color: color-mix(in srgb, var(--warning) 35%, transparent);
   }
   .ocr-badge-mixed {
-    background: rgba(192, 132, 252, 0.12);
-    color: #c084fc;
-    border-color: rgba(192, 132, 252, 0.35);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent-text);
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
   }
   .ocr-badge-ocr_pending {
-    background: rgba(106, 183, 255, 0.12);
-    color: #6ab7ff;
-    border-color: rgba(106, 183, 255, 0.35);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent-text);
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
   }
   .ocr-badge-ocr_done {
-    background: rgba(126, 231, 135, 0.12);
-    color: #7ee787;
-    border-color: rgba(126, 231, 135, 0.35);
+    background: color-mix(in srgb, var(--success) 12%, transparent);
+    color: var(--success);
+    border-color: color-mix(in srgb, var(--success) 35%, transparent);
   }
   .ocr-badge-ocr_failed {
-    background: rgba(244, 114, 114, 0.12);
-    color: #f59292;
-    border-color: rgba(244, 114, 114, 0.35);
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 35%, transparent);
   }
   .card-actions {
     display: flex;
@@ -3575,12 +3577,12 @@
   }
   .card-action:disabled { opacity: 0.55; cursor: progress; }
   .toolbar .ocr-all {
-    background: rgba(245, 197, 24, 0.08);
-    border-color: rgba(245, 197, 24, 0.35);
-    color: #f5c518;
+    background: color-mix(in srgb, var(--warning) 8%, transparent);
+    border-color: color-mix(in srgb, var(--warning) 35%, transparent);
+    color: var(--warning);
   }
   .toolbar .ocr-all:hover:not(:disabled) {
-    border-color: rgba(245, 197, 24, 0.6);
+    border-color: color-mix(in srgb, var(--warning) 60%, transparent);
   }
   .toolbar .ocr-all:disabled { opacity: 0.55; }
 
@@ -3591,14 +3593,14 @@
     border-radius: var(--r-sm);
   }
   .status.ok {
-    background: rgba(126, 231, 135, 0.08);
-    border: 1px solid rgba(126, 231, 135, 0.3);
-    color: #9ae8a1;
+    background: color-mix(in srgb, var(--success) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+    color: var(--success);
   }
   .status.err {
-    background: rgba(244, 114, 114, 0.08);
-    border: 1px solid rgba(244, 114, 114, 0.3);
-    color: #f59292;
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+    color: var(--danger);
   }
 
   /* Empty state */
@@ -3614,7 +3616,7 @@
   }
   .empty-icon {
     font-size: 32px;
-    color: var(--accent);
+    color: var(--accent-text);
     opacity: 0.8;
     margin-bottom: 4px;
   }
@@ -3633,7 +3635,7 @@
     margin-top: 8px;
     background: var(--accent);
     border: 1px solid var(--accent);
-    color: var(--bg);
+    color: var(--accent-ink);
     padding: 8px 16px;
     border-radius: var(--r-sm);
     font-size: 13px;
@@ -3668,10 +3670,10 @@
     cursor: pointer;
   }
   .menu-item:hover { background: var(--bg-2); }
-  .menu-item.danger { color: #f59292; }
-  .menu-item.danger:hover { background: rgba(244, 114, 114, 0.1); }
+  .menu-item.danger { color: var(--danger); }
+  .menu-item.danger:hover { background: color-mix(in srgb, var(--danger) 10%, transparent); }
   .menu-label { flex: 1; }
-  .menu-check { color: var(--accent); font-size: 12px; }
+  .menu-check { color: var(--accent-text); font-size: 12px; }
   .menu-section {
     font-size: 9px;
     text-transform: uppercase;
@@ -3828,7 +3830,7 @@
   .modal-actions .primary {
     background: var(--accent);
     border: 1px solid var(--accent);
-    color: var(--bg);
+    color: var(--accent-ink);
     font-weight: 600;
   }
   .modal-actions .primary:disabled { opacity: 0.5; }
@@ -3888,10 +3890,10 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .merge-check { color: var(--accent); font-size: 12px; }
+  .merge-check { color: var(--accent-text); font-size: 12px; }
   .merge-error {
     font-size: 11px;
-    color: var(--danger, #e54);
+    color: var(--danger);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -3933,7 +3935,7 @@
     outline: none;
     border-color: var(--accent);
   }
-  .desc-textarea.invalid { border-color: var(--danger, #e54); }
+  .desc-textarea.invalid { border-color: var(--danger); }
   .desc-textarea::placeholder { color: var(--text-3); }
   .desc-meta {
     display: flex;
@@ -3943,11 +3945,11 @@
     color: var(--text-3);
     margin-top: -2px;
   }
-  .desc-count.near-limit { color: var(--danger, #e54); }
+  .desc-count.near-limit { color: var(--danger); }
   .desc-hint { font-variant: small-caps; letter-spacing: 0.04em; }
   .desc-error {
     font-size: 11px;
-    color: var(--danger, #e54);
+    color: var(--danger);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -3955,7 +3957,7 @@
   /* A muted accent on the notes glyph when the tag actually carries a note,
      so a glance at the rail tells you which tags have lore behind them. */
   .rail-row-x.has-notes { color: var(--text-2); }
-  .rail-row-x.has-notes:hover { color: var(--accent); }
+  .rail-row-x.has-notes:hover { color: var(--accent-text); }
 
   /* v3.41.0 Atlas Bulk Tag-Apply — floating action bar + tag picker. */
   .bulk-bar {
@@ -4013,14 +4015,14 @@
   .bulk-apply {
     background: var(--accent);
     border: 1px solid var(--accent);
-    color: var(--bg);
+    color: var(--accent-ink);
     padding: 6px 14px;
     border-radius: var(--r-sm);
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
   }
-  .bulk-apply:hover:not(:disabled) { background: var(--accent-2, var(--accent)); }
+  .bulk-apply:hover:not(:disabled) { background: var(--accent-2); }
   .bulk-apply:disabled { opacity: 0.5; cursor: default; }
   .bulk-clear {
     background: var(--bg-3);
@@ -4132,7 +4134,7 @@
     opacity: 0;
   }
   .bulk-picker-row:hover .bulk-picker-x { opacity: 1; }
-  .bulk-picker-x:hover:not(:disabled) { color: var(--accent); }
+  .bulk-picker-x:hover:not(:disabled) { color: var(--accent-text); }
   .bulk-picker-x:disabled { opacity: 0; }
 
   .bulk-toast {

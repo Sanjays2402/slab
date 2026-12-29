@@ -15,7 +15,7 @@
   //     (collapsible to show all rows) plus Copy CSV and Save CSV
   //     buttons.
 
-  import { open as openDialog, save as saveDialog } from "@tauri-apps/plugin-dialog";
+  import { open as openDialog, save as saveDialog } from "$lib/dialog";
   import {
     slabExtractTables,
     slabTableToCsv,
@@ -253,7 +253,7 @@
     text-overflow: ellipsis;
     max-width: 360px;
   }
-  .file-slot .ghost {
+  .file-slot button {
     align-self: flex-start;
   }
   .num {
@@ -296,9 +296,9 @@
     font-size: 12px;
   }
   .status.err {
-    background: rgba(244, 114, 114, 0.1);
-    color: #f47272;
-    border: 1px solid rgba(244, 114, 114, 0.3);
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
+    color: var(--danger);
+    border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
     padding: 8px 12px;
     border-radius: var(--r-sm);
     font-size: 13px;
@@ -361,7 +361,7 @@
   .link {
     background: none;
     border: none;
-    color: var(--accent);
+    color: var(--accent-text);
     cursor: pointer;
     padding: 8px 14px;
     font-size: 12px;
@@ -382,13 +382,13 @@
     z-index: 100;
   }
   .toast.ok {
-    background: rgba(126, 231, 135, 0.15);
-    color: #7ee787;
-    border: 1px solid rgba(126, 231, 135, 0.4);
+    background: color-mix(in srgb, var(--success) 15%, transparent);
+    color: var(--success);
+    border: 1px solid color-mix(in srgb, var(--success) 40%, transparent);
   }
   .toast.err {
-    background: rgba(244, 114, 114, 0.15);
-    color: #f47272;
-    border: 1px solid rgba(244, 114, 114, 0.4);
+    background: color-mix(in srgb, var(--danger) 15%, transparent);
+    color: var(--danger);
+    border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
   }
 </style>

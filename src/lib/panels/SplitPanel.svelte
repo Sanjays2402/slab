@@ -1,8 +1,9 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
   import { invoke } from "@tauri-apps/api/core";
   import { invokeCmd } from "$lib/invoke";
   import SavedFiles from "$lib/components/SavedFiles.svelte";
-  import { open } from "@tauri-apps/plugin-dialog";
+  import { open } from "$lib/dialog";
   import { idle, basename, stripExt, type CmdResult, type Status } from "$lib/types";
   import { splitPlan, oddEvenSplitPlan, type OddEvenOutput, type SplitMode, type SplitRange } from "$lib/splitPlan";
 
@@ -114,7 +115,7 @@
 <section class="panel" aria-busy={busy}>
   {#if !input}
     <button class="dropzone" onclick={pickInput} disabled={busy}>
-      <span class="dz-icon">+</span>
+      <span class="dz-icon"><ToolIcon id="choose-file" size={24} /></span>
       <span class="dz-title">Choose a PDF</span>
       <span class="dz-hint">Pick a file, then describe how to slice it.</span>
     </button>

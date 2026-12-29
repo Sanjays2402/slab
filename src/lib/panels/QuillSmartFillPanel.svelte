@@ -21,7 +21,7 @@
    * Slab does it on-device, free.
    */
   import { invoke } from "@tauri-apps/api/core";
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import { idle, basename, stripExt, type CmdResult, type Status } from "$lib/types";
   import { tStore } from "$lib/i18n";
   import {
@@ -479,8 +479,8 @@
     border-radius: 14px;
     background: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--accent) 8%, var(--bg-1)) 0%,
-      var(--bg-1) 100%
+      color-mix(in srgb, var(--accent) 8%, var(--bg-2)) 0%,
+      var(--bg-2) 100%
     );
     border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--border));
   }
@@ -492,7 +492,7 @@
   .hero-title {
     font-size: 22px;
     font-weight: 650;
-    color: var(--text-1);
+    color: var(--text);
     margin: 0 0 8px;
     letter-spacing: -0.01em;
   }
@@ -527,14 +527,14 @@
   }
   .ex-from, .ex-to {
     font-family: var(--font-mono, ui-monospace, monospace);
-    color: var(--text-1);
+    color: var(--text);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 100%;
   }
   .ex-arrow {
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 700;
     flex-shrink: 0;
   }
@@ -564,8 +564,8 @@
     gap: 6px;
     padding: 22px 24px;
     border-radius: var(--r-md, 12px);
-    border: 1.5px dashed var(--border, rgba(255, 255, 255, 0.15));
-    background: var(--bg-2, rgba(255, 255, 255, 0.02));
+    border: 1.5px dashed var(--border);
+    background: var(--bg-2);
     color: inherit;
     text-align: left;
     cursor: pointer;
@@ -576,17 +576,17 @@
     min-height: 88px;
   }
   .dropzone:hover {
-    background: var(--bg-3, rgba(255, 255, 255, 0.04));
+    background: var(--bg-3);
   }
   .dropzone.over {
-    border-color: var(--accent-strong, #88b0ff);
-    background: var(--accent-soft, rgba(120, 160, 255, 0.12));
+    border-color: var(--accent-2);
+    background: var(--accent-soft);
     transform: scale(1.01);
   }
   .dropzone.filled {
     border-style: solid;
-    border-color: var(--accent-strong, #88b0ff);
-    background: var(--accent-soft, rgba(120, 160, 255, 0.08));
+    border-color: var(--accent-2);
+    background: var(--accent-soft);
   }
   .dz-num {
     position: absolute;
@@ -594,8 +594,8 @@
     right: 12px;
     font-size: 11px;
     font-weight: 700;
-    color: var(--text-3, rgba(255, 255, 255, 0.5));
-    background: var(--bg-1, rgba(0, 0, 0, 0.2));
+    color: var(--text-3);
+    background: var(--bg-2);
     border-radius: 999px;
     padding: 2px 8px;
   }
@@ -620,10 +620,10 @@
   }
   .counter {
     font-size: 12.5px;
-    color: var(--text-2, rgba(255, 255, 255, 0.75));
+    color: var(--text-2);
   }
   .low-warn {
-    color: #c0561e;
+    color: var(--warning);
     margin-left: 4px;
   }
   .spacer {
@@ -632,9 +632,9 @@
   .primary {
     padding: 7px 16px;
     border-radius: var(--r-sm, 6px);
-    border: 1px solid var(--accent-strong, #88b0ff);
-    background: var(--accent-soft, rgba(120, 160, 255, 0.18));
-    color: var(--accent-strong, #88b0ff);
+    border: 1px solid var(--accent-2);
+    background: var(--accent-soft);
+    color: var(--accent-text);
     font-weight: 600;
     cursor: pointer;
     font-size: 13px;
@@ -646,16 +646,16 @@
   .ghost {
     padding: 6px 12px;
     border-radius: var(--r-sm, 6px);
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    border: 1px solid var(--border);
     background: transparent;
     color: inherit;
     cursor: pointer;
     font-size: 13px;
   }
   .warn-banner {
-    border: 1px solid rgba(192, 142, 30, 0.5);
-    background: rgba(192, 142, 30, 0.12);
-    color: #d6a04a;
+    border: 1px solid color-mix(in srgb, var(--warning) 50%, transparent);
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
+    color: var(--warning);
     padding: 8px 12px;
     border-radius: var(--r-sm, 6px);
     font-size: 12.5px;
@@ -676,11 +676,11 @@
   table.rows thead th {
     position: sticky;
     top: 0;
-    background: var(--bg-1);
+    background: var(--bg-2);
     text-align: left;
     padding: 9px 12px;
     font-weight: 600;
-    color: var(--text-3, rgba(255, 255, 255, 0.55));
+    color: var(--text-3);
     border-bottom: 1px solid var(--border);
     font-size: 11px;
     letter-spacing: 0.04em;
@@ -711,24 +711,24 @@
   .col-field code {
     font-family: var(--font-mono, ui-monospace, "SF Mono", monospace);
     font-size: 12px;
-    color: var(--text-1);
+    color: var(--text);
   }
   .value-input {
     width: 100%;
     padding: 6px 8px;
     border-radius: var(--r-sm, 4px);
     border: 1px solid var(--border);
-    background: var(--bg-1);
-    color: var(--text-1);
+    background: var(--bg-2);
+    color: var(--text);
     font-size: 13px;
     font-family: inherit;
   }
   .value-input:focus {
-    outline: 2px solid var(--accent, #88b0ff);
+    outline: 2px solid var(--accent);
     outline-offset: -1px;
   }
   .no-value {
-    color: var(--text-3, rgba(255, 255, 255, 0.5));
+    color: var(--text-3);
     font-style: italic;
     font-size: 12px;
   }
@@ -741,18 +741,18 @@
     border: 1px solid currentColor;
   }
   .conf-high {
-    color: #2b8a3e;
+    color: var(--success);
   }
   .conf-med {
-    color: #c0561e;
+    color: var(--warning);
   }
   .conf-low {
-    color: #b03030;
+    color: var(--danger);
   }
   .note {
     margin-top: 12px;
     font-size: 12px;
-    color: var(--text-3, rgba(255, 255, 255, 0.55));
+    color: var(--text-3);
     line-height: 1.5;
   }
   .status {
@@ -762,14 +762,14 @@
     font-size: 13px;
   }
   .status.ok {
-    background: rgba(43, 138, 62, 0.12);
-    color: #2b8a3e;
-    border: 1px solid rgba(43, 138, 62, 0.3);
+    background: color-mix(in srgb, var(--success) 12%, transparent);
+    color: var(--success);
+    border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
   }
   .status.err {
-    background: rgba(176, 48, 48, 0.12);
-    color: #c63030;
-    border: 1px solid rgba(176, 48, 48, 0.35);
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    color: var(--danger);
+    border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
   }
   /* v3.30.0 Slice 3.2 — Smart Fill "thinking" shimmer.
      While the model is generating, the Propose button picks up a
@@ -786,7 +786,7 @@
     );
     background-size: 200% 100%;
     animation: smartfill-shimmer 1.6s linear infinite;
-    color: white;
+    color: var(--text);
     border-color: transparent;
   }
   @keyframes smartfill-shimmer {

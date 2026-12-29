@@ -1,6 +1,7 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
   import { invoke } from '@tauri-apps/api/core';
-  import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
+  import { open as openDialog, save as saveDialog } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
 
   type Report = {
@@ -110,8 +111,8 @@
 
 <div class="panel">
   <header>
-    <h2>Reflow <span class="codename">PDF → Word</span></h2>
-    <p class="sub">
+    <h1 class="tool-title">Reflow <span class="tool-tag">PDF → Word</span></h1>
+    <p class="subtitle">
       Turn any PDF into a fully-editable Microsoft Word document — locally, offline, free.
       Adobe Acrobat Pro charges $239/yr for this and uploads your file to their cloud. Slab
       doesn't.
@@ -128,11 +129,9 @@
     aria-label="Drop a PDF here to convert to Word"
   >
     <div class="dropzone-flow" aria-hidden="true">
-      <span class="dz-icon">📄</span>
+      <span class="dz-icon"><ToolIcon id="extract" size={24} /></span>
       <span class="dz-arrow">→</span>
-      <span class="dz-icon">⚙️</span>
-      <span class="dz-arrow">→</span>
-      <span class="dz-icon">📝</span>
+      <span class="dz-icon"><ToolIcon id="reflow" size={24} /></span>
     </div>
     <p class="dropzone-headline">Drop a PDF here, get a .docx back.</p>
     <p class="dropzone-tagline">
@@ -209,39 +208,18 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    padding: 24px;
-    max-width: 880px;
-  }
-  header h2 {
-    margin: 0 0 4px 0;
-    font-size: 22px;
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-  }
-  .codename {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-muted, #888);
-    letter-spacing: 0.02em;
-  }
-  .sub {
-    margin: 0;
-    color: var(--text-muted, #888);
-    font-size: 14px;
-    line-height: 1.5;
   }
   .dropzone {
-    border: 2px dashed var(--border, #e5e5e5);
+    border: 2px dashed var(--border);
     border-radius: 12px;
     padding: 24px;
     text-align: center;
-    background: var(--surface-2, #fafafa);
+    background: var(--bg-3);
     transition: background 120ms ease, border-color 120ms ease;
   }
   .dropzone.dragging {
-    border-color: var(--accent, #2563eb);
-    background: color-mix(in srgb, var(--accent, #2563eb) 8%, transparent);
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
   }
   .dropzone-flow {
     display: flex;
@@ -252,7 +230,7 @@
     margin-bottom: 10px;
   }
   .dz-arrow {
-    color: var(--text-muted, #888);
+    color: var(--text-2);
     font-size: 20px;
   }
   .dropzone-headline {
@@ -262,7 +240,7 @@
   }
   .dropzone-tagline {
     margin: 0;
-    color: var(--text-muted, #888);
+    color: var(--text-2);
     font-size: 13px;
     line-height: 1.5;
   }
@@ -271,7 +249,7 @@
     flex-direction: column;
     gap: 6px;
     font-size: 13px;
-    color: var(--text-muted, #666);
+    color: var(--text-2);
   }
   .input-row {
     display: flex;
@@ -280,7 +258,7 @@
   .input-row input {
     flex: 1;
     padding: 8px 10px;
-    border: 1px solid var(--border, #e5e5e5);
+    border: 1px solid var(--border);
     border-radius: 6px;
     font-size: 13px;
   }
@@ -292,14 +270,14 @@
     padding: 8px 16px;
     border-radius: 6px;
     font-size: 13px;
-    border: 1px solid var(--border, #e5e5e5);
-    background: var(--surface-2, #fafafa);
+    border: 1px solid var(--border);
+    background: var(--bg-3);
     cursor: pointer;
   }
   button.primary {
-    background: var(--accent, #2563eb);
-    color: white;
-    border-color: var(--accent, #2563eb);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
     font-weight: 600;
   }
   button:disabled {
@@ -309,15 +287,15 @@
   .error {
     padding: 12px;
     border-radius: 8px;
-    background: color-mix(in srgb, #dc2626 10%, transparent);
-    color: #b91c1c;
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
+    color: var(--danger);
     font-size: 13px;
   }
   .result {
-    border: 1px solid var(--border, #e5e5e5);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 20px;
-    background: var(--surface-1, white);
+    background: var(--bg-2);
   }
   .result-headline {
     display: flex;
@@ -332,7 +310,7 @@
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: #16a34a;
+    background: var(--success);
     color: white;
     align-items: center;
     justify-content: center;
@@ -347,7 +325,7 @@
   .stat {
     padding: 10px;
     border-radius: 8px;
-    background: var(--surface-2, #fafafa);
+    background: var(--bg-3);
     text-align: center;
   }
   .stat-value {
@@ -356,20 +334,20 @@
   }
   .stat-label {
     font-size: 11px;
-    color: var(--text-muted, #888);
+    color: var(--text-2);
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
   .result-hint {
     margin: 0;
     font-size: 13px;
-    color: var(--text-muted, #888);
+    color: var(--text-2);
     line-height: 1.5;
   }
   code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12px;
-    background: var(--surface-2, #fafafa);
+    background: var(--bg-3);
     padding: 2px 4px;
     border-radius: 3px;
   }

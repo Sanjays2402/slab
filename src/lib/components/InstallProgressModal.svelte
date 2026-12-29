@@ -136,7 +136,7 @@
   }
 
   .modal {
-    background: var(--bg-1);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: var(--r-md, 10px);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
@@ -184,9 +184,9 @@
     color: color-mix(in oklab, var(--accent) 80%, var(--text));
   }
   .icon.err {
-    background: rgba(255, 90, 90, 0.12);
-    border-color: rgba(255, 90, 90, 0.4);
-    color: var(--danger, #e54);
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+    color: var(--danger);
   }
 
   .title-block {
@@ -223,7 +223,7 @@
     font-weight: 500;
   }
   .phase-label.err {
-    color: var(--danger, #e54);
+    color: var(--danger);
     font-weight: 500;
   }
 
@@ -275,7 +275,7 @@
     padding: 8px 10px;
     background: var(--bg-2);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--danger, #e54);
+    border-left: 3px solid var(--danger);
     border-radius: 6px;
     font-family: var(--font-mono);
     font-size: 11px;
@@ -297,7 +297,7 @@
     border-radius: 6px;
     cursor: pointer;
     background: var(--accent);
-    color: var(--accent-fg, white);
+    color: var(--accent-ink);
     border: 1px solid var(--accent);
   }
 </style>

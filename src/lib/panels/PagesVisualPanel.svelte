@@ -1,4 +1,6 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
+  import { keys } from "$lib/platform";
   import { pdfAssets } from "$lib/pdfAssets";
   // PagesVisualPanel — drag-and-drop visual page manager.
   //
@@ -13,7 +15,7 @@
   // single "Apply" run that chains the appropriate slab_* commands sequentially.
 
   import { invoke } from "@tauri-apps/api/core";
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import { onMount } from "svelte";
   import { idle, basename, stripExt, type CmdResult, type Status } from "$lib/types";
   import { isInTauri } from "$lib/tauri";
@@ -563,7 +565,7 @@
 <section class="panel">
   {#if !input}
     <button class="dropzone" onclick={pickInput} disabled={!pdfjsReady}>
-      <span class="dz-icon">+</span>
+      <span class="dz-icon"><ToolIcon id="choose-file" size={24} /></span>
       <span class="dz-title"
         >{pdfjsReady ? "Choose a PDF" : "Loading PDF.js…"}</span
       >
@@ -649,7 +651,7 @@
         class="ghost"
         onclick={reverseLast}
         disabled={!$histStore.canUndo}
-        title={$histStore.undoLabel ? `Undo ${$histStore.undoLabel} (⌘Z)` : "Nothing to undo"}
+        title={$histStore.undoLabel ? keys(`Undo ${$histStore.undoLabel} (⌘Z)`) : "Nothing to undo"}
       >
         ↶ Undo
       </button>
@@ -657,7 +659,7 @@
         class="ghost"
         onclick={replayForward}
         disabled={!$histStore.canRedo}
-        title={$histStore.redoLabel ? `Redo ${$histStore.redoLabel} (⌘⇧Z)` : "Nothing to redo"}
+        title={$histStore.redoLabel ? keys(`Redo ${$histStore.redoLabel} (⌘⇧Z)`) : "Nothing to redo"}
       >
         ↷ Redo
       </button>
@@ -669,7 +671,7 @@
         {status.kind === "working" ? "Working…" : "Apply → save copy"}
       </button>
       <span class="hint">
-        <kbd>R</kbd> rotate · <kbd>D</kbd> duplicate · <kbd>⌫</kbd> delete · <kbd>⌘Z</kbd> undo
+        <kbd>R</kbd> rotate · <kbd>D</kbd> duplicate · <kbd>⌫</kbd> delete · <kbd>{keys("⌘Z")}</kbd> undo
       </span>
     </div>
   {/if}
@@ -737,20 +739,10 @@
     font-size: 0.78em;
     padding: 1px 5px;
     border-radius: 4px;
-    background: var(--panel-bg-2, rgba(255, 255, 255, 0.08));
-    border: 1px solid var(--panel-border, rgba(0, 0, 0, 0.12));
+    background: var(--bg-3);
+    border: 1px solid var(--border);
   }
 
-  .content-header h1 {
-    font-size: 22px;
-    font-weight: 600;
-    margin: 0 0 4px;
-  }
-  .subtitle {
-    color: var(--text-3);
-    font-size: 13px;
-    margin: 0 0 16px;
-  }
   .panel {
     flex: 1;
     display: flex;
@@ -763,7 +755,7 @@
     background: var(--bg);
     color: var(--text-2);
     padding: 50px;
-    border-radius: var(--r);
+    border-radius: var(--r-md);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -776,7 +768,7 @@
   }
   .dz-icon {
     font-size: 28px;
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .dz-title {
     font-size: 15px;
@@ -830,8 +822,9 @@
     overflow-y: auto;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    align-content: start;
     gap: 14px;
-    padding: 10px 4px;
+    padding: 12px;
     border: 1px solid var(--border);
     border-radius: var(--r-sm);
     background: var(--bg);
@@ -918,7 +911,7 @@
     color: var(--text-3);
   }
   .cell-rot {
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 600;
   }
   .actions {
@@ -928,7 +921,7 @@
   }
   .primary {
     background: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
     border: none;
     padding: 8px 16px;
     border-radius: var(--r-sm);
@@ -949,14 +942,14 @@
     border: 1px solid var(--border);
   }
   .status.ok {
-    color: #4ade80;
-    border-color: #16a34a44;
-    background: #16a34a11;
+    color: var(--success);
+    border-color: color-mix(in srgb, var(--success) 26.7%, transparent);
+    background: color-mix(in srgb, var(--success) 6.7%, transparent);
   }
   .status.err {
-    color: #f87171;
-    border-color: #dc262644;
-    background: #dc262611;
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 26.7%, transparent);
+    background: color-mix(in srgb, var(--danger) 6.7%, transparent);
   }
   .ctx-menu {
     position: fixed;
@@ -983,7 +976,7 @@
     background: var(--bg-3);
   }
   .ctx-menu button.danger {
-    color: #f87171;
+    color: var(--danger);
   }
   .ctx-menu hr {
     border: none;

@@ -11,7 +11,7 @@
   // ECDSA arrives in v3.10.1.
 
   import { invoke } from "@tauri-apps/api/core";
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import { idle, basename, type Status } from "$lib/types";
 
   interface IdentityPreview {
@@ -235,8 +235,8 @@
 
 <section class="signet">
   <header>
-    <h2>Signet — Digital Signatures</h2>
-    <p class="hint">
+    <h1 class="tool-title">Signet — Digital Signatures</h1>
+    <p class="subtitle">
       Sign and verify PDFs offline. Adobe Acrobat-compatible PKCS#7 detached
       signatures (RSA-SHA-256). Revocation checks (CRL/OCSP) are not performed
       in this release.
@@ -453,26 +453,19 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
-    padding: 16px;
     color: var(--text);
-    max-width: 720px;
-  }
-  header h2 {
-    margin: 0 0 4px;
-    font-size: 18px;
-    font-weight: 600;
   }
   .hint {
     margin: 0;
     font-size: 12px;
-    color: var(--text-muted);
+    color: var(--text-2);
     line-height: 1.5;
   }
   fieldset {
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 14px 16px;
-    background: var(--panel-bg);
+    background: var(--bg-2);
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -481,7 +474,7 @@
     padding: 0 6px;
     font-size: 12px;
     font-weight: 600;
-    color: var(--text-muted);
+    color: var(--text-2);
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
@@ -493,21 +486,21 @@
   }
   .row label {
     font-size: 12px;
-    color: var(--text-muted);
+    color: var(--text-2);
   }
   .row button,
   .row input {
     width: 100%;
     padding: 6px 10px;
     border-radius: 6px;
-    border: 1px solid var(--border-subtle);
-    background: var(--input-bg);
+    border: 1px solid var(--border);
+    background: var(--bg-2);
     color: var(--text);
     font-size: 13px;
     text-align: left;
   }
   .row input::placeholder {
-    color: var(--text-muted);
+    color: var(--text-2);
   }
   .actions {
     display: flex;
@@ -520,7 +513,7 @@
     border-radius: 6px;
     border: 1px solid transparent;
     background: var(--accent);
-    color: var(--accent-fg);
+    color: var(--accent-ink);
     font-weight: 600;
     font-size: 13px;
     cursor: pointer;
@@ -533,13 +526,13 @@
     font-size: 12px;
   }
   .status.ok {
-    color: var(--ok, #22c55e);
+    color: var(--success);
   }
   .status.err {
-    color: var(--err, #ef4444);
+    color: var(--danger);
   }
   .status.loading {
-    color: var(--text-muted);
+    color: var(--text-2);
   }
   dl.identity-preview,
   dl.sign-result {
@@ -548,11 +541,11 @@
     gap: 4px 10px;
     margin: 0;
     padding-top: 8px;
-    border-top: 1px solid var(--border-subtle);
+    border-top: 1px solid var(--border);
     font-size: 12px;
   }
   dl dt {
-    color: var(--text-muted);
+    color: var(--text-2);
   }
   dl dd {
     margin: 0;
@@ -570,10 +563,10 @@
     gap: 10px;
   }
   .sig-card {
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 10px 12px;
-    background: var(--input-bg);
+    background: var(--bg-2);
   }
   /* Round 54: verify skeleton — shimmer placeholders mirroring sig-card so
      the panel reads "working" the moment Verify is clicked, the OcrQueue
@@ -583,9 +576,9 @@
     border-radius: 6px;
     background: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--text, #fff) 8%, transparent) 0%,
-      color-mix(in srgb, var(--accent, #7c8cff) 16%, transparent) 50%,
-      color-mix(in srgb, var(--text, #fff) 8%, transparent) 100%
+      color-mix(in srgb, var(--text) 8%, transparent) 0%,
+      color-mix(in srgb, var(--accent) 16%, transparent) 50%,
+      color-mix(in srgb, var(--text) 8%, transparent) 100%
     );
     background-size: 200% 100%;
     animation: sig-shimmer 1.4s ease-in-out infinite;
@@ -612,12 +605,12 @@
   }
   .sig-card .signer {
     font-size: 12px;
-    color: var(--text-muted);
+    color: var(--text-2);
   }
   .sig-card time {
     margin-left: auto;
     font-size: 11px;
-    color: var(--text-muted);
+    color: var(--text-2);
   }
   .badges {
     display: flex;
@@ -629,23 +622,23 @@
     font-size: 11px;
     padding: 2px 8px;
     border-radius: 999px;
-    border: 1px solid var(--border-subtle);
-    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    background: var(--bg-2);
   }
   .badge.ok {
-    color: #16a34a;
-    border-color: rgba(34, 197, 94, 0.4);
-    background: rgba(34, 197, 94, 0.08);
+    color: var(--success);
+    border-color: color-mix(in srgb, var(--success) 40%, transparent);
+    background: color-mix(in srgb, var(--success) 8%, transparent);
   }
   .badge.warn {
-    color: #d97706;
-    border-color: rgba(245, 158, 11, 0.4);
-    background: rgba(245, 158, 11, 0.08);
+    color: var(--warning);
+    border-color: color-mix(in srgb, var(--warning) 40%, transparent);
+    background: color-mix(in srgb, var(--warning) 8%, transparent);
   }
   details summary {
     cursor: pointer;
     font-size: 11px;
-    color: var(--text-muted);
+    color: var(--text-2);
   }
   details dl {
     display: grid;
@@ -657,14 +650,14 @@
   fieldset.appearance {
     margin: 8px 0 4px;
     padding: 8px 12px 10px;
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border);
     border-radius: 8px;
-    background: var(--panel-bg);
+    background: var(--bg-2);
   }
   fieldset.appearance legend {
     padding: 0 6px;
     font-size: 12px;
-    color: var(--text-muted);
+    color: var(--text-2);
   }
   fieldset.appearance .toggle {
     display: inline-flex;
@@ -675,7 +668,7 @@
   fieldset.appearance .hint {
     margin: 6px 0 8px;
     font-size: 11.5px;
-    color: var(--text-muted);
+    color: var(--text-2);
   }
   fieldset.appearance .grid {
     display: grid;
@@ -687,13 +680,13 @@
     flex-direction: column;
     gap: 2px;
     font-size: 11px;
-    color: var(--text-muted);
+    color: var(--text-2);
   }
   fieldset.appearance .grid input {
     padding: 4px 6px;
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background: var(--input-bg, transparent);
+    background: var(--bg-2);
     color: inherit;
   }
 </style>

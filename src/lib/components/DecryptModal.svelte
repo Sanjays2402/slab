@@ -217,7 +217,7 @@
     backdrop-filter: blur(2px);
   }
   .modal {
-    background: var(--bg-1);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: var(--r-md, 10px);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
@@ -249,7 +249,7 @@
     margin: 2px 0 0;
   }
   .file {
-    color: var(--text-1);
+    color: var(--text);
     font-weight: 500;
   }
   .field {
@@ -271,7 +271,7 @@
     flex: 1;
     background: var(--bg-2);
     border: 1px solid var(--border);
-    color: var(--text-1);
+    color: var(--text);
     padding: 8px 10px;
     border-radius: var(--r-sm, 6px);
     font: inherit;
@@ -296,7 +296,7 @@
   }
   button.primary {
     background: var(--accent);
-    color: var(--accent-fg, white);
+    color: var(--accent-ink);
     border-color: var(--accent);
   }
   button.primary:disabled {
@@ -311,11 +311,11 @@
     background: var(--bg-2);
   }
   .status.err {
-    color: var(--danger, #e54);
+    color: var(--danger);
     font-size: 13px;
     background: var(--bg-2);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--danger, #e54);
+    border-left: 3px solid var(--danger);
     padding: 6px 10px;
     border-radius: var(--r-sm, 6px);
   }
@@ -342,8 +342,8 @@
     animation: slab-decrypt-shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
   }
   .row input.err-input {
-    border-color: var(--danger, #e54);
-    box-shadow: 0 0 0 2px rgba(229, 68, 68, 0.18);
+    border-color: var(--danger);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--danger) 18%, transparent);
   }
   @media (prefers-reduced-motion: reduce) {
     .row.shake {

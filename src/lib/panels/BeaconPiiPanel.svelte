@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Beacon PII Highlighter panel — find emails, phone numbers, SSNs,
+  // Beacon Personal info finder panel — find emails, phone numbers, SSNs,
   // credit-cards, and (optionally, via LLM) names + addresses in a PDF.
   //
   // Workflow:
@@ -21,7 +21,7 @@
   // or switch provider in settings" (only when LLM pass is on).
 
   import { invoke } from "@tauri-apps/api/core";
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import { onMount } from "svelte";
   import { basename, idle, stripExt, type CmdResult, type Status } from "$lib/types";
 
@@ -271,11 +271,11 @@
 <section class="pii">
   <header class="header">
     <div>
-      <h2>
-        ✦ PII Highlighter
-        <span class="beta-tag">beta</span>
-      </h2>
-      <p class="muted">
+      <h1 class="tool-title">
+        Personal info finder
+        <span class="tool-tag">beta</span>
+      </h1>
+      <p class="subtitle">
         Find emails, phone numbers, SSNs, credit cards — and optionally names &amp; addresses — then redact in one click.
       </p>
     </div>
@@ -444,17 +444,9 @@
     min-height: 0;
     flex: 1;
   }
-  .header h2 {
-    margin: 0;
-  }
-  .header .muted {
-    margin: 4px 0 0;
-    color: var(--text-3);
-    font-size: 13px;
-  }
   .beta-tag {
     font-size: 10px;
-    color: var(--accent);
+    color: var(--accent-text);
     background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 4px;
@@ -523,7 +515,7 @@
   .ai-badge {
     font-size: 9px;
     background: var(--accent);
-    color: #000;
+    color: var(--accent-ink);
     padding: 1px 5px;
     border-radius: 3px;
     margin-left: 4px;
@@ -571,13 +563,13 @@
     font-size: 12px;
   }
   .custom-label {
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 600;
   }
   .custom-regex {
     flex: 1;
     color: var(--text-2);
-    font-family: var(--mono, ui-monospace, monospace);
+    font-family: var(--font-mono);
     font-size: 11px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -591,7 +583,7 @@
     padding: 2px 6px;
   }
   .link-btn:hover {
-    color: #fca5a5;
+    color: var(--danger);
   }
 
   .summary-line {
@@ -613,13 +605,13 @@
     background: var(--bg-3);
     color: var(--text-2);
   }
-  .pill-email { color: #93c5fd; border-color: #1e3a8a; }
-  .pill-ssn { color: #fca5a5; border-color: #7f1d1d; }
-  .pill-phone { color: #6ee7b7; border-color: #064e3b; }
-  .pill-creditcard { color: #fcd34d; border-color: #78350f; }
-  .pill-name { color: #c4b5fd; border-color: #4c1d95; }
-  .pill-address { color: #f9a8d4; border-color: #831843; }
-  .pill-custom { color: var(--accent); border-color: var(--accent); }
+  .pill-email { color: var(--accent-text); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .pill-ssn { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); }
+  .pill-phone { color: var(--success); border-color: color-mix(in srgb, var(--success) 45%, transparent); }
+  .pill-creditcard { color: var(--warning); border-color: color-mix(in srgb, var(--warning) 45%, transparent); }
+  .pill-name { color: var(--accent-text); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .pill-address { color: var(--accent-text); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .pill-custom { color: var(--accent-text); border-color: var(--accent); }
 
   .status {
     padding: 8px 12px;
@@ -627,9 +619,9 @@
     font-size: 13px;
   }
   .status.err {
-    background: rgba(220, 38, 38, 0.08);
-    color: #fca5a5;
-    border: 1px solid rgba(220, 38, 38, 0.3);
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
+    color: var(--danger);
+    border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
   }
   .status.working {
     background: var(--bg-2);
@@ -661,7 +653,7 @@
     border-radius: var(--r-sm);
     padding: 8px 12px;
     cursor: pointer;
-    color: var(--text-1);
+    color: var(--text);
     transition: border-color 80ms ease, background 80ms ease;
     display: flex;
     flex-direction: column;
@@ -683,9 +675,9 @@
     color: var(--text-3);
   }
   .hit-text {
-    font-family: var(--mono, ui-monospace, monospace);
+    font-family: var(--font-mono);
     font-size: 12px;
-    color: var(--text-1);
+    color: var(--text);
     word-break: break-all;
   }
 
@@ -703,11 +695,11 @@
     margin: 0;
   }
   .primary.danger {
-    background: #b91c1c;
+    background: var(--danger);
     color: #fff;
   }
   .primary.danger:hover {
-    background: #dc2626;
+    background: var(--danger);
   }
   .muted {
     color: var(--text-3);

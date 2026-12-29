@@ -213,3 +213,99 @@ test("the image decoders pdf.js needs are served", async ({ request }) => {
     expect((await response.body()).subarray(0, 4), name).toEqual(Buffer.from("\0asm"));
   }
 });
+
+test("Toolbox search opens a tool, unfolding its sidebar section", async ({ page }) => {
+  await page.goto("/");
+  const nav=page.locator('nav[aria-label="Primary"]');
+  const section=nav.locator(".nav-group-label").filter({hasText:"Assemble"});
+  await expect(section).toHaveAttribute("aria-expanded","true");
+  await section.click(); await expect(section).toHaveAttribute("aria-expanded","false");
+  await expect(nav.getByRole("button",{name:"Merge",exact:true})).toHaveCount(0);
+  await page.reload();
+  await expect(section).toHaveAttribute("aria-expanded","false");
+  await page.getByRole("searchbox",{name:"Search tools"}).fill("merge");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main.content h1")).toHaveText("Merge PDFs");
+  await expect(nav.getByRole("button",{name:"Merge",exact:true})).toHaveAttribute("aria-current","page");
+});
+
+for(const theme of ["dark","oled","light","white","glass"]) test(`text on every tool screen is readable in the ${theme} theme`, async ({ page }) => {
+  test.setTimeout(90000);
+  await page.addInitScript(theme=>{
+    localStorage.setItem("slab.ui.config.v1",JSON.stringify({onboarded:true,theme,accent:"orange",density:"comfortable"}));
+    localStorage.setItem("slab.quill.tour.completed.v1","1");
+  },theme);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/"); await expect(page.locator("html")).toHaveAttribute("data-theme",theme);
+  const buttons=page.locator('nav[aria-label="Primary"] .nav-item'); const problems: string[]=[];
+  for(let i=0;i<await buttons.count();i++) {
+    await buttons.nth(i).click();
+    problems.push(...await page.evaluate(()=>{
+      type Rgba=[number,number,number,number];
+      const canvas=document.createElement("canvas"); canvas.width=canvas.height=1;
+      const ctx=canvas.getContext("2d",{willReadFrequently:true})!;
+      const rgba=(css:string):Rgba=>{ ctx.clearRect(0,0,1,1); ctx.fillStyle=css; ctx.fillRect(0,0,1,1); const d=ctx.getImageData(0,0,1,1).data; return [d[0],d[1],d[2],d[3]/255]; };
+      const over=(a:Rgba,b:Rgba):Rgba=>[0,1,2].map(k=>a[k]*a[3]+b[k]*(1-a[3])).concat(1) as Rgba;
+      const lum=(c:Rgba)=>{ const [r,g,b]=c.slice(0,3).map(v=>{v/=255; return v<=.03928?v/12.92:((v+.055)/1.055)**2.4;}); return .2126*r+.7152*g+.0722*b; };
+      const page=rgba(getComputedStyle(document.documentElement).getPropertyValue("--bg"));
+      const heading=document.querySelector("main.content h1")?.textContent?.trim() ?? "?";
+      const out:string[]=[];
+      for(const el of document.querySelectorAll<HTMLElement>("main.content *")) {
+        const text=[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent!.trim()).join(" ").trim();
+        if(!text || !el.checkVisibility({opacityProperty:true,visibilityProperty:true}) || el.closest(":disabled,[aria-hidden=true],option,svg")) continue;
+        const layers:Rgba[]=[]; let picture=false; let faded=false;
+        for(let p:HTMLElement|null=el;p;p=p.parentElement) {
+          const s=getComputedStyle(p); if(+s.opacity<.99) faded=true;
+          if(s.backgroundImage!=="none" && p.tagName!=="BODY" && p.tagName!=="SELECT") picture=true;
+          layers.push(rgba(s.backgroundColor)); if(layers.at(-1)![3]===1) break;
+        }
+        if(picture || faded) continue;
+        const back=layers.reverse().reduce((b,l)=>over(l,b),page);
+        const front=over(rgba(getComputedStyle(el).color),back);
+        const [hi,lo]=[lum(front),lum(back)].sort((a,b)=>b-a); const ratio=(hi+.05)/(lo+.05);
+        if(ratio<4) out.push(`${heading}: "${text.slice(0,40)}" ${ratio.toFixed(2)}`);
+      }
+      return out;
+    }));
+  }
+  expect([...new Set(problems)]).toEqual([]);
+});
+
+test("files dropped from the desktop go to the tool, and rows reorder by dragging on Windows", async ({ page }) => {
+  await page.addInitScript(() => {
+    const state=window as unknown as {__TAURI_INTERNALS__:unknown; fire:(event:string,payload:unknown)=>void; pickers:number};
+    const callbacks=new Map<number,(e:unknown)=>void>(); const events=new Map<string,number>(); let next=1;
+    Object.defineProperty(navigator,"platform",{get:()=>"Win32"});
+    state.pickers=0;
+    state.fire=(event,payload)=>callbacks.get(events.get(event)!)!({event,id:1,payload});
+    state.__TAURI_INTERNALS__={
+      metadata:{currentWindow:{label:"main"},currentWebview:{label:"main",windowLabel:"main"}},
+      transformCallback:(fn:(e:unknown)=>void)=>{ callbacks.set(next,fn); return next++; }, unregisterCallback:()=>{},
+      invoke:async (cmd:string,args:{event:string;handler:number}) => {
+        if(cmd==="plugin:event|listen") { events.set(args.event,args.handler); return 1; }
+        if(cmd==="plugin:dialog|open") { state.pickers++; return null; }
+        if(cmd==="slab_ui_config_read") return {kind:"ok",value:{onboarded:true}};
+        if(cmd==="slab_first_launch_probe") return {kind:"ok",value:{should_prompt:false}};
+        if(cmd.startsWith("slab_plugins_active_") || cmd.includes("list")) return [];
+        return null;
+      }};
+  });
+  const drop=(paths:string[])=>page.evaluate(paths=>(window as unknown as {fire:(e:string,p:unknown)=>void}).fire("tauri://drag-drop",{paths,position:{x:600,y:300}}),paths);
+  await page.goto("/"); const nav=page.locator('nav[aria-label="Primary"]');
+  await nav.getByRole("button",{name:"Merge",exact:true}).click();
+  await expect(page.getByRole("button",{name:/Choose PDFs to merge/})).toBeVisible();
+  await drop(["C:\\in\\one.pdf","C:\\in\\notes.txt","C:\\in\\two.pdf"]);
+  const names=page.locator(".file-row .row-name"); await expect(names).toHaveText(["one.pdf","two.pdf"]);
+  await drop(["C:\\in\\three.pdf"]); await expect(names).toHaveText(["one.pdf","two.pdf","three.pdf"]);
+
+  const rows=page.locator(".file-row"); const from=(await rows.nth(0).boundingBox())!; const to=(await rows.nth(2).boundingBox())!;
+  await page.mouse.move(from.x+14,from.y+from.height/2); await page.mouse.down();
+  await page.mouse.move(from.x+14,to.y+to.height/2,{steps:8}); await page.mouse.up();
+  await expect(names).toHaveText(["two.pdf","three.pdf","one.pdf"]);
+
+  await nav.getByRole("button",{name:"Compress",exact:true}).click();
+  await drop(["C:\\in\\picture.png"]); await expect(page.getByText("This tool can't open that type of file.").first()).toBeVisible();
+  expect(await page.evaluate(()=>(window as unknown as {pickers:number}).pickers)).toBe(0);
+  await page.waitForTimeout(600); await page.getByRole("button",{name:/Choose a PDF/}).click();
+  expect(await page.evaluate(()=>(window as unknown as {pickers:number}).pickers)).toBe(1);
+});

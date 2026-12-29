@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { open } from "@tauri-apps/plugin-dialog";
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
+  import { open } from "$lib/dialog";
   import { idle, basename, type Status } from "$lib/types";
   import { analyzeSlides, type SlideReport, type SlidePage } from "$lib/slides";
   import PresenterOverlay from "$lib/components/PresenterOverlay.svelte";
@@ -102,7 +103,7 @@
   <div class="picker-row">
     {#if !inputPath}
       <button class="dropzone" onclick={pickInput}>
-        <span class="dz-icon">▷</span>
+        <span class="dz-icon"><ToolIcon id="slides" size={24} /></span>
         <span class="dz-title">Pick a PDF deck</span>
         <span class="dz-hint">PowerPoint / Keynote / Google Slides exports</span>
       </button>
@@ -279,13 +280,13 @@
     padding: 28px;
     border: 1.5px dashed var(--border);
     border-radius: var(--r-md);
-    background: var(--surface);
+    background: var(--bg-2);
     color: var(--text-2);
     cursor: pointer;
     transition: background 0.12s ease, border-color 0.12s ease;
   }
   .dropzone:hover {
-    background: var(--surface-hover);
+    background: var(--bg-3);
     border-color: var(--text-3);
   }
   .dz-icon {
@@ -294,7 +295,7 @@
   }
   .dz-title {
     font-weight: 600;
-    color: var(--text-1);
+    color: var(--text);
   }
   .dz-hint {
     font-size: 12px;
@@ -305,7 +306,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 12px 14px;
-    background: var(--surface);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: var(--r-md);
   }
@@ -328,7 +329,7 @@
     font-size: 13px;
   }
   .status.working {
-    background: var(--surface);
+    background: var(--bg-2);
     color: var(--text-2);
   }
   .status.ok {
@@ -347,7 +348,7 @@
   }
   .meta-card {
     padding: 10px 12px;
-    background: var(--surface);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: var(--r-md);
   }
@@ -361,7 +362,7 @@
   .meta-value {
     font-size: 14px;
     font-weight: 600;
-    color: var(--text-1);
+    color: var(--text);
   }
   .meta-value.verdict.yes {
     color: rgb(34, 197, 94);
@@ -405,8 +406,8 @@
     font-size: 12px;
   }
   .toggle button.active {
-    background: var(--surface-hover);
-    color: var(--text-1);
+    background: var(--bg-3);
+    color: var(--text);
   }
   .toggle-row {
     display: inline-flex;
@@ -440,7 +441,7 @@
     flex-direction: column;
     gap: 4px;
     padding: 6px;
-    background: var(--surface);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: var(--r-md);
     cursor: pointer;
@@ -457,7 +458,7 @@
   .thumb-frame {
     position: relative;
     width: 100%;
-    background: var(--surface-hover);
+    background: var(--bg-3);
     border: 1px solid var(--border);
     border-radius: var(--r-sm);
     display: flex;
@@ -498,7 +499,7 @@
     padding: 20px;
     text-align: center;
     color: var(--text-3);
-    background: var(--surface);
+    background: var(--bg-2);
     border: 1px dashed var(--border);
     border-radius: var(--r-md);
   }
@@ -506,7 +507,7 @@
     position: sticky;
     top: 12px;
     padding: 12px;
-    background: var(--surface);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: var(--r-md);
     max-height: 70vh;
@@ -517,7 +518,7 @@
   }
   .notes-title {
     font-weight: 600;
-    color: var(--text-1);
+    color: var(--text);
   }
   .notes-sub {
     font-size: 11px;
@@ -529,7 +530,7 @@
     font-family: inherit;
     font-size: 13px;
     line-height: 1.45;
-    color: var(--text-1);
+    color: var(--text);
     margin: 0;
   }
   .notes-empty {
@@ -545,8 +546,8 @@
     cursor: pointer;
   }
   .ghost:hover {
-    background: var(--surface-hover);
-    color: var(--text-1);
+    background: var(--bg-3);
+    color: var(--text);
   }
   .primary {
     padding: 6px 12px;

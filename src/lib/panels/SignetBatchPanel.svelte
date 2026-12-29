@@ -8,7 +8,7 @@
 
   import { invoke } from "@tauri-apps/api/core";
   import { listen, type UnlistenFn } from "@tauri-apps/api/event";
-  import { open } from "@tauri-apps/plugin-dialog";
+  import { open } from "$lib/dialog";
   import { idle, basename, type Status } from "$lib/types";
   import { onMount } from "svelte";
   import { isInTauri } from "$lib/tauri";
@@ -175,8 +175,8 @@
 
 <section class="batch">
   <header>
-    <h2>Signet Pro — Batch Sign</h2>
-    <p class="hint">
+    <h1 class="tool-title">Signet Pro — Batch Sign</h1>
+    <p class="subtitle">
       Drop a folder of PDFs, get signed copies out. Runs in parallel across all
       CPU cores, 100% offline. Acrobat Pro charges $239/yr for this.
     </p>
@@ -321,24 +321,18 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    padding: 16px;
-    max-width: 900px;
-    color: var(--fg, #1a1a1a);
-  }
-  header h2 {
-    margin: 0 0 4px 0;
-    font-size: 1.25rem;
+    color: var(--text);
   }
   .hint {
     margin: 0;
-    color: var(--muted-fg, #666);
+    color: var(--text-2);
     font-size: 0.9rem;
   }
   fieldset {
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 12px 14px;
-    background: var(--surface, rgba(255, 255, 255, 0.55));
+    background: var(--bg-2);
     backdrop-filter: blur(12px);
   }
   legend {
@@ -355,7 +349,7 @@
   .row label {
     width: 130px;
     font-size: 0.875rem;
-    color: var(--muted-fg, #555);
+    color: var(--text-2);
   }
   .row.toggles {
     flex-wrap: wrap;
@@ -373,36 +367,36 @@
   select {
     flex: 1;
     padding: 6px 10px;
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background: var(--bg, white);
+    background: var(--bg);
     color: inherit;
     font-size: 0.9rem;
   }
   button {
     padding: 6px 14px;
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background: var(--bg, white);
+    background: var(--bg);
     color: inherit;
     cursor: pointer;
     font-size: 0.9rem;
     transition: background 0.12s ease;
   }
   button:hover:not(:disabled) {
-    background: var(--hover, rgba(0, 0, 0, 0.04));
+    background: var(--bg-3);
   }
   button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }
   button.primary {
-    background: #2563eb;
-    color: white;
-    border-color: #1d4ed8;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
   }
   button.primary:hover:not(:disabled) {
-    background: #1d4ed8;
+    background: var(--accent);
   }
   .actions {
     display: flex;
@@ -413,13 +407,13 @@
     font-size: 0.875rem;
   }
   .status.working {
-    color: #2563eb;
+    color: var(--accent-text);
   }
   .status.ok {
-    color: #10b981;
+    color: var(--success);
   }
   .status.err {
-    color: #d97706;
+    color: var(--warning);
   }
   .progress {
     display: flex;
@@ -430,12 +424,12 @@
     flex: 1;
     height: 8px;
     border-radius: 4px;
-    background: rgba(0, 0, 0, 0.08);
+    background: color-mix(in srgb, var(--text) 8%, transparent);
     overflow: hidden;
   }
   .fill {
     height: 100%;
-    background: linear-gradient(90deg, #2563eb, #06b6d4);
+    background: var(--accent);
     transition: width 120ms ease-out;
   }
   .counter {
@@ -443,7 +437,7 @@
     font-size: 0.875rem;
     min-width: 110px;
     text-align: right;
-    color: var(--muted-fg, #555);
+    color: var(--text-2);
   }
   .job-list {
     margin: 8px 0 0 0;
@@ -454,7 +448,7 @@
   }
   .job-list code {
     font-size: 0.8rem;
-    background: rgba(0, 0, 0, 0.05);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
     padding: 1px 4px;
     border-radius: 3px;
   }
@@ -471,16 +465,16 @@
     font-weight: 600;
   }
   .pill.ok {
-    background: rgba(16, 185, 129, 0.15);
-    color: #047857;
+    background: color-mix(in srgb, var(--success) 15%, transparent);
+    color: var(--success);
   }
   .pill.warn {
-    background: rgba(217, 119, 6, 0.15);
-    color: #92400e;
+    background: color-mix(in srgb, var(--warning) 15%, transparent);
+    color: var(--warning);
   }
   .pill.muted {
-    background: rgba(0, 0, 0, 0.06);
-    color: var(--muted-fg, #555);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+    color: var(--text-2);
   }
   table.results {
     width: 100%;
@@ -491,10 +485,10 @@
   table.results td {
     text-align: left;
     padding: 6px 8px;
-    border-bottom: 1px solid var(--border, rgba(0, 0, 0, 0.06));
+    border-bottom: 1px solid var(--border);
   }
   table.results tr.fail td {
-    background: rgba(217, 119, 6, 0.06);
+    background: color-mix(in srgb, var(--warning) 6%, transparent);
   }
   .badge {
     display: inline-block;
@@ -504,12 +498,12 @@
     font-weight: 600;
   }
   .badge.ok {
-    background: rgba(16, 185, 129, 0.15);
-    color: #047857;
+    background: color-mix(in srgb, var(--success) 15%, transparent);
+    color: var(--success);
   }
   .badge.warn {
-    background: rgba(217, 119, 6, 0.15);
-    color: #92400e;
+    background: color-mix(in srgb, var(--warning) 15%, transparent);
+    color: var(--warning);
   }
   code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;

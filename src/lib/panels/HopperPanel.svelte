@@ -23,7 +23,7 @@
   // settings).
 
   import { onMount, onDestroy } from "svelte";
-  import { open as openDialog } from "@tauri-apps/plugin-dialog";
+  import { open as openDialog } from "$lib/dialog";
   import { isInTauri } from "$lib/tauri";
   import HopperRulesEditor from "$lib/components/HopperRulesEditor.svelte";
   import {
@@ -257,8 +257,8 @@
 <div class="hopper">
   <header class="head">
     <div class="title">
-      <h1>Hopper</h1>
-      <span class="sub">Watch folders. PDFs auto-process on arrival.</span>
+      <h1 class="tool-title">Hopper</h1>
+      <p class="subtitle">Watch folders. PDFs auto-process on arrival.</p>
     </div>
     {#if status}
       <div class="metrics">
@@ -479,10 +479,9 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding: 16px 20px;
     gap: 12px;
-    color: var(--fg, #e6e6e6);
-    background: var(--bg, #181818);
+    color: var(--text);
+    background: var(--bg);
     font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
 
@@ -492,16 +491,6 @@
     justify-content: space-between;
     gap: 16px;
   }
-  .title h1 {
-    font-size: 20px;
-    font-weight: 600;
-    margin: 0 0 2px 0;
-    letter-spacing: -0.01em;
-  }
-  .sub {
-    font-size: 12px;
-    color: var(--fg-dim, #888);
-  }
   .metrics {
     display: flex;
     gap: 12px;
@@ -509,13 +498,13 @@
   }
   .metric {
     font-size: 12px;
-    color: var(--fg-dim, #888);
-    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-2);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
     padding: 4px 10px;
     border-radius: 10px;
   }
   .metric .num {
-    color: var(--fg, #fff);
+    color: var(--text);
     font-weight: 600;
     margin-right: 4px;
   }
@@ -528,13 +517,13 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: rgba(220, 60, 60, 0.12);
-    border: 1px solid rgba(220, 60, 60, 0.3);
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
     padding: 8px 12px;
     border-radius: 6px;
   }
   .err-icon {
-    color: #ff7a7a;
+    color: var(--danger);
   }
   .err-msg {
     flex: 1;
@@ -543,7 +532,7 @@
   .err-dismiss {
     background: transparent;
     border: none;
-    color: #888;
+    color: var(--text-2);
     cursor: pointer;
     font-size: 18px;
   }
@@ -556,8 +545,8 @@
     min-height: 0;
   }
   .col {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 3%, transparent);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 12px;
     display: flex;
@@ -574,13 +563,13 @@
     font-size: 13px;
     font-weight: 600;
     margin: 0;
-    color: var(--fg, #ddd);
+    color: var(--text);
   }
 
   button {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--fg, #ddd);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--text) 8%, transparent);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 6px;
     padding: 5px 10px;
     font-size: 12px;
@@ -588,15 +577,15 @@
     transition: background 0.12s ease;
   }
   button:hover {
-    background: rgba(255, 255, 255, 0.14);
+    background: color-mix(in srgb, var(--text) 14%, transparent);
   }
   button.primary {
-    background: var(--accent, #5a8dee);
-    color: #fff;
+    background: var(--accent);
+    color: var(--accent-ink);
     border-color: transparent;
   }
   button.primary:hover {
-    background: var(--accent-hi, #6d9eff);
+    background: var(--accent-2);
   }
   button.primary.big {
     padding: 8px 18px;
@@ -619,7 +608,7 @@
   }
   .field label {
     font-size: 11px;
-    color: var(--fg-dim, #888);
+    color: var(--text-2);
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
@@ -629,23 +618,23 @@
   }
   input:not([type]) {
     flex: 1;
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: var(--fg, #eee);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    border: 1px solid var(--border);
+    color: var(--text);
     padding: 6px 8px;
     border-radius: 5px;
     font: inherit;
   }
   .hint {
     font-size: 11px;
-    color: var(--fg-dim, #888);
+    color: var(--text-2);
   }
   .check {
     display: flex;
     align-items: center;
     gap: 8px;
     font-size: 12px;
-    color: var(--fg-dim, #aaa);
+    color: var(--text-2);
   }
 
   .empty {
@@ -655,7 +644,7 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    color: var(--fg-dim, #888);
+    color: var(--text-2);
     gap: 8px;
     padding: 30px 20px;
   }
@@ -672,15 +661,15 @@
   }
   .empty h3 {
     margin: 0;
-    color: var(--fg, #ddd);
+    color: var(--text);
     font-size: 15px;
     font-weight: 600;
   }
   .spinner {
     width: 22px;
     height: 22px;
-    border: 2px solid rgba(255, 255, 255, 0.1);
-    border-top-color: var(--accent, #5a8dee);
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
   }
@@ -707,7 +696,7 @@
     transition: background 0.12s ease;
   }
   .watch-row:hover {
-    background: rgba(255, 255, 255, 0.04);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
   }
   .watch-row.disabled {
     opacity: 0.5;
@@ -715,13 +704,13 @@
   .toggle {
     background: transparent;
     border: none;
-    color: var(--accent, #5a8dee);
+    color: var(--accent-text);
     font-size: 18px;
     padding: 0;
     width: 24px;
   }
   .watch-row.disabled .toggle {
-    color: var(--fg-dim, #666);
+    color: var(--text-2);
   }
   .paths {
     display: flex;
@@ -738,7 +727,7 @@
     max-width: 130px;
   }
   .arrow {
-    color: var(--fg-dim, #666);
+    color: var(--text-2);
   }
   .badges {
     display: flex;
@@ -748,33 +737,33 @@
     font-size: 10px;
     padding: 2px 6px;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--fg-dim, #aaa);
+    background: color-mix(in srgb, var(--text) 8%, transparent);
+    color: var(--text-2);
   }
   .badge.ai {
-    background: rgba(90, 141, 238, 0.2);
-    color: #9ec0ff;
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
+    color: var(--accent-text);
   }
   .badge.recipe {
-    background: rgba(110, 200, 130, 0.18);
-    color: #a3e0b4;
+    background: color-mix(in srgb, var(--success) 18%, transparent);
+    color: var(--success);
   }
   .del {
     background: transparent;
     border: none;
-    color: var(--fg-dim, #666);
+    color: var(--text-2);
     font-size: 16px;
     padding: 0;
     width: 24px;
   }
   .del:hover {
-    color: #ff7a7a;
+    color: var(--danger);
     background: transparent;
   }
   .rules-toggle {
-    background: rgba(110, 165, 255, 0.12);
-    border: 1px solid rgba(110, 165, 255, 0.25);
-    color: #b8d1ff;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    color: var(--accent-text);
     border-radius: 6px;
     padding: 3px 9px;
     font-size: 11px;
@@ -783,13 +772,13 @@
     transition: all 0.15s ease;
   }
   .rules-toggle:hover {
-    background: rgba(110, 165, 255, 0.22);
-    color: #d5e4ff;
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: var(--accent-text);
   }
   .rules-toggle.open {
-    background: rgba(110, 165, 255, 0.28);
-    color: #fff;
-    border-color: rgba(110, 165, 255, 0.55);
+    background: color-mix(in srgb, var(--accent) 28%, transparent);
+    color: var(--text);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
   }
   .rules-host {
     list-style: none;
@@ -801,8 +790,8 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #6ec882;
-    box-shadow: 0 0 8px rgba(110, 200, 130, 0.6);
+    background: var(--success);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--success) 60%, transparent);
     animation: pulse 2s ease-in-out infinite;
   }
   @keyframes pulse {
@@ -829,37 +818,37 @@
     align-items: start;
     padding: 8px;
     border-radius: 6px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid var(--border);
   }
   .run-row.fail {
-    background: rgba(220, 60, 60, 0.06);
+    background: color-mix(in srgb, var(--danger) 6%, transparent);
   }
   .status {
     font-size: 14px;
-    color: #6ec882;
+    color: var(--success);
     margin-top: 1px;
   }
   .run-row.fail .status {
-    color: #ff7a7a;
+    color: var(--danger);
   }
   .run-main {
     overflow: hidden;
   }
   .run-name {
     font-size: 13px;
-    color: var(--fg, #ddd);
+    color: var(--text);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
   .run-rename {
     font-size: 11px;
-    color: var(--fg-dim, #9ec0ff);
+    color: var(--text-2);
     margin-top: 2px;
   }
   .run-out {
     font-size: 11px;
-    color: var(--fg-dim, #777);
+    color: var(--text-2);
     margin-top: 2px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -867,7 +856,7 @@
   }
   .run-err {
     font-size: 11px;
-    color: #ff7a7a;
+    color: var(--danger);
     margin-top: 2px;
     font-family: ui-monospace, monospace;
   }
@@ -877,7 +866,7 @@
     align-items: flex-end;
     gap: 2px;
     font-size: 11px;
-    color: var(--fg-dim, #888);
+    color: var(--text-2);
   }
   .run-time {
     font-family: ui-monospace, monospace;
@@ -885,14 +874,14 @@
   .rerun {
     background: transparent;
     border: none;
-    color: var(--fg-dim, #666);
+    color: var(--text-2);
     font-size: 14px;
     padding: 0;
     margin-top: 2px;
     cursor: pointer;
   }
   .rerun:hover {
-    color: var(--accent, #9ec0ff);
+    color: var(--accent-text);
     background: transparent;
   }
 </style>

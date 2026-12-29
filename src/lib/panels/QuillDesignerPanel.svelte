@@ -19,7 +19,7 @@
    * Backend: src-tauri/src/pdf/forms_design.rs (15 unit tests).
    */
   import { invoke } from "@tauri-apps/api/core";
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import { idle, basename, type CmdResult, type Status } from "$lib/types";
   import { setInput as quillSetInput } from "$lib/quill";
 
@@ -341,8 +341,8 @@
 
 <section class="panel" aria-labelledby="quill-designer-heading">
   <header class="head">
-    <h1 id="quill-designer-heading">Quill Designer</h1>
-    <p class="sub">
+    <h1 id="quill-designer-heading" class="tool-title">Quill Designer</h1>
+    <p class="subtitle">
       Add, edit, and delete AcroForm fields on any PDF. Acrobat Pro charges
       $239/yr for this. Slab does it offline, free.
     </p>
@@ -595,22 +595,7 @@
 
 <style>
   .panel {
-    padding: 24px 28px;
-    max-width: 1100px;
-    margin: 0 auto;
-    color: var(--text, #1b1b1f);
-  }
-  .head h1 {
-    font-size: 22px;
-    font-weight: 600;
-    margin: 0 0 4px;
-    letter-spacing: -0.01em;
-  }
-  .head .sub {
-    margin: 0 0 18px;
-    color: var(--text-muted, #5a5a66);
-    font-size: 13px;
-    line-height: 1.45;
+    color: var(--text);
   }
   .row {
     display: flex;
@@ -619,7 +604,7 @@
     margin-bottom: 18px;
   }
   .path {
-    color: var(--text-muted, #5a5a66);
+    color: var(--text-2);
     font-size: 12px;
     font-family: ui-monospace, monospace;
     overflow: hidden;
@@ -638,10 +623,10 @@
     }
   }
   .card {
-    background: var(--panel-bg, rgba(255, 255, 255, 0.6));
+    background: var(--bg-2);
     backdrop-filter: blur(12px) saturate(120%);
     -webkit-backdrop-filter: blur(12px) saturate(120%);
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+    border: 1px solid var(--border);
     border-radius: 14px;
     padding: 16px 18px;
   }
@@ -651,7 +636,7 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--text-muted, #5a5a66);
+    color: var(--text-2);
   }
   .add-row {
     display: flex;
@@ -660,9 +645,9 @@
     margin-bottom: 12px;
   }
   .chip {
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
-    background: var(--chip-bg, rgba(255, 255, 255, 0.7));
-    color: var(--text, #1b1b1f);
+    border: 1px solid var(--border);
+    background: var(--bg-3);
+    color: var(--text);
     padding: 5px 10px;
     border-radius: 999px;
     font-size: 12px;
@@ -670,10 +655,10 @@
     transition: background 0.12s;
   }
   .chip:hover {
-    background: var(--chip-hover, rgba(0, 0, 0, 0.05));
+    background: var(--bg-3);
   }
   .empty {
-    color: var(--text-muted, #5a5a66);
+    color: var(--text-2);
     font-size: 13px;
     padding: 18px 4px;
     text-align: center;
@@ -689,10 +674,10 @@
     gap: 10px;
   }
   .draft {
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 10px 12px;
-    background: var(--draft-bg, rgba(255, 255, 255, 0.5));
+    background: var(--bg-2);
   }
   .draft-row {
     display: flex;
@@ -703,7 +688,7 @@
   .sub-row {
     margin-top: 6px;
     font-size: 12px;
-    color: var(--text-muted, #5a5a66);
+    color: var(--text-2);
   }
   .draft-row label {
     display: inline-flex;
@@ -715,7 +700,7 @@
     font-size: 10px;
     letter-spacing: 0.08em;
     font-weight: 600;
-    color: var(--accent, #4a59ff);
+    color: var(--accent-text);
     border: 1px solid currentColor;
     border-radius: 4px;
     padding: 1px 5px;
@@ -725,9 +710,9 @@
     min-width: 8ch;
     padding: 4px 8px;
     font-size: 13px;
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background: var(--input-bg, white);
+    background: var(--bg-2);
     color: inherit;
   }
   .num {
@@ -735,9 +720,9 @@
     padding: 3px 6px;
     font-size: 12px;
     font-family: ui-monospace, monospace;
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+    border: 1px solid var(--border);
     border-radius: 5px;
-    background: var(--input-bg, white);
+    background: var(--bg-2);
     color: inherit;
   }
   .flex {
@@ -770,25 +755,25 @@
     cursor: not-allowed;
   }
   .btn.primary {
-    background: var(--accent, #4a59ff);
-    color: white;
+    background: var(--accent);
+    color: var(--accent-ink);
   }
   .btn.primary:hover:not(:disabled) {
     filter: brightness(1.07);
   }
   .btn.ghost {
     background: transparent;
-    border-color: var(--border, rgba(0, 0, 0, 0.12));
+    border-color: var(--border);
     color: inherit;
   }
   .btn.ghost:hover:not(:disabled) {
-    background: var(--ghost-hover, rgba(0, 0, 0, 0.04));
+    background: var(--bg-3);
   }
   .btn.danger {
-    color: #c2304a;
+    color: var(--danger);
   }
   .btn.ghost.danger:hover:not(:disabled) {
-    background: rgba(194, 48, 74, 0.08);
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
   }
   .existing-row {
     display: flex;
@@ -796,9 +781,9 @@
     align-items: center;
     gap: 8px;
     padding: 8px 10px;
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.06));
+    border: 1px solid var(--border);
     border-radius: 8px;
-    background: var(--draft-bg, rgba(255, 255, 255, 0.5));
+    background: var(--bg-2);
   }
   .existing-meta {
     display: flex;
@@ -813,7 +798,7 @@
   }
   .page,
   .val {
-    color: var(--text-muted, #5a5a66);
+    color: var(--text-2);
   }
   .existing-actions {
     display: flex;
@@ -822,9 +807,9 @@
   .edit-card {
     margin-top: 14px;
     padding: 12px;
-    border: 1px dashed var(--accent, #4a59ff);
+    border: 1px dashed var(--accent);
     border-radius: 10px;
-    background: rgba(74, 89, 255, 0.05);
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
   }
   .edit-card h3 {
     margin: 0 0 10px;
@@ -842,9 +827,9 @@
     flex: 1;
     padding: 4px 8px;
     font-size: 12px;
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background: var(--input-bg, white);
+    background: var(--bg-2);
     color: inherit;
   }
   .status {
@@ -854,22 +839,22 @@
     font-size: 13px;
   }
   .status-working {
-    background: rgba(74, 89, 255, 0.08);
-    color: var(--accent, #4a59ff);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    color: var(--accent-text);
   }
   .status-ok {
-    background: rgba(40, 160, 80, 0.1);
-    color: #1e7e44;
+    background: color-mix(in srgb, var(--success) 10%, transparent);
+    color: var(--success);
   }
   .status-err {
-    background: rgba(194, 48, 74, 0.1);
-    color: #b3263e;
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
+    color: var(--danger);
   }
   .report-errors {
     margin-top: 12px;
     padding: 10px 14px;
-    background: rgba(194, 48, 74, 0.06);
-    border: 1px solid rgba(194, 48, 74, 0.18);
+    background: color-mix(in srgb, var(--danger) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger) 18%, transparent);
     border-radius: 8px;
     font-size: 12px;
   }

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { invokeCmd } from '$lib/invoke';
-  import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
+  import { open as openDialog, save as saveDialog } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
 
   /** A redaction rectangle in page-percentage space. */
@@ -95,9 +95,9 @@
 <div class="panel">
   <header>
     <div class="title-row">
-      <h2>Veil <span class="badge">True</span></h2>
+      <h1 class="tool-title">Veil <span class="tool-tag">True</span></h1>
     </div>
-    <p class="hint">
+    <p class="subtitle">
       Destructive redaction that <strong>removes the underlying text, annotations, and
       metadata</strong> — not just a black bar on top. Compliance-grade. 100% offline.
     </p>
@@ -244,45 +244,19 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    padding: 1.5rem;
-    max-width: 900px;
   }
   .title-row {
     display: flex;
     align-items: center;
     gap: 0.5rem;
   }
-  header h2 {
-    margin: 0 0 0.25rem 0;
-    font-size: 1.5rem;
-    color: var(--text);
-  }
-  .badge {
-    display: inline-block;
-    background: linear-gradient(135deg, #6366f1, #8b5cf6);
-    color: #fff;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    padding: 0.125rem 0.5rem;
-    border-radius: 999px;
-    vertical-align: middle;
-    margin-left: 0.5rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  .hint {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.875rem;
-    line-height: 1.5;
-  }
   .why {
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
     padding: 0.75rem 1rem;
-    background: rgba(99, 102, 241, 0.06);
-    border-left: 2px solid rgba(99, 102, 241, 0.5);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+    border-left: 2px solid color-mix(in srgb, var(--accent) 50%, transparent);
     border-radius: 4px;
     font-size: 0.8125rem;
     color: var(--text);
@@ -293,7 +267,7 @@
     align-items: baseline;
   }
   .why-row span {
-    color: rgb(99, 102, 241);
+    color: var(--accent-text);
     font-weight: 600;
   }
   .row {
@@ -316,7 +290,7 @@
   input[type='text'],
   input[type='number'] {
     padding: 0.5rem 0.75rem;
-    background: var(--bg-input);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
@@ -328,7 +302,7 @@
   }
   button {
     padding: 0.5rem 1rem;
-    background: var(--bg-input);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
@@ -337,16 +311,16 @@
     transition: background 0.1s;
   }
   button:hover {
-    background: var(--bg-hover);
+    background: var(--bg-3);
   }
   button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }
   button.primary {
-    background: linear-gradient(135deg, #6366f1, #8b5cf6);
-    border-color: #6366f1;
-    color: #fff;
+    background: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    color: var(--accent-ink);
     font-weight: 600;
   }
   button.primary:hover {
@@ -379,12 +353,12 @@
     color: var(--muted);
   }
   .del:hover {
-    color: #ff6b6b;
+    color: var(--danger);
   }
   .add {
     align-self: flex-start;
     background: transparent;
-    color: rgb(99, 102, 241);
+    color: var(--accent-text);
     border-style: dashed;
   }
   .gray-row {
@@ -411,12 +385,12 @@
     font-size: 0.875rem;
   }
   .ok {
-    background: rgba(99, 102, 241, 0.08);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
     color: var(--text);
-    border: 1px solid rgba(99, 102, 241, 0.3);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   }
   .ok-title {
-    color: rgb(129, 140, 248);
+    color: var(--accent-text);
     font-weight: 600;
     margin-bottom: 0.5rem;
   }
@@ -431,8 +405,8 @@
     color: var(--text);
   }
   .err {
-    background: rgba(239, 68, 68, 0.1);
-    color: rgb(248, 113, 113);
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
+    color: var(--danger);
+    border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
   }
 </style>

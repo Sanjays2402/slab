@@ -20,7 +20,7 @@
   // `src-tauri/src/pdf/hopper/rules.rs` and `cmds.rs` for the backend.
 
   import { onMount } from "svelte";
-  import { save as saveDialog } from "@tauri-apps/plugin-dialog";
+  import { save as saveDialog } from "$lib/dialog";
   import {
     slabHopperGetRules,
     slabHopperSetRules,
@@ -2761,8 +2761,8 @@
 
 <style>
   .rules-editor {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--text) 3%, transparent);
+    border: 1px solid var(--border);
     border-radius: 14px;
     padding: 16px 18px;
     backdrop-filter: blur(24px) saturate(140%);
@@ -2780,12 +2780,12 @@
     font-size: 14px;
     letter-spacing: 0.02em;
     text-transform: uppercase;
-    color: var(--text-strong, #fff);
+    color: var(--text);
   }
   .sub {
     margin: 4px 0 0;
     font-size: 12px;
-    color: var(--text-muted, #999);
+    color: var(--text-2);
   }
   .head-actions {
     display: flex;
@@ -2794,28 +2794,28 @@
   }
   .saved {
     font-size: 11px;
-    color: rgba(120, 230, 160, 0.9);
+    color: var(--success);
     font-variant-numeric: tabular-nums;
   }
   .saved.err {
-    color: rgb(240, 120, 120);
+    color: var(--danger);
   }
   .primary {
-    background: rgba(110, 165, 255, 0.18);
-    border: 1px solid rgba(110, 165, 255, 0.4);
-    color: rgb(180, 210, 255);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    color: var(--accent-text);
     border-radius: 8px;
     padding: 6px 12px;
     font-size: 12px;
     cursor: pointer;
   }
   .primary:hover {
-    background: rgba(110, 165, 255, 0.28);
+    background: color-mix(in srgb, var(--accent) 28%, transparent);
   }
   .error {
-    background: rgba(240, 80, 80, 0.12);
-    border: 1px solid rgba(240, 80, 80, 0.3);
-    color: rgb(255, 180, 180);
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+    color: var(--danger);
     padding: 6px 10px;
     border-radius: 8px;
     margin-bottom: 10px;
@@ -2845,23 +2845,23 @@
     display: flex;
     gap: 12px;
     padding: 14px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px dashed rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--text) 2%, transparent);
+    border: 1px dashed var(--border);
     border-radius: 10px;
-    color: var(--text-muted, #aaa);
+    color: var(--text-2);
     font-size: 13px;
   }
   .empty-icon {
     font-size: 22px;
   }
   .empty code {
-    color: rgb(180, 210, 255);
+    color: var(--accent-text);
   }
 
   .rule {
     position: relative;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 8px 10px;
     display: flex;
@@ -2890,8 +2890,8 @@
     right: 4px;
     height: 2px;
     border-radius: 2px;
-    background: rgba(110, 165, 255, 0.95);
-    box-shadow: 0 0 7px rgba(110, 165, 255, 0.7);
+    background: color-mix(in srgb, var(--accent) 95%, transparent);
+    box-shadow: 0 0 7px color-mix(in srgb, var(--accent) 70%, transparent);
     pointer-events: none;
     z-index: 2;
   }
@@ -2917,22 +2917,22 @@
     padding: 2px 2px;
     margin: 0;
     cursor: grab;
-    color: var(--text-muted, #888);
+    color: var(--text-2);
     border-radius: 4px;
     flex: 0 0 auto;
     touch-action: none;
   }
   .grip:hover {
-    color: rgba(110, 165, 255, 0.9);
-    background: rgba(110, 165, 255, 0.1);
+    color: var(--accent-text);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
   }
   .grip:active {
     cursor: grabbing;
   }
   .grip:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px rgba(110, 165, 255, 0.65);
-    color: rgba(110, 165, 255, 0.95);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 65%, transparent);
+    color: var(--accent-text);
   }
   .grip svg circle {
     fill: currentColor;
@@ -2957,7 +2957,7 @@
   .rbtn {
     background: none;
     border: none;
-    color: var(--text-muted, #888);
+    color: var(--text-2);
     cursor: pointer;
     font-size: 10px;
     line-height: 1;
@@ -2970,14 +2970,14 @@
   .prio {
     font-family: ui-monospace, monospace;
     font-size: 11px;
-    color: rgba(110, 165, 255, 0.8);
+    color: var(--accent-text);
     width: 28px;
   }
   .name {
     flex: 1;
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: var(--text-strong, #fff);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    border: 1px solid var(--border);
+    color: var(--text);
     border-radius: 6px;
     padding: 4px 8px;
     font-size: 13px;
@@ -2985,7 +2985,7 @@
   .del {
     background: none;
     border: none;
-    color: rgba(240, 120, 120, 0.7);
+    color: var(--danger);
     cursor: pointer;
     font-size: 18px;
     width: 22px;
@@ -2993,8 +2993,8 @@
     border-radius: 4px;
   }
   .del:hover {
-    background: rgba(240, 80, 80, 0.15);
-    color: rgb(255, 180, 180);
+    background: color-mix(in srgb, var(--danger) 15%, transparent);
+    color: var(--danger);
   }
 
   .rule-body {
@@ -3012,15 +3012,15 @@
   .row label {
     font-family: ui-monospace, monospace;
     font-size: 10px;
-    color: var(--text-muted, #888);
+    color: var(--text-2);
     width: 30px;
     letter-spacing: 0.05em;
   }
   .row input,
   .row select {
-    background: rgba(0, 0, 0, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: var(--text-strong, #fff);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    border: 1px solid var(--border);
+    color: var(--text);
     border-radius: 6px;
     padding: 4px 8px;
     font-size: 12px;
@@ -3036,20 +3036,20 @@
     font-family: ui-monospace, "SF Mono", monospace;
   }
   .dash {
-    color: var(--text-muted, #888);
+    color: var(--text-2);
     font-size: 11px;
   }
   .summary {
     font-family: ui-monospace, monospace;
     font-size: 11px;
-    color: rgba(180, 210, 255, 0.6);
+    color: var(--accent-text);
     padding-left: 30px;
   }
 
   /* ---------- preview pane ---------- */
   .preview {
-    background: rgba(0, 0, 0, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 12px;
     align-self: start;
@@ -3065,13 +3065,13 @@
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--text-strong, #fff);
+    color: var(--text);
   }
   .preview .dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: rgb(120, 230, 160);
+    background: var(--success);
     animation: pulse 1s ease-in-out infinite;
   }
   @keyframes pulse {
@@ -3085,11 +3085,11 @@
   }
   .hint {
     font-size: 11px;
-    color: var(--text-muted, #999);
+    color: var(--text-2);
     margin: 0 0 10px;
   }
   .hint code {
-    color: rgb(180, 210, 255);
+    color: var(--accent-text);
     font-size: 11px;
   }
   .testlabel {
@@ -3097,21 +3097,21 @@
     flex-direction: column;
     gap: 3px;
     font-size: 10px;
-    color: var(--text-muted, #888);
+    color: var(--text-2);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     margin-bottom: 10px;
   }
   .testlabel input {
-    background: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: var(--text-strong, #fff);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    border: 1px solid var(--border);
+    color: var(--text);
     border-radius: 6px;
     padding: 5px 8px;
     font-size: 12px;
   }
   .preview-empty {
-    color: var(--text-muted, #777);
+    color: var(--text-2);
     font-size: 12px;
     font-style: italic;
     padding: 10px 0;
@@ -3129,13 +3129,13 @@
     flex-direction: column;
     gap: 4px;
     padding: 8px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: color-mix(in srgb, var(--text) 2%, transparent);
+    border: 1px solid var(--border);
     border-radius: 8px;
   }
   .mfile {
     font-size: 12px;
-    color: rgb(220, 230, 240);
+    color: var(--text);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -3153,20 +3153,20 @@
     border-radius: 999px;
     font-size: 10px;
     background: rgba(160, 160, 160, 0.12);
-    color: var(--text-muted, #888);
-    border: 1px solid rgba(160, 160, 160, 0.18);
+    color: var(--text-2);
+    border: 1px solid var(--border-strong);
     transition: all 0.15s ease;
   }
   .chip.on {
-    background: rgba(80, 200, 120, 0.22);
-    color: rgb(140, 240, 180);
-    border-color: rgba(80, 200, 120, 0.4);
+    background: color-mix(in srgb, var(--success) 22%, transparent);
+    color: var(--success);
+    border-color: color-mix(in srgb, var(--success) 40%, transparent);
   }
   .chip.win {
-    background: rgba(80, 200, 120, 0.42);
-    color: #fff;
-    border-color: rgb(120, 230, 160);
-    box-shadow: 0 0 0 2px rgba(80, 200, 120, 0.15);
+    background: color-mix(in srgb, var(--success) 42%, transparent);
+    color: var(--text);
+    border-color: color-mix(in srgb, var(--success) 45%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--success) 15%, transparent);
   }
   .chip-label {
     font-family: ui-monospace, monospace;
@@ -3180,7 +3180,7 @@
     font-size: 11px;
   }
   .arrow {
-    color: var(--text-muted, #888);
+    color: var(--text-2);
   }
   .badge {
     padding: 1px 8px;
@@ -3189,19 +3189,19 @@
     font-weight: 600;
   }
   .badge.win {
-    background: rgba(80, 200, 120, 0.2);
-    color: rgb(140, 240, 180);
+    background: color-mix(in srgb, var(--success) 20%, transparent);
+    color: var(--success);
   }
   .badge.default {
     background: rgba(160, 160, 160, 0.18);
-    color: var(--text-muted, #aaa);
+    color: var(--text-2);
   }
   .badge.recipe {
-    background: rgba(255, 200, 100, 0.18);
-    color: rgb(255, 220, 150);
+    background: color-mix(in srgb, var(--warning) 18%, transparent);
+    color: var(--warning);
   }
   .outdir {
-    color: rgb(180, 210, 255);
+    color: var(--accent-text);
     font-size: 11px;
   }
   .kbd {
@@ -3209,15 +3209,15 @@
     font-size: 11px;
     padding: 1px 5px;
     border-radius: 4px;
-    background: rgba(255, 200, 100, 0.18);
-    color: rgb(255, 220, 150);
+    background: color-mix(in srgb, var(--warning) 18%, transparent);
+    color: var(--warning);
     margin: 0 2px;
   }
   .spinner {
     width: 12px;
     height: 12px;
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    border-top-color: rgb(180, 210, 255);
+    border: 2px solid var(--border-strong);
+    border-top-color: color-mix(in srgb, var(--accent) 45%, transparent);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
   }
@@ -3231,8 +3231,8 @@
   .coverage {
     margin-top: 14px;
     padding: 12px 14px 14px;
-    background: rgba(255, 255, 255, 0.025);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: color-mix(in srgb, var(--text) 2.5%, transparent);
+    border: 1px solid var(--border);
     border-radius: 12px;
     animation: cov-in 140ms ease-out;
   }
@@ -3260,11 +3260,11 @@
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--text-strong, #fff);
+    color: var(--text);
   }
   .cov-summary {
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.62);
+    color: var(--text);
   }
   .cov-actions {
     display: flex;
@@ -3276,13 +3276,13 @@
     align-items: center;
     gap: 6px;
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--text);
   }
   .cov-limit input {
     width: 64px;
     padding: 4px 6px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    border: 1px solid var(--border);
     border-radius: 6px;
     color: inherit;
     font-size: 12px;
@@ -3299,25 +3299,25 @@
     padding: 2px 8px;
     border-radius: 999px;
     border: 1px solid transparent;
-    background: rgba(255, 255, 255, 0.04);
-    color: rgba(255, 255, 255, 0.78);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    color: var(--text);
     font-weight: 500;
     letter-spacing: 0.01em;
   }
   .cov-health.healthy {
-    background: color-mix(in srgb, #6edc9a 14%, transparent);
-    border-color: color-mix(in srgb, #6edc9a 32%, transparent);
-    color: #b6f1cd;
+    background: color-mix(in srgb, var(--success) 14%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--success) 45%, transparent) 32%, transparent);
+    color: var(--success);
   }
   .cov-health.warn {
-    background: color-mix(in srgb, #ffb648 14%, transparent);
-    border-color: color-mix(in srgb, #ffb648 32%, transparent);
-    color: #ffd9a2;
+    background: color-mix(in srgb, var(--warning) 14%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--warning) 45%, transparent) 32%, transparent);
+    color: var(--warning);
   }
   .cov-health.critical {
-    background: color-mix(in srgb, #ff5d6c 16%, transparent);
-    border-color: color-mix(in srgb, #ff5d6c 38%, transparent);
-    color: #ffb8be;
+    background: color-mix(in srgb, var(--danger) 16%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--danger) 45%, transparent) 38%, transparent);
+    color: var(--danger);
   }
 
   /* Slice 132 — chain-health chip as a button when clickable. The
@@ -3326,7 +3326,7 @@
      gives it a pointer cursor + an `active` state when the chip's
      filter is currently selected. */
   .cov-health-btn {
-    background: rgba(255, 255, 255, 0);
+    background: color-mix(in srgb, var(--text) 0%, transparent);
     font-family: inherit;
     line-height: 1;
     cursor: pointer;
@@ -3343,7 +3343,7 @@
     transform: translateY(-1px);
   }
   .cov-health-btn:focus-visible {
-    outline: 2px solid color-mix(in srgb, #7c8cff 60%, transparent);
+    outline: 2px solid color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 60%, transparent);
     outline-offset: 2px;
   }
   /* Filter-active chip — same color as the kind but with the
@@ -3369,9 +3369,9 @@
     line-height: 1;
     padding: 4px 9px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.7);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    border: 1px solid var(--border);
+    color: var(--text);
     cursor: pointer;
     text-transform: lowercase;
     letter-spacing: 0.01em;
@@ -3381,21 +3381,21 @@
       color 120ms ease;
   }
   .cov-filter-chip:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.92);
+    background: color-mix(in srgb, var(--text) 8%, transparent);
+    color: var(--text);
   }
   .cov-filter-chip:focus-visible {
-    outline: 2px solid color-mix(in srgb, #7c8cff 60%, transparent);
+    outline: 2px solid color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 60%, transparent);
     outline-offset: 2px;
   }
   .cov-filter-chip.active {
-    background: color-mix(in srgb, #7c8cff 18%, transparent);
-    border-color: color-mix(in srgb, #7c8cff 42%, transparent);
-    color: #d4dcff;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 42%, transparent);
+    color: var(--accent-text);
   }
   .cov-filter-summary {
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--text);
     margin-left: 4px;
     /* push to next visual cluster on flex-wrap */
     flex: 0 0 auto;
@@ -3406,43 +3406,43 @@
     padding: 3px 8px;
     border-radius: 6px;
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--border);
+    color: var(--text);
     cursor: pointer;
     margin-left: auto;
   }
   .cov-filter-clear:hover {
-    background: rgba(255, 255, 255, 0.06);
-    color: rgba(255, 255, 255, 0.92);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+    color: var(--text);
   }
   /* Filtered list gets a subtle accent rail on the left so a user
      glancing at the panel knows the list isn't the full chain. */
   .cov-list.filtered {
-    border-left: 2px solid color-mix(in srgb, #7c8cff 38%, transparent);
+    border-left: 2px solid color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 38%, transparent);
     padding-left: 6px;
   }
   /* Empty state when the filter has no matching rules — explains
      what's happening + gives the clear-filter affordance inline. */
   .cov-empty-filter {
     padding: 10px 12px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px dashed rgba(255, 255, 255, 0.14);
+    background: color-mix(in srgb, var(--text) 3%, transparent);
+    border: 1px dashed var(--border);
     border-radius: 6px;
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--text);
     margin-bottom: 8px;
   }
   .cov-empty-filter .link {
     background: none;
     border: none;
-    color: #b6c4ff;
+    color: var(--accent-text);
     cursor: pointer;
     padding: 0;
     font: inherit;
     text-decoration: underline;
   }
   .cov-empty-filter .link:hover {
-    color: #d4dcff;
+    color: var(--accent-text);
   }
 
   /* Slice 127 — Export popover anchor + menu. Same shape as the
@@ -3465,14 +3465,14 @@
     gap: 2px;
     padding: 4px;
     background: rgba(20, 24, 36, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border);
     border-radius: 8px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     min-width: 160px;
   }
   .cov-export-menu button {
     background: transparent;
-    color: rgba(255, 255, 255, 0.86);
+    color: var(--text);
     border: 1px solid transparent;
     border-radius: 6px;
     padding: 6px 10px;
@@ -3481,8 +3481,8 @@
     cursor: pointer;
   }
   .cov-export-menu button:hover {
-    background: rgba(124, 140, 255, 0.14);
-    border-color: rgba(124, 140, 255, 0.32);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 32%, transparent);
   }
   .cov-export-menu button:disabled {
     opacity: 0.55;
@@ -3492,9 +3492,9 @@
     margin: 0 0 8px;
     padding: 6px 10px;
     font-size: 11px;
-    color: rgb(170, 230, 195);
-    background: rgba(110, 220, 154, 0.1);
-    border: 1px solid rgba(110, 220, 154, 0.22);
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--success) 22%, transparent);
     border-radius: 6px;
     font-variant-numeric: tabular-nums;
     animation: cov-export-toast-fade-in 0.16s ease-out;
@@ -3524,9 +3524,9 @@
     padding: 0 12px;
     font-size: 11px;
     font-weight: 600;
-    color: rgb(180, 235, 200);
-    background: rgba(110, 220, 154, 0.14);
-    border: 1px solid rgba(110, 220, 154, 0.32);
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--success) 32%, transparent);
     border-radius: 6px;
     cursor: pointer;
     font-variant-numeric: tabular-nums;
@@ -3534,16 +3534,16 @@
     animation: cov-export-toast-fade-in 0.18s ease-out;
   }
   .cov-undo-btn:hover {
-    background: rgba(110, 220, 154, 0.22);
-    border-color: rgba(110, 220, 154, 0.48);
+    background: color-mix(in srgb, var(--success) 22%, transparent);
+    border-color: color-mix(in srgb, var(--success) 48%, transparent);
     transform: translateY(-1px);
   }
   .cov-undo-btn:active {
     transform: translateY(0);
-    background: rgba(110, 220, 154, 0.3);
+    background: color-mix(in srgb, var(--success) 30%, transparent);
   }
   .cov-undo-btn:focus-visible {
-    outline: 2px solid rgba(110, 220, 154, 0.6);
+    outline: 2px solid color-mix(in srgb, var(--success) 60%, transparent);
     outline-offset: 1px;
   }
   .cov-undo-btn:disabled {
@@ -3557,9 +3557,9 @@
     align-items: center;
     padding: 0 10px;
     font-size: 11px;
-    color: rgba(255, 220, 160, 0.85);
-    background: rgba(255, 200, 120, 0.08);
-    border: 1px solid rgba(255, 200, 120, 0.24);
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--warning) 24%, transparent);
     border-radius: 6px;
     font-variant-numeric: tabular-nums;
     cursor: help;
@@ -3590,9 +3590,9 @@
     padding: 0 9px;
     font-size: 10.5px;
     font-weight: 600;
-    color: rgba(170, 195, 235, 0.85);
-    background: rgba(110, 165, 255, 0.08);
-    border: 1px solid rgba(110, 165, 255, 0.22);
+    color: var(--accent-text);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
     border-radius: 6px;
     letter-spacing: 0.02em;
     font-variant-numeric: tabular-nums;
@@ -3607,32 +3607,32 @@
     transition: background 0.12s, border-color 0.12s, transform 0.12s;
   }
   .cov-undo-chip:hover {
-    background: rgba(110, 165, 255, 0.14);
-    border-color: rgba(110, 165, 255, 0.36);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 36%, transparent);
     transform: translateY(-1px);
   }
   .cov-undo-chip:focus-visible {
-    outline: 2px solid rgba(110, 165, 255, 0.5);
+    outline: 2px solid color-mix(in srgb, var(--accent) 50%, transparent);
     outline-offset: 1px;
   }
   .cov-undo-chip:active,
   .cov-undo-chip.open {
-    background: rgba(110, 165, 255, 0.22);
-    border-color: rgba(110, 165, 255, 0.5);
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
     transform: translateY(0);
   }
   .cov-undo-chip.full {
-    color: rgba(220, 195, 165, 0.9);
-    background: rgba(220, 170, 110, 0.14);
-    border-color: rgba(220, 170, 110, 0.36);
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 14%, transparent);
+    border-color: color-mix(in srgb, var(--warning) 36%, transparent);
   }
   .cov-undo-chip.full:hover {
-    background: rgba(220, 170, 110, 0.22);
-    border-color: rgba(220, 170, 110, 0.52);
+    background: color-mix(in srgb, var(--warning) 22%, transparent);
+    border-color: color-mix(in srgb, var(--warning) 52%, transparent);
   }
   .cov-undo-chip.full.open {
-    background: rgba(220, 170, 110, 0.3);
-    border-color: rgba(220, 170, 110, 0.65);
+    background: color-mix(in srgb, var(--warning) 30%, transparent);
+    border-color: color-mix(in srgb, var(--warning) 65%, transparent);
   }
 
   /* Slice 157 — Cascade-jump popover. Anchored beneath the chip
@@ -3647,7 +3647,7 @@
     max-width: 360px;
     padding: 10px 10px 8px;
     background: rgba(20, 22, 30, 0.97);
-    border: 1px solid rgba(110, 165, 255, 0.28);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
     border-radius: 8px;
     box-shadow: 0 6px 22px rgba(0, 0, 0, 0.46);
     z-index: 16;
@@ -3657,7 +3657,7 @@
     margin: 0 0 8px;
     font-size: 10px;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--text);
     text-transform: uppercase;
     letter-spacing: 0.06em;
   }
@@ -3685,9 +3685,9 @@
   .cov-undo-jump-ts-toggle {
     flex: 0 0 auto;
     appearance: none;
-    border: 1px solid rgba(96, 165, 250, 0.28);
-    background: rgba(96, 165, 250, 0.07);
-    color: rgba(186, 218, 255, 0.92);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
+    color: var(--accent-text);
     padding: 2px 8px;
     border-radius: 5px;
     font-size: 10px;
@@ -3700,12 +3700,12 @@
                 color 0.12s ease;
   }
   .cov-undo-jump-ts-toggle:hover {
-    background: rgba(96, 165, 250, 0.13);
-    border-color: rgba(96, 165, 250, 0.42);
-    color: rgba(214, 232, 255, 1);
+    background: color-mix(in srgb, var(--accent) 13%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+    color: var(--accent-text);
   }
   .cov-undo-jump-ts-toggle:focus-visible {
-    outline: 2px solid rgba(96, 165, 250, 0.55);
+    outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
     outline-offset: 1px;
   }
   /* Absolute-mode age column gets a touch more horizontal room (the
@@ -3714,7 +3714,7 @@
   .cov-undo-jump-age.abs {
     font-variant-numeric: tabular-nums;
     flex: 0 0 auto;
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--text);
   }
   .cov-undo-jump-list {
     list-style: none;
@@ -3730,27 +3730,27 @@
     justify-content: space-between;
     gap: 8px;
     padding: 6px 8px;
-    background: rgba(255, 255, 255, 0.025);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 2.5%, transparent);
+    border: 1px solid var(--border);
     border-radius: 6px;
     transition: background 0.1s, border-color 0.1s;
   }
   .cov-undo-jump-row:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.12);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    border-color: var(--border);
   }
   .cov-undo-jump-row.active {
-    border-color: rgba(110, 220, 154, 0.36);
-    background: rgba(110, 220, 154, 0.08);
+    border-color: color-mix(in srgb, var(--success) 36%, transparent);
+    background: color-mix(in srgb, var(--success) 8%, transparent);
   }
   /* Slice 160 (round-33) — keyboard-focused row gets a stronger
      hint than :hover (the user is driving from the keyboard now;
      hover state would be misleading). Muted blue accent matches
      the .cov-undo-jump-btn focus-visible ring. */
   .cov-undo-jump-row.focused {
-    background: rgba(96, 165, 250, 0.07);
-    border-color: rgba(96, 165, 250, 0.32);
-    box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.16) inset;
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent) inset;
   }
   .cov-undo-jump-meta {
     display: flex;
@@ -3763,7 +3763,7 @@
     flex: 0 0 auto;
     font-size: 10px;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.42);
+    color: var(--text);
     letter-spacing: 0.04em;
     font-variant-numeric: tabular-nums;
     text-transform: uppercase;
@@ -3771,7 +3771,7 @@
   .cov-undo-jump-label {
     flex: 1 1 auto;
     font-size: 12px;
-    color: rgb(232, 234, 240);
+    color: var(--text);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -3779,15 +3779,15 @@
   .cov-undo-jump-age {
     flex: 0 0 auto;
     font-size: 10px;
-    color: rgba(255, 255, 255, 0.4);
+    color: var(--text);
     font-variant-numeric: tabular-nums;
   }
   .cov-undo-jump-btn {
     flex: 0 0 auto;
     appearance: none;
-    background: rgba(124, 140, 255, 0.18);
-    color: rgb(208, 216, 255);
-    border: 1px solid rgba(124, 140, 255, 0.42);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent-text);
+    border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
     border-radius: 5px;
     font-size: 11px;
     font-weight: 500;
@@ -3796,12 +3796,12 @@
     transition: background 0.1s, border-color 0.1s, transform 0.1s;
   }
   .cov-undo-jump-btn:hover:not(:disabled) {
-    background: rgba(124, 140, 255, 0.3);
-    border-color: rgba(124, 140, 255, 0.58);
+    background: color-mix(in srgb, var(--accent) 30%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 58%, transparent);
     transform: translateY(-1px);
   }
   .cov-undo-jump-btn:focus-visible {
-    outline: 2px solid rgba(124, 140, 255, 0.55);
+    outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
     outline-offset: 1px;
   }
   .cov-undo-jump-btn:disabled {
@@ -3813,10 +3813,10 @@
     flex: 0 0 auto;
     font-size: 10px;
     font-weight: 600;
-    color: rgba(110, 220, 154, 0.9);
+    color: var(--success);
     padding: 3px 8px;
-    background: rgba(110, 220, 154, 0.12);
-    border: 1px solid rgba(110, 220, 154, 0.32);
+    background: color-mix(in srgb, var(--success) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--success) 32%, transparent);
     border-radius: 5px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -3826,10 +3826,10 @@
     flex: 0 0 auto;
     font-size: 10px;
     font-weight: 600;
-    color: rgba(255, 220, 160, 0.85);
+    color: var(--warning);
     padding: 3px 8px;
-    background: rgba(255, 200, 120, 0.08);
-    border: 1px solid rgba(255, 200, 120, 0.28);
+    background: color-mix(in srgb, var(--warning) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--warning) 28%, transparent);
     border-radius: 5px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -3839,10 +3839,10 @@
     flex: 0 0 auto;
     font-size: 10px;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.42);
+    color: var(--text);
     padding: 3px 8px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    border: 1px solid var(--border);
     border-radius: 5px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -3862,9 +3862,9 @@
     gap: 6px 14px;
     margin-top: 8px;
     padding-top: 8px;
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    border-top: 1px solid var(--border);
     font-size: 10px;
-    color: rgba(255, 255, 255, 0.42);
+    color: var(--text);
     letter-spacing: 0.02em;
   }
   .cov-undo-jump-kbd-pair {
@@ -3882,9 +3882,9 @@
     font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
     font-size: 10px;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.7);
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: var(--text);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+    border: 1px solid var(--border);
     border-radius: 3px;
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
   }
@@ -3892,9 +3892,9 @@
   .cov-error {
     margin-bottom: 8px;
     padding: 6px 10px;
-    background: color-mix(in srgb, #ff5d6c 14%, transparent);
-    border: 1px solid color-mix(in srgb, #ff5d6c 38%, transparent);
-    color: #ffb8be;
+    background: color-mix(in srgb, var(--danger) 14%, transparent);
+    border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--danger) 45%, transparent) 38%, transparent);
+    color: var(--danger);
     border-radius: 6px;
     font-size: 12px;
   }
@@ -3902,11 +3902,11 @@
     padding: 18px 12px;
     text-align: center;
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--text);
   }
   .cov-empty code {
     font-family: ui-monospace, SFMono-Regular, monospace;
-    background: rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
     padding: 1px 5px;
     border-radius: 4px;
   }
@@ -3931,7 +3931,7 @@
     gap: 12px;
     padding: 8px 10px;
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.02);
+    background: color-mix(in srgb, var(--text) 2%, transparent);
     border: 1px solid transparent;
     transition: background 120ms, border-color 120ms;
     /* Button reset so .cov-row reads like a row, not a button. */
@@ -3941,23 +3941,23 @@
     text-align: left;
     cursor: pointer;
   }
-  .cov-row:hover { background: rgba(255, 255, 255, 0.04); }
+  .cov-row:hover { background: color-mix(in srgb, var(--text) 4%, transparent); }
   .cov-row:focus-visible {
     outline: none;
-    border-color: rgba(124, 140, 255, 0.55);
-    box-shadow: 0 0 0 2px rgba(124, 140, 255, 0.18);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
   }
   .cov-row.open {
-    background: rgba(124, 140, 255, 0.08);
-    border-color: rgba(124, 140, 255, 0.32);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 32%, transparent);
   }
   .cov-row.dead {
-    border-color: color-mix(in srgb, #ff7b56 40%, transparent);
-    background: color-mix(in srgb, #ff7b56 6%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--danger) 45%, transparent) 40%, transparent);
+    background: color-mix(in srgb, var(--danger) 6%, transparent);
   }
   .cov-row.dead.open {
-    border-color: color-mix(in srgb, #ff7b56 70%, transparent);
-    background: color-mix(in srgb, #ff7b56 12%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--danger) 45%, transparent) 70%, transparent);
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
   }
 
   /* ── Slice 137 — dead-rule fix-it pill + confirm popover ───────── */
@@ -3981,9 +3981,9 @@
     text-transform: uppercase;
     letter-spacing: 0.06em;
     cursor: pointer;
-    background: rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: color-mix(in srgb, var(--text) 8%, transparent);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
     font-variant-numeric: tabular-nums;
     transition: transform 80ms, background 120ms, border-color 120ms;
   }
@@ -3992,7 +3992,7 @@
   }
   .cov-fixit-pill:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px rgba(124, 140, 255, 0.32);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 32%, transparent);
   }
   .cov-fixit-pill:disabled {
     cursor: not-allowed;
@@ -4003,19 +4003,19 @@
      "structurally right but think first", muted reads "aggressive
      fallback, double-check". */
   .cov-fixit-pill.conf-high {
-    background: color-mix(in srgb, #6edc9a 22%, transparent);
-    color: rgb(178, 240, 200);
-    border-color: color-mix(in srgb, #6edc9a 55%, transparent);
+    background: color-mix(in srgb, var(--success) 22%, transparent);
+    color: var(--success);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--success) 45%, transparent) 55%, transparent);
   }
   .cov-fixit-pill.conf-medium {
-    background: color-mix(in srgb, #d9b04c 22%, transparent);
-    color: rgb(240, 218, 158);
-    border-color: color-mix(in srgb, #d9b04c 55%, transparent);
+    background: color-mix(in srgb, var(--warning) 22%, transparent);
+    color: var(--warning);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--warning) 45%, transparent) 55%, transparent);
   }
   .cov-fixit-pill.conf-low {
-    background: rgba(255, 255, 255, 0.06);
-    color: rgba(255, 255, 255, 0.62);
-    border-color: rgba(255, 255, 255, 0.18);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+    color: var(--text);
+    border-color: var(--border-strong);
   }
   .cov-fixit-pill.open {
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
@@ -4030,31 +4030,31 @@
     width: 280px;
     padding: 10px 12px;
     background: rgba(20, 22, 30, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--border);
     border-radius: 8px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
     z-index: 14;
     animation: cov-export-toast-fade-in 0.14s ease-out;
   }
   .cov-fixit-popover.conf-high {
-    border-color: color-mix(in srgb, #6edc9a 38%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--success) 45%, transparent) 38%, transparent);
   }
   .cov-fixit-popover.conf-medium {
-    border-color: color-mix(in srgb, #d9b04c 38%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--warning) 45%, transparent) 38%, transparent);
   }
   .cov-fixit-popover.conf-low {
-    border-color: rgba(255, 255, 255, 0.18);
+    border-color: var(--border-strong);
   }
   .cov-fixit-copy {
     margin: 0 0 4px;
     font-size: 12px;
-    color: rgb(232, 234, 240);
+    color: var(--text);
     line-height: 1.35;
   }
   .cov-fixit-tone {
     margin: 0 0 10px;
     font-size: 10px;
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--text);
     line-height: 1.3;
   }
   .cov-fixit-actions {
@@ -4072,20 +4072,20 @@
   }
   .cov-fixit-cancel {
     background: transparent;
-    color: rgba(255, 255, 255, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--text);
+    border: 1px solid var(--border);
   }
   .cov-fixit-cancel:hover {
-    color: rgba(255, 255, 255, 0.92);
-    border-color: rgba(255, 255, 255, 0.28);
+    color: var(--text);
+    border-color: var(--border-strong);
   }
   .cov-fixit-apply {
-    background: rgba(124, 140, 255, 0.22);
-    color: rgb(208, 216, 255);
-    border: 1px solid rgba(124, 140, 255, 0.5);
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: var(--accent-text);
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
   }
   .cov-fixit-apply:hover:not(:disabled) {
-    background: rgba(124, 140, 255, 0.34);
+    background: color-mix(in srgb, var(--accent) 34%, transparent);
   }
   .cov-fixit-apply:disabled {
     opacity: 0.55;
@@ -4102,9 +4102,9 @@
   }
   .cov-fixall-btn {
     appearance: none;
-    background: rgba(255, 255, 255, 0.05);
-    color: rgba(255, 255, 255, 0.78);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 999px;
     padding: 2px 9px;
     font-size: 11px;
@@ -4116,10 +4116,10 @@
   }
   .cov-fixall-btn:hover:not(:disabled) {
     transform: translateY(-1px);
-    background: rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--text) 8%, transparent);
   }
   .cov-fixall-btn:focus-visible {
-    outline: 2px solid rgba(124, 140, 255, 0.7);
+    outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
     outline-offset: 2px;
   }
   .cov-fixall-btn:disabled {
@@ -4127,19 +4127,19 @@
     cursor: not-allowed;
   }
   .cov-fixall-btn.conf-high {
-    background: rgba(100, 200, 130, 0.16);
-    border-color: rgba(100, 200, 130, 0.45);
-    color: rgb(180, 230, 195);
+    background: color-mix(in srgb, var(--success) 16%, transparent);
+    border-color: color-mix(in srgb, var(--success) 45%, transparent);
+    color: var(--success);
   }
   .cov-fixall-btn.conf-medium {
-    background: rgba(255, 175, 95, 0.16);
-    border-color: rgba(255, 175, 95, 0.45);
-    color: rgb(255, 215, 175);
+    background: color-mix(in srgb, var(--warning) 16%, transparent);
+    border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+    color: var(--warning);
   }
   .cov-fixall-btn.conf-low {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.22);
-    color: rgba(255, 255, 255, 0.7);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+    border-color: var(--border-strong);
+    color: var(--text);
   }
   .cov-fixall-btn.open {
     box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.35);
@@ -4150,21 +4150,21 @@
     left: 0;
     z-index: 25;
     width: 380px;
-    background: rgb(22, 24, 32);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--bg-2);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 12px 14px 10px;
     box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
     animation: cov-export-toast-fade-in 0.14s ease-out;
   }
   .cov-fixall-popover.conf-high {
-    border-color: rgba(100, 200, 130, 0.4);
+    border-color: color-mix(in srgb, var(--success) 40%, transparent);
   }
   .cov-fixall-popover.conf-medium {
-    border-color: rgba(255, 175, 95, 0.4);
+    border-color: color-mix(in srgb, var(--warning) 40%, transparent);
   }
   .cov-fixall-popover.conf-low {
-    border-color: rgba(255, 255, 255, 0.2);
+    border-color: var(--border-strong);
   }
   .cov-fixall-header {
     display: flex;
@@ -4174,19 +4174,19 @@
   }
   .cov-fixall-breakdown {
     font-size: 12.5px;
-    color: rgba(255, 255, 255, 0.92);
+    color: var(--text);
     font-weight: 500;
   }
   .cov-fixall-tone {
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--text);
   }
   .cov-fixall-list {
     list-style: none;
     margin: 0 0 10px 0;
     padding: 6px 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
     max-height: 180px;
     overflow-y: auto;
   }
@@ -4196,23 +4196,23 @@
     gap: 8px;
     padding: 4px 0;
     font-size: 11.5px;
-    color: rgba(255, 255, 255, 0.78);
+    color: var(--text);
   }
   .cov-fixall-dot {
     flex: 0 0 auto;
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.3);
+    background: color-mix(in srgb, var(--text) 8%, transparent);
   }
   .cov-fixall-dot.conf-high {
-    background: rgb(120, 220, 150);
+    background: var(--success);
   }
   .cov-fixall-dot.conf-medium {
-    background: rgb(255, 185, 105);
+    background: var(--warning);
   }
   .cov-fixall-dot.conf-low {
-    background: rgba(255, 255, 255, 0.35);
+    background: color-mix(in srgb, var(--text) 8%, transparent);
   }
   .cov-fixall-copy {
     flex: 1 1 auto;
@@ -4235,20 +4235,20 @@
   }
   .cov-fixall-cancel {
     background: transparent;
-    color: rgba(255, 255, 255, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
   }
   .cov-fixall-cancel:hover {
-    background: rgba(255, 255, 255, 0.05);
-    color: rgba(255, 255, 255, 0.85);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    color: var(--text);
   }
   .cov-fixall-apply {
-    background: rgba(124, 140, 255, 0.22);
-    color: rgb(208, 216, 255);
-    border: 1px solid rgba(124, 140, 255, 0.5);
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: var(--accent-text);
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
   }
   .cov-fixall-apply:hover:not(:disabled) {
-    background: rgba(124, 140, 255, 0.34);
+    background: color-mix(in srgb, var(--accent) 34%, transparent);
   }
   .cov-fixall-apply:disabled {
     opacity: 0.55;
@@ -4256,14 +4256,14 @@
   }
   .cov-row.fallthrough {
     margin-top: 6px;
-    background: rgba(255, 255, 255, 0.015);
-    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--text) 1.5%, transparent);
+    border-top: 1px dashed var(--border);
     border-radius: 0;
     padding-top: 10px;
   }
   .cov-row.fallthrough.open {
-    background: rgba(124, 140, 255, 0.06);
-    border-color: rgba(124, 140, 255, 0.28);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 28%, transparent);
     border-radius: 0 0 8px 8px;
     border-top-style: solid;
   }
@@ -4277,7 +4277,7 @@
   .cov-idx {
     font-family: ui-monospace, SFMono-Regular, monospace;
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.4);
+    color: var(--text);
     min-width: 22px;
   }
   .cov-rname {
@@ -4295,25 +4295,25 @@
     white-space: nowrap;
   }
   .cov-chip.dead {
-    background: color-mix(in srgb, #ff7b56 28%, transparent);
-    color: #ffc1a8;
-    border: 1px solid color-mix(in srgb, #ff7b56 55%, transparent);
+    background: color-mix(in srgb, var(--danger) 28%, transparent);
+    color: var(--warning);
+    border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--danger) 45%, transparent) 55%, transparent);
   }
   .cov-chip.shadow {
-    background: color-mix(in srgb, #d9b04c 22%, transparent);
-    color: #f4d986;
-    border: 1px solid color-mix(in srgb, #d9b04c 45%, transparent);
+    background: color-mix(in srgb, var(--warning) 22%, transparent);
+    color: var(--warning);
+    border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--warning) 45%, transparent) 45%, transparent);
   }
   .cov-chip.zero {
-    background: color-mix(in srgb, white 8%, transparent);
-    color: rgba(255, 255, 255, 0.55);
-    border: 1px solid color-mix(in srgb, white 15%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 8%, transparent);
+    color: var(--text);
+    border: 1px solid color-mix(in srgb, var(--border) 15%, transparent);
   }
 
   .cov-bar {
     position: relative;
     height: 12px;
-    background: rgba(255, 255, 255, 0.05);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
     border-radius: 6px;
     overflow: hidden;
   }
@@ -4328,45 +4328,45 @@
     border-radius: 6px;
   }
   .cov-bar-would {
-    background: color-mix(in srgb, #7c8cff 22%, transparent);
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
   }
   .cov-bar-first {
-    background: color-mix(in srgb, #7c8cff 75%, transparent);
+    background: color-mix(in srgb, var(--accent) 75%, transparent);
   }
   .cov-bar-fall {
-    background: color-mix(in srgb, #888 35%, transparent);
+    background: color-mix(in srgb, var(--bg-3) 35%, transparent);
   }
   .cov-row.dead .cov-bar-would {
-    background: color-mix(in srgb, #ff7b56 24%, transparent);
+    background: color-mix(in srgb, var(--danger) 24%, transparent);
   }
 
   .cov-counts {
     font-family: ui-monospace, SFMono-Regular, monospace;
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.78);
+    color: var(--text);
     white-space: nowrap;
     min-width: 64px;
     text-align: right;
   }
   .cov-num.would {
-    color: rgba(255, 255, 255, 0.45);
+    color: var(--text);
   }
   .cov-num.fall {
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--text);
   }
   .cov-sep {
-    color: rgba(255, 255, 255, 0.3);
+    color: var(--text);
     margin: 0 2px;
   }
 
   .cov-legend {
     margin: 10px 2px 0;
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.48);
+    color: var(--text);
     line-height: 1.5;
   }
   .cov-legend strong {
-    color: #ffc1a8;
+    color: var(--warning);
     font-weight: 600;
   }
 
@@ -4374,20 +4374,20 @@
     display: inline-block;
     width: 12px;
     margin-left: 8px;
-    color: rgba(255, 255, 255, 0.35);
+    color: var(--text);
     transition: color 120ms;
   }
   .cov-row.open .cov-chev,
   .cov-row:hover .cov-chev {
-    color: rgba(255, 255, 255, 0.7);
+    color: var(--text);
   }
 
   /* ── Slice 86 — drilldown popover ─────────────────────────────── */
   .cov-drilldown {
     margin: 0 6px 6px;
     padding: 10px 12px 12px;
-    background: rgba(124, 140, 255, 0.045);
-    border: 1px solid rgba(124, 140, 255, 0.18);
+    background: color-mix(in srgb, var(--accent) 4.5%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
     border-top: none;
     border-radius: 0 0 8px 8px;
     display: flex;
@@ -4410,11 +4410,11 @@
   .drill-title strong {
     font-size: 12px;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.88);
+    color: var(--text);
   }
   .drill-sub {
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--text);
     font-variant-numeric: tabular-nums;
   }
   .drill-actions {
@@ -4427,13 +4427,13 @@
     align-items: center;
     gap: 4px;
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--text);
   }
   .drill-cap input {
     width: 56px;
     padding: 3px 5px;
-    background: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    border: 1px solid var(--border);
     border-radius: 4px;
     color: inherit;
     font: inherit;
@@ -4443,7 +4443,7 @@
   }
   .drill-cap input:focus {
     outline: none;
-    border-color: rgba(124, 140, 255, 0.5);
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
   }
   .ghost.mini {
     padding: 3px 9px;
@@ -4453,17 +4453,17 @@
     margin: 0;
     padding: 6px 10px;
     font-size: 11px;
-    color: rgb(255, 180, 180);
-    background: rgba(240, 80, 80, 0.1);
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
     border-radius: 4px;
   }
   .drill-export-toast {
     margin: 0;
     padding: 6px 10px;
     font-size: 11px;
-    color: rgb(170, 230, 195);
-    background: rgba(110, 220, 154, 0.1);
-    border: 1px solid rgba(110, 220, 154, 0.22);
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--success) 22%, transparent);
     border-radius: 4px;
     font-variant-numeric: tabular-nums;
     animation: drill-toast-fade-in 0.16s ease-out;
@@ -4476,7 +4476,7 @@
   .drill-empty {
     margin: 4px 0 0;
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.55);
+    color: var(--text);
     line-height: 1.5;
   }
   .drill-list {
@@ -4485,9 +4485,9 @@
     padding: 0;
     max-height: 260px;
     overflow-y: auto;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background: rgba(0, 0, 0, 0.18);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
   }
   .drill-item {
     display: flex;
@@ -4496,16 +4496,16 @@
     padding: 5px 10px;
     font-family: ui-monospace, SFMono-Regular, monospace;
     font-size: 11.5px;
-    color: rgba(255, 255, 255, 0.82);
+    color: var(--text);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid var(--border);
   }
   .drill-item:last-child { border-bottom: none; }
-  .drill-item:hover { background: rgba(255, 255, 255, 0.03); }
+  .drill-item:hover { background: color-mix(in srgb, var(--text) 3%, transparent); }
   .drill-glyph {
-    color: rgba(124, 140, 255, 0.55);
+    color: var(--accent-text);
     flex-shrink: 0;
     width: 10px;
   }
@@ -4516,12 +4516,12 @@
   .drill-trunc {
     margin: 4px 0 0;
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.48);
+    color: var(--text);
     font-style: italic;
   }
 
   .ghost.active {
-    background: rgba(124, 140, 255, 0.18);
-    border-color: rgba(124, 140, 255, 0.42);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 42%, transparent);
   }
 </style>

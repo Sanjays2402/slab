@@ -248,9 +248,7 @@
 
 <style>
   .keymap-panel {
-    max-width: 760px;
-    padding: 32px 36px 48px;
-    overflow-y: auto;
+    width: 100%;
   }
 
   .toolbar {
@@ -274,7 +272,7 @@
     display: inline-block;
     background: color-mix(in oklab, var(--accent) 14%, var(--bg-2));
     border: 1px solid var(--accent);
-    color: var(--accent);
+    color: var(--accent-text);
     border-radius: 999px;
     padding: 2px 10px;
     font-size: 11px;
@@ -364,12 +362,12 @@
   }
   .pill.override-pill {
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .pill.capturing {
     background: color-mix(in oklab, var(--accent) 22%, var(--bg-3));
     border-color: var(--accent);
-    color: var(--accent);
+    color: var(--accent-text);
     box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 28%, transparent);
   }
   .pill:disabled {

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { keys } from "$lib/platform";
   // PressPanel — v3.8.0 Press surface.
   //
   // Drives `slab_press_convert` (src-tauri/src/lib.rs:1066). Three tabs:
@@ -17,7 +18,7 @@
   // free, cross-platform, in one click.
 
   import { invoke } from "@tauri-apps/api/core";
-  import { open as openDialog, save as saveDialog } from "@tauri-apps/plugin-dialog";
+  import { open as openDialog, save as saveDialog } from "$lib/dialog";
   import { onMount, onDestroy } from "svelte";
   import { isInTauri } from "$lib/tauri";
   import { matches, prettyBindingFor } from "$lib/keymap";
@@ -165,8 +166,8 @@
 
 <div class="press-panel">
   <header>
-    <h1>Press</h1>
-    <p class="tagline">
+    <h1 class="tool-title">Press</h1>
+    <p class="subtitle">
       One-click PDF/X-4 conversion (ISO 15930-7). Print-ready, offline,
       free. Adobe Acrobat Pro charges $239/yr for the same thing — and
       sends your file to their cloud.
@@ -181,7 +182,7 @@
         role="tab"
         class:active={tab === "convert"}
         onclick={() => (tab = "convert")}
-      >Convert <span class="kbd">{prettyBindingFor("press.open") || "⌘⇧X"}</span></button>
+      >Convert <span class="kbd">{prettyBindingFor("press.open") || keys("⌘⇧X")}</span></button>
       <button
         role="tab"
         class:active={tab === "validate"}
@@ -309,27 +310,15 @@
 
 <style>
   .press-panel {
-    padding: 24px 28px 80px;
-    max-width: 920px;
-    margin: 0 auto;
-    color: var(--text, #1a1a1a);
-  }
-  h1 {
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin: 0 0 6px;
-  }
-  .tagline {
-    color: var(--muted, #6a6a6a);
-    margin: 0 0 18px;
-    font-size: 13px;
-    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: var(--text);
   }
   .tabs {
     display: flex;
     gap: 4px;
-    border-bottom: 1px solid var(--border, #e5e5e5);
+    border-bottom: 1px solid var(--border);
     margin-bottom: 20px;
   }
   .tabs button {
@@ -339,30 +328,25 @@
     font-size: 13px;
     cursor: pointer;
     border-bottom: 2px solid transparent;
-    color: var(--muted, #6a6a6a);
+    color: var(--muted);
   }
   .tabs button.active {
-    color: var(--text, #1a1a1a);
-    border-bottom-color: #e91e63;
+    color: var(--text);
+    border-bottom-color: color-mix(in srgb, var(--accent) 45%, transparent);
   }
   .kbd {
     margin-left: 6px;
     font-size: 11px;
-    color: var(--muted, #888);
-    border: 1px solid var(--border, #ddd);
+    color: var(--muted);
+    border: 1px solid var(--border);
     padding: 1px 5px;
     border-radius: 3px;
   }
   .card {
-    background: var(--surface, #fff);
-    border: 1px solid var(--border, #e5e5e5);
+    background: var(--bg-2);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 20px 22px;
-  }
-  h2 {
-    margin: 0 0 14px;
-    font-size: 15px;
-    font-weight: 600;
   }
   .row {
     display: flex;
@@ -373,24 +357,24 @@
   .path {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 12px;
-    color: var(--muted, #555);
+    color: var(--muted);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
     flex: 1;
   }
   button {
-    background: var(--surface-2, #f4f4f4);
-    border: 1px solid var(--border, #ddd);
+    background: var(--bg-3);
+    border: 1px solid var(--border);
     border-radius: 6px;
     padding: 6px 12px;
     font-size: 12px;
     cursor: pointer;
   }
   button.primary {
-    background: linear-gradient(180deg, #ec4899, #e91e63);
-    color: #fff;
-    border-color: #c2185b;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
     font-weight: 600;
   }
   button:disabled {
@@ -398,7 +382,7 @@
     cursor: not-allowed;
   }
   fieldset {
-    border: 1px solid var(--border, #e5e5e5);
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 12px;
     margin: 16px 0;
@@ -406,7 +390,7 @@
   legend {
     padding: 0 6px;
     font-size: 12px;
-    color: var(--muted, #666);
+    color: var(--muted);
   }
   .intent-opt {
     display: grid;
@@ -418,14 +402,14 @@
     cursor: pointer;
   }
   .intent-opt.selected {
-    background: rgba(233, 30, 99, 0.06);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
   }
   .intent-opt .label {
     font-weight: 600;
     font-size: 13px;
   }
   .intent-opt .sub {
-    color: var(--muted, #666);
+    color: var(--muted);
     font-size: 12px;
   }
   .bleed,
@@ -442,7 +426,7 @@
   }
   .title-input input {
     padding: 6px 10px;
-    border: 1px solid var(--border, #ddd);
+    border: 1px solid var(--border);
     border-radius: 6px;
     font-size: 13px;
   }
@@ -453,14 +437,14 @@
     margin-top: 18px;
   }
   .error {
-    color: #d32f2f;
+    color: var(--danger);
     font-size: 12px;
     margin: 0;
   }
   .hint,
   .empty {
     font-size: 13px;
-    color: var(--muted, #555);
+    color: var(--muted);
     line-height: 1.5;
   }
   .empty ol {
@@ -476,7 +460,7 @@
     position: relative;
     margin-top: 22px;
     padding: 22px 18px 14px;
-    border: 1px solid var(--border, #e5e5e5);
+    border: 1px solid var(--border);
     border-radius: 10px;
     overflow: hidden;
   }
@@ -496,10 +480,10 @@
     height: 100%;
     opacity: 0.92;
   }
-  .ink.c { background: #00b3d9; }
-  .ink.m { background: #e91e63; }
-  .ink.y { background: #ffd400; }
-  .ink.k { background: #1a1a1a; }
+  .ink.c { background: var(--accent); }
+  .ink.m { background: var(--accent); }
+  .ink.y { background: var(--warning); }
+  .ink.k { background: var(--bg-2); }
   @keyframes roll {
     0%   { transform: translateX(-100%); }
     100% { transform: translateX(120%); }
@@ -511,11 +495,11 @@
     align-items: center;
     gap: 8px;
     font-weight: 700;
-    color: #fff;
-    background: linear-gradient(135deg, #e91e63, #ad1457);
+    color: var(--accent-ink);
+    background: var(--accent);
     padding: 6px 14px;
     border-radius: 999px;
-    box-shadow: 0 4px 12px rgba(233, 30, 99, 0.35);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 35%, transparent);
     opacity: 0;
     transform: translateY(6px) scale(0.96);
     transition:
@@ -523,8 +507,8 @@
       transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1) 380ms;
   }
   .report .badge .check {
-    background: #fff;
-    color: #c2185b;
+    background: var(--bg-2);
+    color: var(--accent-text);
     width: 20px;
     height: 20px;
     border-radius: 50%;
@@ -548,17 +532,17 @@
     grid-template-columns: 1fr 1fr;
     gap: 6px 18px;
     font-size: 12px;
-    color: var(--text, #1a1a1a);
+    color: var(--text);
   }
   .report .stats li {
     display: flex;
     justify-content: space-between;
     gap: 12px;
     padding: 4px 0;
-    border-bottom: 1px dashed var(--border, #eee);
+    border-bottom: 1px dashed var(--border);
   }
   .report .stats span {
-    color: var(--muted, #666);
+    color: var(--muted);
   }
   .report .stats code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -575,30 +559,30 @@
   .stub p {
     font-size: 13px;
     line-height: 1.55;
-    color: var(--muted, #555);
+    color: var(--muted);
   }
 
   /* Dark mode parity */
   :global(.dark) .press-panel {
-    color: #ececec;
+    color: var(--text);
   }
   :global(.dark) .card,
   :global(.dark) .report {
-    background: #1c1c1e;
-    border-color: #2c2c2e;
+    background: var(--bg-2);
+    border-color: var(--border);
   }
   :global(.dark) .tabs {
-    border-bottom-color: #2c2c2e;
+    border-bottom-color: var(--border);
   }
   :global(.dark) button {
-    background: #2a2a2c;
-    border-color: #3a3a3c;
-    color: #ececec;
+    background: var(--bg-3);
+    border-color: var(--border);
+    color: var(--text);
   }
   :global(.dark) .intent-opt.selected {
-    background: rgba(233, 30, 99, 0.14);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
   }
   :global(.dark) .report .stats li {
-    border-bottom-color: #2c2c2e;
+    border-bottom-color: var(--border);
   }
 </style>

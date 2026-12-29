@@ -27,7 +27,7 @@
   // Liquid Glass styling matches HopperRulesEditor (sibling component).
 
   import { onMount, onDestroy } from "svelte";
-  import { save } from "@tauri-apps/plugin-dialog";
+  import { save } from "$lib/dialog";
   import {
     slabHopperPlanBackfill,
     slabHopperExecuteBackfillAsync,
@@ -616,12 +616,12 @@
     width: min(960px, 100%);
     max-height: calc(100vh - 4rem);
     overflow-y: auto;
-    background: var(--surface-1, rgba(28, 30, 38, 0.95));
-    border: 1px solid var(--border-1, rgba(255, 255, 255, 0.08));
+    background: var(--bg-2);
+    border: 1px solid var(--border);
     border-radius: 14px;
     padding: 1.4rem 1.6rem;
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
-    color: var(--text-1, #e9eaf0);
+    color: var(--text);
   }
   .head {
     display: flex;
@@ -637,7 +637,7 @@
   }
   .head .sub {
     margin: 0;
-    color: var(--text-2, #b6b9c4);
+    color: var(--text-2);
     font-size: 0.86rem;
     max-width: 56ch;
   }
@@ -653,8 +653,8 @@
     cursor: pointer;
   }
   .close:hover {
-    background: rgba(255, 255, 255, 0.06);
-    color: var(--text-1);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+    color: var(--text);
   }
   .opts {
     display: flex;
@@ -662,7 +662,7 @@
     gap: 0.8rem 1.2rem;
     align-items: center;
     padding: 0.5rem 0.8rem;
-    background: rgba(255, 255, 255, 0.025);
+    background: color-mix(in srgb, var(--text) 2.5%, transparent);
     border-radius: 8px;
     margin-bottom: 0.7rem;
     font-size: 0.84rem;
@@ -678,26 +678,26 @@
     cursor: pointer;
   }
   .opt.depth select {
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text-1);
-    border: 1px solid var(--border-1);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 6px;
     padding: 0.18rem 0.35rem;
     font-size: 0.82rem;
   }
   .error {
-    background: rgba(220, 80, 80, 0.12);
-    border: 1px solid rgba(220, 80, 80, 0.4);
-    color: #ffb6b6;
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
+    color: var(--danger);
     padding: 0.55rem 0.8rem;
     border-radius: 8px;
     font-size: 0.85rem;
     margin-bottom: 0.7rem;
   }
   .toast {
-    background: rgba(122, 210, 122, 0.14);
-    border: 1px solid rgba(122, 210, 122, 0.4);
-    color: #c8efc8;
+    background: color-mix(in srgb, var(--success) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--success) 40%, transparent);
+    color: var(--success);
     padding: 0.5rem 0.8rem;
     border-radius: 8px;
     font-size: 0.85rem;
@@ -708,11 +708,11 @@
     text-align: center;
     color: var(--text-2);
     font-size: 0.92rem;
-    background: rgba(255, 255, 255, 0.02);
+    background: color-mix(in srgb, var(--text) 2%, transparent);
     border-radius: 10px;
   }
   .state-block.muted {
-    color: var(--text-3, #8c91a0);
+    color: var(--text-3);
   }
   .summary {
     display: flex;
@@ -720,20 +720,20 @@
     gap: 0.6rem 1.2rem;
     align-items: center;
     padding: 0.6rem 0.9rem;
-    background: rgba(255, 255, 255, 0.03);
+    background: color-mix(in srgb, var(--text) 3%, transparent);
     border-radius: 10px;
     margin-bottom: 0.55rem;
     font-size: 0.86rem;
   }
   .stat strong {
     font-weight: 700;
-    color: var(--text-1);
+    color: var(--text);
   }
   .stat.ok strong {
-    color: #7ad27a;
+    color: var(--success);
   }
   .stat.warn strong {
-    color: #ffc46b;
+    color: var(--warning);
   }
   .stat.muted {
     color: var(--text-3);
@@ -750,20 +750,20 @@
     gap: 0.35rem;
     padding: 0.18rem 0.55rem;
     border-radius: 999px;
-    background: rgba(122, 182, 255, 0.13);
-    color: #c9defe;
+    background: color-mix(in srgb, var(--accent) 13%, transparent);
+    color: var(--accent-text);
     font-size: 0.78rem;
-    border: 1px solid rgba(122, 182, 255, 0.18);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
   }
   .cover-chip.defaults {
-    background: rgba(255, 255, 255, 0.05);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
     color: var(--text-2);
-    border-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--border);
   }
   .cover-chip.skip {
-    background: rgba(255, 196, 107, 0.12);
-    color: #ffd89b;
-    border-color: rgba(255, 196, 107, 0.25);
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
+    color: var(--warning);
+    border-color: color-mix(in srgb, var(--warning) 25%, transparent);
   }
   .cover-chip .cover-count {
     font-weight: 700;
@@ -771,7 +771,7 @@
   .link {
     background: none;
     border: none;
-    color: var(--accent, #7ab6ff);
+    color: var(--accent-text);
     cursor: pointer;
     font-size: 0.84rem;
     text-decoration: underline;
@@ -781,7 +781,7 @@
   .table-wrap {
     max-height: 45vh;
     overflow-y: auto;
-    border: 1px solid var(--border-1);
+    border: 1px solid var(--border);
     border-radius: 10px;
   }
   table {
@@ -792,14 +792,14 @@
   thead {
     position: sticky;
     top: 0;
-    background: var(--surface-2, rgba(40, 42, 52, 0.95));
+    background: var(--bg-3);
     z-index: 1;
   }
   th,
   td {
     text-align: left;
     padding: 0.5rem 0.7rem;
-    border-bottom: 1px solid var(--border-1);
+    border-bottom: 1px solid var(--border);
     vertical-align: middle;
   }
   th {
@@ -839,12 +839,12 @@
     display: inline-block;
     padding: 0.1rem 0.55rem;
     border-radius: 999px;
-    background: rgba(122, 182, 255, 0.14);
-    color: #c9defe;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent-text);
     font-size: 0.78rem;
   }
   .chip.muted {
-    background: rgba(255, 255, 255, 0.05);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
     color: var(--text-3);
   }
   .muted {
@@ -860,38 +860,38 @@
     letter-spacing: 0.03em;
   }
   .badge.move {
-    background: rgba(122, 210, 122, 0.18);
-    color: #b8e7b8;
+    background: color-mix(in srgb, var(--success) 18%, transparent);
+    color: var(--success);
   }
   .badge.copy {
-    background: rgba(122, 182, 255, 0.18);
-    color: #c9defe;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent-text);
   }
   .badge.skip {
-    background: rgba(255, 196, 107, 0.18);
-    color: #ffd89b;
+    background: color-mix(in srgb, var(--warning) 18%, transparent);
+    color: var(--warning);
   }
   .badge.no-match {
-    background: rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
     color: var(--text-3);
   }
   .progress {
     margin-top: 0.8rem;
     padding: 0.7rem 0.85rem;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border-1);
+    background: color-mix(in srgb, var(--text) 3%, transparent);
+    border: 1px solid var(--border);
     border-radius: 10px;
   }
   .progress-bar {
     width: 100%;
     height: 6px;
-    background: rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
     border-radius: 999px;
     overflow: hidden;
   }
   .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #4d8af0 0%, #7ad27a 100%);
+    background: var(--accent);
     transition: width 0.18s ease-out;
   }
   .progress-meta {
@@ -903,13 +903,13 @@
     color: var(--text-2);
   }
   .progress-meta .ok strong {
-    color: #7ad27a;
+    color: var(--success);
   }
   .progress-meta .warn strong {
-    color: #ffc46b;
+    color: var(--warning);
   }
   .progress-meta .err strong {
-    color: #ffb6b6;
+    color: var(--danger);
   }
   .tail {
     list-style: none;
@@ -928,13 +928,13 @@
     color: var(--text-2);
   }
   .tail li.moved {
-    color: #b8e7b8;
+    color: var(--success);
   }
   .tail li.skipped {
-    color: #ffd89b;
+    color: var(--warning);
   }
   .tail li.failed {
-    color: #ffb6b6;
+    color: var(--danger);
   }
   .tail-status {
     width: 1ch;
@@ -974,11 +974,11 @@
     gap: 0.4rem;
   }
   button.primary {
-    background: var(--accent, #4d8af0);
-    color: white;
+    background: var(--accent);
+    color: var(--accent-ink);
   }
   button.primary:hover:not(:disabled) {
-    background: #5a9aff;
+    background: var(--accent);
   }
   button.primary:disabled {
     opacity: 0.5;
@@ -986,22 +986,22 @@
   }
   button.ghost {
     background: transparent;
-    border-color: var(--border-1);
-    color: var(--text-1);
+    border-color: var(--border);
+    color: var(--text);
   }
   button.ghost:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.04);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
   }
   button.ghost:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }
   button.ghost.danger {
-    color: #ffb6b6;
-    border-color: rgba(220, 80, 80, 0.4);
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 40%, transparent);
   }
   button.ghost.danger:hover:not(:disabled) {
-    background: rgba(220, 80, 80, 0.08);
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
   }
   .spinner {
     width: 12px;
@@ -1020,11 +1020,11 @@
   .last-run {
     margin-top: 0.7rem;
     padding: 0.6rem 0.85rem;
-    background: rgba(122, 210, 122, 0.12);
-    border: 1px solid rgba(122, 210, 122, 0.35);
+    background: color-mix(in srgb, var(--success) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);
     border-radius: 8px;
     font-size: 0.86rem;
-    color: #c8efc8;
+    color: var(--success);
   }
   .history {
     margin-top: 1rem;
@@ -1043,7 +1043,7 @@
   }
   .history-chip {
     background: transparent;
-    border: 1px solid var(--border-1);
+    border: 1px solid var(--border);
     color: var(--text-2);
     border-radius: 999px;
     padding: 0.15rem 0.7rem;
@@ -1051,12 +1051,12 @@
     cursor: pointer;
   }
   .history-chip:hover {
-    background: rgba(255, 255, 255, 0.04);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
   }
   .history-chip.active {
-    background: rgba(122, 182, 255, 0.18);
-    color: #c9defe;
-    border-color: rgba(122, 182, 255, 0.4);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent-text);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
   }
   .history-empty {
     margin: 0.3rem 0;
@@ -1072,7 +1072,7 @@
     display: flex;
     justify-content: space-between;
     padding: 0.3rem 0;
-    border-bottom: 1px dashed var(--border-1);
+    border-bottom: 1px dashed var(--border);
     color: var(--text-2);
   }
   .history li:last-child {
@@ -1082,7 +1082,7 @@
     color: var(--text-3);
   }
   code {
-    background: rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
     padding: 0.05rem 0.35rem;
     border-radius: 4px;
     font-size: 0.84em;

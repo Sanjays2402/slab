@@ -559,14 +559,14 @@
     width: min(960px, 96vw);
     max-height: 90vh;
     background: rgba(22, 24, 33, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
     border-radius: 18px;
     box-shadow:
       0 24px 60px rgba(0, 0, 0, 0.55),
       inset 0 1px 0 rgba(255, 255, 255, 0.06);
     display: flex;
     flex-direction: column;
-    color: rgba(235, 238, 246, 0.96);
+    color: var(--text);
     overflow: hidden;
   }
   .head {
@@ -574,7 +574,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 16px 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid var(--border);
   }
   .head-left {
     display: flex;
@@ -599,7 +599,7 @@
   .close {
     background: transparent;
     border: none;
-    color: rgba(235, 238, 246, 0.6);
+    color: var(--text);
     font-size: 24px;
     line-height: 1;
     width: 32px;
@@ -608,8 +608,8 @@
     cursor: pointer;
   }
   .close:hover {
-    background: rgba(255, 255, 255, 0.06);
-    color: rgba(235, 238, 246, 0.95);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+    color: var(--text);
   }
   .body {
     display: grid;
@@ -626,8 +626,8 @@
     gap: 18px;
   }
   .preview {
-    background: rgba(0, 0, 0, 0.15);
-    border-left: 1px solid rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    border-left: 1px solid var(--border);
     padding: 16px;
     overflow-y: auto;
     display: flex;
@@ -641,7 +641,7 @@
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: rgba(235, 238, 246, 0.55);
+    color: var(--text);
   }
   .count {
     padding: 3px 10px;
@@ -675,19 +675,19 @@
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: rgba(235, 238, 246, 0.55);
+    color: var(--text);
   }
   .label small {
     text-transform: none;
     letter-spacing: 0;
-    color: rgba(235, 238, 246, 0.4);
+    color: var(--text);
     margin-left: 6px;
   }
   input[type="text"],
   select {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: rgba(235, 238, 246, 0.96);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    border: 1px solid var(--border);
+    color: var(--text);
     padding: 9px 11px;
     border-radius: 9px;
     font-size: 14px;
@@ -696,7 +696,7 @@
   }
   input[type="text"]:focus,
   select:focus {
-    border-color: rgba(167, 139, 250, 0.5);
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
   }
   .swatch-row {
     display: flex;
@@ -707,8 +707,8 @@
     width: 36px;
     height: 36px;
     border-radius: 9px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    border: 1px solid var(--border);
     font-size: 18px;
     cursor: pointer;
     transition:
@@ -719,8 +719,8 @@
     transform: translateY(-1px);
   }
   .glyph.active {
-    border-color: rgba(167, 139, 250, 0.8);
-    background: rgba(167, 139, 250, 0.16);
+    border-color: color-mix(in srgb, var(--accent) 80%, transparent);
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
   }
   .swatch {
     width: 28px;
@@ -752,20 +752,20 @@
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
     background: transparent;
-    color: rgba(235, 238, 246, 0.5);
+    color: var(--text);
     font-size: 18px;
     cursor: pointer;
   }
   .trash:hover {
-    color: rgba(251, 113, 133, 0.95);
-    border-color: rgba(251, 113, 133, 0.35);
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 35%, transparent);
   }
   .add-rule {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px dashed rgba(255, 255, 255, 0.18);
-    color: rgba(255, 255, 255, 0.7);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    border: 1px dashed var(--border-strong);
+    color: var(--text);
     border-radius: 6px;
     padding: 4px 10px;
     font-size: 11px;
@@ -775,9 +775,9 @@
 
   .mode-toggle {
     float: right;
-    background: linear-gradient(135deg, #a78bfa, #7cc4ff);
+    background: var(--accent);
     border: 0;
-    color: #0b0b14;
+    color: var(--accent-ink);
     font-family: inherit;
     font-size: 10px;
     font-weight: 700;
@@ -798,19 +798,19 @@
   .advanced-hint {
     margin: 8px 2px 0;
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--text);
   }
   .advanced-hint code {
-    background: rgba(167, 139, 250, 0.12);
-    color: #c4b5fd;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent-text);
     padding: 1px 6px;
     border-radius: 4px;
     font-family: "JetBrains Mono", ui-monospace, monospace;
     font-size: 10.5px;
   }
   .add-rule:hover {
-    border-color: rgba(167, 139, 250, 0.6);
-    color: rgba(235, 238, 246, 0.95);
+    border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    color: var(--text);
   }
   .tag-pills {
     display: flex;
@@ -820,18 +820,18 @@
     min-height: 32px;
   }
   .tag-pill {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: rgba(235, 238, 246, 0.85);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    border: 1px solid var(--border);
+    color: var(--text);
     padding: 5px 10px;
     font-size: 12px;
     border-radius: 999px;
     cursor: pointer;
   }
   .tag-pill.active {
-    background: rgba(167, 139, 250, 0.22);
-    border-color: rgba(167, 139, 250, 0.8);
-    color: rgba(255, 255, 255, 0.98);
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 80%, transparent);
+    color: var(--text);
   }
   .doc-list {
     list-style: none;
@@ -843,7 +843,7 @@
   }
   .doc-row {
     padding: 7px 10px;
-    background: rgba(255, 255, 255, 0.03);
+    background: color-mix(in srgb, var(--text) 3%, transparent);
     border-radius: 7px;
     font-size: 13px;
     overflow: hidden;
@@ -857,21 +857,21 @@
   .empty {
     padding: 24px 10px;
     text-align: center;
-    color: rgba(235, 238, 246, 0.6);
+    color: var(--text);
   }
   .empty p {
     margin: 4px 0;
   }
   .muted {
-    color: rgba(235, 238, 246, 0.5);
+    color: var(--text);
   }
   .small {
     font-size: 12px;
   }
   .err {
-    color: rgba(251, 113, 133, 0.95);
-    background: rgba(251, 113, 133, 0.08);
-    border: 1px solid rgba(251, 113, 133, 0.25);
+    color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent);
     padding: 8px 11px;
     border-radius: 8px;
     font-size: 13px;
@@ -882,31 +882,31 @@
     justify-content: flex-end;
     gap: 10px;
     padding: 14px 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    background: rgba(0, 0, 0, 0.12);
+    border-top: 1px solid var(--border);
+    background: color-mix(in srgb, var(--text) 12%, transparent);
   }
   .ghost {
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: rgba(235, 238, 246, 0.85);
+    border: 1px solid var(--border);
+    color: var(--text);
     padding: 8px 16px;
     border-radius: 9px;
     cursor: pointer;
     font-size: 13px;
   }
   .ghost:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.04);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
   }
   .primary {
-    background: linear-gradient(135deg, #a78bfa, #7c3aed);
+    background: var(--accent);
     border: none;
-    color: white;
+    color: var(--accent-ink);
     padding: 8px 18px;
     border-radius: 9px;
     cursor: pointer;
     font-size: 13px;
     font-weight: 600;
-    box-shadow: 0 6px 14px rgba(124, 58, 237, 0.35);
+    box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 35%, transparent);
   }
   .primary:hover:not(:disabled) {
     filter: brightness(1.08);
@@ -923,7 +923,7 @@
     }
     .preview {
       border-left: none;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid var(--border);
     }
   }
 </style>

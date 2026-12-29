@@ -12,6 +12,26 @@ in this file too.
 ---
 
 
+## [3.46.0] — 2026-12-29 — A Cleaner Look & Drag and Drop
+
+### Fixed
+- **Unreadable screens in dark themes.** Reflow, Tabulate, Bind, Markdown export, Press, Streamline, Study, Batch Sign and Loupe drew white boxes with pale text. About 90 colour variables were used but never defined; a test now fails if that happens again.
+- **Dropping files from the desktop did nothing in the app**, including on boxes that say "Drop a PDF here".
+- **Dragging rows and pages to reorder** on Windows, where receiving desktop files switches off the webview's own drag and drop.
+- Two Toolbox problems: the Annotate tile opened an empty screen, and 17 tools were missing.
+- Detached windows clipped long screens and had no margins.
+- Shortcut hints showed Mac symbols on Windows and Linux.
+- Auto-Redact's note said matched text stays in the file. It has been deleted since 3.43.0.
+
+### Added
+- **Drop a file on any tool** to use it there, or on the Toolbox or Reader to open it.
+- Sidebar sections fold, and stay folded after a restart.
+
+### Changed
+- New Toolbox: one icon per tool, nine categories, and a search that opens the best match on Enter.
+- One set of line icons, headings, form controls and button colours across every screen.
+- Text meets a 4:1 contrast minimum on the opening view of every tool in the Dark, OLED, Light, White and Glass themes, checked by a test.
+
 ## [3.45.0] — 2026-12-28 — Attachments, Extract Images & Invert Colors
 
 ### Fixed

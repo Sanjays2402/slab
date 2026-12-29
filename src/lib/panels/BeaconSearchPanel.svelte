@@ -22,7 +22,7 @@
   //   indexed at least one PDF and picked one in the panel.
 
   import { invoke } from "@tauri-apps/api/core";
-  import { open } from "@tauri-apps/plugin-dialog";
+  import { open } from "$lib/dialog";
   import { onMount } from "svelte";
   import { basename, idle, type CmdResult, type Status } from "$lib/types";
 
@@ -198,11 +198,11 @@
 <section class="search">
   <header class="header">
     <div>
-      <h2>
-        ✦ Beacon Search
-        <span class="beta-tag">beta</span>
-      </h2>
-      <p class="muted">
+      <h1 class="tool-title">
+        Beacon Search
+        <span class="tool-tag">beta</span>
+      </h1>
+      <p class="subtitle">
         Search by meaning, not just keywords. Local embeddings, never uploaded.
       </p>
     </div>
@@ -327,27 +327,6 @@
     min-height: 0;
     flex: 1;
   }
-  .header h2 {
-    margin: 0;
-  }
-  .header .muted {
-    margin: 4px 0 0;
-    color: var(--text-3);
-    font-size: 13px;
-  }
-  .beta-tag {
-    font-size: 10px;
-    color: var(--accent);
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 1px 6px;
-    margin-left: 8px;
-    font-weight: 500;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-    vertical-align: middle;
-  }
 
   .card {
     background: var(--bg-2);
@@ -384,7 +363,7 @@
   }
   .indexed-tag {
     font-size: 12px;
-    color: var(--accent);
+    color: var(--accent-text);
     background: var(--bg-3);
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -416,7 +395,7 @@
   }
   .scope-toggle button.active {
     background: var(--bg-3);
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .scope-toggle button:disabled {
     color: var(--text-3);
@@ -429,9 +408,9 @@
     font-size: 13px;
   }
   .status.err {
-    background: rgba(220, 38, 38, 0.08);
-    color: #fca5a5;
-    border: 1px solid rgba(220, 38, 38, 0.3);
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
+    color: var(--danger);
+    border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
   }
   .status.working {
     background: var(--bg-2);
@@ -463,7 +442,7 @@
     border-radius: var(--r-sm);
     padding: 10px 12px;
     cursor: pointer;
-    color: var(--text-1);
+    color: var(--text);
     transition: border-color 80ms ease, background 80ms ease;
     display: flex;
     flex-direction: column;
@@ -481,7 +460,7 @@
     color: var(--text-3);
   }
   .hit-page {
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 600;
   }
   .hit-path {

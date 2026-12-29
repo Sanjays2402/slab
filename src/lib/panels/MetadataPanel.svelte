@@ -1,6 +1,7 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
   import { invoke } from "@tauri-apps/api/core";
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import { idle, basename, stripExt, type CmdResult, type Status } from "$lib/types";
 
   type Metadata = {
@@ -126,7 +127,7 @@
 <section class="panel">
   {#if !input}
     <button class="dropzone" onclick={pickInput}>
-      <span class="dz-icon">+</span>
+      <span class="dz-icon"><ToolIcon id="choose-file" size={24} /></span>
       <span class="dz-title">Choose a PDF</span>
       <span class="dz-hint">Read Title / Author / Subject / Keywords / Creator / Producer.</span>
     </button>

@@ -1,7 +1,7 @@
 <script lang="ts">
   import SavedFiles from "$lib/components/SavedFiles.svelte";
   import { invokeCmd } from "$lib/invoke";
-  import { open } from "@tauri-apps/plugin-dialog";
+  import { open } from "$lib/dialog";
   import { isInTauri } from "$lib/tauri";
   import { idle, basename, stripExt, type Status } from "$lib/types";
 

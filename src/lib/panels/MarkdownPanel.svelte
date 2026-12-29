@@ -1,6 +1,6 @@
 <script lang="ts">
   import { invokeCmd } from '$lib/invoke';
-  import { save as saveDialog } from '@tauri-apps/plugin-dialog';
+  import { save as saveDialog } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
 
   const SAMPLE = `# Welcome to Slab
@@ -69,8 +69,8 @@ Try editing this and clicking **Convert**.
 
 <div class="panel">
   <header>
-    <h2>Markdown → PDF</h2>
-    <p class="hint">Convert Markdown text directly into a clean, lightweight PDF. No font embedding — output is tiny.</p>
+    <h1 class="tool-title">Markdown → PDF</h1>
+    <p class="subtitle">Convert Markdown text directly into a clean, lightweight PDF. No font embedding — output is tiny.</p>
   </header>
 
   <div class="row editor-row">
@@ -116,18 +116,6 @@ Try editing this and clicking **Convert**.
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    padding: 1.5rem;
-    max-width: 900px;
-  }
-  header h2 {
-    margin: 0 0 0.25rem 0;
-    font-size: 1.5rem;
-    color: var(--text);
-  }
-  .hint {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.875rem;
   }
   .row {
     display: flex;
@@ -141,7 +129,7 @@ Try editing this and clicking **Convert**.
   .editor-row textarea {
     min-height: 320px;
     padding: 0.75rem;
-    background: var(--bg-input);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
@@ -175,7 +163,7 @@ Try editing this and clicking **Convert**.
   }
   input[type="text"], select {
     padding: 0.5rem 0.75rem;
-    background: var(--bg-input);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
@@ -184,7 +172,7 @@ Try editing this and clicking **Convert**.
   }
   button {
     padding: 0.5rem 1rem;
-    background: var(--bg-input);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
@@ -192,15 +180,15 @@ Try editing this and clicking **Convert**.
     font-size: 0.875rem;
     transition: background 0.1s;
   }
-  button:hover { background: var(--bg-hover); }
+  button:hover { background: var(--bg-3); }
   button:disabled { opacity: 0.5; cursor: not-allowed; }
   button.primary {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
     font-weight: 500;
   }
-  button.primary:hover { background: var(--accent-hover); }
+  button.primary:hover { background: var(--accent-2); }
   .actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
   .result {
     padding: 0.75rem 1rem;
@@ -208,13 +196,13 @@ Try editing this and clicking **Convert**.
     font-size: 0.875rem;
   }
   .ok {
-    background: rgba(34, 197, 94, 0.1);
-    color: rgb(74, 222, 128);
-    border: 1px solid rgba(34, 197, 94, 0.3);
+    background: color-mix(in srgb, var(--success) 10%, transparent);
+    color: var(--success);
+    border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
   }
   .err {
-    background: rgba(239, 68, 68, 0.1);
-    color: rgb(248, 113, 113);
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
+    color: var(--danger);
+    border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
   }
 </style>

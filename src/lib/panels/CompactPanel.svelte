@@ -1,6 +1,6 @@
 <script lang="ts">
   import { invokeCmd } from '$lib/invoke';
-  import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
+  import { open as openDialog, save as saveDialog } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
 
   type Preset = 'screen' | 'ebook' | 'printer' | 'prepress' | 'custom';
@@ -132,9 +132,9 @@
 <div class="panel">
   <header>
     <div class="title-row">
-      <h2>Compactor <span class="badge">Reduce file size</span></h2>
+      <h1 class="tool-title">Compactor <span class="tool-tag">Reduce file size</span></h1>
     </div>
-    <p class="hint">
+    <p class="subtitle">
       Shrink large PDFs by <strong>downsampling images, re-encoding as JPEG,
       and dropping metadata + embedded files + JavaScript</strong>. The same
       "Reduce File Size" feature Adobe Acrobat Pro charges $239/yr for —
@@ -273,38 +273,14 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    padding: 20px;
-    color: var(--text-primary, #e5e5e5);
-  }
-  header h2 {
-    margin: 0;
-    font-size: 20px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .badge {
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: var(--text-secondary, #b0b0b0);
-    font-weight: 500;
-  }
-  .hint {
-    margin: 6px 0 0;
-    font-size: 13px;
-    color: var(--text-secondary, #b0b0b0);
-    line-height: 1.5;
+    color: var(--text);
   }
   .why {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text) 2%, transparent);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 10px 14px;
     font-size: 12.5px;
@@ -315,7 +291,7 @@
     align-items: baseline;
   }
   .why-row span {
-    color: #5cd994;
+    color: var(--success);
     font-weight: 600;
   }
   .row {
@@ -325,7 +301,7 @@
   }
   .row-label {
     font-size: 12px;
-    color: var(--text-secondary, #b0b0b0);
+    color: var(--text-2);
     font-weight: 500;
   }
   .path-row {
@@ -334,8 +310,8 @@
   }
   .path-row input {
     flex: 1;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--text) 3%, transparent);
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 8px 10px;
     color: inherit;
@@ -343,8 +319,8 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   .path-row button {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 8px 12px;
     color: inherit;
@@ -352,7 +328,7 @@
     font-size: 12.5px;
   }
   .path-row button:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--text) 10%, transparent);
   }
   .preset-grid {
     display: grid;
@@ -360,8 +336,8 @@
     gap: 8px;
   }
   .preset-card {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--text) 2%, transparent);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 10px 12px;
     color: inherit;
@@ -370,12 +346,12 @@
     transition: all 0.12s ease;
   }
   .preset-card:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.18);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    border-color: var(--border-strong);
   }
   .preset-card.active {
-    background: rgba(92, 217, 148, 0.08);
-    border-color: rgba(92, 217, 148, 0.45);
+    background: var(--accent-soft);
+    border-color: var(--accent);
   }
   .preset-label {
     font-weight: 600;
@@ -383,12 +359,12 @@
   }
   .preset-sub {
     font-size: 11.5px;
-    color: var(--text-secondary, #999);
+    color: var(--text-2);
     margin-top: 2px;
   }
   .preset-spec {
     font-size: 11px;
-    color: var(--text-secondary, #777);
+    color: var(--text-2);
     margin-top: 4px;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
@@ -408,17 +384,17 @@
     transition: all 0.12s ease;
   }
   .secondary {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
+    border-color: var(--border);
     color: inherit;
   }
   .secondary:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.09);
+    background: color-mix(in srgb, var(--text) 9%, transparent);
   }
   .primary {
-    background: linear-gradient(180deg, #5cd994 0%, #3fb87a 100%);
-    color: #0d2419;
-    border-color: rgba(0, 0, 0, 0.2);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
   }
   .primary:hover:not(:disabled) {
     filter: brightness(1.05);
@@ -433,14 +409,14 @@
     gap: 20px;
     align-items: center;
     padding: 16px;
-    background: rgba(92, 217, 148, 0.04);
-    border: 1px solid rgba(92, 217, 148, 0.2);
+    background: color-mix(in srgb, var(--success) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--success) 20%, transparent);
     border-radius: 12px;
     animation: fadeIn 0.25s ease;
   }
   .dial-wrap.done {
-    background: rgba(92, 217, 148, 0.08);
-    border-color: rgba(92, 217, 148, 0.45);
+    background: color-mix(in srgb, var(--success) 8%, transparent);
+    border-color: color-mix(in srgb, var(--success) 45%, transparent);
   }
   @keyframes fadeIn {
     from {
@@ -458,7 +434,7 @@
     height: 110px;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, rgba(92, 217, 148, 0.35), rgba(63, 184, 122, 0.1));
-    border: 2px solid rgba(92, 217, 148, 0.5);
+    border: 2px solid color-mix(in srgb, var(--success) 50%, transparent);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -467,12 +443,12 @@
   .dial-num {
     font-size: 30px;
     font-weight: 700;
-    color: #b4f5cf;
+    color: var(--success);
     line-height: 1;
   }
   .dial-cap {
     font-size: 11px;
-    color: var(--text-secondary, #9bd9b3);
+    color: var(--text-2);
     margin-top: 4px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -490,7 +466,7 @@
     gap: 12px;
   }
   .dial-line span {
-    color: var(--text-secondary, #b0b0b0);
+    color: var(--text-2);
   }
   .dial-line strong {
     font-weight: 600;
@@ -498,33 +474,33 @@
   }
   .dial-line.tag {
     font-size: 11.5px;
-    color: #9bd9b3;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--success);
+    border-top: 1px solid var(--border);
     padding-top: 4px;
     margin-top: 2px;
   }
   .warnings {
-    background: rgba(244, 196, 88, 0.05);
-    border: 1px solid rgba(244, 196, 88, 0.25);
+    background: color-mix(in srgb, var(--warning) 5%, transparent);
+    border: 1px solid color-mix(in srgb, var(--warning) 25%, transparent);
     border-radius: 10px;
     padding: 10px 14px;
     font-size: 12.5px;
   }
   .warnings summary {
     cursor: pointer;
-    color: #f4c458;
+    color: var(--warning);
   }
   .warnings ul {
     margin: 8px 0 0;
     padding-left: 18px;
-    color: var(--text-secondary, #b0b0b0);
+    color: var(--text-2);
   }
   .error {
-    background: rgba(220, 90, 90, 0.08);
-    border: 1px solid rgba(220, 90, 90, 0.3);
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
     border-radius: 10px;
     padding: 10px 14px;
     font-size: 13px;
-    color: #ffb3b3;
+    color: var(--danger);
   }
 </style>

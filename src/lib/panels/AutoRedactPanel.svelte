@@ -1,6 +1,6 @@
 <script lang="ts">
   import { invokeCmd } from '$lib/invoke';
-  import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
+  import { open as openDialog, save as saveDialog } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
 
   type Preset = { id: string; label: string; description: string };
@@ -77,11 +77,10 @@
 
 <div class="panel">
   <header>
-    <h2>Auto-Redact</h2>
-    <p class="hint">
-      Find sensitive patterns (emails, SSNs, phone numbers, credit cards) across the PDF
-      and paint solid bars over them. Run any custom regex too. Visual redaction —
-      see note below for permanent removal.
+    <h1 class="tool-title">Auto-Redact</h1>
+    <p class="subtitle">
+      Find emails, phone numbers, SSNs, card numbers or your own patterns, delete the matching
+      text from the file, and leave a solid bar in its place.
     </p>
   </header>
 
@@ -164,10 +163,8 @@
   {/if}
 
   <div class="note">
-    <strong>Visual redaction only:</strong> the matching text bytes remain in the underlying
-    content stream. For permanent removal, run the output through Compress (rewrites streams)
-    or convert to image-only via a future export feature. Bounding boxes are line-level
-    approximations — a full bar covers the line containing each match.
+    <strong>Text inside pictures isn't searched.</strong> Run OCR on a scanned PDF first, and
+    look through the result before you share it.
   </div>
 </div>
 
@@ -176,11 +173,7 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    padding: 1.5rem;
-    max-width: 900px;
   }
-  header h2 { margin: 0 0 0.25rem 0; font-size: 1.5rem; color: var(--text); }
-  .hint { margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
   .row { display: flex; flex-direction: column; gap: 0.375rem; }
   .row.inline { flex-direction: row; gap: 1rem; }
   label { color: var(--muted); font-size: 0.8125rem; font-weight: 500; }
@@ -188,7 +181,7 @@
   .path-row input { flex: 1; }
   input[type="text"] {
     padding: 0.5rem 0.75rem;
-    background: var(--bg-input);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
@@ -197,7 +190,7 @@
   }
   button {
     padding: 0.5rem 1rem;
-    background: var(--bg-input);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
@@ -205,15 +198,15 @@
     font-size: 0.875rem;
     transition: background 0.1s;
   }
-  button:hover { background: var(--bg-hover); }
+  button:hover { background: var(--bg-3); }
   button:disabled { opacity: 0.5; cursor: not-allowed; }
   button.primary {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
     font-weight: 500;
   }
-  button.primary:hover { background: var(--accent-hover); }
+  button.primary:hover { background: var(--accent-2); }
   .preset-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -223,13 +216,13 @@
     display: flex;
     gap: 0.5rem;
     padding: 0.625rem 0.75rem;
-    background: var(--bg-input);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 6px;
     cursor: pointer;
     align-items: flex-start;
   }
-  .preset:hover { background: var(--bg-hover); }
+  .preset:hover { background: var(--bg-3); }
   .preset input { margin-top: 0.125rem; }
   .preset-text { display: flex; flex-direction: column; gap: 0.125rem; }
   .preset-label { color: var(--text); font-size: 0.875rem; font-weight: 500; }
@@ -242,7 +235,7 @@
     align-items: center;
     gap: 0.375rem;
     padding: 0.25rem 0.5rem;
-    background: var(--bg-input);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 4px;
     font-size: 0.8125rem;
@@ -258,25 +251,25 @@
     color: var(--muted);
     font-size: 0.75rem;
   }
-  .pill-del:hover { color: #ff6b6b; }
+  .pill-del:hover { color: var(--danger); }
   .field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 200px; }
   .muted { color: var(--muted); font-size: 0.75rem; }
   .actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
   .result { padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.875rem; }
   .ok {
-    background: rgba(34, 197, 94, 0.1);
-    color: rgb(74, 222, 128);
-    border: 1px solid rgba(34, 197, 94, 0.3);
+    background: color-mix(in srgb, var(--success) 10%, transparent);
+    color: var(--success);
+    border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
   }
   .err {
-    background: rgba(239, 68, 68, 0.1);
-    color: rgb(248, 113, 113);
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
+    color: var(--danger);
+    border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
   }
   .note {
     padding: 0.75rem 1rem;
-    background: rgba(251, 191, 36, 0.08);
-    border-left: 2px solid rgba(251, 191, 36, 0.5);
+    background: color-mix(in srgb, var(--warning) 8%, transparent);
+    border-left: 2px solid color-mix(in srgb, var(--warning) 50%, transparent);
     border-radius: 4px;
     color: var(--muted);
     font-size: 0.8125rem;

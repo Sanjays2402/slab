@@ -1,6 +1,6 @@
 <script lang="ts">
   import { invokeCmd } from '$lib/invoke';
-  import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
+  import { open as openDialog, save as saveDialog } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
 
   let inputPath = $state('');
@@ -64,8 +64,8 @@
 
 <div class="panel">
   <header>
-    <h2>N-up</h2>
-    <p class="hint">Combine multiple pages onto a single sheet — great for printing handouts or saving paper.</p>
+    <h1 class="tool-title">N-up</h1>
+    <p class="subtitle">Combine multiple pages onto a single sheet — great for printing handouts or saving paper.</p>
   </header>
 
   <div class="row">
@@ -144,18 +144,6 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    padding: 1.5rem;
-    max-width: 720px;
-  }
-  header h2 {
-    margin: 0 0 0.25rem 0;
-    font-size: 1.5rem;
-    color: var(--text);
-  }
-  .hint {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.875rem;
   }
   .row {
     display: flex;
@@ -182,7 +170,7 @@
   input[type="text"],
   input[type="number"] {
     padding: 0.5rem 0.75rem;
-    background: var(--bg-input);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
@@ -191,7 +179,7 @@
   }
   button {
     padding: 0.5rem 1rem;
-    background: var(--bg-input);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
@@ -200,7 +188,7 @@
     transition: background 0.1s;
   }
   button:hover {
-    background: var(--bg-hover);
+    background: var(--bg-3);
   }
   button:disabled {
     opacity: 0.5;
@@ -209,16 +197,16 @@
   button.primary {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
     font-weight: 500;
   }
   button.primary:hover {
-    background: var(--accent-hover);
+    background: var(--accent-2);
   }
   .seg {
     display: flex;
     gap: 0.25rem;
-    background: var(--bg-input);
+    background: var(--bg-2);
     padding: 0.25rem;
     border-radius: 6px;
     border: 1px solid var(--border);
@@ -233,7 +221,7 @@
   }
   .seg-btn.active {
     background: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
   }
   .preview {
     display: flex;

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
   /**
    * v3.9.0 "Quill" — PDF Forms inspector & fill (Slice 3).
    *
@@ -15,7 +16,7 @@
    *      a filled form template across team members.
    */
   import { invoke } from "@tauri-apps/api/core";
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import { writeTextFile, readTextFile } from "@tauri-apps/plugin-fs";
   import { idle, basename, stripExt, type CmdResult, type Status } from "$lib/types";
   import { setInput as quillSetInput, recordFormsReport as quillRecordReport } from "$lib/quill";
@@ -252,7 +253,7 @@
 <section class="panel">
   {#if !input}
     <button class="dropzone" onclick={pickInput}>
-      <span class="dz-icon">+</span>
+      <span class="dz-icon"><ToolIcon id="choose-file" size={24} /></span>
       <span class="dz-title">Choose a fillable PDF</span>
       <span class="dz-hint"
         >Government forms, contracts, invoices — anything with /AcroForm fields.</span
@@ -403,7 +404,7 @@
     border-radius: var(--r-sm);
     border: 1px solid var(--border);
     background: var(--bg-2);
-    color: var(--text-1);
+    color: var(--text);
     font-size: 13px;
   }
   .spacer {
@@ -424,7 +425,7 @@
   table.fields thead th {
     position: sticky;
     top: 0;
-    background: var(--bg-1);
+    background: var(--bg-2);
     text-align: left;
     padding: 9px 12px;
     font-weight: 600;
@@ -444,7 +445,7 @@
     border-bottom: none;
   }
   table.fields tbody tr:hover {
-    background: var(--bg-3, rgba(127, 127, 127, 0.06));
+    background: var(--bg-3);
   }
   tr.read-only {
     opacity: 0.65;
@@ -460,7 +461,7 @@
   .col-name code {
     font-family: var(--font-mono, ui-monospace, "SF Mono", monospace);
     font-size: 12px;
-    color: var(--text-1);
+    color: var(--text);
   }
   .ro-tag {
     margin-left: 6px;
@@ -482,32 +483,32 @@
     font-weight: 700;
     letter-spacing: 0.04em;
     border: 1px solid var(--border);
-    background: var(--bg-1);
+    background: var(--bg-2);
     color: var(--text-2);
   }
   .type-badge.type-text {
-    color: #1e6feb;
-    border-color: rgba(30, 111, 235, 0.35);
+    color: var(--accent-text);
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
   }
   .type-badge.type-button {
-    color: #c0561e;
-    border-color: rgba(192, 86, 30, 0.4);
+    color: var(--warning);
+    border-color: color-mix(in srgb, var(--warning) 40%, transparent);
   }
   .type-badge.type-choice {
-    color: #6a4caf;
-    border-color: rgba(106, 76, 175, 0.4);
+    color: var(--accent-text);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
   }
   .type-badge.type-signature {
-    color: #2b8a3e;
-    border-color: rgba(43, 138, 62, 0.4);
+    color: var(--success);
+    border-color: color-mix(in srgb, var(--success) 40%, transparent);
   }
   .value-input {
     width: 100%;
     padding: 6px 8px;
     border-radius: var(--r-sm);
     border: 1px solid var(--border);
-    background: var(--bg-1);
-    color: var(--text-1);
+    background: var(--bg-2);
+    color: var(--text);
     font-size: 13px;
     font-family: inherit;
   }
@@ -536,7 +537,7 @@
     font-size: 11px;
   }
   .warn {
-    color: #c0561e;
+    color: var(--warning);
     margin-left: 6px;
   }
 
@@ -597,9 +598,9 @@
   .fsk-bar {
     background: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--text-1, #fff) 8%, transparent) 0%,
-      color-mix(in srgb, var(--accent, #5e6ad2) 16%, transparent) 50%,
-      color-mix(in srgb, var(--text-1, #fff) 8%, transparent) 100%
+      color-mix(in srgb, var(--text) 8%, transparent) 0%,
+      color-mix(in srgb, var(--accent) 16%, transparent) 50%,
+      color-mix(in srgb, var(--text) 8%, transparent) 100%
     );
     background-size: 200% 100%;
     animation: forms-shimmer 1.4s ease-in-out infinite;

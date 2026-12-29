@@ -18,7 +18,7 @@
   // same Status type, same goto-page event for the page chip.
 
   import { invoke } from "@tauri-apps/api/core";
-  import { open } from "@tauri-apps/plugin-dialog";
+  import { open } from "$lib/dialog";
   import { onMount } from "svelte";
   import { basename, idle, type CmdResult, type Status } from "$lib/types";
 
@@ -212,8 +212,8 @@
 
 <section class="panel glossary">
   <header>
-    <h2>📖 Glossary</h2>
-    <p class="hint">
+    <h1 class="tool-title">Glossary</h1>
+    <p class="subtitle">
       Auto-extract jargon, acronyms, and italicised terms with plain-English definitions.
     </p>
   </header>
@@ -335,18 +335,13 @@
 
 <style>
   .panel.glossary {
-    padding: 16px;
     display: flex;
     flex-direction: column;
     gap: 12px;
     overflow: auto;
   }
-  header h2 {
-    margin: 0;
-    font-size: 18px;
-  }
   .hint {
-    color: var(--text-2, #888);
+    color: var(--text-2);
     font-size: 13px;
     margin: 4px 0 0;
   }
@@ -370,17 +365,17 @@
     opacity: 0.85;
   }
   .err {
-    color: var(--err, #c33);
+    color: var(--danger);
     font-size: 13px;
     margin: 0;
   }
   .summary {
     font-size: 13px;
-    color: var(--text-2, #666);
+    color: var(--text-2);
     margin: 0;
   }
   .summary .rejected {
-    color: var(--warn, #c80);
+    color: var(--warning);
   }
   .summary .scanned {
     opacity: 0.75;
@@ -396,8 +391,8 @@
   }
   .search {
     padding: 6px 10px;
-    background: var(--hover, #1a1a1a);
-    border: 1px solid var(--border, #2a2a2a);
+    background: var(--bg-3);
+    border: 1px solid var(--border);
     border-radius: 6px;
     color: inherit;
     font-size: 13px;
@@ -413,22 +408,22 @@
     font-size: 11px;
     padding: 3px 8px;
     background: transparent;
-    border: 1px solid var(--border, #2a2a2a);
+    border: 1px solid var(--border);
     border-radius: 4px;
-    color: var(--text-2, #888);
+    color: var(--text-2);
     cursor: pointer;
   }
   .chip-filter:hover {
-    background: var(--hover, #1a1a1a);
+    background: var(--bg-3);
     color: inherit;
   }
   .chip-filter.active {
-    background: var(--accent, #4af);
-    border-color: var(--accent, #4af);
-    color: white;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
   }
   .empty {
-    color: var(--text-2, #888);
+    color: var(--text-2);
     font-size: 13px;
     margin-top: 12px;
   }
@@ -443,14 +438,14 @@
   .entry {
     padding: 10px;
     background: transparent;
-    border: 1px solid var(--border, #2a2a2a);
+    border: 1px solid var(--border);
     border-radius: 6px;
     display: flex;
     flex-direction: column;
     gap: 4px;
   }
   .entry:hover {
-    background: var(--hover, #1a1a1a);
+    background: var(--bg-3);
   }
   .entry-head {
     display: flex;
@@ -462,26 +457,26 @@
     font-weight: 700;
     padding: 2px 6px;
     border-radius: 3px;
-    background: var(--hover, #222);
-    color: var(--text-2, #aaa);
+    background: var(--bg-3);
+    color: var(--text-2);
     letter-spacing: 0.5px;
     flex-shrink: 0;
   }
   .kind-acronym {
-    background: rgba(74, 170, 255, 0.15);
-    color: #4af;
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    color: var(--accent-text);
   }
   .kind-definedonfirstuse {
-    background: rgba(34, 180, 100, 0.15);
-    color: #2a8;
+    background: color-mix(in srgb, var(--success) 15%, transparent);
+    color: var(--success);
   }
   .kind-italicised {
-    background: rgba(200, 130, 0, 0.15);
-    color: #c80;
+    background: color-mix(in srgb, var(--warning) 15%, transparent);
+    color: var(--warning);
   }
   .kind-capitalisedphrase {
-    background: rgba(160, 100, 200, 0.15);
-    color: #a6c;
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    color: var(--accent-text);
   }
   .term {
     font-weight: 600;
@@ -491,28 +486,28 @@
   .page-chip {
     font-size: 11px;
     padding: 2px 8px;
-    background: var(--hover, #222);
+    background: var(--bg-3);
     border: none;
     border-radius: 4px;
     cursor: pointer;
     color: inherit;
   }
   .page-chip:hover {
-    background: var(--accent, #4af);
-    color: white;
+    background: var(--accent);
+    color: var(--accent-ink);
   }
   .copy {
     font-size: 13px;
     padding: 2px 6px;
     background: transparent;
-    border: 1px solid var(--border, #2a2a2a);
+    border: 1px solid var(--border);
     border-radius: 4px;
     cursor: pointer;
-    color: var(--text-2, #888);
+    color: var(--text-2);
   }
   .copy:hover {
     color: inherit;
-    background: var(--hover, #222);
+    background: var(--bg-3);
   }
   .definition {
     font-size: 13px;
@@ -520,18 +515,18 @@
     line-height: 1.4;
   }
   .definition.empty-def {
-    color: var(--text-2, #888);
+    color: var(--text-2);
     font-style: italic;
   }
   .snippet {
     font-size: 11px;
-    color: var(--text-2, #888);
-    background: var(--hover, #1a1a1a);
+    color: var(--text-2);
+    background: var(--bg-3);
     padding: 4px 8px;
     border-radius: 4px;
     margin: 4px 0 0;
     font-family: monospace;
     line-height: 1.3;
-    border-left: 2px solid var(--border, #2a2a2a);
+    border-left: 2px solid var(--border);
   }
 </style>

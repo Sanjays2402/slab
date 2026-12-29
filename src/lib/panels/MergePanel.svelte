@@ -1,8 +1,9 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
   import SavedFiles from "$lib/components/SavedFiles.svelte";
   import { parseMergeRanges } from "$lib/mergeRanges";
   import { invoke } from "@tauri-apps/api/core";
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import { isInTauri } from "$lib/tauri";
   import { idle, basename, type CmdResult, type Status } from "$lib/types";
 
@@ -151,7 +152,7 @@
 <section class="panel" aria-busy={busy}>
   {#if inputs.length === 0}
     <button class="dropzone" onclick={pickInputs} disabled={busy}>
-      <span class="dz-icon">+</span>
+      <span class="dz-icon"><ToolIcon id="choose-file" size={24} /></span>
       <span class="dz-title">Choose PDFs to merge</span>
       <span class="dz-hint">Two or more. Files stay on your machine.</span>
     </button>
@@ -194,7 +195,7 @@
     </ul>
 
     <div class="actions">
-      <button onclick={pickInputs} disabled={busy}>+ Add PDFs</button>
+      <button onclick={pickInputs} disabled={busy} data-file-drop>+ Add PDFs</button>
       <button
         class="primary"
         onclick={runMerge}

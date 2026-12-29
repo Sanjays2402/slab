@@ -34,6 +34,7 @@
   command so a stale drawer never replaces unrelated tag links.
 -->
 <script lang="ts">
+  import { keys } from "$lib/platform";
   import { invoke } from "@tauri-apps/api/core";
   import { revealItemInDir } from "@tauri-apps/plugin-opener";
   import { listen, type UnlistenFn } from "@tauri-apps/api/event";
@@ -544,7 +545,7 @@
           <textarea
             class="di-textarea"
             bind:value={notes}
-            placeholder="Provenance, follow-ups, context. Saved on blur or ⌘↵."
+            placeholder={keys("Provenance, follow-ups, context. Saved on blur or ⌘↵.")}
             rows={6}
             disabled={busyNotes || interactionLocked}
             onblur={saveNotesIfChanged}
@@ -572,7 +573,7 @@
               <button
                 type="button"
                 class="di-tag"
-                style:background={t.color ?? "var(--surface-2)"}
+                style:background={t.color ?? "var(--bg-3)"}
                 title={t.description ?? t.name}
                 aria-label={`Remove tag ${t.name}`}
                 disabled={busyTags || interactionLocked}
@@ -732,7 +733,7 @@
   }
   @keyframes di-fade {
     from {
-      background: rgba(0, 0, 0, 0);
+      background: color-mix(in srgb, var(--text) 0%, transparent);
     }
     to {
       background: rgba(0, 0, 0, 0.32);
@@ -742,7 +743,7 @@
     width: 460px;
     max-width: 92vw;
     height: 100vh;
-    background: var(--bg-1);
+    background: var(--bg-2);
     border-left: 1px solid var(--border);
     display: flex;
     flex-direction: column;
@@ -769,7 +770,7 @@
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
-    background: var(--bg-1);
+    background: var(--bg-2);
     z-index: 1;
   }
   .di-head-title {
@@ -793,13 +794,13 @@
     transition: color 100ms ease, background 100ms ease, border-color 100ms ease;
   }
   .di-star:hover {
-    background: var(--surface-2);
-    color: var(--text-1);
+    background: var(--bg-3);
+    color: var(--text);
   }
   .di-star.on {
-    color: #f7c948;
-    border-color: #b78a18;
-    background: rgba(247, 201, 72, 0.08);
+    color: var(--warning);
+    border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+    background: color-mix(in srgb, var(--warning) 8%, transparent);
   }
   .di-title-block {
     flex: 1;
@@ -809,14 +810,14 @@
     font-size: 15px;
     font-weight: 600;
     margin: 0 0 2px 0;
-    color: var(--text-1);
+    color: var(--text);
     line-height: 1.3;
     word-break: break-word;
   }
   .di-filename {
     font-size: 11px;
     color: var(--text-3);
-    font-family: var(--mono, ui-monospace, monospace);
+    font-family: var(--font-mono);
     word-break: break-all;
   }
   .di-close {
@@ -832,8 +833,8 @@
     transition: background 100ms ease, color 100ms ease;
   }
   .di-close:hover {
-    background: var(--surface-2);
-    color: var(--text-1);
+    background: var(--bg-3);
+    color: var(--text);
   }
   .di-close:disabled {
     cursor: wait;
@@ -842,19 +843,19 @@
   .di-err {
     margin: 10px 18px 0;
     padding: 8px 12px;
-    background: rgba(239, 68, 68, 0.08);
-    border: 1px solid rgba(239, 68, 68, 0.2);
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger) 20%, transparent);
     border-radius: var(--r-sm);
-    color: #ef4444;
+    color: var(--danger);
     font-size: 12px;
   }
   .di-ok {
     margin: 10px 18px 0;
     padding: 6px 12px;
-    background: rgba(34, 197, 94, 0.08);
-    border: 1px solid rgba(34, 197, 94, 0.2);
+    background: color-mix(in srgb, var(--success) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--success) 20%, transparent);
     border-radius: var(--r-sm);
-    color: #22c55e;
+    color: var(--success);
     font-size: 12px;
   }
   .di-section {
@@ -874,9 +875,9 @@
     font-weight: 600;
   }
   .di-input {
-    background: var(--surface-2);
+    background: var(--bg-3);
     border: 1px solid var(--border);
-    color: var(--text-1);
+    color: var(--text);
     padding: 8px 10px;
     border-radius: var(--r-sm);
     font-size: 13px;
@@ -889,9 +890,9 @@
     border-color: var(--accent);
   }
   .di-textarea {
-    background: var(--surface-2);
+    background: var(--bg-3);
     border: 1px solid var(--border);
-    color: var(--text-1);
+    color: var(--text);
     padding: 8px 10px;
     border-radius: var(--r-sm);
     font-size: 13px;
@@ -912,17 +913,17 @@
     font-variant-numeric: tabular-nums;
   }
   .di-counter.near {
-    color: #f59e0b;
+    color: var(--warning);
   }
   .di-counter.over {
-    color: #ef4444;
+    color: var(--danger);
   }
   .di-hint {
     font-size: 11px;
     color: var(--text-3);
   }
   .di-hint.err {
-    color: #ef4444;
+    color: var(--danger);
   }
   .di-tags {
     display: flex;
@@ -937,7 +938,7 @@
     font-size: 11px;
     padding: 2px 8px;
     border-radius: 999px;
-    color: var(--text-1);
+    color: var(--text);
     border: 1px solid var(--border);
     line-height: 1.4;
     font-family: inherit;
@@ -990,8 +991,8 @@
     padding: 6px 8px;
     border: 1px solid var(--border);
     border-radius: var(--r-sm);
-    background: var(--surface-2);
-    color: var(--text-1);
+    background: var(--bg-3);
+    color: var(--text);
     font: inherit;
     font-size: 11px;
     text-align: left;
@@ -1000,7 +1001,7 @@
   }
   .di-tag-option:hover:not(:disabled) {
     border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 8%, var(--surface-2));
+    background: color-mix(in srgb, var(--accent) 8%, var(--bg-3));
   }
   .di-tag-option:disabled {
     cursor: wait;
@@ -1018,13 +1019,13 @@
     white-space: nowrap;
   }
   .di-tag-option-name mark {
-    color: var(--text-1);
+    color: var(--text);
     background: color-mix(in srgb, var(--accent) 28%, transparent);
     border-radius: 2px;
   }
   .di-tag-add {
     margin-left: auto;
-    color: var(--accent);
+    color: var(--accent-text);
     font-size: 14px;
     line-height: 1;
   }
@@ -1048,19 +1049,19 @@
     font-weight: 500;
   }
   .di-meta-row dd {
-    color: var(--text-1);
+    color: var(--text);
     margin: 0;
     word-break: break-word;
   }
   .di-mono {
-    font-family: var(--mono, ui-monospace, monospace);
+    font-family: var(--font-mono);
     font-size: 11px;
   }
   .di-ocr-err {
     font-size: 11px;
-    color: #ef4444;
+    color: var(--danger);
     margin-top: 4px;
-    background: rgba(239, 68, 68, 0.06);
+    background: color-mix(in srgb, var(--danger) 6%, transparent);
     padding: 4px 8px;
     border-radius: var(--r-sm);
   }
@@ -1070,7 +1071,7 @@
     gap: 8px;
     padding: 14px 18px;
     border-top: 1px solid var(--border);
-    background: var(--bg-1);
+    background: var(--bg-2);
     position: sticky;
     bottom: 0;
   }
@@ -1078,9 +1079,9 @@
     flex: 1;
   }
   .di-btn {
-    background: var(--surface-2);
+    background: var(--bg-3);
     border: 1px solid var(--border);
-    color: var(--text-1);
+    color: var(--text);
     padding: 6px 12px;
     border-radius: var(--r-sm);
     font-size: 12px;
@@ -1088,7 +1089,7 @@
     transition: background 100ms ease, border-color 100ms ease;
   }
   .di-btn:hover:not(:disabled) {
-    background: var(--surface-3, var(--surface-2));
+    background: var(--bg-3);
     border-color: var(--text-3);
   }
   .di-btn:disabled {
@@ -1097,26 +1098,26 @@
   }
   .di-btn.primary {
     background: var(--accent);
-    color: white;
+    color: var(--accent-ink);
     border-color: var(--accent);
   }
   .di-btn.primary:hover:not(:disabled) {
-    background: var(--accent-hover, var(--accent));
-    border-color: var(--accent-hover, var(--accent));
+    background: var(--accent-2);
+    border-color: var(--accent-2);
   }
   .di-btn.ghost {
     background: transparent;
   }
   .di-btn.danger {
-    background: #ef4444;
+    background: var(--danger);
     color: white;
-    border-color: #b91c1c;
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
   }
   .di-btn.danger-ghost {
-    color: #ef4444;
+    color: var(--danger);
   }
   .di-btn.danger-ghost:hover:not(:disabled) {
-    background: rgba(239, 68, 68, 0.08);
-    border-color: rgba(239, 68, 68, 0.4);
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
+    border-color: color-mix(in srgb, var(--danger) 40%, transparent);
   }
 </style>

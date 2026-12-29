@@ -344,7 +344,7 @@
     backdrop-filter: blur(2px);
   }
   .modal {
-    background: var(--bg-1);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: var(--r-md, 10px);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
@@ -437,11 +437,11 @@
     border-right: 0;
   }
   .seg button:hover:not(.tab-active) {
-    background: var(--bg-3, var(--bg-1));
+    background: var(--bg-3);
   }
   .seg button.tab-active {
-    background: var(--accent, #3a8bff);
-    color: var(--accent-fg, white);
+    background: var(--accent);
+    color: var(--accent-ink);
     font-weight: 600;
   }
   .declared-hint {
@@ -452,7 +452,7 @@
   .allow-list {
     margin: -6px 0 0 12px;
     padding: 8px 12px;
-    background: var(--bg-1);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: var(--r-sm, 6px);
     font-size: 12px;
@@ -495,9 +495,9 @@
     border: 1px solid var(--border);
   }
   button.primary {
-    background: var(--accent, #3a8bff);
-    color: var(--accent-fg, white);
-    border-color: var(--accent, #3a8bff);
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
     font-weight: 600;
   }
   button.ghost {

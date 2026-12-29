@@ -15,7 +15,7 @@
   // BeaconChatPanel / BeaconCitationsPanel.
 
   import { invoke } from "@tauri-apps/api/core";
-  import { open } from "@tauri-apps/plugin-dialog";
+  import { open } from "$lib/dialog";
   import { onMount } from "svelte";
   import { basename, idle, type CmdResult, type Status } from "$lib/types";
 
@@ -170,7 +170,7 @@
 
 <section class="panel">
   <header>
-    <h2>🎓 Study Mode</h2>
+    <h1 class="tool-title">Study Mode</h1>
     <p class="subtitle">
       Beacon turns your PDF into Q&A flashcards. Spaced-repetition
       scheduling (SM-2 lite) decides what to show you next.
@@ -242,18 +242,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    padding: 1rem 1.25rem;
-    max-width: 720px;
-    font-family: var(--font-ui, system-ui);
-  }
-  header h2 {
-    font-size: 1.1rem;
-    margin: 0;
-  }
-  .subtitle {
-    color: var(--text-muted, #888);
-    font-size: 0.85rem;
-    margin: 0.25rem 0 0;
+    font-family: var(--font-sans);
   }
   .picker,
   .row {
@@ -263,7 +252,7 @@
     flex-wrap: wrap;
   }
   .path {
-    color: var(--text-muted, #888);
+    color: var(--text-2);
     font-size: 0.85rem;
     font-family: var(--font-mono, ui-monospace);
   }
@@ -279,14 +268,14 @@
   .btn {
     padding: 0.4rem 0.8rem;
     border-radius: 6px;
-    border: 1px solid var(--border, #ccc);
-    background: var(--bg-elev, #fff);
+    border: 1px solid var(--border);
+    background: var(--bg-2);
     cursor: pointer;
     font: inherit;
   }
   .btn.primary {
-    background: var(--accent, #4a8df0);
-    color: #fff;
+    background: var(--accent);
+    color: var(--accent-ink);
     border-color: transparent;
   }
   .btn.primary:disabled {
@@ -303,35 +292,35 @@
     border-radius: 4px;
   }
   .status.working {
-    background: var(--info-bg, #e8f1ff);
-    color: var(--info-fg, #1d3a8a);
+    background: var(--accent-soft);
+    color: var(--text);
   }
   .status.ok {
-    background: var(--ok-bg, #e6f6ec);
-    color: var(--ok-fg, #186a3b);
+    background: color-mix(in srgb, var(--success) 14%, transparent);
+    color: var(--success);
   }
   .status.err {
-    background: var(--err-bg, #fde8e8);
-    color: var(--err-fg, #a8160f);
+    background: color-mix(in srgb, var(--danger) 14%, transparent);
+    color: var(--danger);
   }
   .card {
-    border: 1px solid var(--border, #ddd);
+    border: 1px solid var(--border);
     border-radius: 10px;
     padding: 1.25rem;
-    background: var(--bg-elev, #fff);
+    background: var(--bg-2);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   }
   .card-head {
     display: flex;
     justify-content: space-between;
     font-size: 0.75rem;
-    color: var(--text-muted, #888);
+    color: var(--text-2);
     margin-bottom: 0.5rem;
   }
   .link {
     border: 0;
     background: none;
-    color: var(--accent, #4a8df0);
+    color: var(--accent-text);
     cursor: pointer;
     font: inherit;
   }
@@ -342,11 +331,11 @@
   .a {
     font-size: 0.95rem;
     margin: 0.5rem 0;
-    color: var(--text, #222);
+    color: var(--text);
   }
   hr {
     border: 0;
-    border-top: 1px dashed var(--border, #ddd);
+    border-top: 1px dashed var(--border);
     margin: 0.75rem 0;
   }
   .ease {
@@ -358,34 +347,34 @@
   .ease-btn {
     padding: 0.55rem 0.4rem;
     border-radius: 6px;
-    border: 1px solid var(--border, #ccc);
-    background: var(--bg-elev, #fff);
+    border: 1px solid var(--border);
+    background: var(--bg-2);
     cursor: pointer;
     font: inherit;
     font-size: 0.85rem;
   }
   .ease-btn.again {
-    background: #fde8e8;
-    color: #a8160f;
+    background: var(--bg-2);
+    color: var(--danger);
   }
   .ease-btn.hard {
-    background: #fef3c7;
-    color: #8a5a00;
+    background: color-mix(in srgb, var(--warning) 14%, transparent);
+    color: var(--warning);
   }
   .ease-btn.good {
-    background: #e6f6ec;
-    color: #186a3b;
+    background: var(--bg-2);
+    color: var(--success);
   }
   .ease-btn.easy {
-    background: #e8f1ff;
-    color: #1d3a8a;
+    background: var(--bg-2);
+    color: var(--accent-text);
   }
   .stats {
     display: flex;
     gap: 0.4rem;
     font-size: 0.8rem;
-    color: var(--text-muted, #888);
-    border-top: 1px solid var(--border, #eee);
+    color: var(--text-2);
+    border-top: 1px solid var(--border);
     padding-top: 0.5rem;
   }
 </style>

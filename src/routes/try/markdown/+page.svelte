@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { keys } from "$lib/platform";
   import { pdfAssets } from "$lib/pdfAssets";
   import { onMount, onDestroy } from "svelte";
   import { mdToPdf, type MdToPdfOptions } from "$lib/try/mdToPdf";
@@ -200,7 +201,7 @@ When you want **image embedding**, **custom fonts**, **footnotes**, or **math ty
         {#if busy}rendering…{:else}{pageCount} page{pageCount === 1 ? "" : "s"}{/if}
       </span>
       <button class="primary" onclick={download} disabled={!pdfBytes}>
-        Download PDF <kbd>⌘S</kbd>
+        Download PDF <kbd>{keys("⌘S")}</kbd>
       </button>
       <button class="ghost" onclick={() => openWall("md-extras")}>
         Want images / fonts / footnotes?
@@ -217,10 +218,10 @@ When you want **image embedding**, **custom fonts**, **footnotes**, or **math ty
       <div class="pane-head">
         <span>Markdown</span>
         <div class="toolbar">
-          <button onclick={() => wrapSelection("**")} title="Bold (⌘B)"
+          <button onclick={() => wrapSelection("**")} title={keys("Bold (⌘B)")}
             ><strong>B</strong></button
           >
-          <button onclick={() => wrapSelection("*")} title="Italic (⌘I)"
+          <button onclick={() => wrapSelection("*")} title={keys("Italic (⌘I)")}
             ><em>I</em></button
           >
           <button onclick={() => wrapSelection("`")} title="Inline code"
@@ -427,6 +428,7 @@ When you want **image embedding**, **custom fonts**, **footnotes**, or **math ty
   }
 
   textarea {
+    box-shadow: none;
     flex: 1;
     border: none;
     padding: 18px 22px;

@@ -67,7 +67,7 @@ OCR requires Poppler and Tesseract. AI uses your configured local or cloud provi
 
 ![Merge, Sign, Redact, Auto-Redact](docs/screenshots/showcase-craft.png)
 
-**Find anything, instantly.** A browsable library across every PDF you've imported, line-level diff between any two documents, and one `⌘K` palette to reach all 74 tools.
+**Find anything, instantly.** A browsable library across every PDF you've imported, line-level diff between any two documents, and one `⌘K` palette to reach all 73 tools.
 
 ![Library, Pages, Command palette](docs/screenshots/showcase-flow.png)
 
@@ -125,7 +125,7 @@ docker run --rm -p 8080:8080 -e SLAB_API_KEY=change-me ghcr.io/sanjays2402/slab:
 
 Full API, configuration and Compose example: [docs/server.md](docs/server.md).
 
-## 74 tools, one palette
+## 73 tools, one palette
 
 <details>
 <summary><strong>See every tool</strong> — press <kbd>⌘K</kbd> anywhere in the app to jump to any of them</summary>
@@ -276,7 +276,7 @@ By using this project you agree to the following.
 ## Content, Assets & Fair Use
 
 - **Original work.** Unless noted otherwise (including below), the code, text, design, and images in this repository were created by the author.
-- **Libraries, fonts, and icons.** Third-party libraries, fonts (for example Google Fonts), and icon sets belong to their creators and are used under their own licenses; see the dependency manifests and each source for terms.
+- **Libraries, fonts, and icons.** Tool icons are from [Lucide](https://lucide.dev) (ISC license). Third-party libraries, fonts (for example Google Fonts), and icon sets belong to their creators and are used under their own licenses; see the dependency manifests and each source for terms.
 - **Logos, brands, and screenshots.** Third-party names, logos, and screenshots appear only to identify or describe their products (nominative use). They remain the property of their owners and do not imply affiliation or endorsement.
 - **Ideas and inspiration.** Where this project is inspired by another product, game, or idea, it is an independent implementation. It borrows only general ideas, mechanics, or styles, which are not anyone's exclusive property, and is meant to contain no third-party code or artwork used without permission.
 - **Fair use and fair dealing.** Any third-party material is used in limited ways for purposes such as education, research, review, commentary, or identification, relying on fair use in the USA (17 U.S.C. § 107), fair dealing in Canada (Copyright Act, ss. 29–29.2), and fair dealing in India (Copyright Act, 1957, s. 52), where they apply.

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
   import { pdfAssets } from "$lib/pdfAssets";
   import type { PDFDocumentLoadingTask } from "pdfjs-dist";
   // Convert panel — two flows:
@@ -12,7 +13,7 @@
   // pdf-lib assembles the output PDF; jszip bundles images. We only call out
   // to Tauri for the file dialogs and the final binary write.
 
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import { writeFile } from "@tauri-apps/plugin-fs";
   import { onMount } from "svelte";
   import { flip } from "svelte/animate";
@@ -582,7 +583,7 @@
         </div>
       {:else}
       <button class="dropzone" onclick={pickPdf}>
-        <span class="dz-icon">+</span>
+        <span class="dz-icon"><ToolIcon id="choose-file" size={24} /></span>
         <span class="dz-title">Choose a PDF</span>
         <span class="dz-hint">Each page becomes its own image file. Bundled as a ZIP.</span>
       </button>
@@ -679,7 +680,7 @@
   {:else}
     {#if images.length === 0}
       <button class="dropzone" onclick={pickImages}>
-        <span class="dz-icon">+</span>
+        <span class="dz-icon"><ToolIcon id="choose-file" size={24} /></span>
         <span class="dz-title">Choose images</span>
         <span class="dz-hint">PNG, JPEG, WebP. Drag to reorder once added.</span>
       </button>
@@ -732,7 +733,7 @@
       </div>
 
       <div class="actions">
-        <button onclick={pickImages}>+ Add more</button>
+        <button onclick={pickImages} data-file-drop>+ Add more</button>
         <button
           class="primary"
           onclick={runImagesToPdf}
@@ -793,7 +794,7 @@
     color: var(--text);
     border-color: var(--border);
   }
-  .mt-icon { color: var(--accent); font-size: 11px; letter-spacing: 1px; }
+  .mt-icon { color: var(--accent-text); font-size: 11px; letter-spacing: 1px; }
 
   .opt-grid {
     display: flex;
@@ -843,7 +844,7 @@
     width: 100%;
     aspect-ratio: 3 / 4;
     object-fit: contain;
-    background: #fff;
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 6px;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
@@ -860,9 +861,9 @@
     border-radius: 6px;
     background: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--text-1, #fff) 7%, transparent) 0%,
-      color-mix(in srgb, var(--text-1, #fff) 14%, transparent) 50%,
-      color-mix(in srgb, var(--text-1, #fff) 7%, transparent) 100%
+      color-mix(in srgb, var(--text) 7%, transparent) 0%,
+      color-mix(in srgb, var(--text) 14%, transparent) 50%,
+      color-mix(in srgb, var(--text) 7%, transparent) 100%
     );
     background-size: 200% 100%;
     animation: pv-shimmer 1.4s ease-in-out infinite;
@@ -954,9 +955,9 @@
   }
   /* Drop target: accent ring so the landing slot is unmistakable. */
   .file-row.dragover {
-    border-color: var(--accent, #5e6ad2);
-    background: color-mix(in srgb, var(--accent, #5e6ad2) 10%, var(--bg-2));
-    box-shadow: inset 0 0 0 1px var(--accent, #5e6ad2);
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--bg-2));
+    box-shadow: inset 0 0 0 1px var(--accent);
   }
   .row-handle { color: var(--text-3); font-size: 11px; user-select: none; cursor: grab; }
   .row-idx {
@@ -1018,8 +1019,8 @@
   }
 
   .status.working {
-    background: rgba(245, 158, 11, 0.08);
-    border-color: rgba(245, 158, 11, 0.3);
+    background: color-mix(in srgb, var(--warning) 8%, transparent);
+    border-color: color-mix(in srgb, var(--warning) 30%, transparent);
     color: var(--text);
   }
 </style>

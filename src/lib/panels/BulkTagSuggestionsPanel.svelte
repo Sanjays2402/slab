@@ -523,14 +523,14 @@
     animation: bts-fade 180ms ease;
   }
   @keyframes bts-fade {
-    from { background: rgba(0, 0, 0, 0); }
+    from { background: color-mix(in srgb, var(--text) 0%, transparent); }
     to { background: rgba(0, 0, 0, 0.32); }
   }
   .bts-drawer {
     width: 560px;
     max-width: 96vw;
     height: 100vh;
-    background: var(--bg-1);
+    background: var(--bg-2);
     border-left: 1px solid var(--border);
     display: flex;
     flex-direction: column;
@@ -551,7 +551,7 @@
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
-    background: var(--bg-1);
+    background: var(--bg-2);
     z-index: 2;
   }
   .bts-title {
@@ -562,13 +562,13 @@
   .bts-glyph {
     font-size: 22px;
     line-height: 1;
-    color: var(--accent, #7c3aed);
+    color: var(--accent-text);
   }
   .bts-title h2 {
     margin: 0;
     font-size: 15px;
     font-weight: 600;
-    color: var(--text-1);
+    color: var(--text);
   }
   .bts-sub {
     margin: 2px 0 0 0;
@@ -586,7 +586,7 @@
     line-height: 1;
     cursor: pointer;
   }
-  .bts-close:hover { background: var(--surface-2); color: var(--text-1); }
+  .bts-close:hover { background: var(--bg-3); color: var(--text); }
 
   .bts-source {
     display: flex;
@@ -594,7 +594,7 @@
     gap: 8px;
     padding: 12px 18px;
     border-bottom: 1px solid var(--border);
-    background: color-mix(in oklab, var(--surface-2, #1b1b1f) 50%, transparent);
+    background: color-mix(in oklab, var(--bg-3) 50%, transparent);
   }
   .bts-source-row {
     display: flex;
@@ -625,16 +625,16 @@
   }
   .bts-seg:disabled { opacity: 0.4; cursor: not-allowed; }
   .bts-seg.on {
-    background: var(--accent, #7c3aed);
-    color: #fff;
+    background: var(--accent);
+    color: var(--accent-ink);
   }
   .bts-num {
     width: 88px;
     padding: 4px 8px;
     border: 1px solid var(--border);
     border-radius: 5px;
-    background: var(--surface-2);
-    color: var(--text-1);
+    background: var(--bg-3);
+    color: var(--text);
     font-size: 12px;
   }
 
@@ -653,7 +653,7 @@
     flex-wrap: wrap;
   }
   .bts-chip {
-    background: var(--surface-2);
+    background: var(--bg-3);
     border: 1px solid var(--border);
     color: var(--text-2);
     padding: 4px 9px;
@@ -662,18 +662,18 @@
     cursor: pointer;
   }
   .bts-chip:hover:not(:disabled) {
-    background: var(--surface-3);
-    color: var(--text-1);
+    background: var(--bg-3);
+    color: var(--text);
   }
   .bts-chip:disabled { opacity: 0.4; cursor: not-allowed; }
   .bts-chip.danger {
-    border-color: color-mix(in oklab, #ff6464 50%, var(--border));
-    color: #ff8a8a;
+    border-color: color-mix(in oklab, color-mix(in srgb, var(--danger) 45%, transparent) 50%, var(--border));
+    color: var(--danger);
   }
   .bts-btn {
-    background: var(--surface-2);
+    background: var(--bg-3);
     border: 1px solid var(--border);
-    color: var(--text-1);
+    color: var(--text);
     padding: 6px 12px;
     border-radius: 6px;
     font-size: 12px;
@@ -682,9 +682,9 @@
   .bts-btn.small { padding: 3px 8px; font-size: 11px; }
   .bts-btn.ghost { background: transparent; }
   .bts-btn.primary {
-    background: var(--accent, #7c3aed);
-    border-color: var(--accent, #7c3aed);
-    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
     font-weight: 600;
   }
   .bts-btn:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -709,7 +709,7 @@
     margin: 6px 0 12px;
   }
   .bts-card {
-    background: var(--surface-2);
+    background: var(--bg-3);
     border: 1px solid var(--border);
     border-radius: 8px;
     padding: 10px 12px;
@@ -724,7 +724,7 @@
   .bts-card-title {
     font-size: 12px;
     font-weight: 600;
-    color: var(--text-1);
+    color: var(--text);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -738,7 +738,7 @@
     text-decoration: underline dotted;
     flex-shrink: 0;
   }
-  .bts-card-hidden:hover { color: var(--text-1); }
+  .bts-card-hidden:hover { color: var(--text); }
   .bts-suggs {
     display: flex;
     flex-wrap: wrap;
@@ -749,28 +749,28 @@
     align-items: center;
     gap: 5px;
     padding: 3px 7px 3px 5px;
-    background: var(--surface-3, #26262c);
+    background: var(--bg-3);
     border: 1px solid var(--border);
     border-left: 3px solid var(--chip-accent, var(--accent));
     border-radius: 999px;
     font-size: 11px;
-    color: var(--text-1);
+    color: var(--text);
     cursor: pointer;
     user-select: none;
     transition: background 100ms ease;
   }
   .bts-sugg.selected {
-    background: color-mix(in oklab, var(--chip-accent, var(--accent)) 22%, var(--surface-3));
+    background: color-mix(in oklab, var(--chip-accent, var(--accent)) 22%, var(--bg-3));
     border-color: var(--chip-accent, var(--accent));
   }
   .bts-sugg input[type="checkbox"] {
-    accent-color: var(--accent, #7c3aed);
+    accent-color: var(--accent);
     width: 11px;
     height: 11px;
     cursor: pointer;
   }
   .bts-sugg-glyph { font-size: 10px; opacity: 0.7; }
-  .bts-sugg-name { color: var(--text-1); }
+  .bts-sugg-name { color: var(--text); }
   .bts-sugg-dismiss {
     background: transparent;
     border: 0;
@@ -780,7 +780,7 @@
     padding: 0 2px;
     margin-left: 2px;
   }
-  .bts-sugg-dismiss:hover { color: #ff8a8a; }
+  .bts-sugg-dismiss:hover { color: var(--danger); }
 
   .bts-dismissed {
     border-top: 1px solid var(--border);
@@ -811,12 +811,12 @@
   }
   .bts-dismissed-chip {
     padding: 2px 8px;
-    background: var(--surface-3);
+    background: var(--bg-3);
     border: 1px solid var(--border);
     border-left: 3px solid var(--chip-accent, var(--accent));
     border-radius: 999px;
     font-size: 11px;
-    color: var(--text-1);
+    color: var(--text);
   }
   .bts-dismissed-when {
     font-size: 10px;
@@ -827,9 +827,9 @@
   .bts-error {
     margin: 8px 18px 0;
     padding: 8px 12px;
-    background: rgba(255, 100, 100, 0.12);
-    border: 1px solid rgba(255, 100, 100, 0.32);
-    color: #ffb0b0;
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger) 32%, transparent);
+    color: var(--danger);
     font-size: 11px;
     border-radius: 6px;
   }
@@ -839,8 +839,8 @@
     bottom: 12px;
     margin: 12px 18px 0;
     padding: 8px 12px;
-    background: var(--accent, #7c3aed);
-    color: #fff;
+    background: var(--accent);
+    color: var(--accent-ink);
     font-size: 12px;
     border-radius: 6px;
     text-align: center;

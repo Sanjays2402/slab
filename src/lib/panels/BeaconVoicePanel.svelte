@@ -322,7 +322,7 @@
 
 <div class="voice-panel">
   <header>
-    <h2>🔊 Voice Mode</h2>
+    <h1 class="tool-title">Voice Mode</h1>
     <p class="subtitle">
       Hear Beacon answers out loud, or read any text. Runs entirely on
       your machine — no API calls.
@@ -571,7 +571,6 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    padding: 16px;
     height: 100%;
     overflow-y: auto;
     color: var(--text);
@@ -579,23 +578,13 @@
       -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     font-size: 13px;
   }
-  header h2 {
-    margin: 0 0 4px;
-    font-size: 16px;
-    font-weight: 600;
-  }
-  .subtitle {
-    margin: 0;
-    color: var(--text-muted, #888);
-    font-size: 12px;
-  }
   .install-hint {
     display: flex;
     gap: 10px;
     align-items: flex-start;
     padding: 10px 12px;
-    background: var(--surface-warning, #fff8e1);
-    border: 1px solid var(--border-warning, #ffd54f);
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
+    border: 1px solid var(--warning);
     border-radius: 6px;
   }
   .install-hint p {
@@ -605,9 +594,9 @@
   fieldset {
     margin: 0;
     padding: 10px 12px 12px;
-    border: 1px solid var(--border, #2a2a2a);
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background: var(--surface, #1a1a1a);
+    background: var(--bg-2);
   }
   fieldset[disabled] {
     opacity: 0.5;
@@ -616,7 +605,7 @@
     padding: 0 6px;
     font-weight: 500;
     font-size: 12px;
-    color: var(--text-muted, #888);
+    color: var(--text-2);
   }
   select,
   textarea,
@@ -625,8 +614,8 @@
     box-sizing: border-box;
     font-size: 13px;
     color: inherit;
-    background: var(--surface-input, #111);
-    border: 1px solid var(--border, #333);
+    background: var(--bg-2);
+    border: 1px solid var(--border);
     border-radius: 4px;
     padding: 6px 8px;
     font-family: inherit;
@@ -644,7 +633,7 @@
     display: flex;
     justify-content: space-between;
     font-size: 11px;
-    color: var(--text-muted, #888);
+    color: var(--text-2);
     margin-top: 4px;
   }
   .checkbox-row {
@@ -667,8 +656,8 @@
     padding: 6px 12px;
     font-size: 13px;
     border-radius: 4px;
-    border: 1px solid var(--border, #333);
-    background: var(--surface, #1a1a1a);
+    border: 1px solid var(--border);
+    background: var(--bg-2);
     color: inherit;
     cursor: pointer;
     font-family: inherit;
@@ -678,27 +667,27 @@
     cursor: not-allowed;
   }
   .action-row button.primary {
-    background: var(--accent, #ff7a00);
-    color: #fff;
+    background: var(--accent);
+    color: var(--accent-ink);
     border-color: transparent;
   }
   .action-row button.primary:hover:not(:disabled) {
     filter: brightness(1.1);
   }
   .action-row button.ghost {
-    border: 1px dashed var(--border, #444);
+    border: 1px dashed var(--border);
     background: transparent;
     padding: 6px 10px;
   }
   .hint {
     margin: 6px 0 0;
     font-size: 11px;
-    color: var(--text-muted, #888);
+    color: var(--text-2);
   }
   .hint code {
     font-family:
       "SF Mono", Menlo, Consolas, monospace;
-    background: rgba(255, 255, 255, 0.05);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
     padding: 1px 5px;
     border-radius: 3px;
   }
@@ -713,12 +702,12 @@
   .listen-status code {
     font-family:
       "SF Mono", Menlo, Consolas, monospace;
-    background: rgba(255, 255, 255, 0.05);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
     padding: 1px 5px;
     border-radius: 3px;
   }
   .ls-label {
-    color: var(--text-muted, #888);
+    color: var(--text-2);
     margin-right: 4px;
   }
   .badge {
@@ -732,12 +721,12 @@
     letter-spacing: 0.4px;
   }
   .badge.ok {
-    background: rgba(76, 175, 80, 0.18);
-    color: #66bb6a;
+    background: color-mix(in srgb, var(--success) 18%, transparent);
+    color: var(--success);
   }
   .badge.missing {
-    background: rgba(244, 67, 54, 0.18);
-    color: #ef5350;
+    background: color-mix(in srgb, var(--danger) 18%, transparent);
+    color: var(--danger);
   }
   .stt-hint {
     margin-top: 10px;
@@ -746,7 +735,7 @@
   .stt-hint code {
     font-family:
       "SF Mono", Menlo, Consolas, monospace;
-    background: rgba(0, 0, 0, 0.25);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
     padding: 1px 5px;
     border-radius: 3px;
     font-size: 11px;
@@ -758,8 +747,8 @@
     gap: 8px;
     margin: 12px 0 6px;
     padding: 10px 12px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+    background: color-mix(in srgb, var(--text) 2%, transparent);
+    border: 1px solid var(--border);
     border-radius: 6px;
   }
   .stt-settings .row {
@@ -774,7 +763,7 @@
   }
   .stt-settings .row-label {
     min-width: 100px;
-    color: var(--text-muted, #888);
+    color: var(--text-2);
     font-weight: 500;
   }
   .stt-settings select,
@@ -782,21 +771,21 @@
     flex: 1;
     padding: 5px 8px;
     font-size: 12px;
-    background: var(--input-bg, rgba(255, 255, 255, 0.04));
+    background: var(--bg-2);
     color: var(--text);
-    border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+    border: 1px solid var(--border);
     border-radius: 4px;
   }
   .stt-settings .row-hint {
     margin: 0 0 4px 108px;
     font-size: 11px;
-    color: var(--text-muted, #888);
+    color: var(--text-2);
     line-height: 1.4;
   }
   .stt-settings .row-hint code {
     font-family:
       "SF Mono", Menlo, Consolas, monospace;
-    background: rgba(0, 0, 0, 0.2);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
     padding: 0 4px;
     border-radius: 3px;
     font-size: 10px;
@@ -806,8 +795,8 @@
     margin-top: 4px;
     padding: 6px 14px;
     font-size: 12px;
-    background: var(--accent, #4f8cff);
-    color: white;
+    background: var(--accent);
+    color: var(--accent-ink);
     border: none;
     border-radius: 5px;
     cursor: pointer;
@@ -825,25 +814,25 @@
     font-size: 12px;
   }
   .status-ok {
-    background: rgba(76, 175, 80, 0.12);
-    color: #66bb6a;
+    background: color-mix(in srgb, var(--success) 12%, transparent);
+    color: var(--success);
   }
   .status-err {
-    background: rgba(244, 67, 54, 0.12);
-    color: #ef5350;
+    background: color-mix(in srgb, var(--danger) 12%, transparent);
+    color: var(--danger);
   }
   .status-working {
-    background: rgba(255, 152, 0, 0.12);
-    color: #ffa726;
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
+    color: var(--warning);
   }
   .caps-info {
     margin-top: auto;
     padding: 10px 12px;
-    background: var(--surface, #1a1a1a);
-    border: 1px solid var(--border, #2a2a2a);
+    background: var(--bg-2);
+    border: 1px solid var(--border);
     border-radius: 6px;
     font-size: 11px;
-    color: var(--text-muted, #888);
+    color: var(--text-2);
   }
   .muted {
     opacity: 0.6;

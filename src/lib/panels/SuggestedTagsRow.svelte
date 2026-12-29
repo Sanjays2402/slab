@@ -153,15 +153,15 @@
     margin-top: 6px;
     padding: 5px 7px;
     border-radius: 9px;
-    background: color-mix(in oklab, var(--surface-2, #1b1b1f) 70%, transparent);
-    border: 1px solid color-mix(in oklab, var(--accent, #7c3aed) 18%, transparent);
+    background: color-mix(in oklab, var(--bg-3) 70%, transparent);
+    border: 1px solid color-mix(in oklab, var(--accent) 18%, transparent);
   }
 
   .label {
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.02em;
-    color: var(--text-2, #a8a8b3);
+    color: var(--text-2);
     user-select: none;
   }
 
@@ -173,8 +173,8 @@
     border-radius: 999px;
     font-size: 12px;
     line-height: 1.4;
-    background: var(--surface-3, #26262c);
-    border-left: 3px solid var(--chip-accent, var(--accent, #7c3aed));
+    background: var(--bg-3);
+    border-left: 3px solid var(--chip-accent, var(--accent));
     transform-origin: left center;
     transition:
       transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -192,7 +192,7 @@
   }
 
   .name {
-    color: var(--text-1, #ededf2);
+    color: var(--text);
     white-space: nowrap;
   }
 
@@ -205,19 +205,19 @@
     border-radius: 50%;
     font-size: 11px;
     line-height: 1;
-    color: var(--text-2, #a8a8b3);
+    color: var(--text-2);
     transition:
       background 120ms ease,
       color 120ms ease;
   }
 
   .act:hover:not(:disabled) {
-    background: color-mix(in oklab, var(--accent, #7c3aed) 24%, transparent);
-    color: var(--text-1, #ededf2);
+    background: color-mix(in oklab, var(--accent) 24%, transparent);
+    color: var(--text);
   }
 
   .act.dismiss:hover:not(:disabled) {
-    background: color-mix(in oklab, #ff6464 30%, transparent);
+    background: color-mix(in oklab, var(--danger) 30%, transparent);
   }
 
   .act:disabled {
@@ -231,9 +231,9 @@
     border-radius: 999px;
     background: linear-gradient(
       90deg,
-      var(--surface-3, #26262c) 0%,
-      color-mix(in oklab, var(--accent, #7c3aed) 16%, transparent) 50%,
-      var(--surface-3, #26262c) 100%
+      var(--bg-3) 0%,
+      color-mix(in oklab, var(--accent) 16%, transparent) 50%,
+      var(--bg-3) 100%
     );
     background-size: 200% 100%;
     animation: shimmer 1.4s ease-in-out infinite;

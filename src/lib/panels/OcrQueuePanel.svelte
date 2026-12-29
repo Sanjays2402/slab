@@ -1266,9 +1266,9 @@
     max-height: 90vh;
     display: flex;
     flex-direction: column;
-    background: var(--panel-bg, #181826);
-    color: var(--text, #e7e7f0);
-    border: 1px solid color-mix(in srgb, white 8%, transparent);
+    background: var(--bg-2);
+    color: var(--text);
+    border: 1px solid color-mix(in srgb, var(--border) 8%, transparent);
     border-radius: 16px;
     box-shadow:
       0 24px 64px rgba(0, 0, 0, 0.55),
@@ -1288,7 +1288,7 @@
     justify-content: space-between;
     gap: 16px;
     padding: 18px 22px 14px;
-    border-bottom: 1px solid color-mix(in srgb, white 7%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 7%, transparent);
     background: linear-gradient(
       180deg,
       color-mix(in srgb, white 4%, transparent),
@@ -1312,8 +1312,8 @@
   .oq-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .oq-btn {
     appearance: none;
-    border: 1px solid color-mix(in srgb, white 12%, transparent);
-    background: color-mix(in srgb, white 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 12%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 6%, transparent);
     color: inherit;
     padding: 6px 12px;
     border-radius: 8px;
@@ -1321,33 +1321,33 @@
     cursor: pointer;
     transition: background 120ms, transform 80ms, border-color 120ms;
   }
-  .oq-btn:hover:not(:disabled) { background: color-mix(in srgb, white 11%, transparent); }
+  .oq-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--bg-2) 11%, transparent); }
   .oq-btn:active:not(:disabled) { transform: translateY(1px); }
   .oq-btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .oq-btn.ghost { background: transparent; }
   .oq-btn.small { padding: 4px 10px; font-size: 12px; }
   .oq-btn.primary {
-    border-color: color-mix(in srgb, #7c8cff 60%, transparent);
-    background: color-mix(in srgb, #7c8cff 22%, transparent);
-    color: #d9deff;
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 60%, transparent);
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: var(--accent-text);
   }
   .oq-btn.primary:hover:not(:disabled) {
-    background: color-mix(in srgb, #7c8cff 32%, transparent);
+    background: color-mix(in srgb, var(--accent) 32%, transparent);
   }
   .oq-btn.danger {
-    border-color: color-mix(in srgb, #ff7474 55%, transparent);
-    color: #ffb8b8;
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--danger) 45%, transparent) 55%, transparent);
+    color: var(--danger);
   }
   .oq-btn.danger:hover:not(:disabled) {
-    background: color-mix(in srgb, #ff7474 18%, transparent);
+    background: color-mix(in srgb, var(--danger) 18%, transparent);
   }
 
   .oq-error {
     margin: 10px 22px 0;
     padding: 8px 12px;
-    background: color-mix(in srgb, #ff5d6c 18%, transparent);
-    border: 1px solid color-mix(in srgb, #ff5d6c 40%, transparent);
-    color: #ffb8be;
+    background: color-mix(in srgb, var(--danger) 18%, transparent);
+    border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--danger) 45%, transparent) 40%, transparent);
+    color: var(--danger);
     border-radius: 8px;
     font-size: 12px;
   }
@@ -1364,7 +1364,7 @@
     flex: 1;
     height: 6px;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--fg, #fff) 12%, transparent);
+    background: color-mix(in srgb, var(--text) 12%, transparent);
     overflow: hidden;
   }
   .oq-runall-fill {
@@ -1372,14 +1372,14 @@
     border-radius: 999px;
     background: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--accent, #7c8cff) 80%, transparent),
-      var(--accent, #7c8cff)
+      color-mix(in srgb, var(--accent) 80%, transparent),
+      var(--accent)
     );
     transition: width 200ms ease;
   }
   .oq-runall-label {
     font-size: 11px;
-    color: var(--fg-muted, #9aa0aa);
+    color: var(--text-2);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -1391,16 +1391,16 @@
     font-weight: 600;
     padding: 3px 10px;
     border-radius: 7px;
-    border: 1px solid color-mix(in srgb, var(--danger, #e5484d) 35%, transparent);
-    background: color-mix(in srgb, var(--danger, #e5484d) 10%, transparent);
-    color: color-mix(in srgb, var(--danger, #e5484d) 90%, var(--fg, #fff));
+    border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
+    color: color-mix(in srgb, var(--danger) 90%, var(--text));
     cursor: pointer;
     white-space: nowrap;
     transition: background 120ms ease, border-color 120ms ease;
   }
   .oq-runall-cancel:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--danger, #e5484d) 18%, transparent);
-    border-color: color-mix(in srgb, var(--danger, #e5484d) 55%, transparent);
+    background: color-mix(in srgb, var(--danger) 18%, transparent);
+    border-color: color-mix(in srgb, var(--danger) 55%, transparent);
   }
   .oq-runall-cancel:disabled {
     opacity: 0.55;
@@ -1414,7 +1414,7 @@
     margin: 4px 0 0;
     padding-left: 2px;
     font-size: 11px;
-    color: var(--fg-muted, #9aa0aa);
+    color: var(--text-2);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     overflow: hidden;
@@ -1435,7 +1435,7 @@
     flex: 1;
     height: 5px;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--fg, #fff) 12%, transparent);
+    background: color-mix(in srgb, var(--text) 12%, transparent);
     overflow: hidden;
   }
   .oq-requeue-fill {
@@ -1443,14 +1443,14 @@
     border-radius: 999px;
     background: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--danger, #e5484d) 70%, transparent),
-      var(--danger, #e5484d)
+      color-mix(in srgb, var(--danger) 70%, transparent),
+      var(--danger)
     );
     transition: width 200ms ease;
   }
   .oq-requeue-label {
     font-size: 11px;
-    color: var(--fg-muted, #9aa0aa);
+    color: var(--text-2);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -1460,16 +1460,16 @@
     font-weight: 600;
     padding: 2px 9px;
     border-radius: 7px;
-    border: 1px solid color-mix(in srgb, var(--danger, #e5484d) 35%, transparent);
-    background: color-mix(in srgb, var(--danger, #e5484d) 10%, transparent);
-    color: color-mix(in srgb, var(--danger, #e5484d) 90%, var(--fg, #fff));
+    border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
+    color: color-mix(in srgb, var(--danger) 90%, var(--text));
     cursor: pointer;
     white-space: nowrap;
     transition: background 120ms ease, border-color 120ms ease;
   }
   .oq-requeue-cancel:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--danger, #e5484d) 18%, transparent);
-    border-color: color-mix(in srgb, var(--danger, #e5484d) 55%, transparent);
+    background: color-mix(in srgb, var(--danger) 18%, transparent);
+    border-color: color-mix(in srgb, var(--danger) 55%, transparent);
   }
   .oq-requeue-cancel:disabled {
     opacity: 0.55;
@@ -1488,12 +1488,12 @@
     margin: 10px 22px 0;
     padding: 8px 12px;
     border-radius: 8px;
-    border: 1px solid color-mix(in srgb, var(--accent, #7c8cff) 28%, transparent);
-    background: color-mix(in srgb, var(--accent, #7c8cff) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
   }
   .oq-resume-text {
     font-size: 12px;
-    color: var(--fg, #e8eaed);
+    color: var(--text);
   }
   .oq-resume-actions {
     display: flex;
@@ -1543,8 +1543,8 @@
     gap: 7px;
     padding: 12px 10px;
     border-radius: 10px;
-    background: color-mix(in srgb, var(--fg, #fff) 4%, transparent);
-    border: 1px solid color-mix(in srgb, var(--fg, #fff) 7%, transparent);
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text) 7%, transparent);
   }
   .oq-skel-section {
     display: flex;
@@ -1556,7 +1556,7 @@
     flex-direction: column;
     gap: 6px;
     padding: 12px 4px;
-    border-bottom: 1px solid color-mix(in srgb, var(--fg, #fff) 6%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--text) 6%, transparent);
   }
   .oq-skel-bar {
     display: block;
@@ -1564,9 +1564,9 @@
     border-radius: 6px;
     background: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--fg, #fff) 8%, transparent) 0%,
-      color-mix(in srgb, var(--accent, #7c8cff) 16%, transparent) 50%,
-      color-mix(in srgb, var(--fg, #fff) 8%, transparent) 100%
+      color-mix(in srgb, var(--text) 8%, transparent) 0%,
+      color-mix(in srgb, var(--accent) 16%, transparent) 50%,
+      color-mix(in srgb, var(--text) 8%, transparent) 100%
     );
     background-size: 200% 100%;
     animation: oq-shimmer 1.4s ease-in-out infinite;
@@ -1593,8 +1593,8 @@
     grid-template-columns: repeat(auto-fit, minmax(98px, 1fr));
     gap: 8px;
     padding: 12px;
-    background: color-mix(in srgb, white 3%, transparent);
-    border: 1px solid color-mix(in srgb, white 6%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 3%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 6%, transparent);
     border-radius: 12px;
   }
   .stat {
@@ -1603,7 +1603,7 @@
     align-items: flex-start;
     padding: 8px 10px;
     border-radius: 8px;
-    background: color-mix(in srgb, white 2%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 2%, transparent);
   }
   .stat-num {
     font-size: 22px;
@@ -1611,10 +1611,10 @@
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
   }
-  .stat-num.scanned, .stat-num.mixed { color: #c4d0ff; }
-  .stat-num.pending { color: #ffd082; }
-  .stat-num.done    { color: #7ce0c4; }
-  .stat-num.failed  { color: #ff9494; }
+  .stat-num.scanned, .stat-num.mixed { color: var(--accent-text); }
+  .stat-num.pending { color: var(--warning); }
+  .stat-num.done    { color: var(--success); }
+  .stat-num.failed  { color: var(--danger); }
   .stat-num.text    { color: color-mix(in srgb, white 60%, transparent); }
   .stat-lbl {
     margin-top: 2px;
@@ -1623,7 +1623,7 @@
     letter-spacing: 0.05em;
     opacity: 0.6;
   }
-  .stat.indexed { background: color-mix(in srgb, #7ce0c4 12%, transparent); }
+  .stat.indexed { background: color-mix(in srgb, var(--success) 12%, transparent); }
 
   /* ----- section heads ----- */
   .oq-section { display: flex; flex-direction: column; }
@@ -1652,8 +1652,8 @@
     background: currentColor;
     display: inline-block;
   }
-  .dot.fail { color: #ff9494; }
-  .dot.pend { color: #ffd082; }
+  .dot.fail { color: var(--danger); }
+  .dot.pend { color: var(--warning); }
 
   /* ----- list rows ----- */
   .oq-list {
@@ -1670,14 +1670,14 @@
     gap: 14px;
     padding: 10px 12px;
     border-radius: 10px;
-    background: color-mix(in srgb, white 3%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 3%, transparent);
     border: 1px solid transparent;
     transition: background 120ms, border-color 120ms;
   }
-  .oq-row:hover { background: color-mix(in srgb, white 6%, transparent); }
+  .oq-row:hover { background: color-mix(in srgb, var(--bg-2) 6%, transparent); }
   .oq-row.failed {
-    border-color: color-mix(in srgb, #ff7474 30%, transparent);
-    background: color-mix(in srgb, #ff7474 6%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--danger) 45%, transparent) 30%, transparent);
+    background: color-mix(in srgb, var(--danger) 6%, transparent);
   }
   .row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .row-name {
@@ -1708,11 +1708,11 @@
     letter-spacing: 0.05em;
     padding: 1px 6px;
     border-radius: 4px;
-    background: color-mix(in srgb, #7c8cff 18%, transparent);
-    color: #c4d0ff;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent-text);
   }
   .row-reason {
-    color: #ffb0b0;
+    color: var(--danger);
     font-family: ui-monospace, SF Mono, Menlo, monospace;
     font-size: 11px;
     white-space: nowrap;
@@ -1733,7 +1733,7 @@
     text-align: center;
     opacity: 0.55;
     font-size: 12px;
-    border: 1px dashed color-mix(in srgb, white 12%, transparent);
+    border: 1px dashed color-mix(in srgb, var(--border) 12%, transparent);
     border-radius: 12px;
   }
   .oq-more {
@@ -1750,9 +1750,9 @@
     left: 50%;
     transform: translateX(-50%);
     padding: 8px 16px;
-    background: color-mix(in srgb, #1f1f2e 92%, transparent);
-    color: #e7e7f0;
-    border: 1px solid color-mix(in srgb, white 12%, transparent);
+    background: color-mix(in srgb, var(--bg-3) 92%, transparent);
+    color: var(--text);
+    border: 1px solid color-mix(in srgb, var(--border) 12%, transparent);
     border-radius: 999px;
     font-size: 12px;
     box-shadow: 0 8px 24px rgba(0,0,0,.4);
@@ -1785,8 +1785,8 @@
   .oq-search-input {
     flex: 1;
     appearance: none;
-    background: color-mix(in srgb, white 4%, transparent);
-    border: 1px solid color-mix(in srgb, white 10%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 10%, transparent);
     color: inherit;
     font-size: 12px;
     padding: 7px 11px;
@@ -1797,8 +1797,8 @@
   }
   .oq-search-input::placeholder { color: inherit; opacity: 0.4; }
   .oq-search-input:focus {
-    border-color: color-mix(in srgb, #7c8cff 50%, transparent);
-    background: color-mix(in srgb, #7c8cff 6%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 50%, transparent);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
   }
   .oq-search-clear {
     position: absolute;
@@ -1816,14 +1816,14 @@
   }
   .oq-search-clear:hover {
     opacity: 0.95;
-    background: color-mix(in srgb, white 8%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 8%, transparent);
   }
   .oq-sort {
     display: flex;
     align-items: center;
     gap: 2px;
-    background: color-mix(in srgb, white 3%, transparent);
-    border: 1px solid color-mix(in srgb, white 7%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 3%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 7%, transparent);
     border-radius: 8px;
     padding: 2px;
   }
@@ -1840,12 +1840,12 @@
     transition: background 120ms, opacity 120ms, color 120ms;
   }
   .oq-sort-btn:hover {
-    background: color-mix(in srgb, white 6%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 6%, transparent);
     opacity: 0.9;
   }
   .oq-sort-btn.active {
-    background: color-mix(in srgb, #7c8cff 22%, transparent);
-    color: #d9deff;
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: var(--accent-text);
     opacity: 1;
   }
   .oq-caret { margin-left: 3px; font-size: 10px; opacity: 0.85; }
@@ -1869,9 +1869,9 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: color-mix(in srgb, #ff7474 8%, transparent);
-    border: 1px solid color-mix(in srgb, #ff7474 24%, transparent);
-    color: #ffc4c4;
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
+    border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--danger) 45%, transparent) 24%, transparent);
+    color: var(--danger);
     font-size: 11px;
     padding: 3px 8px;
     border-radius: 999px;
@@ -1889,12 +1889,12 @@
     bottom: 0;
     height: 2px;
     width: var(--share, 0%);
-    background: color-mix(in srgb, #ff7474 70%, transparent);
+    background: color-mix(in srgb, var(--danger) 70%, transparent);
     border-radius: 0 999px 999px 0;
     pointer-events: none;
   }
   .oq-reason.active .oq-reason-bar {
-    background: color-mix(in srgb, #fff 75%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 75%, transparent);
   }
   /* Round 54: exact share percent, revealed on hover/focus so resting pills
      stay clean but the precise weight is one keystroke/hover away. */
@@ -1916,22 +1916,22 @@
     margin-left: -2px;
   }
   .oq-reason:focus-visible {
-    outline: 2px solid color-mix(in srgb, #ff7474 70%, transparent);
+    outline: 2px solid color-mix(in srgb, color-mix(in srgb, var(--danger) 45%, transparent) 70%, transparent);
     outline-offset: 1px;
   }
   .oq-reason:hover {
-    background: color-mix(in srgb, #ff7474 16%, transparent);
+    background: color-mix(in srgb, var(--danger) 16%, transparent);
   }
   .oq-reason.active {
-    background: color-mix(in srgb, #ff7474 26%, transparent);
-    border-color: color-mix(in srgb, #ff7474 55%, transparent);
-    color: #fff;
+    background: color-mix(in srgb, var(--danger) 26%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--danger) 45%, transparent) 55%, transparent);
+    color: var(--text);
   }
   .oq-reason-count {
     font-size: 10px;
     font-variant-numeric: tabular-nums;
     opacity: 0.8;
-    background: color-mix(in srgb, black 22%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 22%, transparent);
     padding: 0 5px;
     border-radius: 999px;
   }
@@ -1949,16 +1949,16 @@
     font-size: 11px;
     font-weight: 600;
     border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--accent, #7c8cff) 50%, transparent);
-    background: color-mix(in srgb, var(--accent, #7c8cff) 22%, transparent);
-    color: var(--fg, #f4f5f7);
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: var(--text);
     cursor: pointer;
     white-space: nowrap;
     transition: background 120ms, border-color 120ms, opacity 120ms;
   }
   .oq-reason-retry:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--accent, #7c8cff) 34%, transparent);
-    border-color: color-mix(in srgb, var(--accent, #7c8cff) 70%, transparent);
+    background: color-mix(in srgb, var(--accent) 34%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 70%, transparent);
   }
   .oq-reason-retry:disabled {
     opacity: 0.6;
@@ -1967,29 +1967,29 @@
 
   /* ----- Atlas VI: name highlight + cursor ring + filtered empty ----- */
   .oq-hl {
-    background: color-mix(in srgb, #7c8cff 40%, transparent);
+    background: color-mix(in srgb, var(--accent) 40%, transparent);
     color: inherit;
     border-radius: 3px;
     padding: 0 1px;
   }
   .oq-row.cursor {
-    border-color: color-mix(in srgb, #7c8cff 65%, transparent);
-    box-shadow: 0 0 0 1px color-mix(in srgb, #7c8cff 45%, transparent);
-    background: color-mix(in srgb, #7c8cff 10%, transparent);
+    border-color: color-mix(in srgb, color-mix(in srgb, var(--accent) 45%, transparent) 65%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, color-mix(in srgb, var(--accent) 40%, transparent) 45%, transparent);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
   }
-  .oq-empty-q { color: #c4d0ff; font-weight: 600; }
+  .oq-empty-q { color: var(--accent-text); font-weight: 600; }
   .oq-link {
     appearance: none;
     background: none;
     border: none;
-    color: #9aa9ff;
+    color: var(--accent-text);
     cursor: pointer;
     font-size: inherit;
     padding: 0 2px;
     text-decoration: underline;
     text-underline-offset: 2px;
   }
-  .oq-link:hover { color: #c4d0ff; }
+  .oq-link:hover { color: var(--accent-text); }
 
   /* ----- Atlas VI: context-aware footer ----- */
   .oq-foot {
@@ -1997,8 +1997,8 @@
     align-items: center;
     gap: 14px;
     padding: 10px 22px;
-    border-top: 1px solid color-mix(in srgb, white 7%, transparent);
-    background: color-mix(in srgb, white 2%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--border) 7%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 2%, transparent);
     font-size: 11px;
     flex-wrap: wrap;
   }
@@ -2006,7 +2006,7 @@
   .oq-foot-impact {
     opacity: 0.7;
     padding-left: 14px;
-    border-left: 1px solid color-mix(in srgb, white 10%, transparent);
+    border-left: 1px solid color-mix(in srgb, var(--border) 10%, transparent);
   }
   .oq-kbd-hint {
     margin-left: auto;
@@ -2021,8 +2021,8 @@
     font-size: 10px;
     padding: 1px 5px;
     border-radius: 4px;
-    background: color-mix(in srgb, white 8%, transparent);
-    border: 1px solid color-mix(in srgb, white 12%, transparent);
+    background: color-mix(in srgb, var(--bg-2) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 12%, transparent);
   }
   .tabular { font-variant-numeric: tabular-nums; }
 </style>

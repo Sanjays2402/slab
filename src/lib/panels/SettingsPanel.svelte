@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { keys } from "$lib/platform";
   // Settings panel — v1.0.0 "Glass" Slice 1.
   //
   // The first user-facing customisation surface in Slab. Owns theme,
@@ -401,7 +402,7 @@
       </label>
     </div>
     <div class="row-control">
-      <button type="button" class="ghost" disabled={updateBusy} onclick={runUpdateCheck}>
+      <button type="button" class="plain" disabled={updateBusy} onclick={runUpdateCheck}>
         {updateBusy ? $tStore("settings.updates.checking") : $tStore("settings.updates.check")}
       </button>
       {#if updateInfo?.update_available}
@@ -421,7 +422,7 @@
     <div class="row-control">
       <button
         type="button"
-        class="ghost"
+        class="plain"
         onclick={() => window.dispatchEvent(new CustomEvent("slab:show-onboarding"))}
       >
         {$tStore("settings.onboarding.cta")}
@@ -439,15 +440,15 @@
       <h2>{$tStore("settings.search.title")}</h2>
       <p class="row-desc">{$tStore("settings.search.desc")}</p>
       <ul class="hint-list">
-        <li><kbd>⇧⌘F</kbd> {$tStore("settings.search.hint.open")}</li>
-        <li><kbd>⌘K</kbd> {$tStore("settings.search.hint.palette")}</li>
+        <li><kbd>{keys("⇧⌘F")}</kbd> {$tStore("settings.search.hint.open")}</li>
+        <li><kbd>{keys("⌘K")}</kbd> {$tStore("settings.search.hint.palette")}</li>
         <li>{$tStore("settings.search.hint.privacy")}</li>
       </ul>
     </div>
     <div class="row-control">
       <button
         type="button"
-        class="ghost"
+        class="plain"
         onclick={() => window.dispatchEvent(new CustomEvent("slab:focus-library-search"))}
       >
         {$tStore("settings.search.cta")}
@@ -569,7 +570,7 @@
     <div class="row-control">
       <button
         type="button"
-        class="ghost"
+        class="plain"
         onclick={() => window.dispatchEvent(new CustomEvent("slab:focus-theater"))}
       >
         {$tStore("settings.theater.cta")}
@@ -583,14 +584,14 @@
       <p class="row-desc">Software licensing, website terms, and guidance on document rights.</p>
     </div>
     <div class="row-control policy-links">
-      <button type="button" class="ghost" onclick={() => openPolicy("terms")}>Terms &amp; conditions ↗</button>
-      <button type="button" class="ghost" onclick={() => openPolicy("fair-use")}>Fair use ↗</button>
+      <button type="button" class="plain" onclick={() => openPolicy("terms")}>Terms &amp; conditions ↗</button>
+      <button type="button" class="plain" onclick={() => openPolicy("fair-use")}>Fair use ↗</button>
     </div>
   </div>
 
   <!-- Reset + status -->
   <div class="footer-row">
-    <button class="ghost" onclick={reset} type="button">{$tStore("settings.reset")}</button>
+    <button class="plain" onclick={reset} type="button">{$tStore("settings.reset")}</button>
     {#if saving === "saved"}
       <span class="status ok">{$tStore("settings.status.saved")}</span>
     {:else if saving === "saving"}
@@ -607,10 +608,7 @@
 
 <style>
   .settings-panel {
-    max-width: 760px;
-    padding: 32px 36px 48px;
     width: 100%;
-    overflow-y: auto;
   }
 
   .row {
@@ -663,8 +661,8 @@
     text-align: center;
   }
 
-  .seg { flex-wrap: wrap; justify-content: flex-end; }
-  .policy-links { flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+  .seg { flex-wrap: wrap; }
+  .policy-links { flex-wrap: wrap; gap: 4px; }
   .row-control {
     display: flex;
     align-items: center;
@@ -675,7 +673,6 @@
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
-    justify-content: flex-end;
   }
   .swatch {
     display: inline-flex;
@@ -720,16 +717,16 @@
     border-radius: 6px;
   }
   .status.ok {
-    background: rgba(94, 226, 165, 0.1);
-    border-color: rgba(94, 226, 165, 0.35);
+    background: color-mix(in srgb, var(--success) 10%, transparent);
+    border-color: color-mix(in srgb, var(--success) 35%, transparent);
     color: var(--success);
   }
   .status.saving {
     color: var(--text-2);
   }
   .status.err {
-    background: rgba(255, 90, 90, 0.1);
-    border-color: rgba(255, 90, 90, 0.35);
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
+    border-color: color-mix(in srgb, var(--danger) 35%, transparent);
     color: var(--danger);
   }
 
@@ -778,7 +775,7 @@
     border-radius: 6px;
     padding: 8px 10px;
     font-size: 13px;
-    color: var(--text-1);
+    color: var(--text);
     font-family: inherit;
     outline: none;
     transition: border-color 0.12s ease, box-shadow 0.12s ease;
@@ -796,15 +793,13 @@
     font-weight: 600;
   }
   .ai-status.ok {
-    color: var(--ok, #2ea36a);
+    color: var(--success);
   }
   .ai-status.saving {
     color: var(--text-3);
   }
   @media (max-width: 700px) {
-    .settings-panel { padding: 20px 16px 28px; }
     .row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .seg, .swatches, .policy-links { justify-content: flex-start; }
     .row-control { min-width: 0; }
     .ai-row .row-control { max-width: none; }
   }

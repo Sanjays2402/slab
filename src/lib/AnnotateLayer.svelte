@@ -14,7 +14,7 @@
   // /Annot dicts attached.
 
   import { invokeCmd } from "$lib/invoke";
-  import { save as saveDialog } from "@tauri-apps/plugin-dialog";
+  import { save as saveDialog } from "$lib/dialog";
 
   export type AnnotMode = "off" | "highlight" | "note";
 
@@ -316,17 +316,17 @@
     flex-direction: column;
     gap: 8px;
     padding: 10px 12px;
-    background: var(--bg-1, #1a1a1a);
-    border: 1px solid var(--border, #2a2a2a);
+    background: var(--bg-2);
+    border: 1px solid var(--border);
     border-radius: 8px;
     min-width: 240px;
     max-width: 320px;
-    color: var(--text, #eee);
+    color: var(--text);
     opacity: 0.7;
   }
   .annot-panel.active {
     opacity: 1;
-    border-color: var(--accent, #f5cd47);
+    border-color: var(--accent);
   }
   .annot-head {
     display: flex;
@@ -339,17 +339,17 @@
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: var(--text-3, #888);
+    color: var(--text-3);
     font-weight: 600;
   }
   .annot-mode {
     font-size: 11px;
-    color: var(--text-2, #bbb);
+    color: var(--text-2);
   }
   .annot-empty {
     margin: 0;
     font-size: 12px;
-    color: var(--text-3, #888);
+    color: var(--text-3);
     line-height: 1.5;
   }
   .annot-list {
@@ -370,18 +370,18 @@
     padding: 4px 6px;
     border-radius: 4px;
     font-size: 12px;
-    background: var(--bg-2, #222);
+    background: var(--bg-2);
   }
   .annot-tag {
     font-size: 10px;
-    background: var(--accent, #f5cd47);
-    color: #000;
+    background: var(--accent);
+    color: var(--accent-ink);
     padding: 1px 4px;
     border-radius: 3px;
     font-weight: 600;
   }
   .annot-page {
-    color: var(--text-3, #888);
+    color: var(--text-3);
     font-variant-numeric: tabular-nums;
   }
   .annot-body {
@@ -392,18 +392,18 @@
   .annot-remove {
     background: transparent;
     border: none;
-    color: var(--text-3, #888);
+    color: var(--text-3);
     cursor: pointer;
     font-size: 14px;
     line-height: 1;
     padding: 0 4px;
   }
   .annot-remove:hover {
-    color: var(--text, #eee);
+    color: var(--text);
   }
   .annot-error {
     margin: 0;
-    color: #ff6b6b;
+    color: var(--danger);
     font-size: 12px;
   }
   .annot-foot {
@@ -416,15 +416,15 @@
     border-radius: 5px;
     font-size: 12px;
     cursor: pointer;
-    border: 1px solid var(--border, #2a2a2a);
+    border: 1px solid var(--border);
   }
   .annot-btn.ghost {
     background: transparent;
-    color: var(--text-2, #bbb);
+    color: var(--text-2);
   }
   .annot-btn.primary {
-    background: var(--accent, #f5cd47);
-    color: #000;
+    background: var(--accent);
+    color: var(--accent-ink);
     border-color: transparent;
     font-weight: 600;
   }

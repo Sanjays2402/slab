@@ -1,7 +1,24 @@
 <script lang="ts">
+  import FolderOpenIcon from "@lucide/svelte/icons/folder-open";
+  import PanelLeftIcon from "@lucide/svelte/icons/panel-left";
+  import ListTreeIcon from "@lucide/svelte/icons/list-tree";
+  import ChevronUpIcon from "@lucide/svelte/icons/chevron-up";
+  import ChevronDownIcon from "@lucide/svelte/icons/chevron-down";
+  import ZoomOutIcon from "@lucide/svelte/icons/minus";
+  import ZoomInIcon from "@lucide/svelte/icons/plus";
+  import HighlighterIcon from "@lucide/svelte/icons/highlighter";
+  import StickyNoteIcon from "@lucide/svelte/icons/sticky-note";
+  import ScanTextIcon from "@lucide/svelte/icons/scan-text";
+  import FileUpIcon from "@lucide/svelte/icons/file-up";
+  import MoonIcon from "@lucide/svelte/icons/moon";
+  import SearchIcon from "@lucide/svelte/icons/search";
+  import PuzzleIcon from "@lucide/svelte/icons/puzzle";
+  import InfoIcon from "@lucide/svelte/icons/info";
+  import CircleHelpIcon from "@lucide/svelte/icons/circle-question-mark";
+  import { keys } from "$lib/platform";
   import { pdfAssets } from "$lib/pdfAssets";
   import { onMount, onDestroy } from "svelte";
-  import { open, save as saveDialog } from "@tauri-apps/plugin-dialog";
+  import { open, save as saveDialog } from "$lib/dialog";
   import { readFile, writeFile } from "@tauri-apps/plugin-fs";
   import { invoke } from "@tauri-apps/api/core";
   import { invokeCmd } from "$lib/invoke";
@@ -1359,9 +1376,10 @@
       void openAny(initialPath);
     }
 
-    // Native drag-and-drop on the whole viewer.
+    // Drag-and-drop in the browser build. The desktop app gets dropped files
+    // from Tauri instead (see $lib/fileDrop).
     const onDragOver = (e: DragEvent) => {
-      if (!active) return;
+      if (!active || isInTauri()) return;
       if (e.dataTransfer?.types?.includes("Files")) {
         e.preventDefault();
         dropActive = true;
@@ -1374,7 +1392,7 @@
       }
     };
     const onDrop = async (e: DragEvent) => {
-      if (!active) return;
+      if (!active || isInTauri()) return;
       e.preventDefault();
       dropActive = false;
       const file = e.dataTransfer?.files?.[0];
@@ -1711,16 +1729,16 @@
 <div class="reader-shell" class:hidden={!doc} data-tab-id={tabId}>
   <div class="toolbar">
     <div class="tb-group">
-      <button class="tb-btn" onclick={pickFile} title="Open another PDF">⊕ Open</button>
+      <button class="tb-btn" onclick={pickFile} title="Open another PDF"><FolderOpenIcon size={15} aria-hidden="true" /> Open</button>
     </div>
 
     <div class="tb-group">
-      <button class="tb-btn icon" class:active={thumbsOpen} onclick={() => (thumbsOpen = !thumbsOpen)} title="Toggle thumbnails">▦</button>
-      <button class="tb-btn icon" class:active={outlineOpen} disabled={!doc} onclick={() => (outlineOpen = !outlineOpen)} title={outline.length === 0 ? "No outline in this PDF — open to add one" : "Toggle outline"}>☰</button>
+      <button class="tb-btn icon" class:active={thumbsOpen} onclick={() => (thumbsOpen = !thumbsOpen)} title="Toggle thumbnails" aria-label="Toggle thumbnails"><PanelLeftIcon size={15} aria-hidden="true" /></button>
+      <button class="tb-btn icon" class:active={outlineOpen} disabled={!doc} onclick={() => (outlineOpen = !outlineOpen)} title={outline.length === 0 ? "No outline in this PDF — open to add one" : "Toggle outline"} aria-label="Toggle outline"><ListTreeIcon size={15} aria-hidden="true" /></button>
     </div>
 
     <div class="tb-group">
-      <button class="tb-btn icon" onclick={prevPage} disabled={!doc || currentPage <= 1} title="Previous">↑</button>
+      <button class="tb-btn icon" onclick={prevPage} disabled={!doc || currentPage <= 1} title="Previous page" aria-label="Previous page"><ChevronUpIcon size={15} aria-hidden="true" /></button>
       <span class="tb-pg">
         <input
           type="number"
@@ -1732,13 +1750,13 @@
         />
         <span class="tb-pg-total">/ {doc?.pageCount ?? "—"}</span>
       </span>
-      <button class="tb-btn icon" onclick={nextPage} disabled={!doc || currentPage >= (doc?.pageCount ?? 0)} title="Next">↓</button>
+      <button class="tb-btn icon" onclick={nextPage} disabled={!doc || currentPage >= (doc?.pageCount ?? 0)} title="Next page" aria-label="Next page"><ChevronDownIcon size={15} aria-hidden="true" /></button>
     </div>
 
     <div class="tb-group">
-      <button class="tb-btn icon" onclick={zoomOut} disabled={!doc} title="Zoom out (⌘-)">−</button>
+      <button class="tb-btn icon" onclick={zoomOut} disabled={!doc} title={keys("Zoom out (⌘-)")} aria-label="Zoom out"><ZoomOutIcon size={15} aria-hidden="true" /></button>
       <span class="tb-zoom">{zoomPct}%</span>
-      <button class="tb-btn icon" onclick={zoomIn} disabled={!doc} title="Zoom in (⌘+)">+</button>
+      <button class="tb-btn icon" onclick={zoomIn} disabled={!doc} title={keys("Zoom in (⌘+)")} aria-label="Zoom in"><ZoomInIcon size={15} aria-hidden="true" /></button>
       <button
         class="tb-btn"
         class:active={zoomLabel === "page-width"}
@@ -1766,27 +1784,27 @@
         disabled={!doc}
         onclick={() => (annotMode = annotMode === "highlight" ? "off" : "highlight")}
         title="Highlight text (select to highlight)"
-      >🖍 Highlight</button>
+      ><HighlighterIcon size={15} aria-hidden="true" /> Highlight</button>
       <button
         class="tb-btn"
         class:active={annotMode === "note"}
         disabled={!doc}
         onclick={() => (annotMode = annotMode === "note" ? "off" : "note")}
         title="Add sticky note (click on page)"
-      >📝 Note</button>
+      ><StickyNoteIcon size={15} aria-hidden="true" /> Note</button>
       <button
         class="tb-btn"
         class:active={ocrRunning}
         disabled={!doc || ocrRunning}
         onclick={runOcr}
         title="Make scanned PDF searchable (Tesseract)"
-      >{ocrRunning ? "⏳ OCR…" : "👁 OCR"}</button>
+      ><ScanTextIcon size={15} aria-hidden="true" /> {ocrRunning ? "OCR…" : "OCR"}</button>
       <button
         class="tb-btn"
         disabled={!doc}
         onclick={exportAnnotsToMd}
         title="Export highlights and notes to Markdown"
-      >📤 Export</button>
+      ><FileUpIcon size={15} aria-hidden="true" /> Export</button>
     </div>
 
     <div class="tb-group right">
@@ -1796,8 +1814,8 @@
         disabled={!doc}
         onclick={() => (invert = !invert)}
         title="Toggle dark mode invert (whites→darks)"
-      >🌙 Invert</button>
-      <button class="tb-btn" class:active={findOpen} disabled={!doc} onclick={toggleFind} title="Find (⌘F)">🔍 Find</button>
+      ><MoonIcon size={15} aria-hidden="true" /> Invert</button>
+      <button class="tb-btn" class:active={findOpen} disabled={!doc} onclick={toggleFind} title={keys("Find (⌘F)")}><SearchIcon size={15} aria-hidden="true" /> Find</button>
       {#if pluginActions.length > 0}
         <div class="plugin-actions-wrap">
           <button
@@ -1806,7 +1824,7 @@
             disabled={!doc}
             onclick={() => (pluginActionsOpen = !pluginActionsOpen)}
             title="Plugin PDF actions"
-          >✦ Plugin</button>
+          ><PuzzleIcon size={15} aria-hidden="true" /> Plugin</button>
           {#if pluginActionsOpen}
             <div class="plugin-actions-menu" role="menu">
               {#each pluginActions as a (`${a.plugin_id}:${a.id}`)}
@@ -1823,8 +1841,8 @@
           {/if}
         </div>
       {/if}
-      <button class="tb-btn" class:active={infoOpen} disabled={!doc} onclick={() => (infoOpen = !infoOpen)} title="Document info">ⓘ Info</button>
-      <button class="tb-btn" onclick={() => (cheatsheetOpen = true)} title="Keyboard shortcuts (?)">?</button>
+      <button class="tb-btn" class:active={infoOpen} disabled={!doc} onclick={() => (infoOpen = !infoOpen)} title="Document info"><InfoIcon size={15} aria-hidden="true" /> Info</button>
+      <button class="tb-btn" onclick={() => (cheatsheetOpen = true)} title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><CircleHelpIcon size={15} aria-hidden="true" /></button>
     </div>
   </div>
 
@@ -2119,7 +2137,7 @@
     {#if dropActive}
       <div class="drop-overlay">
         <div class="drop-inner">
-          <div class="drop-icon">📄</div>
+          <div class="drop-icon"><FolderOpenIcon size={40} aria-hidden="true" /></div>
           <div class="drop-text">Drop PDF to open</div>
         </div>
       </div>
@@ -2134,8 +2152,8 @@
           <button class="cs-close" onclick={() => (cheatsheetOpen = false)} title="Close (Esc)">✕</button>
         </header>
         <div class="cs-grid">
-          <div class="cs-row"><kbd>⌘F</kbd><span>Find in document</span></div>
-          <div class="cs-row"><kbd>⌘+</kbd><kbd>⌘-</kbd><span>Zoom in / out</span></div>
+          <div class="cs-row"><kbd>{keys("⌘F")}</kbd><span>Find in document</span></div>
+          <div class="cs-row"><kbd>{keys("⌘+")}</kbd><kbd>{keys("⌘-")}</kbd><span>Zoom in / out</span></div>
           <div class="cs-row"><kbd>→</kbd><kbd>PgDn</kbd><span>Next page</span></div>
           <div class="cs-row"><kbd>←</kbd><kbd>PgUp</kbd><span>Previous page</span></div>
           <div class="cs-row"><kbd>Esc</kbd><span>Close find / cheatsheet</span></div>
@@ -2229,6 +2247,10 @@
   .tb-group:last-of-type { border-right: none; }
   .tb-group.right { margin-left: auto; border-right: none; }
   .tb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     background: transparent;
     border: 1px solid transparent;
     color: var(--text-2);
@@ -2238,7 +2260,7 @@
     cursor: pointer;
     white-space: nowrap;
   }
-  .tb-btn.icon { padding: 5px 9px; min-width: 28px; font-weight: 600; }
+  .tb-btn.icon { padding: 6px 7px; min-width: 28px; font-weight: 600; }
   .tb-btn:hover:not(:disabled) {
     background: var(--bg-3);
     color: var(--text);
@@ -2349,7 +2371,7 @@
     margin: 0;
     padding: 4px;
     list-style: none;
-    background: var(--bg-1, var(--bg));
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: var(--r-sm);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
@@ -2389,7 +2411,7 @@
   }
   .find-suggest-text :global(mark) {
     background: transparent;
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 600;
   }
   /* Slice 2: option chips */
@@ -2418,7 +2440,7 @@
     border-color: var(--text-3);
   }
   .find-opt-chip.on {
-    color: var(--accent);
+    color: var(--accent-text);
     border-color: var(--accent);
     background: color-mix(in srgb, var(--accent) 14%, transparent);
   }
@@ -2441,7 +2463,7 @@
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: var(--accent);
+    color: var(--accent-text);
     border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
     border-radius: 999px;
     padding: 1px 6px;
@@ -2501,7 +2523,7 @@
     font-size: 10px;
     color: var(--text-3);
   }
-  .thumb.active .thumb-num { color: var(--accent); }
+  .thumb.active .thumb-num { color: var(--accent-text); }
 
   /* Hover-zoom preview: a larger render beside the rail (round 55). Fixed
      so the inline top (from clampFlyoutTop vs innerHeight) is viewport-
@@ -2643,7 +2665,7 @@
     font-size: 12px;
     cursor: pointer;
   }
-  .outline-add-btn:hover { background: var(--bg-1, #222); }
+  .outline-add-btn:hover { background: var(--bg-2); }
   .outline-close:hover { color: var(--text); background: var(--bg-2); }
   .outline-empty {
     color: var(--text-3);
@@ -2667,23 +2689,24 @@
     padding: 4px 8px;
     border-radius: 7px;
     background: var(--bg-2, rgba(255, 255, 255, 0.04));
-    border: 1px solid var(--border-1, rgba(255, 255, 255, 0.08));
+    border: 1px solid var(--border);
     transition: border-color 0.12s ease;
   }
   .outline-filter:focus-within {
-    border-color: color-mix(in srgb, var(--accent, #7c8cff) 55%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
   }
   .outline-filter-icon {
     flex: none;
     color: var(--text-3, #888);
   }
   .outline-filter-input {
+    box-shadow: none;
     flex: 1 1 auto;
     min-width: 0;
     background: transparent;
     border: none;
     outline: none;
-    color: var(--text-1, #fff);
+    color: var(--text);
     font-size: 12px;
     padding: 1px 0;
   }
@@ -2709,7 +2732,7 @@
   }
   .outline-filter-clear:hover {
     background: var(--bg-3, rgba(255, 255, 255, 0.08));
-    color: var(--text-1, #fff);
+    color: var(--text);
   }
   .outline-filter-count {
     font-size: 10.5px;
@@ -2720,10 +2743,10 @@
     padding-top: 6px;
   }
   .outline-label.match {
-    color: var(--text-1, #fff);
+    color: var(--text);
   }
   .outline-hit {
-    background: color-mix(in srgb, var(--accent, #7c8cff) 32%, transparent);
+    background: color-mix(in srgb, var(--accent) 32%, transparent);
     color: inherit;
     border-radius: 2px;
     padding: 0 1px;
@@ -2741,9 +2764,9 @@
     border-radius: 4px;
     background: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--text-1, #fff) 7%, transparent) 0%,
-      color-mix(in srgb, var(--text-1, #fff) 14%, transparent) 50%,
-      color-mix(in srgb, var(--text-1, #fff) 7%, transparent) 100%
+      color-mix(in srgb, var(--text) 7%, transparent) 0%,
+      color-mix(in srgb, var(--text) 14%, transparent) 50%,
+      color-mix(in srgb, var(--text) 7%, transparent) 100%
     );
     background-size: 200% 100%;
     animation: ol-shimmer 1.4s ease-in-out infinite;
@@ -2826,9 +2849,9 @@
     z-index: 40;
     padding: 10px 16px;
     border-radius: 8px;
-    background: var(--bg-elev, #1c1c20);
-    color: var(--fg, #fff);
-    border: 1px solid var(--border, #2a2a30);
+    background: var(--bg-2);
+    color: var(--text);
+    border: 1px solid var(--border);
     font-size: 13px;
     font-weight: 500;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
@@ -2839,8 +2862,8 @@
     text-overflow: ellipsis;
   }
   .ocr-toast.err {
-    border-color: #c14545;
-    color: #ffb3b3;
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+    color: var(--danger);
   }
 
   /* ---- Scan-audit banner (Lens) ---- */
@@ -2855,9 +2878,9 @@
     gap: 12px;
     padding: 10px 14px;
     border-radius: 10px;
-    background: linear-gradient(180deg, #1e2433, #161a25);
-    color: #e8ecf5;
-    border: 1px solid #2c3447;
+    background: var(--bg-3);
+    color: var(--text);
+    border: 1px solid var(--border);
     font-size: 13px;
     box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
     max-width: min(640px, 90%);
@@ -2889,9 +2912,9 @@
     flex: 0 0 auto;
   }
   .scan-banner-actions button {
-    border: 1px solid #2c3447;
-    background: #232a3a;
-    color: #e8ecf5;
+    border: 1px solid var(--border);
+    background: var(--bg-3);
+    color: var(--text);
     padding: 6px 12px;
     border-radius: 6px;
     font-size: 12px;
@@ -2900,17 +2923,17 @@
     transition: background 120ms ease, border-color 120ms ease;
   }
   .scan-banner-actions button:hover:not(:disabled) {
-    background: #2c3447;
-    border-color: #3a455c;
+    background: var(--bg-3);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
   }
   .scan-banner-actions button.sb-primary {
-    background: #3a73c8;
-    border-color: #3a73c8;
-    color: #fff;
+    background: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    color: var(--accent-ink);
   }
   .scan-banner-actions button.sb-primary:hover:not(:disabled) {
-    background: #4a86db;
-    border-color: #4a86db;
+    background: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
   }
   .scan-banner-actions button:disabled {
     opacity: 0.5;
@@ -2919,12 +2942,12 @@
   .scan-banner-actions button.sb-dismiss {
     background: transparent;
     border-color: transparent;
-    color: #99a3b5;
+    color: var(--text-2);
   }
   .scan-banner-actions button.sb-dismiss:hover {
-    color: #e8ecf5;
-    background: #232a3a;
-    border-color: #2c3447;
+    color: var(--text);
+    background: var(--bg-3);
+    border-color: var(--border);
   }
 
   /* ---- Slide-deck banner (Theater Slice 4) ---- */
@@ -2939,9 +2962,9 @@
     gap: 12px;
     padding: 10px 14px;
     border-radius: 10px;
-    background: linear-gradient(180deg, #1c2e22, #15211a);
-    color: #e8ecf5;
-    border: 1px solid #2c5a3f;
+    background: var(--bg-3);
+    color: var(--text);
+    border: 1px solid color-mix(in srgb, var(--success) 45%, transparent);
     font-size: 13px;
     box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
     max-width: min(720px, 90%);
@@ -2951,7 +2974,7 @@
     font-size: 18px;
     line-height: 1;
     flex: 0 0 auto;
-    color: #4ade80;
+    color: var(--success);
   }
   .slide-banner-text {
     flex: 1 1 auto;
@@ -2966,7 +2989,7 @@
   }
   .slide-banner-sub {
     font-size: 11px;
-    color: #99a3b5;
+    color: var(--text-2);
   }
   .slide-banner-actions {
     display: flex;
@@ -2974,9 +2997,9 @@
     flex: 0 0 auto;
   }
   .slide-banner-actions button {
-    border: 1px solid #2c5a3f;
-    background: #1a3424;
-    color: #e8ecf5;
+    border: 1px solid color-mix(in srgb, var(--success) 45%, transparent);
+    background: var(--bg-3);
+    color: var(--text);
     padding: 6px 12px;
     border-radius: 6px;
     font-size: 12px;
@@ -2985,27 +3008,27 @@
     transition: background 120ms ease, border-color 120ms ease;
   }
   .slide-banner-actions button:hover:not(:disabled) {
-    background: #234630;
-    border-color: #3a7a55;
+    background: color-mix(in srgb, var(--success) 14%, transparent);
+    border-color: color-mix(in srgb, var(--success) 45%, transparent);
   }
   .slide-banner-actions button.sb-primary {
-    background: #3a8c5a;
-    border-color: #3a8c5a;
+    background: var(--success);
+    border-color: color-mix(in srgb, var(--success) 45%, transparent);
     color: #fff;
   }
   .slide-banner-actions button.sb-primary:hover:not(:disabled) {
-    background: #4aa370;
-    border-color: #4aa370;
+    background: var(--success);
+    border-color: color-mix(in srgb, var(--success) 45%, transparent);
   }
   .slide-banner-actions button.sb-dismiss {
     background: transparent;
     border-color: transparent;
-    color: #99a3b5;
+    color: var(--text-2);
   }
   .slide-banner-actions button.sb-dismiss:hover {
-    color: #e8ecf5;
-    background: #1a3424;
-    border-color: #2c5a3f;
+    color: var(--text);
+    background: var(--bg-3);
+    border-color: color-mix(in srgb, var(--success) 45%, transparent);
   }
 
   /* ---- Invert (dark-mode reading) ---- */
@@ -3057,8 +3080,8 @@
     transform: translate(-50%, -50%);
     z-index: 101;
     width: min(480px, 90vw);
-    background: var(--bg-elev, #1c1c20);
-    color: var(--fg, #fff);
+    background: var(--bg-2);
+    color: var(--text);
     border: 1px solid var(--border, #2a2a30);
     border-radius: 12px;
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
@@ -3077,14 +3100,14 @@
   }
   .cs-close {
     background: transparent;
-    color: var(--fg-mute, #888);
+    color: var(--text-3);
     border: 0;
     font-size: 18px;
     cursor: pointer;
     padding: 4px 8px;
     border-radius: 4px;
   }
-  .cs-close:hover { background: var(--bg-hover, #2a2a30); color: var(--fg, #fff); }
+  .cs-close:hover { background: var(--bg-3); color: var(--text); }
   .cs-grid {
     display: flex;
     flex-direction: column;
@@ -3106,7 +3129,7 @@
     min-width: 28px;
     text-align: center;
   }
-  .cs-row span { color: var(--fg-mute, #aaa); margin-left: 4px; }
+  .cs-row span { color: var(--text-3); margin-left: 4px; }
 
   /* ---- Info sidebar ---- */
   .info-sidebar {

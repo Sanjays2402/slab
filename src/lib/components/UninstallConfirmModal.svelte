@@ -117,7 +117,7 @@
     backdrop-filter: blur(2px);
   }
   .modal {
-    background: var(--bg-1);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: var(--r-md, 10px);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
@@ -169,7 +169,7 @@
   }
   .meta dd {
     margin: 0;
-    color: var(--text-1);
+    color: var(--text);
   }
   .mono {
     font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
@@ -192,9 +192,9 @@
     border: 1px solid var(--border);
   }
   button.danger {
-    background: var(--danger, #e54);
-    color: var(--accent-fg, white);
-    border-color: var(--danger, #e54);
+    background: var(--danger);
+    color: var(--accent-ink);
+    border-color: var(--danger);
   }
   button.danger:disabled {
     opacity: 0.6;

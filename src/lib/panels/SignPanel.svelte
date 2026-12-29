@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
   /**
    * Sign / Stamp
    *
@@ -40,7 +41,7 @@
 
   async function pickPdf() {
     if (isInTauri()) {
-      const { open } = await import("@tauri-apps/plugin-dialog");
+      const { open } = await import("$lib/dialog");
       const picked = await open({
         multiple: false,
         filters: [{ name: "PDF", extensions: ["pdf"] }],
@@ -75,7 +76,7 @@
 
   async function pickStamp() {
     if (isInTauri()) {
-      const { open } = await import("@tauri-apps/plugin-dialog");
+      const { open } = await import("$lib/dialog");
       const picked = await open({
         multiple: false,
         filters: [{ name: "Image", extensions: ["png", "jpg", "jpeg"] }],
@@ -152,7 +153,7 @@
       const outBytes = new Uint8Array(out);
 
       if (isInTauri()) {
-        const { save } = await import("@tauri-apps/plugin-dialog");
+        const { save } = await import("$lib/dialog");
         const fs = await import("@tauri-apps/plugin-fs");
         const base = (pdfName ?? "output").replace(/\.pdf$/i, "");
         const target = await save({
@@ -216,7 +217,7 @@
       <h3 class="col-title">PDF</h3>
       {#if !pdfName}
         <button class="dropzone small" onclick={pickPdf}>
-          <span class="dz-icon">+</span>
+          <span class="dz-icon"><ToolIcon id="choose-file" size={24} /></span>
           <span class="dz-title">Choose PDF</span>
         </button>
       {:else}
@@ -239,7 +240,7 @@
       <h3 class="col-title">Stamp</h3>
       {#if !stampName}
         <button class="dropzone small" onclick={pickStamp}>
-          <span class="dz-icon">+</span>
+          <span class="dz-icon"><ToolIcon id="choose-file" size={24} /></span>
           <span class="dz-title">PNG or JPG</span>
           <span class="dz-hint">PNG keeps transparency.</span>
         </button>
@@ -357,7 +358,7 @@
     height: 64px;
     object-fit: contain;
     background: repeating-conic-gradient(
-        var(--bg-1) 0% 25%,
+        var(--bg-2) 0% 25%,
         var(--bg-3) 25% 50%
       ) 0 / 16px 16px;
     border-radius: 4px;
@@ -383,11 +384,11 @@
   }
   .pos-btn:hover {
     background: var(--bg-3);
-    color: var(--text-1);
+    color: var(--text);
   }
   .pos-btn.active {
     background: var(--accent);
-    color: white;
+    color: var(--accent-ink);
     border-color: var(--accent);
   }
   @media (max-width: 720px) {

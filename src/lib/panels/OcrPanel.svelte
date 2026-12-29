@@ -1,6 +1,7 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
   import { invoke } from "@tauri-apps/api/core";
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import SavedFiles from "$lib/components/SavedFiles.svelte";
   import { isInTauri } from "$lib/tauri";
   import { idle, basename, stripExt, type CmdResult, type Status } from "$lib/types";
@@ -43,7 +44,7 @@
 
 <header class="content-header"><h1>OCR PDF</h1><p class="subtitle">Turn scanned pages into searchable text with local OCR. Save a new PDF and keep the original.</p></header>
 <section class="panel" aria-busy={busy}>
-  <button class="dropzone" onclick={pickInput} disabled={busy}><span class="dz-title">{input ? basename(input) : "Choose a scanned PDF"}</span><span class="dz-hint">{input ? "Click to change the input" : "PDF processing stays on your computer."}</span></button>
+  <button class="dropzone" onclick={pickInput} disabled={busy}><span class="dz-icon"><ToolIcon id="ocr" size={24} /></span><span class="dz-title">{input ? basename(input) : "Choose a scanned PDF"}</span><span class="dz-hint">{input ? "Click to change the input" : "PDF processing stays on your computer."}</span></button>
   <div class="field"><label class="field-label" for="ocr-language">OCR language</label><input id="ocr-language" bind:value={lang} disabled={busy} aria-invalid={!validLanguage} aria-describedby="ocr-language-hint"><span class="field-hint" id="ocr-language-hint">Use installed Tesseract language codes, such as eng, fra, or eng+fra.</span></div>
   <p class="field-hint">Requires Poppler (pdftoppm) and Tesseract on your PATH. Scanned pages are rasterized at 300 DPI.</p>
   <div class="actions"><button class="primary" onclick={runOcr} disabled={!input || busy || !validLanguage}>{busy ? "Working…" : "Create searchable PDF"}</button></div>

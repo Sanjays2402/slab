@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
   // EditTextPanel — Slice 7 of v0.11.0 "Lathe".
   //
   // The UI half of in-place PDF text editing.
@@ -23,7 +24,7 @@
   // the backend round-trip.
 
   import { invoke } from "@tauri-apps/api/core";
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import { idle, basename, type CmdResult, type Status } from "$lib/types";
 
   type TextSpan = {
@@ -207,7 +208,7 @@
 <section class="panel">
   {#if !input}
     <button class="dropzone" onclick={pickInput}>
-      <span class="dz-icon">✎</span>
+      <span class="dz-icon"><ToolIcon id="choose-file" size={24} /></span>
       <span class="dz-title">Choose a PDF to edit</span>
       <span class="dz-hint">Works best on PDFs with ASCII text and standard fonts (Type1, TrueType).</span>
     </button>
@@ -332,7 +333,7 @@
   {/if}
 
   <details class="caveats">
-    <summary>What's editable in v0.11?</summary>
+    <summary>What can I edit?</summary>
     <ul>
       <li><strong>ASCII rewrites only.</strong> Replacing with characters above U+007F is rejected for now — would corrupt PDFs with non-Unicode fonts.</li>
       <li><strong>Type1 / TrueType fonts.</strong> CID Type-0 (used for CJK + Unicode-rich docs) is read-only until v0.12 — span shows a lock badge.</li>
@@ -363,7 +364,7 @@
     border: 1px solid var(--border);
     padding: 4px 10px;
     border-radius: 6px;
-    font-family: var(--mono, monospace);
+    font-family: var(--font-mono);
     font-size: 11px;
     display: inline-flex;
     align-items: center;
@@ -375,16 +376,16 @@
   }
   .page-tab.active {
     background: var(--accent);
-    color: var(--bg-1, #000);
+    color: var(--accent-ink);
     border-color: var(--accent);
   }
   .page-tab.has-edits::after {
     content: "•";
-    color: var(--warning, #f5a623);
+    color: var(--warning);
     margin-left: 2px;
   }
   .page-tab-count {
-    background: rgba(0, 0, 0, 0.18);
+    background: color-mix(in srgb, var(--text) 5%, transparent);
     color: inherit;
     padding: 0 6px;
     border-radius: 999px;
@@ -407,7 +408,7 @@
   }
   .filter-toggle button.active {
     background: var(--accent);
-    color: var(--bg-1, #000);
+    color: var(--accent-ink);
   }
   .empty-page {
     padding: 16px;
@@ -434,8 +435,8 @@
     transition: border-color 0.12s ease;
   }
   .span-row.dirty {
-    border-color: var(--warning, #f5a623);
-    background: color-mix(in srgb, var(--warning, #f5a623) 6%, var(--bg-2));
+    border-color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 6%, var(--bg-2));
   }
   .span-row.locked {
     opacity: 0.78;
@@ -448,14 +449,14 @@
     color: var(--text-3);
   }
   .span-id {
-    font-family: var(--mono, monospace);
+    font-family: var(--font-mono);
     background: var(--bg-3);
     padding: 1px 6px;
     border-radius: 4px;
     color: var(--text-2);
   }
   .span-font {
-    font-family: var(--mono, monospace);
+    font-family: var(--font-mono);
     color: var(--text-3);
   }
   .span-lock {
@@ -466,7 +467,7 @@
     font-size: 10px;
   }
   .span-dirty {
-    background: var(--warning, #f5a623);
+    background: var(--warning);
     color: #000;
     padding: 1px 6px;
     border-radius: 999px;
@@ -474,7 +475,7 @@
     font-weight: 600;
   }
   .span-input {
-    background: var(--bg-1, #111);
+    background: var(--bg-2);
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 4px;

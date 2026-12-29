@@ -121,7 +121,7 @@
     try {
       // Lazy-import Tauri APIs so we keep the component tree light.
       const [{ save }, { invokeCmd }] = await Promise.all([
-        import("@tauri-apps/plugin-dialog"),
+        import("$lib/dialog"),
         import("$lib/invoke"),
       ]);
       // Derive a default output path: "<orig stem>-annotated.pdf"

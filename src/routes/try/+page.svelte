@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { keys } from "$lib/platform";
   import { SAMPLES } from "$lib/try/samples";
   import { goto } from "$app/navigation";
 
@@ -93,7 +94,7 @@
       <span class="tool-emoji">📑</span>
       <div>
         <h3>Page operations</h3>
-        <p>Reorder, rotate, remove. Drag the thumbnails. ⌘S to save.</p>
+        <p>Reorder, rotate, remove. Drag the thumbnails. {keys("⌘S")} to save.</p>
       </div>
     </a>
     <a class="tool" href="/try/metadata?sample=employment-offer">
@@ -107,7 +108,7 @@
       <span class="tool-emoji">✍️</span>
       <div>
         <h3>Markdown → PDF</h3>
-        <p>Type Markdown on the left, watch a real PDF render on the right. ⌘S to download.</p>
+        <p>Type Markdown on the left, watch a real PDF render on the right. {keys("⌘S")} to download.</p>
       </div>
     </a>
   </div>

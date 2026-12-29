@@ -372,13 +372,13 @@
     }
   }
   .toast.success {
-    border-left-color: #3fc88c;
+    border-left-color: color-mix(in srgb, var(--success) 45%, transparent);
   }
   .toast.error {
-    border-left-color: #ff5d6c;
+    border-left-color: color-mix(in srgb, var(--danger) 45%, transparent);
   }
   .toast.warning {
-    border-left-color: #ffb648;
+    border-left-color: color-mix(in srgb, var(--warning) 45%, transparent);
   }
   .toast.info {
     border-left-color: var(--accent);
@@ -425,16 +425,16 @@
     }
   }
   .toast.success .icon {
-    background: rgba(63, 200, 140, 0.18);
-    color: #3fc88c;
+    background: color-mix(in srgb, var(--success) 18%, transparent);
+    color: var(--success);
   }
   .toast.error .icon {
-    background: rgba(255, 93, 108, 0.18);
-    color: #ff5d6c;
+    background: color-mix(in srgb, var(--danger) 18%, transparent);
+    color: var(--danger);
   }
   .toast.warning .icon {
-    background: rgba(255, 182, 72, 0.18);
-    color: #ffb648;
+    background: color-mix(in srgb, var(--warning) 18%, transparent);
+    color: var(--warning);
   }
   .body {
     flex: 1;
@@ -468,16 +468,16 @@
     align-self: center;
   }
   .toast.success .count {
-    background: rgba(63, 200, 140, 0.18);
-    color: #3fc88c;
+    background: color-mix(in srgb, var(--success) 18%, transparent);
+    color: var(--success);
   }
   .toast.error .count {
-    background: rgba(255, 93, 108, 0.18);
-    color: #ff5d6c;
+    background: color-mix(in srgb, var(--danger) 18%, transparent);
+    color: var(--danger);
   }
   .toast.warning .count {
-    background: rgba(255, 182, 72, 0.18);
-    color: #ffb648;
+    background: color-mix(in srgb, var(--warning) 18%, transparent);
+    color: var(--warning);
   }
   .detail {
     font-size: 11px;
@@ -518,7 +518,7 @@
       color 120ms ease;
   }
   .action:hover {
-    background: var(--bg-1);
+    background: var(--bg-2);
     border-color: var(--text-3);
   }
   .action:focus-visible {
@@ -529,25 +529,25 @@
      success reads green, a "Retry" on an error reads red — matching the
      left border + icon vocabulary. */
   .toast.success .action {
-    color: #3fc88c;
-    border-color: rgba(63, 200, 140, 0.4);
+    color: var(--success);
+    border-color: color-mix(in srgb, var(--success) 40%, transparent);
   }
   .toast.success .action:hover {
-    background: rgba(63, 200, 140, 0.14);
+    background: color-mix(in srgb, var(--success) 14%, transparent);
   }
   .toast.error .action {
-    color: #ff5d6c;
-    border-color: rgba(255, 93, 108, 0.4);
+    color: var(--danger);
+    border-color: color-mix(in srgb, var(--danger) 40%, transparent);
   }
   .toast.error .action:hover {
-    background: rgba(255, 93, 108, 0.14);
+    background: color-mix(in srgb, var(--danger) 14%, transparent);
   }
   .toast.warning .action {
-    color: #ffb648;
-    border-color: rgba(255, 182, 72, 0.4);
+    color: var(--warning);
+    border-color: color-mix(in srgb, var(--warning) 40%, transparent);
   }
   .toast.warning .action:hover {
-    background: rgba(255, 182, 72, 0.14);
+    background: color-mix(in srgb, var(--warning) 14%, transparent);
   }
   .lifespan {
     position: absolute;
@@ -571,13 +571,13 @@
     animation-play-state: paused;
   }
   .toast.success .lifespan {
-    background: #3fc88c;
+    background: var(--success);
   }
   .toast.error .lifespan {
-    background: #ff5d6c;
+    background: var(--danger);
   }
   .toast.warning .lifespan {
-    background: #ffb648;
+    background: var(--warning);
   }
   @keyframes lifespan-deplete {
     from {

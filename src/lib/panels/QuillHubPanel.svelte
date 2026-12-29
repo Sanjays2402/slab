@@ -83,8 +83,7 @@
 <section class="quill-hub" data-testid="quill-hub">
   <header class="hub-head">
     <div class="hub-title">
-      <span class="icon" aria-hidden="true">✎</span>
-      <h2>Forms</h2>
+      <h1 class="tool-title">Forms</h1>
       <span class="chip" data-testid="quill-chip">{chip()}</span>
       {#if state.input}
         <span class="file" title={state.input}>{basename(state.input)}</span>
@@ -156,14 +155,13 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-    background: var(--glass-bg, rgba(255, 255, 255, 0.02));
   }
   .hub-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 24px 12px;
-    border-bottom: 1px solid var(--glass-border, rgba(255, 255, 255, 0.08));
+    padding: 0 0 14px;
+    border-bottom: 1px solid var(--border);
   }
   .hub-title {
     display: flex;
@@ -171,21 +169,12 @@
     gap: 12px;
     min-width: 0;
   }
-  .hub-title h2 {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 600;
-  }
-  .icon {
-    font-size: 18px;
-    opacity: 0.8;
-  }
   .chip {
     font-size: 11px;
     padding: 3px 8px;
     border-radius: 999px;
-    background: var(--accent-soft, rgba(120, 160, 255, 0.16));
-    color: var(--accent-strong, #88b0ff);
+    background: var(--accent-soft);
+    color: var(--accent-text);
     white-space: nowrap;
   }
   .file {
@@ -199,9 +188,9 @@
   }
   .hub-tabs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 0;
-    border-bottom: 1px solid var(--glass-border, rgba(255, 255, 255, 0.08));
+    border-bottom: 1px solid var(--border);
   }
   .tab {
     padding: 14px 16px;
@@ -214,13 +203,13 @@
     color: inherit;
   }
   .tab:hover {
-    background: var(--glass-hover, rgba(255, 255, 255, 0.03));
+    background: var(--bg-3);
   }
   .tab.active {
-    border-bottom-color: var(--accent-strong, #88b0ff);
+    border-bottom-color: var(--accent-2);
   }
   .tab.suggested {
-    box-shadow: inset 0 -2px 0 var(--accent-soft, rgba(120, 160, 255, 0.5));
+    box-shadow: inset 0 -2px 0 var(--accent-soft);
   }
   .tab-label {
     display: block;
@@ -237,14 +226,15 @@
     flex: 1;
     overflow: auto;
     min-height: 0;
+    padding: 22px 2px;
   }
   .hub-cta {
     display: flex;
     align-items: center;
     gap: 12px;
     padding: 12px 24px;
-    border-top: 1px solid var(--glass-border, rgba(255, 255, 255, 0.08));
-    background: var(--glass-strong, rgba(0, 0, 0, 0.2));
+    border-top: 1px solid var(--border);
+    background: var(--bg-2);
   }
   .cta-hint {
     font-size: 12px;
@@ -257,16 +247,16 @@
   .primary {
     padding: 6px 14px;
     border-radius: 8px;
-    border: 1px solid var(--accent-strong, #88b0ff);
-    background: var(--accent-soft, rgba(120, 160, 255, 0.18));
-    color: var(--accent-strong, #88b0ff);
+    border: 1px solid var(--accent-2);
+    background: var(--accent-soft);
+    color: var(--accent-text);
     font-weight: 600;
     cursor: pointer;
   }
   .ghost {
     padding: 6px 12px;
     border-radius: 6px;
-    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+    border: 1px solid var(--border);
     background: transparent;
     color: inherit;
     cursor: pointer;

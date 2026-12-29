@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { keys } from "$lib/platform";
   // LibrarySearchPanel — v2.2.0 "Atlas" Slice 3.
   //
   // Cross-document full-text search over the FTS5 index built by the
@@ -841,9 +842,9 @@
 <section class="search-panel">
   <header class="search-header">
     <div class="title-row">
-      <h1>Search across your library</h1>
+      <h1 class="tool-title">Search across your library</h1>
       <span class="kbd-hint" title="Cross-document full-text search (Cmd+Shift+F)"
-        >⌘⇧F</span
+        >{keys("⌘⇧F")}</span
       >
     </div>
     <p class="subtitle">
@@ -980,7 +981,7 @@
                 >{describeClearDryPins(dryPins.length)}</button>
               {/if}
               {#if pinned.length > 1}
-                <span class="saved-cycle-hint" title="Cycle through saved searches">Cycle <kbd>⌘[</kbd> <kbd>⌘]</kbd></span>
+                <span class="saved-cycle-hint" title="Cycle through saved searches">Cycle <kbd>{keys("⌘[")}</kbd> <kbd>{keys("⌘]")}</kbd></span>
               {/if}
             </header>
             {#if showStaleNudge}
@@ -1194,7 +1195,7 @@
         <ul class="tips">
           <li><kbd>Enter</kbd> — run search immediately</li>
           <li><kbd>Esc</kbd> — clear</li>
-          <li><kbd>⌘</kbd><kbd>↑</kbd>/<kbd>↓</kbd> — jump between documents in results</li>
+          <li><kbd>{keys("⌘")}</kbd><kbd>↑</kbd>/<kbd>↓</kbd> — jump between documents in results</li>
           <li>Last word becomes a prefix match automatically</li>
           <li>
             Wrap a phrase in <kbd>"</kbd>quotes<kbd>"</kbd> to match adjacent
@@ -1372,14 +1373,13 @@
     flex-direction: column;
     height: 100%;
     overflow: hidden;
-    background: var(--bg-app, #fafafa);
-    color: var(--fg, #111);
+    background: var(--bg);
+    color: var(--text);
   }
 
   .search-header {
-    padding: 24px 32px 16px;
-    border-bottom: 1px solid var(--border, rgba(0, 0, 0, 0.08));
-    background: var(--bg-panel, #fff);
+    padding: 3px 3px 16px;
+    border-bottom: 1px solid var(--border);
   }
 
   .title-row {
@@ -1389,27 +1389,16 @@
     gap: 12px;
   }
 
-  .search-header h1 {
-    font-size: 18px;
-    font-weight: 600;
-    margin: 0 0 4px 0;
-    letter-spacing: -0.01em;
-  }
 
   .kbd-hint {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 11px;
     padding: 2px 6px;
     border-radius: 4px;
-    background: var(--bg-subtle, rgba(0, 0, 0, 0.05));
-    color: var(--fg-muted, #666);
+    background: var(--bg-3);
+    color: var(--text-2);
   }
 
-  .subtitle {
-    font-size: 13px;
-    color: var(--fg-muted, #666);
-    margin: 0 0 16px 0;
-  }
 
   .search-input-wrap {
     position: relative;
@@ -1421,7 +1410,7 @@
     position: absolute;
     left: 14px;
     font-size: 16px;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     pointer-events: none;
   }
 
@@ -1429,17 +1418,17 @@
     width: 100%;
     padding: 12px 40px 12px 38px;
     font-size: 15px;
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+    border: 1px solid var(--border);
     border-radius: 10px;
-    background: var(--bg-input, #fff);
-    color: var(--fg, #111);
+    background: var(--bg-2);
+    color: var(--text);
     outline: none;
     transition: border-color 100ms, box-shadow 100ms;
   }
 
   .search-input:focus {
-    border-color: var(--accent, #4a72ff);
-    box-shadow: 0 0 0 3px var(--accent-fade, rgba(74, 114, 255, 0.15));
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
   }
 
   .clear-btn {
@@ -1449,7 +1438,7 @@
     height: 26px;
     border: none;
     background: transparent;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     font-size: 20px;
     line-height: 1;
     cursor: pointer;
@@ -1459,14 +1448,14 @@
     justify-content: center;
   }
   .clear-btn:hover {
-    background: var(--bg-subtle, rgba(0, 0, 0, 0.05));
-    color: var(--fg, #111);
+    background: var(--bg-3);
+    color: var(--text);
   }
 
   .status {
     margin-top: 10px;
     font-size: 12px;
-    color: var(--fg-muted, #666);
+    color: var(--text-2);
   }
 
   /* Folder-scope picker — appears between the search input and the status
@@ -1483,28 +1472,28 @@
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     font-weight: 600;
   }
   .scope-select {
     font: inherit;
     font-size: 12px;
     padding: 4px 8px;
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background: var(--bg-input, #fff);
-    color: var(--fg, #111);
+    background: var(--bg-2);
+    color: var(--text);
     cursor: pointer;
     max-width: 240px;
   }
   .scope-select:focus {
     outline: none;
-    border-color: var(--accent, #4a72ff);
-    box-shadow: 0 0 0 3px var(--accent-fade, rgba(74, 114, 255, 0.15));
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
   }
   .scope-path {
     font-size: 11px;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     flex: 1;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1528,7 +1517,7 @@
   .interp-lead {
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: var(--fg-muted, #999);
+    color: var(--text-2);
     font-weight: 600;
     font-size: 10px;
   }
@@ -1538,9 +1527,9 @@
     gap: 1px;
     padding: 3px 8px;
     border-radius: 999px;
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
-    background: var(--bg-subtle, rgba(0, 0, 0, 0.04));
-    color: var(--fg, #222);
+    border: 1px solid var(--border);
+    background: var(--bg-3);
+    color: var(--text);
     font-size: 11px;
     cursor: default;
     max-width: 240px;
@@ -1552,9 +1541,9 @@
   }
   /* Prefix: accent-tinted, with a trailing glob glyph. */
   .interp-prefix {
-    border-color: var(--accent, #4a72ff);
-    background: var(--accent-fade, rgba(74, 114, 255, 0.12));
-    color: var(--accent, #4a72ff);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-text);
     font-weight: 600;
   }
   .interp-glob {
@@ -1567,9 +1556,9 @@
   }
   /* Exclude: muted strike-through with a leading minus. */
   .interp-exclude {
-    color: var(--fg-muted, #999);
+    color: var(--text-2);
     text-decoration: line-through;
-    text-decoration-color: var(--fg-muted, #bbb);
+    text-decoration-color: var(--text-2);
   }
   .interp-minus {
     font-weight: 700;
@@ -1578,7 +1567,7 @@
   }
   /* No-anchor warning: amber, matching the toast warning severity. */
   .interp.warn {
-    color: #b7791f;
+    color: var(--warning);
   }
   .interp-warn-icon {
     display: inline-flex;
@@ -1587,7 +1576,7 @@
     width: 15px;
     height: 15px;
     border-radius: 50%;
-    background: #ffb648;
+    background: var(--warning);
     color: #1a1a1a;
     font-weight: 700;
     font-size: 11px;
@@ -1615,33 +1604,34 @@
     gap: 8px;
     margin: -16px -32px 16px;
     padding: 10px 32px;
-    background: var(--bg-app, #fafafa);
-    border-bottom: 1px solid var(--border, rgba(0, 0, 0, 0.06));
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
   }
   .refine-icon {
     font-size: 13px;
-    color: var(--fg-muted, #999);
+    color: var(--text-2);
     pointer-events: none;
   }
   .refine-input {
+    box-shadow: none;
     flex: 1;
     border: none;
     background: transparent;
     font: inherit;
     font-size: 13px;
-    color: var(--fg, #111);
+    color: var(--text);
     outline: none;
     padding: 2px 0;
   }
   .refine-input::placeholder {
-    color: var(--fg-muted, #999);
+    color: var(--text-2);
   }
   .refine-clear {
     width: 22px;
     height: 22px;
     border: none;
     background: transparent;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     font-size: 17px;
     line-height: 1;
     cursor: pointer;
@@ -1651,8 +1641,8 @@
     justify-content: center;
   }
   .refine-clear:hover {
-    background: var(--bg-subtle, rgba(0, 0, 0, 0.05));
-    color: var(--fg, #111);
+    background: var(--bg-3);
+    color: var(--text);
   }
   .refine-empty {
     margin: 24px auto;
@@ -1661,16 +1651,16 @@
     font: inherit;
     font-size: 12px;
     padding: 6px 14px;
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
+    border: 1px solid var(--border);
     border-radius: 7px;
-    background: var(--bg-panel, #fff);
-    color: var(--fg, #111);
+    background: var(--bg-2);
+    color: var(--text);
     cursor: pointer;
     transition: border-color 80ms, background 80ms;
   }
   .refine-reset:hover {
-    border-color: var(--accent, #4a72ff);
-    background: var(--bg-hover, rgba(74, 114, 255, 0.06));
+    border-color: var(--accent);
+    background: var(--bg-3);
   }
 
   /* Slice 4: sort segmented control — sits at the right of the refine
@@ -1682,8 +1672,8 @@
     padding: 2px;
     gap: 1px;
     border-radius: 7px;
-    background: var(--bg-subtle, rgba(0, 0, 0, 0.05));
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.06));
+    background: var(--bg-3);
+    border: 1px solid var(--border);
   }
   .sort-btn {
     font: inherit;
@@ -1693,17 +1683,17 @@
     border: none;
     border-radius: 5px;
     background: transparent;
-    color: var(--fg-muted, #777);
+    color: var(--text-2);
     cursor: pointer;
     transition: background 80ms, color 80ms;
     white-space: nowrap;
   }
   .sort-btn:hover {
-    color: var(--fg, #222);
+    color: var(--text);
   }
   .sort-btn.active {
-    background: var(--bg-panel, #fff);
-    color: var(--accent, #4a72ff);
+    background: var(--bg-2);
+    color: var(--accent-text);
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
   }
 
@@ -1718,19 +1708,19 @@
     align-items: center;
     gap: 8px;
     padding: 8px 32px;
-    border-top: 1px solid var(--border, rgba(0, 0, 0, 0.08));
-    background: var(--bg-panel, #fff);
+    border-top: 1px solid var(--border);
+    background: var(--bg-2);
     font-size: 11px;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     flex-shrink: 0;
   }
   .footer-dot {
-    color: var(--success, #22c55e);
+    color: var(--success);
     font-size: 9px;
     line-height: 1;
   }
   .index-footer strong {
-    color: var(--fg, #222);
+    color: var(--text);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
@@ -1745,19 +1735,19 @@
     gap: 10px;
     margin-bottom: 8px;
     padding-bottom: 6px;
-    border-bottom: 1px solid var(--border, rgba(0, 0, 0, 0.06));
+    border-bottom: 1px solid var(--border);
   }
 
   .doc-title {
     font-size: 14px;
     font-weight: 600;
     margin: 0;
-    color: var(--fg, #111);
+    color: var(--text);
   }
 
   .doc-path {
     font-size: 11px;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     flex: 1;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1768,10 +1758,10 @@
 
   .hit-count {
     font-size: 11px;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     padding: 1px 8px;
     border-radius: 999px;
-    background: var(--bg-subtle, rgba(0, 0, 0, 0.05));
+    background: var(--bg-3);
   }
 
   /* Slice 5: per-group page-spread badge — the page range a document's
@@ -1781,10 +1771,10 @@
     flex-shrink: 0;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 10px;
-    color: var(--accent, #4a72ff);
+    color: var(--accent-text);
     padding: 1px 7px;
     border-radius: 999px;
-    background: var(--accent-fade, rgba(74, 114, 255, 0.1));
+    background: var(--accent-soft);
     font-variant-numeric: tabular-nums;
   }
 
@@ -1803,8 +1793,8 @@
     text-align: left;
     gap: 12px;
     padding: 10px 12px;
-    background: var(--bg-panel, #fff);
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.06));
+    background: var(--bg-2);
+    border: 1px solid var(--border);
     border-radius: 8px;
     cursor: pointer;
     transition: background 80ms, border-color 80ms;
@@ -1812,26 +1802,26 @@
     color: inherit;
   }
   .hit-btn:hover {
-    background: var(--bg-hover, rgba(74, 114, 255, 0.06));
-    border-color: var(--accent, #4a72ff);
+    background: var(--bg-3);
+    border-color: var(--accent);
   }
   /* Slice 1: keyboard cursor ring — the focused result row as the arrow
      keys walk the flattened hit list. Mirrors the palette/beacon accent
      ring so the affordance is consistent across surfaces. */
   .hit-btn.cursor {
-    background: var(--bg-hover, rgba(74, 114, 255, 0.08));
-    border-color: var(--accent, #4a72ff);
-    box-shadow: 0 0 0 2px var(--accent-fade, rgba(74, 114, 255, 0.2));
+    background: var(--bg-3);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
   }
 
   .page-badge {
     flex-shrink: 0;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 11px;
-    color: var(--fg-muted, #666);
+    color: var(--text-2);
     padding: 2px 7px;
     border-radius: 999px;
-    background: var(--bg-subtle, rgba(0, 0, 0, 0.05));
+    background: var(--bg-3);
     align-self: flex-start;
     margin-top: 1px;
   }
@@ -1839,13 +1829,13 @@
   .snippet {
     font-size: 13px;
     line-height: 1.5;
-    color: var(--fg, #222);
+    color: var(--text);
     overflow-wrap: anywhere;
   }
 
   /* The <mark> tag comes through from the FTS5 snippet() output. */
   .snippet :global(mark) {
-    background: var(--mark-bg, #fff3a3);
+    background: color-mix(in srgb, var(--warning) 38%, transparent);
     color: inherit;
     padding: 0 2px;
     border-radius: 2px;
@@ -1858,12 +1848,12 @@
      refine that also lands inside an FTS match gets a blended underline so
      both meanings read at once. */
   .snippet :global(mark.refine-only) {
-    background: var(--refine-bg, #b5ecff);
+    background: var(--accent-soft);
     font-weight: 600;
   }
   .snippet :global(mark.refine-in-match) {
-    background: var(--mark-bg, #fff3a3);
-    box-shadow: inset 0 -2px 0 var(--refine-underline, #2bb5e0);
+    background: color-mix(in srgb, var(--warning) 38%, transparent);
+    box-shadow: inset 0 -2px 0 var(--accent);
     font-weight: 600;
   }
 
@@ -1871,12 +1861,12 @@
     max-width: 560px;
     margin: 48px auto;
     text-align: center;
-    color: var(--fg-muted, #666);
+    color: var(--text-2);
   }
   .state h2 {
     font-size: 16px;
     font-weight: 600;
-    color: var(--fg, #111);
+    color: var(--text);
     margin: 0 0 8px 0;
   }
   .state p {
@@ -1886,7 +1876,7 @@
   }
   .empty-icon {
     font-size: 48px;
-    color: var(--fg-muted, #ccc);
+    color: var(--text-2);
     margin-bottom: 12px;
   }
   .tips {
@@ -1903,8 +1893,8 @@
     font-size: 11px;
     padding: 1px 6px;
     border-radius: 4px;
-    background: var(--bg-subtle, rgba(0, 0, 0, 0.05));
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+    background: var(--bg-3);
+    border: 1px solid var(--border);
     margin-right: 4px;
   }
   .tips code {
@@ -1912,11 +1902,11 @@
     font-size: 11px;
     padding: 1px 6px;
     border-radius: 4px;
-    background: var(--bg-subtle, rgba(0, 0, 0, 0.05));
-    color: var(--fg, #222);
+    background: var(--bg-3);
+    color: var(--text);
   }
   .state.error {
-    color: var(--danger, #c0392b);
+    color: var(--danger);
   }
 
   /* Empty-state recovery suggestions — the user's own highest-yield prior
@@ -1932,7 +1922,7 @@
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     font-weight: 600;
   }
   .empty-suggest-list {
@@ -1949,20 +1939,20 @@
     align-items: center;
     gap: 6px;
     padding: 4px 10px;
-    background: var(--bg-panel, #fff);
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+    background: var(--bg-2);
+    border: 1px solid var(--border);
     border-radius: 999px;
     font: inherit;
     font-size: 12px;
-    color: var(--fg, #222);
+    color: var(--text);
     cursor: pointer;
     transition: border-color 80ms, background 80ms, color 80ms;
     max-width: 280px;
   }
   .empty-suggest-chip:hover {
-    border-color: var(--accent, #4a72ff);
-    background: var(--bg-hover, rgba(74, 114, 255, 0.06));
-    color: var(--fg, #111);
+    border-color: var(--accent);
+    background: var(--bg-3);
+    color: var(--text);
   }
   .empty-suggest-query {
     overflow: hidden;
@@ -1971,7 +1961,7 @@
   }
   .empty-suggest-meta {
     font-size: 11px;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     font-variant-numeric: tabular-nums;
   }
 
@@ -2000,20 +1990,20 @@
      most-results-first ordering. */
   .chip-sort-seg {
     display: inline-flex;
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+    border: 1px solid var(--border);
     border-radius: 6px;
     overflow: hidden;
   }
   .chip-sort-btn {
     background: transparent;
     border: none;
-    border-right: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+    border-right: 1px solid var(--border);
     font: inherit;
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     font-weight: 600;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     cursor: pointer;
     padding: 3px 8px;
     transition: background 80ms, color 80ms;
@@ -2022,18 +2012,18 @@
     border-right: none;
   }
   .chip-sort-btn:hover:not(.active) {
-    color: var(--fg, #111);
-    background: var(--bg-subtle, rgba(0, 0, 0, 0.04));
+    color: var(--text);
+    background: var(--bg-3);
   }
   .chip-sort-btn.active {
-    background: var(--accent, #4a72ff);
-    color: #fff;
+    background: var(--accent);
+    color: var(--accent-ink);
   }
   .recents-label {
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     font-weight: 600;
   }
   .recents-clear {
@@ -2041,7 +2031,7 @@
     border: none;
     font: inherit;
     font-size: 11px;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     cursor: pointer;
     padding: 2px 6px;
     border-radius: 4px;
@@ -2049,8 +2039,8 @@
     letter-spacing: 0.04em;
   }
   .recents-clear:hover:not(:disabled) {
-    color: var(--fg, #111);
-    background: var(--bg-subtle, rgba(0, 0, 0, 0.05));
+    color: var(--text);
+    background: var(--bg-3);
   }
   .recents-clear:disabled {
     opacity: 0.5;
@@ -2069,27 +2059,27 @@
     align-items: center;
     gap: 6px;
     padding: 4px 10px;
-    background: var(--bg-panel, #fff);
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.08));
+    background: var(--bg-2);
+    border: 1px solid var(--border);
     border-radius: 999px;
     font: inherit;
     font-size: 12px;
-    color: var(--fg, #222);
+    color: var(--text);
     cursor: pointer;
     transition: border-color 80ms, background 80ms, color 80ms;
     max-width: 320px;
   }
   .recent-chip:hover {
-    border-color: var(--accent, #4a72ff);
-    background: var(--bg-hover, rgba(74, 114, 255, 0.06));
-    color: var(--fg, #111);
+    border-color: var(--accent);
+    background: var(--bg-3);
+    color: var(--text);
   }
   /* Slice 6: keyboard cursor ring on the focused recent-search chip. */
   .recent-chip.cursor {
-    border-color: var(--accent, #4a72ff);
-    background: var(--accent-fade, rgba(74, 114, 255, 0.15));
-    color: var(--fg, #111);
-    box-shadow: 0 0 0 2px var(--accent-fade, rgba(74, 114, 255, 0.25));
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--text);
+    box-shadow: 0 0 0 2px var(--accent-soft);
   }
   .recent-chip.cursor:focus {
     outline: none;
@@ -2113,7 +2103,7 @@
     cursor: grabbing;
   }
   .saved-chip-wrap.drag-over {
-    box-shadow: inset 2px 0 0 0 var(--accent, #4c8bf5);
+    box-shadow: inset 2px 0 0 0 var(--accent);
     border-radius: 7px;
   }
   .recent-chip-wrap .recent-chip {
@@ -2138,7 +2128,7 @@
     border: none;
     border-radius: 50%;
     background: transparent;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     cursor: pointer;
     opacity: 0;
     transition: opacity 80ms, background 80ms, color 80ms;
@@ -2150,8 +2140,8 @@
   .recent-chip-del:hover,
   .recent-chip-del:focus-visible {
     opacity: 1;
-    background: var(--danger-fade, rgba(229, 72, 77, 0.16));
-    color: var(--danger, #e5484d);
+    background: color-mix(in srgb, var(--danger) 14%, transparent);
+    color: var(--danger);
     outline: none;
   }
   /* Pin toggle on a recent chip: sits just left of the delete x. Quiet until
@@ -2171,7 +2161,7 @@
     border: none;
     border-radius: 50%;
     background: transparent;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     cursor: pointer;
     opacity: 0;
     transition: opacity 80ms, background 80ms, color 80ms;
@@ -2182,13 +2172,13 @@
     opacity: 1;
   }
   .recent-chip-pin.pinned {
-    color: var(--accent, #7c8cff);
+    color: var(--accent-text);
   }
   .recent-chip-pin:hover,
   .recent-chip-pin:focus-visible {
     opacity: 1;
-    background: color-mix(in srgb, var(--accent, #7c8cff) 16%, transparent);
-    color: var(--accent, #7c8cff);
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+    color: var(--accent-text);
     outline: none;
   }
   /* Saved-search strip: an accent-tinted variant of the recent chip so the
@@ -2198,22 +2188,22 @@
   }
   .saved-count {
     font-size: 11px;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
   }
   .saved-sweep-btn {
     margin-left: auto;
     font-size: 10px;
     padding: 2px 9px;
     border-radius: 5px;
-    background: var(--bg-subtle, rgba(0, 0, 0, 0.05));
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.12));
-    color: var(--fg, #ddd);
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    color: var(--text);
     cursor: pointer;
     transition: background 0.12s ease, border-color 0.12s ease;
   }
   .saved-sweep-btn:hover:not(:disabled) {
-    background: var(--accent-soft, rgba(80, 130, 255, 0.16));
-    border-color: var(--accent, #5082ff);
+    background: var(--accent-soft);
+    border-color: var(--accent);
   }
   .saved-sweep-btn:disabled {
     opacity: 0.55;
@@ -2225,15 +2215,15 @@
     padding: 2px 9px;
     border-radius: 5px;
     background: transparent;
-    border: 1px solid color-mix(in srgb, #f5c518 45%, transparent);
-    color: #fff2b8;
+    border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--warning) 45%, transparent) 45%, transparent);
+    color: var(--warning);
     cursor: pointer;
     white-space: nowrap;
     transition: background 0.12s ease, border-color 0.12s ease;
   }
   .saved-clear-dry-btn:hover:not(:disabled) {
-    background: color-mix(in srgb, #f5c518 16%, transparent);
-    border-color: #f5c518;
+    background: color-mix(in srgb, var(--warning) 16%, transparent);
+    border-color: color-mix(in srgb, var(--warning) 45%, transparent);
   }
   .saved-clear-dry-btn:disabled {
     opacity: 0.55;
@@ -2241,7 +2231,7 @@
   }
   .saved-cycle-hint {
     font-size: 10px;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     display: inline-flex;
     align-items: center;
     gap: 3px;
@@ -2252,8 +2242,8 @@
     font-size: 10px;
     padding: 1px 4px;
     border-radius: 4px;
-    background: var(--bg-subtle, rgba(0, 0, 0, 0.05));
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+    background: var(--bg-3);
+    border: 1px solid var(--border);
   }
   /* Round 59 — stale-pin nudge banner. Amber warning palette matching the
      dry-pins button so the "your saved counts have aged" signal reads as a
@@ -2265,20 +2255,20 @@
     margin: 6px 0 8px;
     padding: 6px 9px;
     border-radius: 7px;
-    background: color-mix(in srgb, #f5c518 9%, transparent);
-    border: 1px solid color-mix(in srgb, #f5c518 32%, transparent);
+    background: color-mix(in srgb, var(--warning) 9%, transparent);
+    border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--warning) 45%, transparent) 32%, transparent);
     font-size: 11.5px;
-    color: var(--fg, #e8e8ec);
+    color: var(--text);
   }
   .stale-nudge-icon {
     flex: none;
-    color: #f5c518;
+    color: var(--warning);
     opacity: 0.92;
   }
   .stale-nudge-text {
     flex: 1 1 auto;
     min-width: 0;
-    color: color-mix(in srgb, #fff2b8 88%, var(--fg, #e8e8ec));
+    color: color-mix(in srgb, #fff2b8 88%, var(--text));
   }
   .stale-nudge-action {
     flex: none;
@@ -2286,15 +2276,15 @@
     padding: 2px 10px;
     border-radius: 5px;
     background: transparent;
-    border: 1px solid color-mix(in srgb, #f5c518 50%, transparent);
-    color: #fff2b8;
+    border: 1px solid color-mix(in srgb, color-mix(in srgb, var(--warning) 45%, transparent) 50%, transparent);
+    color: var(--warning);
     cursor: pointer;
     white-space: nowrap;
     transition: background 0.12s ease, border-color 0.12s ease;
   }
   .stale-nudge-action:hover:not(:disabled) {
-    background: color-mix(in srgb, #f5c518 18%, transparent);
-    border-color: #f5c518;
+    background: color-mix(in srgb, var(--warning) 18%, transparent);
+    border-color: color-mix(in srgb, var(--warning) 45%, transparent);
   }
   .stale-nudge-action:disabled {
     opacity: 0.55;
@@ -2311,29 +2301,29 @@
     border-radius: 5px;
     background: transparent;
     border: none;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     cursor: pointer;
     transition: background 0.12s ease, color 0.12s ease;
   }
   .stale-nudge-dismiss:hover {
-    background: color-mix(in srgb, #f5c518 14%, transparent);
-    color: #fff2b8;
+    background: color-mix(in srgb, var(--warning) 14%, transparent);
+    color: var(--warning);
   }
   .saved-chip {
-    border-color: color-mix(in srgb, var(--accent, #7c8cff) 32%, var(--border, rgba(0, 0, 0, 0.1)));
-    background: color-mix(in srgb, var(--accent, #7c8cff) 8%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
   }
   .saved-pin-glyph {
     display: inline-flex;
     align-items: center;
-    color: var(--accent, #7c8cff);
+    color: var(--accent-text);
     margin-right: 2px;
     flex-shrink: 0;
   }
   .recents-hint {
     margin: 8px 0 0;
     font-size: 11px;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
   }
   .recents-hint kbd {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -2341,8 +2331,8 @@
     padding: 1px 5px;
     margin: 0 1px;
     border-radius: 4px;
-    background: var(--bg-subtle, rgba(0, 0, 0, 0.05));
-    border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+    background: var(--bg-3);
+    border: 1px solid var(--border);
   }
   .recent-query {
     overflow: hidden;
@@ -2353,23 +2343,23 @@
   .recent-meta {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 10px;
-    color: var(--fg-muted, #888);
+    color: var(--text-2);
     padding: 1px 6px;
     border-radius: 999px;
-    background: var(--bg-subtle, rgba(0, 0, 0, 0.05));
+    background: var(--bg-3);
     flex-shrink: 0;
   }
   /* A dry pin (last run/sweep found nothing) — muted amber so a dead
      saved search stands out at a glance without re-running the sweep. */
   .recent-meta.dry {
-    color: #d89c2a;
-    background: color-mix(in srgb, #f5c518 16%, transparent);
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 16%, transparent);
   }
   /* Relative-age suffix on a recent chip ("2m" / "3d") — a quiet,
      tabular-aligned hint sitting between the query and its match count. */
   .recent-age {
     font-size: 10px;
-    color: var(--fg-muted, #999);
+    color: var(--text-2);
     opacity: 0.75;
     font-variant-numeric: tabular-nums;
     flex-shrink: 0;
@@ -2381,65 +2371,5 @@
   .sweep-age {
     opacity: 0.7;
     font-variant-numeric: tabular-nums;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .search-panel {
-      background: var(--bg-app, #1a1a1a);
-      color: var(--fg, #eee);
-    }
-    .search-header,
-    .index-footer,
-    .hit-btn {
-      background: var(--bg-panel, #222);
-    }
-    .index-footer strong {
-      color: var(--fg, #eee);
-    }
-    .recent-chip {
-      background: var(--bg-panel, #222);
-      color: var(--fg, #ddd);
-    }
-    .scope-select {
-      background: var(--bg-input, #2a2a2a);
-      color: var(--fg, #eee);
-    }
-    .search-input {
-      background: var(--bg-input, #2a2a2a);
-      color: var(--fg, #eee);
-    }
-    .snippet :global(mark) {
-      background: var(--mark-bg, #6b5e1f);
-      color: #fff;
-    }
-    .snippet :global(mark.refine-only) {
-      background: var(--refine-bg, #11475a);
-      color: #eaffff;
-    }
-    .snippet :global(mark.refine-in-match) {
-      background: var(--mark-bg, #6b5e1f);
-      color: #fff;
-      box-shadow: inset 0 -2px 0 var(--refine-underline, #4ec8ee);
-    }
-    .interp-chip {
-      background: var(--bg-subtle, rgba(255, 255, 255, 0.06));
-      color: var(--fg, #ddd);
-    }
-    .refine-bar {
-      background: var(--bg-app, #1a1a1a);
-    }
-    .refine-input {
-      color: var(--fg, #eee);
-    }
-    .refine-reset {
-      background: var(--bg-panel, #222);
-      color: var(--fg, #ddd);
-    }
-    .sort-seg {
-      background: var(--bg-subtle, rgba(255, 255, 255, 0.05));
-    }
-    .sort-btn.active {
-      background: var(--bg-panel, #333);
-    }
   }
 </style>

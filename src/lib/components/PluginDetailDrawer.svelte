@@ -285,7 +285,7 @@
   }
 
   .drawer {
-    background: var(--bg-1);
+    background: var(--bg-2);
     border-left: 1px solid var(--border);
     box-shadow: -8px 0 30px rgba(0, 0, 0, 0.32);
     width: min(420px, 100%);
@@ -374,8 +374,8 @@
   }
   .status-update-pill {
     color: var(--text);
-    border-color: rgba(255, 180, 60, 0.45);
-    background: rgba(255, 180, 60, 0.12);
+    border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+    background: color-mix(in srgb, var(--warning) 12%, transparent);
     font-family: inherit;
   }
 
@@ -455,11 +455,11 @@
   }
   .drawer-foot .ghost.danger:hover:not(:disabled) {
     color: var(--danger);
-    border-color: rgba(255, 90, 90, 0.45);
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
   }
   .drawer-foot .primary {
     background: var(--accent);
-    color: var(--accent-fg, white);
+    color: var(--accent-ink);
     border-color: var(--accent);
   }
   .drawer-foot .primary:disabled,
@@ -529,13 +529,13 @@
    * uninstall muted, install neutral. Matches the chrome the
    * Hopper log surface uses for run outcomes. */
   .activity-row[data-action="failed"] .ev-glyph {
-    color: var(--danger, rgb(255, 100, 100));
+    color: var(--danger);
   }
   .activity-row[data-action="update"] .ev-glyph {
-    color: rgb(245, 180, 70);
+    color: var(--warning);
   }
   .activity-row[data-action="install"] .ev-glyph {
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .ev-body {
     display: flex;
@@ -570,7 +570,7 @@
     line-height: 1.4;
   }
   .ev-err {
-    color: var(--danger, rgb(255, 100, 100));
+    color: var(--danger);
     font-size: 11px;
     line-height: 1.4;
     overflow: hidden;
@@ -586,7 +586,7 @@
   }
   .activity-err {
     margin: 0;
-    color: var(--danger, rgb(255, 100, 100));
+    color: var(--danger);
     font-size: 12px;
   }
   .activity-loading {

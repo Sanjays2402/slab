@@ -4,7 +4,7 @@
   // change clusters. Acrobat Pro charges $239/yr for "Compare Files."
   // Slab gives it away, offline.
   import { invoke } from "@tauri-apps/api/core";
-  import { open } from "@tauri-apps/plugin-dialog";
+  import { open } from "$lib/dialog";
   import { idle, basename, type CmdResult, type Status } from "$lib/types";
 
   // Backend DTOs mirror src-tauri/src/pdf/visual_diff.rs.
@@ -149,6 +149,10 @@
 <svelte:window onkeydown={onKey} />
 
 <div class="stack">
+  <header>
+    <h1 class="tool-title">Compare</h1>
+    <p class="subtitle">See two versions of a document side by side, with every visual change highlighted.</p>
+  </header>
   <header class="toolbar">
     <div class="picker">
       <button class="pick" onclick={pickOld}>
@@ -261,7 +265,6 @@
     height: 100%;
     min-height: 0;
     gap: 12px;
-    padding: 16px;
   }
   .toolbar {
     display: flex;
@@ -275,19 +278,19 @@
     gap: 8px;
   }
   .pick {
-    background: var(--c-surface-2, #1c1c1f);
-    border: 1px solid var(--c-border, #2a2a2e);
-    color: var(--c-text, #e8e8ea);
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    color: var(--text);
     padding: 6px 12px;
     border-radius: 8px;
     font-size: 13px;
     cursor: pointer;
   }
   .pick:hover {
-    background: var(--c-surface-3, #232328);
+    background: var(--bg-3);
   }
   .vs {
-    color: var(--c-muted, #888);
+    color: var(--text-2);
     font-weight: 600;
   }
   .knobs {
@@ -295,14 +298,14 @@
     gap: 12px;
     align-items: center;
     font-size: 12px;
-    color: var(--c-muted, #888);
+    color: var(--text-2);
   }
   .knobs input[type="number"] {
     width: 56px;
     margin-left: 4px;
-    background: var(--c-surface-2);
-    border: 1px solid var(--c-border);
-    color: var(--c-text);
+    background: var(--bg-3);
+    border: 1px solid var(--border);
+    color: var(--text);
     padding: 2px 6px;
     border-radius: 4px;
   }
@@ -312,8 +315,8 @@
     gap: 4px;
   }
   .primary {
-    background: var(--c-accent, #6c5ce7);
-    color: white;
+    background: var(--accent);
+    color: var(--accent-ink);
     border: 0;
     padding: 8px 16px;
     border-radius: 8px;
@@ -329,41 +332,41 @@
     margin: 0;
   }
   .status.busy {
-    color: var(--c-accent);
+    color: var(--accent-text);
   }
   .status.ok {
-    color: var(--c-success, #4ade80);
+    color: var(--success);
   }
   .status.err {
-    color: var(--c-danger, #ef4444);
+    color: var(--danger);
   }
   .changes-bar {
     display: flex;
     align-items: center;
     gap: 8px;
     padding: 8px 12px;
-    background: var(--c-surface-2);
-    border: 1px solid var(--c-border);
+    background: var(--bg-3);
+    border: 1px solid var(--border);
     border-radius: 8px;
     font-size: 12px;
   }
   .changes-bar button {
     background: transparent;
-    border: 1px solid var(--c-border);
-    color: var(--c-text);
+    border: 1px solid var(--border);
+    color: var(--text);
     padding: 4px 10px;
     border-radius: 6px;
     cursor: pointer;
   }
   .changes-bar button:hover:not(:disabled) {
-    background: var(--c-surface-3);
+    background: var(--bg-3);
   }
   .changes-bar button:disabled {
     opacity: 0.4;
     cursor: default;
   }
   .counter {
-    color: var(--c-muted);
+    color: var(--text-2);
     min-width: 80px;
     text-align: center;
   }
@@ -377,12 +380,12 @@
     font-size: 11px;
   }
   .pill.coral {
-    background: rgba(255, 107, 107, 0.18);
-    color: #ffb4b4;
+    background: color-mix(in srgb, var(--danger) 18%, transparent);
+    color: var(--danger);
   }
   .pill.mint {
-    background: rgba(74, 222, 128, 0.18);
-    color: #b3ffd0;
+    background: color-mix(in srgb, var(--success) 18%, transparent);
+    color: var(--success);
   }
   .split {
     display: grid;
@@ -393,21 +396,21 @@
   }
   .pane {
     overflow: auto;
-    background: var(--c-surface, #131316);
-    border: 1px solid var(--c-border);
+    background: var(--bg-2);
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 12px;
   }
   .pane h4 {
     margin: 0 0 12px;
     font-size: 13px;
-    color: var(--c-muted);
+    color: var(--text-2);
     font-weight: 500;
   }
   .page-card {
     position: relative;
     margin-bottom: 24px;
-    background: white;
+    background: var(--bg-2);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     width: var(--w);
   }
@@ -417,10 +420,10 @@
     height: auto;
   }
   .page-label {
-    color: var(--c-muted);
+    color: var(--text-2);
     font-size: 11px;
     margin-top: 6px;
-    background: var(--c-surface);
+    background: var(--bg-2);
     padding: 4px 8px;
     border-radius: 4px;
     display: inline-block;
@@ -433,19 +436,19 @@
     transition: outline 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .box.coral {
-    background: rgba(255, 107, 107, 0.25);
-    outline: 2px solid rgba(255, 64, 64, 0.85);
+    background: color-mix(in srgb, var(--danger) 25%, transparent);
+    outline: 2px solid color-mix(in srgb, var(--danger) 85%, transparent);
   }
   .box.mint {
-    background: rgba(74, 222, 128, 0.22);
-    outline: 2px solid rgba(34, 197, 94, 0.85);
+    background: color-mix(in srgb, var(--success) 22%, transparent);
+    outline: 2px solid color-mix(in srgb, var(--success) 85%, transparent);
   }
   .missing {
     padding: 40px;
     text-align: center;
-    color: var(--c-muted);
+    color: var(--text-2);
     font-style: italic;
-    background: var(--c-surface-2);
+    background: var(--bg-3);
     border-radius: 4px;
   }
   .empty {
@@ -456,11 +459,11 @@
     justify-content: center;
     text-align: center;
     gap: 8px;
-    color: var(--c-muted);
+    color: var(--text-2);
   }
   .empty h2 {
     margin: 0;
-    color: var(--c-text);
+    color: var(--text);
   }
   .empty p {
     max-width: 480px;
@@ -471,8 +474,8 @@
     opacity: 0.7;
   }
   kbd {
-    background: var(--c-surface-2);
-    border: 1px solid var(--c-border);
+    background: var(--bg-3);
+    border: 1px solid var(--border);
     border-radius: 4px;
     padding: 2px 6px;
     font-size: 11px;

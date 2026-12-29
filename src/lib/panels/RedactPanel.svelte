@@ -1,6 +1,6 @@
 <script lang="ts">
   import { invokeCmd } from '$lib/invoke';
-  import { open as openDialog, save as saveDialog } from '@tauri-apps/plugin-dialog';
+  import { open as openDialog, save as saveDialog } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
 
   type Rect = { page: number; x: number; y: number; w: number; h: number };
@@ -77,8 +77,8 @@
 
 <div class="panel">
   <header>
-    <h2>Redact</h2>
-    <p class="hint">Remove what is under each box and cover it in black. Boxes are in % of page size, measured from the top left.</p>
+    <h1 class="tool-title">Redact</h1>
+    <p class="subtitle">Remove what is under each box and cover it in black. Boxes are in % of page size, measured from the top left.</p>
   </header>
 
   <div class="row">
@@ -153,18 +153,6 @@
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    padding: 1.5rem;
-    max-width: 900px;
-  }
-  header h2 {
-    margin: 0 0 0.25rem 0;
-    font-size: 1.5rem;
-    color: var(--text);
-  }
-  .hint {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.875rem;
   }
   .row {
     display: flex;
@@ -186,7 +174,7 @@
   input[type="text"],
   input[type="number"] {
     padding: 0.5rem 0.75rem;
-    background: var(--bg-input);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
@@ -198,7 +186,7 @@
   }
   button {
     padding: 0.5rem 1rem;
-    background: var(--bg-input);
+    background: var(--bg-2);
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
@@ -207,7 +195,7 @@
     transition: background 0.1s;
   }
   button:hover {
-    background: var(--bg-hover);
+    background: var(--bg-3);
   }
   button:disabled {
     opacity: 0.5;
@@ -216,11 +204,11 @@
   button.primary {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
     font-weight: 500;
   }
   button.primary:hover {
-    background: var(--accent-hover);
+    background: var(--accent-2);
   }
   .rect-list {
     display: flex;
@@ -254,7 +242,7 @@
   .add {
     align-self: flex-start;
     background: transparent;
-    color: var(--accent);
+    color: var(--accent-text);
     border-style: dashed;
   }
   .actions {

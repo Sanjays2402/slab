@@ -106,7 +106,7 @@
           <defs>
             <linearGradient id="slab-icon-grad" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="var(--accent, #e7b349)" />
-              <stop offset="100%" stop-color="var(--accent-deep, #b67e1f)" />
+              <stop offset="100%" stop-color="var(--accent)" />
             </linearGradient>
           </defs>
           {#if phase === "done"}
@@ -195,7 +195,7 @@
   .overlay {
     position: fixed;
     inset: 0;
-    background: color-mix(in oklab, var(--bg, #1c1f22) 78%, transparent);
+    background: color-mix(in oklab, var(--bg) 78%, transparent);
     backdrop-filter: blur(18px) saturate(140%);
     display: grid;
     place-items: center;
@@ -210,15 +210,15 @@
 
   .card {
     width: min(440px, 92vw);
-    background: var(--surface, #23262a);
-    border: 1px solid color-mix(in oklab, var(--accent, #e7b349) 22%, transparent);
+    background: var(--bg-2);
+    border: 1px solid color-mix(in oklab, var(--accent) 22%, transparent);
     border-radius: 16px;
     padding: 32px 28px 22px;
     box-shadow:
       0 30px 80px -20px rgba(0, 0, 0, 0.55),
-      0 0 0 1px color-mix(in oklab, var(--accent, #e7b349) 12%, transparent);
+      0 0 0 1px color-mix(in oklab, var(--accent) 12%, transparent);
     text-align: center;
-    color: var(--fg, #e9ebef);
+    color: var(--text);
     transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
                 box-shadow 420ms ease;
   }
@@ -226,8 +226,8 @@
     transform: scale(1.0);
     box-shadow:
       0 30px 80px -20px rgba(0, 0, 0, 0.55),
-      0 0 0 2px color-mix(in oklab, var(--accent, #e7b349) 70%, transparent),
-      0 0 60px -10px color-mix(in oklab, var(--accent, #e7b349) 60%, transparent);
+      0 0 0 2px color-mix(in oklab, var(--accent) 70%, transparent),
+      0 0 60px -10px color-mix(in oklab, var(--accent) 60%, transparent);
   }
 
   .icon-ring {
@@ -237,11 +237,11 @@
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: color-mix(in oklab, var(--accent, #e7b349) 12%, transparent);
+    background: color-mix(in oklab, var(--accent) 12%, transparent);
     transition: background 420ms ease;
   }
   .icon-ring.done {
-    background: color-mix(in oklab, var(--accent, #e7b349) 28%, transparent);
+    background: color-mix(in oklab, var(--accent) 28%, transparent);
     animation: settle 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
   .icon-ring svg {
@@ -266,18 +266,18 @@
     margin: 0 0 22px;
     font-size: 14px;
     line-height: 1.55;
-    color: color-mix(in oklab, var(--fg, #e9ebef) 78%, transparent);
+    color: color-mix(in oklab, var(--text) 78%, transparent);
   }
   .body code {
-    background: color-mix(in oklab, var(--accent, #e7b349) 14%, transparent);
-    color: var(--accent, #e7b349);
+    background: color-mix(in oklab, var(--accent) 14%, transparent);
+    color: var(--accent-text);
     padding: 1px 6px;
     border-radius: 4px;
     font-size: 12.5px;
     font-family: ui-monospace, "SF Mono", Menlo, monospace;
   }
   .body strong {
-    color: var(--accent, #e7b349);
+    color: var(--accent-text);
     font-weight: 600;
   }
 
@@ -301,19 +301,19 @@
 
   .ghost {
     background: transparent;
-    color: color-mix(in oklab, var(--fg, #e9ebef) 70%, transparent);
-    border-color: color-mix(in oklab, var(--fg, #e9ebef) 20%, transparent);
+    color: color-mix(in oklab, var(--text) 70%, transparent);
+    border-color: color-mix(in oklab, var(--text) 20%, transparent);
   }
   .ghost:hover {
-    border-color: color-mix(in oklab, var(--fg, #e9ebef) 40%, transparent);
-    color: var(--fg, #e9ebef);
+    border-color: color-mix(in oklab, var(--text) 40%, transparent);
+    color: var(--text);
   }
 
   .primary {
-    background: linear-gradient(135deg, var(--accent, #e7b349), var(--accent-deep, #b67e1f));
-    color: #1a1308;
+    background: linear-gradient(135deg, var(--accent), var(--accent));
+    color: var(--text);
     font-weight: 600;
-    box-shadow: 0 6px 20px -8px color-mix(in oklab, var(--accent, #e7b349) 70%, transparent);
+    box-shadow: 0 6px 20px -8px color-mix(in oklab, var(--accent) 70%, transparent);
   }
   .primary:hover {
     transform: translateY(-1px);
@@ -329,7 +329,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--accent, #e7b349);
+    background: var(--accent);
     animation: bounce 1.1s ease-in-out infinite both;
     animation-delay: calc(var(--i) * 0.15s);
   }
@@ -341,7 +341,7 @@
   .footnote {
     margin: 0;
     font-size: 11.5px;
-    color: color-mix(in oklab, var(--fg, #e9ebef) 50%, transparent);
+    color: color-mix(in oklab, var(--text) 50%, transparent);
   }
 
   @media (prefers-reduced-motion: reduce) {

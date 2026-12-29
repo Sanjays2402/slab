@@ -1,6 +1,7 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
   import { invoke } from "@tauri-apps/api/core";
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import { idle, basename, stripExt, type CmdResult, type Status } from "$lib/types";
 
   type FlattenMode =
@@ -90,7 +91,7 @@
 <section class="panel">
   {#if !input}
     <button class="dropzone" onclick={pickInput}>
-      <span class="dz-icon">+</span>
+      <span class="dz-icon"><ToolIcon id="choose-file" size={24} /></span>
       <span class="dz-title">Choose a PDF</span>
       <span class="dz-hint">Pick the file you want to flatten.</span>
     </button>
@@ -268,21 +269,21 @@
   }
   .dpi-opt em {
     font-style: normal;
-    color: var(--text-3, var(--text-2));
+    color: var(--text-3);
     font-size: 11px;
   }
   .warn {
     font-size: 12px;
     line-height: 1.5;
-    color: #8a5a00;
-    background: rgba(192, 138, 0, 0.08);
-    border: 1px solid rgba(192, 138, 0, 0.35);
+    color: var(--warning);
+    background: color-mix(in srgb, var(--warning) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
     border-radius: var(--r-sm);
     padding: 10px 12px;
     margin-top: 4px;
   }
   .warn strong {
-    color: #6b4500;
+    color: var(--warning);
   }
   .report {
     margin-top: 12px;
@@ -307,7 +308,7 @@
     padding: 2px 0;
   }
   .report-row.hi span:last-child {
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 600;
   }
   .report-row span:last-child {

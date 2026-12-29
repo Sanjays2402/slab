@@ -258,9 +258,9 @@
     border-radius: 10px;
     box-shadow:
       0 0 0 9999px transparent,
-      0 0 0 2px var(--accent-strong, #88b0ff),
-      0 0 24px 4px rgba(120, 160, 255, 0.55);
-    background: rgba(120, 160, 255, 0.07);
+      0 0 0 2px var(--accent-2),
+      0 0 24px 4px color-mix(in srgb, var(--accent) 55%, transparent);
+    background: color-mix(in srgb, var(--accent) 7%, transparent);
     pointer-events: none;
     animation: pulse 2.4s ease-in-out infinite;
     transition:
@@ -273,9 +273,9 @@
     position: absolute;
     width: 360px;
     pointer-events: auto;
-    background: var(--glass-strong, rgba(22, 24, 32, 0.96));
-    color: var(--text, #f0f2f8);
-    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.12));
+    background: var(--bg-2);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 14px;
     box-shadow:
       0 18px 48px rgba(0, 0, 0, 0.55),
@@ -316,7 +316,7 @@
   }
   .x:hover {
     opacity: 1;
-    background: var(--glass-hover, rgba(255, 255, 255, 0.06));
+    background: var(--bg-3);
   }
   .body {
     margin: 0 0 14px;
@@ -338,7 +338,7 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--glass-border, rgba(255, 255, 255, 0.18));
+    background: var(--border);
     border: none;
     padding: 0;
     cursor: pointer;
@@ -348,7 +348,7 @@
     transform: scale(1.25);
   }
   .dot.active {
-    background: var(--accent-strong, #88b0ff);
+    background: var(--accent-2);
     transform: scale(1.25);
   }
   .nav {
@@ -358,27 +358,27 @@
   .primary {
     padding: 6px 14px;
     border-radius: 8px;
-    border: 1px solid var(--accent-strong, #88b0ff);
-    background: var(--accent-soft, rgba(120, 160, 255, 0.22));
-    color: var(--accent-strong, #88b0ff);
+    border: 1px solid var(--accent-2);
+    background: var(--accent-soft);
+    color: var(--accent-text);
     font-weight: 600;
     font-size: 12px;
     cursor: pointer;
   }
   .primary:hover {
-    background: rgba(120, 160, 255, 0.32);
+    background: color-mix(in srgb, var(--accent) 32%, transparent);
   }
   .ghost {
     padding: 6px 12px;
     border-radius: 6px;
-    border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.14));
+    border: 1px solid var(--border);
     background: transparent;
     color: inherit;
     font-size: 12px;
     cursor: pointer;
   }
   .ghost:hover {
-    background: var(--glass-hover, rgba(255, 255, 255, 0.04));
+    background: var(--bg-3);
   }
 
   @keyframes fade-in {
@@ -404,14 +404,14 @@
     100% {
       box-shadow:
         0 0 0 9999px transparent,
-        0 0 0 2px var(--accent-strong, #88b0ff),
-        0 0 24px 4px rgba(120, 160, 255, 0.55);
+        0 0 0 2px var(--accent-2),
+        0 0 24px 4px color-mix(in srgb, var(--accent) 55%, transparent);
     }
     50% {
       box-shadow:
         0 0 0 9999px transparent,
-        0 0 0 2px var(--accent-strong, #88b0ff),
-        0 0 32px 8px rgba(120, 160, 255, 0.75);
+        0 0 0 2px var(--accent-2),
+        0 0 32px 8px color-mix(in srgb, var(--accent) 75%, transparent);
     }
   }
 

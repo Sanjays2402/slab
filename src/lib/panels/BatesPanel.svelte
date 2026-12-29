@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
   // v3.4.0 "Discovery" Slice 5 — buyer-magnet Bates numbering panel.
   //
   // Single-file Bates UI + batch-folder UI in one screen, with a live
@@ -12,7 +13,7 @@
   //
   // We keep the panel pure-frontend (no Rust knowledge beyond IPC).
   import { invoke } from "@tauri-apps/api/core";
-  import { open, save } from "@tauri-apps/plugin-dialog";
+  import { open, save } from "$lib/dialog";
   import { idle, basename, stripExt, type CmdResult, type Status } from "$lib/types";
 
   type Position =
@@ -476,7 +477,7 @@
     <div class="single-block">
       {#if !input}
         <button class="dropzone" onclick={pickInput} type="button">
-          <span class="dz-icon">+</span>
+          <span class="dz-icon"><ToolIcon id="choose-file" size={24} /></span>
           <span class="dz-title">Choose a PDF</span>
           <span class="dz-hint">We'll stamp without re-rasterizing.</span>
         </button>
@@ -637,10 +638,10 @@
     margin-bottom: -1px;
   }
   .mode-tabs .tab:hover {
-    color: var(--text-1);
+    color: var(--text);
   }
   .mode-tabs .tab.active {
-    color: var(--accent);
+    color: var(--accent-text);
     border-bottom-color: var(--accent);
   }
 
@@ -673,7 +674,7 @@
     gap: 4px;
   }
   .pos-grid button {
-    background: var(--bg-1);
+    background: var(--bg-2);
     color: var(--text-2);
     border: 1px solid var(--border);
     border-radius: var(--r-sm);
@@ -686,12 +687,12 @@
   .pos-grid button.active {
     background: var(--accent);
     border-color: var(--accent);
-    color: white;
+    color: var(--accent-ink);
   }
 
   .preview-wrap {
     margin-top: 4px;
-    background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
+    background: linear-gradient(180deg, var(--bg-2), var(--bg-2));
     border: 1px solid var(--border);
     border-radius: var(--r-md);
     padding: 16px;
@@ -739,7 +740,7 @@
     overflow: hidden;
   }
   .load-format button {
-    background: var(--bg-1);
+    background: var(--bg-2);
     color: var(--text-2);
     border: none;
     padding: 6px 12px;
@@ -748,7 +749,7 @@
   }
   .load-format button.active {
     background: var(--accent);
-    color: white;
+    color: var(--accent-ink);
   }
 
   .file-list {
@@ -759,7 +760,7 @@
     border-radius: var(--r-sm);
     max-height: 240px;
     overflow-y: auto;
-    background: var(--bg-1);
+    background: var(--bg-2);
   }
   .file-list li {
     display: flex;
@@ -780,7 +781,7 @@
   }
   .file-list .fn {
     flex: 1;
-    color: var(--text-1);
+    color: var(--text);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -818,7 +819,7 @@
     font-size: 13px;
   }
   .report-head {
-    color: var(--text-1);
+    color: var(--text);
   }
   .report-load {
     margin-top: 4px;

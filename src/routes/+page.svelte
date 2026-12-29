@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { onMount, onDestroy } from "svelte";
-  import { open } from "@tauri-apps/plugin-dialog";
+  import { keys, IS_WINDOWS } from "$lib/platform";
+  import { onMount, onDestroy, tick, untrack } from "svelte";
+  import { open } from "$lib/dialog";
   import { listen, type UnlistenFn } from "@tauri-apps/api/event";
   import ReaderPanel from "$lib/panels/ReaderPanel.svelte";
   import ToolboxPanel from "$lib/panels/ToolboxPanel.svelte";
@@ -99,103 +100,13 @@
   import { notify } from "$lib/notify";
   import { t, tStore } from "$lib/i18n";
   import type { RecentFile } from "$lib/recent";
-
-  type Feature = {
-    id: string;
-    label: string;
-    icon: string;
-    ready: boolean;
-    group: string;
-  };
-
-  /** Sidebar nav sections, in display order. Labels live in i18n `nav.group.*`. */
-  const NAV_GROUPS = [
-    "start",
-    "beacon",
-    "assemble",
-    "refine",
-    "convert",
-    "sign",
-    "automate",
-    "present",
-  ] as const;
-
-  const features: Feature[] = [
-    { id: "toolbox", group: "start", label: "Toolbox", icon: "▦", ready: true },
-    { id: "reader", group: "start", label: "Reader", icon: "▥", ready: true },
-    { id: "library", group: "start", label: "Library", icon: "❐", ready: true },
-    { id: "library-search", group: "start", label: "Search Library", icon: "⌕", ready: true },
-    { id: "beacon", group: "beacon", label: "Beacon AI", icon: "✦", ready: true },
-    { id: "search", group: "beacon", label: "Beacon Search", icon: "⌕", ready: true },
-    { id: "pii", group: "beacon", label: "PII Redact", icon: "◍", ready: true },
-    { id: "citations", group: "beacon", label: "Citations", icon: "❞", ready: true },
-    { id: "study", group: "beacon", label: "Study", icon: "⊜", ready: true },
-    { id: "glossary", group: "beacon", label: "Glossary", icon: "⌥", ready: true },
-    { id: "voice", group: "beacon", label: "Voice", icon: "◊", ready: true },
-    { id: "merge", group: "assemble", label: "Merge", icon: "⧉", ready: true },
-    { id: "interleave", group: "assemble", label: "Interleave", icon: "⇵", ready: true },
-    { id: "split", group: "assemble", label: "Split", icon: "⎯", ready: true },
-    { id: "split-chapter", group: "assemble", label: "Split by Chapter", icon: "✂", ready: true },
-    { id: "pages", group: "assemble", label: "Pages", icon: "▦", ready: true },
-    { id: "pages-list", group: "assemble", label: "Pages (list)", icon: "≣", ready: true },
-    { id: "edit-text", group: "refine", label: "Edit Text", icon: "✎", ready: true },
-    { id: "compress", group: "convert", label: "Compress", icon: "▼", ready: true },
-    { id: "extract", group: "convert", label: "Extract", icon: "❡", ready: true },
-    { id: "extract-images", group: "convert", label: "Extract Images", icon: "🖼", ready: true },
-    { id: "attachments", group: "convert", label: "Attachments", icon: "📎", ready: true },
-    { id: "encrypt", group: "sign", label: "Encrypt", icon: "▣", ready: true },
-    { id: "watermark", group: "refine", label: "Watermark", icon: "○", ready: true },
-    { id: "convert", group: "convert", label: "Convert", icon: "↔", ready: true },
-    { id: "metadata", group: "refine", label: "Metadata", icon: "ⓘ", ready: true },
-    { id: "numbers", group: "refine", label: "Numbers", icon: "№", ready: true },
-    { id: "sign", group: "sign", label: "Sign", icon: "✍", ready: true },
-    { id: "loom", group: "refine", label: "Loom (PDF/UA)", icon: "♿", ready: true },
-    { id: "crop", group: "refine", label: "Crop", icon: "⊟", ready: true },
-    { id: "rotate", group: "refine", label: "Rotate", icon: "⟳", ready: true },
-    { id: "images", group: "convert", label: "PDF → Images", icon: "🖼", ready: true },
-    { id: "blank-pages", group: "refine", label: "Remove Blank Pages", icon: "▯", ready: true },
-    { id: "insert", group: "assemble", label: "Insert", icon: "＋", ready: true },
-    { id: "headerfooter", group: "refine", label: "Header/Footer", icon: "≡", ready: true },
-    { id: "bates", group: "refine", label: "Bates", icon: "№", ready: true },
-    { id: "stamp", group: "refine", label: "Legal Stamp", icon: "✸", ready: true },
-    { id: "signet", group: "sign", label: "Signet", icon: "✍︎", ready: true },
-    { id: "signet-batch", group: "sign", label: "Batch Sign", icon: "✱", ready: true },
-    { id: "redact", group: "refine", label: "Redact", icon: "▮", ready: true },
-    { id: "veil", group: "refine", label: "Veil", icon: "🛡", ready: true },
-    { id: "compact", group: "refine", label: "Compact", icon: "📦", ready: true },
-    { id: "streamline", group: "refine", label: "Streamline (Fast Web View)", icon: "⚡", ready: true },
-    { id: "reflow", group: "convert", label: "Reflow (PDF → Word)", icon: "📝", ready: true },
-    { id: "tabulate", group: "convert", label: "Tabulate (PDF → Excel)", icon: "📊", ready: true },
-    { id: "mdexport", group: "convert", label: "Markdown (PDF → MD / HTML)", icon: "🅼", ready: true },
-    { id: "bind", group: "assemble", label: "Bind (PDF → EPUB)", icon: "📖", ready: true },
-    { id: "autoredact", group: "refine", label: "Auto-Redact", icon: "⊘", ready: true },
-    { id: "nup", group: "assemble", label: "N-up", icon: "▦", ready: true },
-    { id: "booklet", group: "assemble", label: "Booklet", icon: "📓", ready: true },
-    { id: "resize", group: "refine", label: "Resize Pages", icon: "⤢", ready: true },
-    { id: "markdown", group: "convert", label: "Markdown → PDF", icon: "Ⓜ", ready: true },
-    { id: "grayscale", group: "refine", label: "Grayscale", icon: "◐", ready: true },
-    { id: "invert", group: "refine", label: "Invert Colors", icon: "◑", ready: true },
-    { id: "labels", group: "refine", label: "Page Labels", icon: "ⅰ", ready: true },
-    { id: "flatten", group: "refine", label: "Flatten", icon: "▤", ready: true },
-    { id: "sanitize", group: "refine", label: "Sanitize", icon: "⊗", ready: true },
-    { id: "repair", group: "refine", label: "Repair", icon: "✚", ready: true },
-    { id: "ocr", group: "convert", label: "OCR", icon: "◉", ready: true },
-    { id: "tables", group: "convert", label: "Tables → CSV", icon: "⊞", ready: true },
-    { id: "diff", group: "present", label: "Diff", icon: "≢", ready: true },
-    { id: "diff3", group: "present", label: "Compare 3-way", icon: "⫲", ready: true },
-    { id: "stack", group: "present", label: "Compare", icon: "⇄", ready: true },
-    { id: "bedrock", group: "convert", label: "Archive (PDF/A)", icon: "⌬", ready: true },
-    { id: "press", group: "convert", label: "Press (PDF/X-4)", icon: "🖨", ready: true },
-    { id: "forms", group: "automate", label: "Forms", icon: "✎", ready: true },
-    { id: "quill-batch", group: "automate", label: "Quill Batch (CSV merge)", icon: "⋮", ready: true },
-    { id: "quill-designer", group: "automate", label: "Quill Designer (author fields)", icon: "✎", ready: true },
-    { id: "quill-autodetect", group: "automate", label: "Quill Auto-Detect (✨ propose fields)", icon: "✨", ready: true },
-    { id: "atelier", group: "automate", label: "Atelier (Recipes)", icon: "⚙", ready: true },
-    { id: "hopper", group: "automate", label: "Hopper (Watched Folders)", icon: "🪣", ready: true },
-    { id: "loupe", group: "automate", label: "Loupe (PDF/A check)", icon: "⌕", ready: true },
-    { id: "slides", group: "present", label: "Slides", icon: "▷", ready: true },
-    { id: "theater", group: "present", label: "Theater", icon: "❖", ready: true },
-  ];
+  import { features, NAV_GROUPS } from "$lib/features";
+  import ToolIcon from "$lib/components/ToolIcon.svelte";
+  import ChevronDown from "@lucide/svelte/icons/chevron-down";
+  import SearchIcon from "@lucide/svelte/icons/search";
+  import PictureInPicture from "@lucide/svelte/icons/picture-in-picture-2";
+  import { watchFileDrops } from "$lib/fileDrop";
+  import { installDragShim } from "$lib/dragShim";
 
   /** Sidebar nav sections, in display order. Items stay in `features` order. */
   const groupedFeatures = $derived(
@@ -206,6 +117,36 @@
   );
 
   let active = $state("toolbox");
+
+  // ---------- Sidebar sections ----------
+  // Folded sections are remembered. Going to a tool some other way (Toolbox,
+  // palette, shortcut) unfolds its section and scrolls the row into view.
+  const NAV_FOLDED_KEY = "slab.nav.folded.v1";
+  function loadFolded(): string[] {
+    try {
+      const saved = JSON.parse(localStorage.getItem(NAV_FOLDED_KEY) ?? "[]");
+      return Array.isArray(saved) ? saved.filter((g) => typeof g === "string") : [];
+    } catch {
+      return [];
+    }
+  }
+  let folded = $state<string[]>(loadFolded());
+  function setFolded(next: string[]) {
+    folded = next;
+    try { localStorage.setItem(NAV_FOLDED_KEY, JSON.stringify(next)); } catch { /* keep it for this session */ }
+  }
+  function toggleGroup(id: string) {
+    setFolded(folded.includes(id) ? folded.filter((g) => g !== id) : [...folded, id]);
+  }
+  $effect(() => {
+    const group = features.find((f) => f.id === active)?.group;
+    untrack(() => {
+      if (group && folded.includes(group)) setFolded(folded.filter((g) => g !== group));
+    });
+    void tick().then(() =>
+      document.querySelector(".nav-item.active")?.scrollIntoView({ block: "nearest" }),
+    );
+  });
   let paletteOpen = $state(false);
   let shortcutsOpen = $state(false);
 
@@ -358,6 +299,15 @@
     };
     tabs = [...tabs, tab];
     setActiveTab(tab.id);
+  }
+
+  /** A file dropped on the Reader or the Toolbox. Takes the place of the
+   *  current tab when that one is still empty. */
+  function openDropped(path: string) {
+    if (detached) return;
+    const current = tabs.find((t) => t.id === activeTabId);
+    openNewTab(path);
+    if (current && !current.initialPath && current.title === "New tab") closeTab(current.id);
   }
 
   function closeTab(id: string) {
@@ -866,6 +816,22 @@
         .catch(() => {});
     }
 
+    // Files dropped from the desktop, and drag to reorder where the webview
+    // can't do it by itself. Both run in the main and the detached windows.
+    if (isInTauri()) {
+      void watchFileDrops(
+        () => ({
+          root: document.querySelector("main.content, .detached-body"),
+          opensInReader: active === "reader" || active === "toolbox",
+        }),
+        openDropped,
+      ).then((stop) => {
+        if (gone) stop();
+        else cleanups.push(stop);
+      }).catch(() => {});
+      if (IS_WINDOWS) cleanups.push(installDragShim());
+    }
+
     // Cabinet: detect detached mode from URL params.
     let isDetached = false;
     try {
@@ -912,7 +878,11 @@
       }, 2000);
     }
   });
+  let gone = false;
+  const cleanups: (() => void)[] = [];
   onDestroy(() => {
+    gone = true;
+    cleanups.forEach((stop) => stop());
     window.removeEventListener("keydown", onGlobalKey);
     window.removeEventListener("slab:open-library-doc", onLibraryOpen as EventListener);
     window.removeEventListener("slab:focus-theater", onFocusTheater);
@@ -1003,8 +973,12 @@
 
   <nav aria-label="Primary">
     {#each groupedFeatures as g (g.id)}
-      <p class="nav-group-label">{$tStore(`nav.group.${g.id}`)}</p>
-      {#each g.items as f (f.id)}
+      {@const open = !folded.includes(g.id)}
+      <button class="nav-group-label" aria-expanded={open} onclick={() => toggleGroup(g.id)}>
+        <span>{$tStore(`nav.group.${g.id}`)}</span>
+        <span class="nav-group-chevron" class:folded={!open}><ChevronDown size={13} aria-hidden="true" /></span>
+      </button>
+      {#each open ? g.items : [] as f (f.id)}
         <div class="nav-row" class:active={active === f.id}>
           <button
             class="nav-item"
@@ -1014,7 +988,7 @@
             aria-current={active === f.id ? "page" : undefined}
             onclick={() => (active = f.id)}
           >
-            <span class="nav-icon" aria-hidden="true">{f.icon}</span>
+            <span class="nav-icon"><ToolIcon id={f.id} size={15} /></span>
             <span class="nav-label">{$tStore(`features.${f.id}`)}</span>
             {#if !f.ready}<span class="badge">soon</span>{/if}
           </button>
@@ -1028,7 +1002,7 @@
                 e.stopPropagation();
                 detachActive(f.id);
               }}
-            >⤢</button>
+            ><PictureInPicture size={14} aria-hidden="true" /></button>
           {/if}
         </div>
       {/each}
@@ -1036,9 +1010,9 @@
   </nav>
 
   <button class="palette-trigger" onclick={() => (paletteOpen = true)} title="Command palette">
-    <span class="pt-icon" aria-hidden="true">⌕</span>
+    <span class="pt-icon"><SearchIcon size={14} aria-hidden="true" /></span>
     <span class="pt-label">Jump to anything</span>
-    <span class="pt-kbd">⌘K</span>
+    <span class="pt-kbd">{keys("⌘K")}</span>
   </button>
 
   <div class="footer">
@@ -1072,21 +1046,21 @@
         title={$tStore("features.settings")}
         aria-label={$tStore("features.settings")}
         onclick={() => (active = "settings")}
-      >⚙</button>
+      ><ToolIcon id="settings" size={16} /></button>
       <button
         class="meta-btn"
         class:active={active === "plugins"}
         title={$tStore("features.plugins")}
         aria-label={$tStore("features.plugins")}
         onclick={() => (active = "plugins")}
-      >⊕</button>
+      ><ToolIcon id="plugins" size={16} /></button>
       <button
         class="meta-btn"
         class:active={active === "keymap"}
         title={$tStore("features.keymap")}
         aria-label={$tStore("features.keymap")}
         onclick={() => (active = "keymap")}
-      >⌨</button>
+      ><ToolIcon id="keymap" size={16} /></button>
       <span class="version">v{__APP_VERSION__}</span>
     </div>
   </div>
@@ -1113,13 +1087,13 @@
             aria-selected={t.id === activeTabId}
             onclick={() => setActiveTab(t.id)}
           >
-            <span class="tab-icon">▥</span>
+            <span class="tab-icon"><ToolIcon id="extract" size={13} /></span>
             <span class="tab-title">{t.title}</span>
           </button>
           <button
             class="tab-close"
             aria-label="Close tab"
-            title="Close (⌘W)"
+            title={keys("Close (⌘W)")}
             onclick={(e) => {
               e.stopPropagation();
               closeTab(t.id);
@@ -1129,7 +1103,7 @@
       {/each}
       <button
         class="tab-new"
-        title="New tab (⌘T)"
+        title={keys("New tab (⌘T)")}
         aria-label="Open a PDF in a new tab"
         onclick={pickAndOpenInNewTab}
       >+</button>
@@ -1374,17 +1348,38 @@
     padding-bottom: 8px;
   }
 
-  /* Section labels for the grouped nav — quiet, uppercase, airy. */
+  /* Section headings double as fold buttons. */
   .nav-group-label {
-    margin: 16px 10px 6px;
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    margin: 12px 0 2px;
+    padding: 4px 8px 4px 10px;
+    background: transparent;
+    border: 0;
+    border-radius: var(--r-sm);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: start;
     color: var(--text-3);
   }
+  .nav-group-label:hover {
+    background: transparent;
+    color: var(--text);
+  }
+  .nav-group-label:active {
+    transform: none;
+  }
   .nav-group-label:first-child {
-    margin-top: 2px;
+    margin-top: 0;
+  }
+  .nav-group-chevron {
+    display: inline-flex;
+    transition: transform 0.15s ease;
+  }
+  .nav-group-chevron.folded {
+    transform: rotate(-90deg);
   }
 
   .nav-item {
@@ -1396,7 +1391,7 @@
     border: 1px solid transparent;
     color: var(--text-2);
     padding: 6px 10px;
-    border-radius: var(--r-sm);
+    border-radius: var(--r-md);
     font-size: 13px;
     position: relative;
     transition: background 0.12s ease, color 0.12s ease;
@@ -1425,21 +1420,19 @@
     opacity: 0.55;
   }
   .nav-icon {
-    width: 24px;
-    height: 24px;
+    width: 18px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
-    text-align: center;
-    color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 10%, transparent);
-    border-radius: 7px;
+    color: var(--text-3);
     flex-shrink: 0;
-    transition: background 0.12s ease;
+    transition: color 0.12s ease;
+  }
+  .nav-item:hover .nav-icon {
+    color: var(--text);
   }
   .nav-item.active .nav-icon {
-    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: var(--accent-text);
   }
   .nav-label {
     flex: 1;
@@ -1523,7 +1516,7 @@
     font-size: 13px;
   }
   .palette-trigger:hover .pt-icon {
-    color: var(--accent);
+    color: var(--accent-text);
   }
   .pt-label {
     flex: 1;
@@ -1546,8 +1539,7 @@
   }
 
   .footer {
-    padding: 8px 10px;
-    border-top: 1px solid var(--border);
+    padding: 0;
     font-size: 11px;
     color: var(--text-3);
   }
@@ -1591,7 +1583,7 @@
   }
   .window-focus:hover {
     background: var(--bg-2);
-    color: var(--text-1);
+    color: var(--text);
   }
   .window-close {
     flex-shrink: 0;
@@ -1608,7 +1600,7 @@
   }
   .window-close:hover {
     background: var(--bg-2);
-    color: var(--text-1);
+    color: var(--text);
   }
 
   .content {
@@ -1636,11 +1628,11 @@
     gap: 4px;
     padding: 8px 4px 0;
     border-top: 1px solid var(--border);
-    margin-top: 8px;
   }
   .meta-btn {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
+    padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1654,7 +1646,7 @@
   .meta-btn:hover { background: var(--bg-3); color: var(--text); }
   .meta-btn.active {
     background: var(--bg-3);
-    color: var(--accent);
+    color: var(--accent-text);
     border-color: var(--accent);
   }
   .meta-row .version {
@@ -1672,7 +1664,7 @@
     margin: -8px -8px 12px;
     padding: 0 2px;
     border-bottom: 1px solid var(--border);
-    overflow-x: auto;
+    overflow: auto hidden;
     flex-shrink: 0;
     scrollbar-width: thin;
   }
@@ -1728,7 +1720,7 @@
     color: var(--text);
   }
   .tab-icon {
-    color: var(--accent);
+    color: var(--accent-text);
     opacity: 0.9;
     font-size: 11px;
     flex-shrink: 0;
@@ -1776,6 +1768,13 @@
     color: var(--text);
   }
 
+  /* The Reader uses the full window, so its tabs line up with it. */
+  .content > .tabstrip {
+    max-width: none;
+    width: auto;
+    margin: -8px 0 12px;
+  }
+
   /* ---------- Reader stack ---------- */
   /* All tabs are mounted; only the active one is displayed. Keeps pdfjs
      viewer state alive across switches. */
@@ -1799,12 +1798,12 @@
   /* Cabinet — detached-mode panel container (rare unsupported-panel case). */
   .detached-unsupported {
     padding: 24px;
-    color: var(--fg-2, #8a8e94);
+    color: var(--text-2);
     font-size: 13px;
     line-height: 1.5;
   }
   .detached-unsupported code {
-    background: var(--bg-1, #14161a);
+    background: var(--bg-2);
     padding: 1px 6px;
     border-radius: 4px;
     font-family: ui-monospace, SFMono-Regular, monospace;

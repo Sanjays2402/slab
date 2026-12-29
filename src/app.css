@@ -16,12 +16,17 @@
   --border-strong: #3a3a44;
   --text: #e8e8ee;
   --text-2: #a4a4b0;
-  --text-3: #6e6e7a;
+  --text-3: #8b8b98;
   --accent: #ff7a59;    /* Slab orange — warm, not corporate */
   --accent-2: #ff9d7e;
   --accent-ink: #1a0a02; /* readable text on a primary button */
-  --danger: #ff5a5a;
+  --danger: #ff6b6b;
   --success: #5ee2a5;
+  --warning: #f2b84b;
+  /* Accent for text and small icons. Light themes darken it to stay readable. */
+  --accent-text: var(--accent);
+  /* Quiet accent wash for selected rows, chips and icon tiles. */
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
 
   /* type */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display",
@@ -58,6 +63,8 @@
   --panel-2: var(--bg-3);
   --line: var(--border);
 
+  color-scheme: dark;
+  accent-color: var(--accent);
   color: var(--text);
   background: var(--bg);
   font-family: var(--font-sans);
@@ -79,7 +86,7 @@
   --border-strong: #3a3a44;
   --text: #e8e8ee;
   --text-2: #a4a4b0;
-  --text-3: #6e6e7a;
+  --text-3: #8b8b98;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
 }
@@ -95,7 +102,7 @@
   --border-strong: #34343e;
   --text: #f0f0f5;
   --text-2: #b4b4c0;
-  --text-3: #7d7d89;
+  --text-3: #8e8e9b;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.6);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.65);
 }
@@ -111,7 +118,7 @@
   --border-strong: #c9c9d2;
   --text: #16161a;
   --text-2: #4d4d57;
-  --text-3: #828292;
+  --text-3: #6a6a78;
   --shadow-sm: 0 1px 2px rgba(15, 15, 20, 0.08);
   --shadow-md: 0 4px 16px rgba(15, 15, 20, 0.12);
 }
@@ -127,9 +134,17 @@
   --border-strong: #b8b8c2;
   --text: #0a0a0c;
   --text-2: #3a3a44;
-  --text-3: #72727e;
+  --text-3: #666672;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+:root:is([data-theme="light"], [data-theme="white"]) {
+  color-scheme: light;
+  --danger: #c62f2f;
+  --success: #14774a;
+  --warning: #8f5a00;
+  --accent-text: color-mix(in srgb, var(--accent) 58%, #000);
 }
 
 /* Accent overrides — applied per [data-accent]. The default is orange
@@ -227,8 +242,11 @@ button.ghost:hover {
   color: var(--text);
 }
 button:disabled {
-  opacity: 0.4;
+  opacity: 0.45;
   cursor: not-allowed;
+}
+button.primary:disabled {
+  box-shadow: none;
 }
 
 /* =====================================================================
@@ -321,7 +339,13 @@ button:disabled {
   }
 }
 
-input[type="text"] {
+/* Form controls. :where() keeps specificity at zero, so a screen can still
+ * restyle its own controls, but nothing falls back to bare browser widgets. */
+:where(
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
+    select,
+    textarea
+  ) {
   font-family: inherit;
   font-size: inherit;
   background: var(--bg-2);
@@ -329,10 +353,79 @@ input[type="text"] {
   color: var(--text);
   padding: 8px 12px;
   border-radius: var(--r-md);
-  outline: none;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
 }
-input[type="text"]:focus {
+:where(input, select, textarea):where(:hover:not(:disabled)) {
+  border-color: var(--border-strong);
+}
+:where(
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
+    select,
+    textarea
+  ):focus {
+  outline: none;
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+::placeholder {
+  color: var(--text-3);
+  opacity: 1;
+}
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-inline-end: 32px !important;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-2) 50%),
+    linear-gradient(135deg, var(--text-2) 50%, transparent 50%) !important;
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50% !important;
+  background-size: 5px 5px !important;
+  background-repeat: no-repeat !important;
+}
+:dir(rtl) select {
+  background-position: 12px 50%, 17px 50% !important;
+}
+option {
+  background: var(--bg-3);
+  color: var(--text);
+}
+:where(input[type="checkbox"], input[type="radio"]) {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex-shrink: 0;
+  vertical-align: -2px;
+}
+input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--border-strong);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+input[type="range"]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
 }
 
 ::-webkit-scrollbar {
@@ -358,16 +451,50 @@ input[type="text"]:focus {
   gap: 16px;
 }
 
-.content-header h1 {
+.content-header h1,
+.tool-title {
   margin: 0;
   font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.2px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.3px;
+  color: var(--text);
 }
 .subtitle {
   margin: 4px 0 24px;
+  max-width: 96ch;
+  text-wrap: pretty;
   color: var(--text-2);
   font-size: 13px;
+  line-height: 1.55;
+}
+/* Inside a tool that spaces its own sections, the gap does the rest. */
+.tool-title ~ .subtitle,
+.title-row ~ .subtitle,
+.title ~ .subtitle {
+  margin-bottom: 8px;
+}
+:where(h2) {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+:where(h3) {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.tool-tag {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  vertical-align: 3px;
 }
 
 .dropzone {
@@ -376,7 +503,7 @@ input[type="text"]:focus {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 60px;
+  padding: 52px 32px;
   background: var(--bg-2);
   border: 1.5px dashed var(--border-strong);
   border-radius: var(--r-lg);
@@ -389,9 +516,20 @@ input[type="text"]:focus {
   color: var(--text);
 }
 .dz-icon {
-  font-size: 32px;
-  color: var(--accent);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 4px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  font-size: 26px;
+  color: var(--accent-text);
   line-height: 1;
+  transition: transform 0.15s ease;
+}
+.dropzone:hover .dz-icon {
+  transform: translateY(-2px);
 }
 .dz-title {
   font-size: 15px;
@@ -399,7 +537,7 @@ input[type="text"]:focus {
   color: var(--text);
 }
 .dz-hint {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--text-3);
 }
 
@@ -462,7 +600,7 @@ input[type="text"]:focus {
   color: var(--text);
 }
 .file-meta {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-3);
   margin-top: 2px;
 }
@@ -501,7 +639,7 @@ input[type="text"]:focus {
 }
 .seg > button.tab-active {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .field {
@@ -517,7 +655,7 @@ input[type="text"]:focus {
   font-weight: 500;
 }
 .field-hint {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-3);
 }
 .field input[type="text"],
@@ -541,7 +679,7 @@ input[type="text"]:focus {
   display: flex;
   gap: 8px;
 }
-.row input {
+.row input:not([type="checkbox"], [type="radio"]) {
   flex: 1;
 }
 
@@ -559,13 +697,13 @@ input[type="text"]:focus {
   border: 1px solid var(--border);
 }
 .status.ok {
-  background: rgba(94, 226, 165, 0.08);
-  border-color: rgba(94, 226, 165, 0.3);
+  background: color-mix(in srgb, var(--success) 9%, transparent);
+  border-color: color-mix(in srgb, var(--success) 32%, transparent);
   color: var(--success);
 }
 .status.err {
-  background: rgba(255, 90, 90, 0.08);
-  border-color: rgba(255, 90, 90, 0.3);
+  background: color-mix(in srgb, var(--danger) 9%, transparent);
+  border-color: color-mix(in srgb, var(--danger) 32%, transparent);
   color: var(--danger);
 }
 
@@ -674,7 +812,7 @@ input[type="text"]:focus {
     radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 60%),
     radial-gradient(ellipse at 100% 90%, rgba(122, 139, 255, .14), transparent 60%), var(--bg);
 }
-:root[data-theme="glass"] :is(.sidebar, .topbar, .settings-panel, .file-card, .dropzone, .split-preview, .saved-files) {
+:root[data-theme="glass"] :is(.sidebar, .topbar, .file-card, .dropzone, .split-preview, .saved-files) {
   background: var(--bg-2);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, .05);
@@ -688,11 +826,32 @@ input[type="text"]:focus {
 }
 @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
   :root[data-theme="glass"] { --bg-2: #182235; --bg-3: #2a364d; }
-  :root[data-theme="glass"] :is(.sidebar, .topbar, .settings-panel, .file-card, .dropzone, .split-preview, .saved-files) {
+  :root[data-theme="glass"] :is(.sidebar, .topbar, .file-card, .dropzone, .split-preview, .saved-files) {
     -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
   }
 }
 
 @media (prefers-contrast: more) {
   :root[data-theme="glass"] { --border: rgba(241, 245, 255, .5); --border-strong: rgba(241, 245, 255, .7); --text-3: #bbc7db; --bg-2: #182235; --bg-3: #2a364d; }
+}
+
+/* A file from the desktop is hovering over this tool's file button. */
+.file-drop-target {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 3px;
+  background-color: var(--accent-soft) !important;
+}
+main.file-drop-target {
+  outline-offset: -8px;
+  background-color: transparent !important;
+}
+.dragging-item,
+.dragging-item * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+/* Path field plus Browse button. */
+label:has(> .input-row) {
+  width: 100%;
 }

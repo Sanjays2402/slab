@@ -227,11 +227,7 @@
 
 <section class="theater-panel" aria-label="Theater presenter controls">
   <header class="head">
-    <h2>
-      <span class="icon" aria-hidden="true">🎬</span>
-      Theater
-      <span class="badge">v2.3.0</span>
-    </h2>
+    <h1 class="tool-title">Theater</h1>
     {#if state}
       <span class="elapsed" aria-live="polite">{elapsedLabel}</span>
     {/if}
@@ -394,39 +390,21 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    padding: 16px;
-    color: var(--panel-fg, #e6e6e6);
-    font-family: var(--ui-font, system-ui, -apple-system, sans-serif);
+    color: var(--text);
+    font-family: var(--font-sans);
   }
 
   .head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid var(--panel-border, rgba(255, 255, 255, 0.08));
+    border-bottom: 1px solid var(--border);
     padding-bottom: 10px;
-  }
-  .head h2 {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 16px;
-    font-weight: 600;
-    margin: 0;
-  }
-  .head .icon { font-size: 18px; }
-  .head .badge {
-    font-size: 10px;
-    padding: 2px 6px;
-    border-radius: 99px;
-    background: var(--accent-dim, rgba(218, 165, 32, 0.15));
-    color: var(--accent, #daa520);
-    letter-spacing: 0.04em;
   }
   .elapsed {
     font-variant-numeric: tabular-nums;
     font-size: 13px;
-    color: var(--accent, #daa520);
+    color: var(--accent-text);
   }
 
   .empty-state {
@@ -434,19 +412,18 @@
     flex-direction: column;
     gap: 12px;
     padding: 20px;
-    border: 1px dashed var(--panel-border, rgba(255, 255, 255, 0.1));
+    border: 1px dashed var(--border);
     border-radius: 10px;
-    text-align: center;
+    align-items: flex-start;
   }
-  .muted { color: var(--muted-fg, #999); font-size: 13px; margin: 0; }
-  .hint { color: var(--muted-fg, #777); font-size: 12px; margin: 0; }
+  .muted { color: var(--text-2); font-size: 13px; margin: 0; }
+  .hint { color: var(--text-2); font-size: 12px; margin: 0; }
   .hint-soft {
-    color: var(--muted-fg, #888);
+    color: var(--text-2);
     font-size: 12px;
-    margin: 8px 0 0;
-    max-width: 320px;
+    margin: 0;
+    max-width: 60ch;
     line-height: 1.45;
-    text-align: center;
   }
 
   .status-row {
@@ -467,22 +444,22 @@
     gap: 8px;
     padding: 8px 10px;
     border-radius: 8px;
-    background: var(--btn-bg, rgba(255, 255, 255, 0.04));
-    border: 1px solid var(--panel-border, rgba(255, 255, 255, 0.08));
+    background: var(--bg-3);
+    border: 1px solid var(--border);
     color: inherit;
     cursor: pointer;
     transition: background 0.12s ease, border-color 0.12s ease;
     font-size: 13px;
   }
-  .overlays button:hover { background: var(--btn-bg-hover, rgba(255, 255, 255, 0.08)); }
+  .overlays button:hover { background: var(--bg-3); }
   .overlays button.active {
-    border-color: var(--accent, #daa520);
-    background: var(--accent-dim, rgba(218, 165, 32, 0.12));
-    color: var(--accent, #daa520);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-text);
   }
   .dot {
     width: 10px; height: 10px; border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--border-strong);
   }
   .dot-black { background: #000; }
   .dot-white { background: #fff; }
@@ -494,45 +471,45 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-top: 1px solid var(--panel-border, rgba(255, 255, 255, 0.08));
+    border-top: 1px solid var(--border);
     padding-top: 10px;
   }
-  .muted-small { color: var(--muted-fg, #999); font-size: 12px; }
+  .muted-small { color: var(--text-2); font-size: 12px; }
   .ink-buttons { display: flex; gap: 6px; }
   .ink-buttons button {
     padding: 6px 10px;
     border-radius: 6px;
-    background: var(--btn-bg, rgba(255, 255, 255, 0.04));
-    border: 1px solid var(--panel-border, rgba(255, 255, 255, 0.08));
+    background: var(--bg-3);
+    border: 1px solid var(--border);
     color: inherit;
     cursor: pointer;
     font-size: 12px;
   }
   .ink-buttons button:disabled { opacity: 0.4; cursor: not-allowed; }
-  .ink-buttons .danger:not(:disabled):hover { color: #ff6b6b; }
+  .ink-buttons .danger:not(:disabled):hover { color: var(--danger); }
 
   .ink-pad {
     position: relative;
     aspect-ratio: 5 / 3;
-    border: 1px solid var(--panel-border, rgba(255, 255, 255, 0.12));
+    border: 1px solid var(--border);
     border-radius: 8px;
-    background: var(--panel-bg, #0d0d0d);
+    background: var(--bg-2);
     overflow: hidden;
     touch-action: none;
   }
   .ink-pad svg { width: 100%; height: 100%; display: block; }
   .pad-hint {
     position: absolute; bottom: 6px; left: 8px; right: 8px;
-    font-size: 11px; color: var(--muted-fg, #888);
+    font-size: 11px; color: var(--text-2);
     pointer-events: none;
   }
 
   .cheats {
-    border-top: 1px solid var(--panel-border, rgba(255, 255, 255, 0.08));
+    border-top: 1px solid var(--border);
     padding-top: 10px;
     font-size: 12px;
   }
-  .cheats summary { cursor: pointer; user-select: none; color: var(--muted-fg, #aaa); }
+  .cheats summary { cursor: pointer; user-select: none; color: var(--text-2); }
   .cheats dl {
     display: grid;
     grid-template-columns: max-content 1fr;
@@ -540,13 +517,13 @@
     margin: 8px 0 0;
   }
   .cheats dt { display: flex; gap: 4px; align-items: center; }
-  .cheats dd { margin: 0; color: var(--muted-fg, #aaa); }
+  .cheats dd { margin: 0; color: var(--text-2); }
   kbd {
     display: inline-block;
     padding: 1px 6px;
     border-radius: 4px;
-    background: var(--kbd-bg, rgba(255, 255, 255, 0.07));
-    border: 1px solid var(--panel-border, rgba(255, 255, 255, 0.12));
+    background: var(--bg-3);
+    border: 1px solid var(--border);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 11px;
   }
@@ -554,8 +531,8 @@
   .primary {
     padding: 10px 14px;
     border-radius: 8px;
-    background: var(--accent, #daa520);
-    color: var(--accent-fg, #1a1a1a);
+    background: var(--accent);
+    color: var(--accent-ink);
     border: none;
     cursor: pointer;
     font-weight: 600;
@@ -565,24 +542,24 @@
   .ghost {
     padding: 6px 10px;
     background: transparent;
-    border: 1px solid var(--panel-border, rgba(255, 255, 255, 0.12));
+    border: 1px solid var(--border);
     border-radius: 6px;
     color: inherit;
     cursor: pointer;
     font-size: 12px;
   }
   .ghost.danger:not(:disabled):hover {
-    color: #ff6b6b;
-    border-color: #ff6b6b;
+    color: var(--danger);
+    border-color: var(--danger);
   }
-  .danger { color: #ff6b6b; }
+  .danger { color: var(--danger); }
 
   .err {
     padding: 10px;
     border-radius: 8px;
-    background: rgba(255, 107, 107, 0.08);
-    border: 1px solid rgba(255, 107, 107, 0.3);
-    color: #ff6b6b;
+    background: color-mix(in srgb, var(--danger) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+    color: var(--danger);
     font-size: 12px;
   }
   .err p { margin: 4px 0 8px; }
@@ -590,7 +567,7 @@
     padding: 4px 10px;
     border-radius: 4px;
     background: transparent;
-    border: 1px solid rgba(255, 107, 107, 0.4);
+    border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
     color: inherit;
     cursor: pointer;
     font-size: 11px;
