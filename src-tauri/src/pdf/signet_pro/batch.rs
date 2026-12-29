@@ -1,7 +1,6 @@
 //! Batch signing — sign every `*.pdf` in a folder, with progress events.
 //!
-//! Acrobat Pro's "Batch Sign" feature costs $239/yr and only runs on Windows.
-//! Slab's version runs offline, parallel via rayon, on every desktop platform,
+//! Runs offline, parallel via rayon, on every desktop platform,
 //! and surfaces progress events the UI can subscribe to.
 //!
 //! Task 5 of the v3.11.0 Signet Pro plan. The driver here is signer-agnostic:

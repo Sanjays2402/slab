@@ -11,7 +11,7 @@
 //! # Rules this pass enforces
 //!
 //! - Every page MUST have a `/TrimBox`. If absent, synthesise:
-//!   1. Copy from `/CropBox` if present (Acrobat's preferred fallback).
+//!   1. Copy from `/CropBox` if present (the usual fallback).
 //!   2. Otherwise copy from `/MediaBox`.
 //! - `/TrimBox` MUST satisfy `TrimBox ⊆ MediaBox`. If the existing
 //!   TrimBox extends beyond MediaBox (a malformed input), clamp it.

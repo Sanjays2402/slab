@@ -1231,7 +1231,7 @@
   //
   // Four new verbs added on top of the v3.50 CRUD:
   //   - update filter in place (re-pin the rail onto an existing view)
-  //   - duplicate (fork the filter as "<name> (copy)" — Notion convention)
+  //   - duplicate (fork the filter as "<name> (copy)")
   //   - pin / unpin (anchor to top of rail, surfaces with a ★ glyph)
   //   - reorder (drag-handle target — full-list atomic re-stamp)
   //

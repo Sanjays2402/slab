@@ -2,7 +2,7 @@
 //!
 //! v3.10.0 — single-pass verifier for adbe.pkcs7.detached signatures.
 //!
-//! Per ISO 32000-1 §12.8 + Adobe profile:
+//! Per ISO 32000-1 §12.8 and the `adbe.pkcs7.detached` profile:
 //!
 //! 1. Walk AcroForm.Fields to collect all `/FT /Sig` fields.
 //! 2. For each, read `/V → Sig dict → /ByteRange + /Contents`.
@@ -17,7 +17,7 @@
 //! 8. Compute Coverage: FullDocument iff `byte_range[0] == 0`,
 //!    `byte_range[1] == hex_open`, and `byte_range[2] + byte_range[3]
 //!    == file_len`. Otherwise PartialDocument (an incremental update
-//!    was appended after the signature — Acrobat does the same check).
+//!    was appended after the signature ).
 //! 9. Run [`TrustStore::verify_chain`] for ChainStatus.
 //!
 //! Revocation (CRL / OCSP) is intentionally **not** checked in v3.10.0.

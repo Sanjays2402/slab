@@ -100,7 +100,7 @@ export function createPagesHistory(
     store,
     push(op) {
       // Truncate redo branch — pushing after an undo collapses the
-      // future history (matches the Linear / VS Code / Figma model).
+      // future history (the usual editor model).
       ops = ops.slice(0, cursor);
       ops.push(op);
       // FIFO evict if over cap.

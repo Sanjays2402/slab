@@ -631,7 +631,7 @@ export function reconcilePendingStateFacet(
 //
 // The panel was mouse-only: you could search, sort, and triage, but
 // reaching a row, running/retrying it, or opening it all needed the
-// pointer. This adds Raycast-grade keyboard control with ONE virtual
+// pointer. This adds full keyboard control with ONE virtual
 // cursor spanning BOTH lists (failures first, then pending) so a single
 // arrow walk crosses the whole queue. Enter activates the focused row
 // (the component runs a pending doc or retries a failed one by section);

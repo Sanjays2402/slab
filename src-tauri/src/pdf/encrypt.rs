@@ -64,7 +64,7 @@ pub fn encrypt(input: &Path, output: &Path, password: &str) -> Result<(), PdfErr
     Ok(())
 }
 
-/// AES-256 belongs to PDF 2.0; older files declare it as an Adobe extension.
+/// AES-256 belongs to PDF 2.0; older files declare it as a vendor extension.
 fn declare_aes256(doc: &mut Document) -> Result<(), PdfError> {
     if doc.version.as_str() >= "2.0" {
         return Ok(());

@@ -6,7 +6,7 @@
   // accent colour, and density. Backend persistence lives in
   // `slab_ui_config_write` (writes `~/.slab/config.toml [ui]`).
   //
-  // Design intent (Linear / Raycast quality bar):
+  // Design intent :
   //   - Each setting is a "row" with a label + description on the left
   //     and the chooser (segmented or swatch grid) on the right.
   //   - Changes apply *live* via the `theme` store — no Apply button.

@@ -7,7 +7,7 @@
   // at materialise time so adding new actions in future releases
   // never breaks an older config).
   //
-  // Design intent (Linear / Raycast bar):
+  // Design intent :
   //   - Each row = label on the left + a click-to-capture pill on the
   //     right + (optionally) an "override" badge.
   //   - Clicking a pill enters capture mode: the next non-modifier

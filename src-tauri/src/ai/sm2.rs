@@ -1,6 +1,6 @@
 // SM-2-lite scheduler for Study Mode flashcards.
 //
-// This is a deliberately *simplified* SuperMemo-2: we keep `ease_factor`
+// This is a deliberately *simplified* SM-2: we keep `ease_factor`
 // (called "EF" in the literature) and an integer `interval_days` between
 // reviews. The user's rating drives the update:
 //

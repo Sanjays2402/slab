@@ -2,8 +2,7 @@
 //
 // Typed bridge to the Rust Hopper engine in `src-tauri/src/pdf/hopper/`.
 // Hopper watches one or more folders for newly-dropped PDFs and runs an
-// Atelier recipe + AI-rename + auto-file pipeline on each one. Think
-// Hazel × Adobe AutoActions × a local AI paralegal, all offline.
+// Atelier recipe + AI-rename + auto-file pipeline on each one.  All offline.
 //
 // Event stream: every completed pipeline run is broadcast as a Tauri
 // event named `hopper://run-completed` carrying a `RunRecord`. The UI
@@ -3715,8 +3714,7 @@ export function isNoopDrop(
 // Alt+Arrow (not bare Arrow) is the deliberate chord: bare ArrowUp/
 // Down on a focused button is browser-default focus movement / page
 // scroll, and the cascade-undo popover already claims bare Arrow keys
-// when open. Alt+Arrow is the de-facto reorder convention (matches
-// macOS list reordering, Notion, Linear).
+// when open. Alt+Arrow is the de-facto reorder convention (it matches macOS list reordering).
 
 /** A resolved keyboard reorder intent. `move-up` / `move-down` carry
  *  the destination index already clamped to the chain; `none` means

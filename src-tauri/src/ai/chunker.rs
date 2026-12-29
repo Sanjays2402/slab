@@ -37,7 +37,7 @@ pub struct Chunk {
     /// 1-indexed page number this chunk came from.
     pub page: u32,
     /// 0-indexed sequence within the page. Lets us reconstruct order
-    /// and dedupe re-indexing without UPDATE-WHERE acrobatics.
+    /// and dedupe re-indexing without extra UPDATE queries.
     pub idx_in_page: u32,
     /// The actual text content. Already whitespace-collapsed.
     pub text: String,

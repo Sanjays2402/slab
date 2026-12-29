@@ -317,7 +317,7 @@
   <h1>Bates numbering</h1>
   <p class="subtitle">
     Stamp a prefix + zero-padded counter onto every page. Chain across an entire
-    production set. Outputs a Relativity / Concordance / Everlaw load file.
+    production set. Outputs a load file for document review platforms.
   </p>
 </header>
 

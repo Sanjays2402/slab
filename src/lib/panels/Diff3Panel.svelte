@@ -6,8 +6,7 @@
   // them into a `ThreeWayDiff` where every base line is classified
   // Unchanged / MineOnly / TheirsOnly / BothAgree / Conflict.
   //
-  // Litera Compare charges $400/seat/yr for this exact feature. Adobe
-  // Acrobat doesn't ship 3-way at all. We do, free + offline.
+  // Runs offline.
 
   import { invoke } from "@tauri-apps/api/core";
   import { open, save } from "$lib/dialog";
@@ -258,8 +257,7 @@
 
   // v3.24.0 "Stack Pro" — Task 6: shareable three-way redline PDF.
   // Bakes the full ThreeWayDiff into a colour-coded 3-column PDF so the
-  // recipient doesn't need Slab installed to read it. Litera Compare
-  // charges $400/seat/yr for this; we ship it free + offline.
+  // recipient doesn't need Slab installed to read it.
   type Diff3ExportResult = {
     pages: number;
     conflicts: number;
@@ -308,7 +306,7 @@
     <p class="subtitle">
       Drop a common ancestor PDF plus two divergent revisions. Slab classifies
       every base line as unchanged, mine-only, theirs-only, agreement, or
-      conflict — the feature Litera Compare charges $400/seat/yr for.
+      conflict.
     </p>
   </header>
 

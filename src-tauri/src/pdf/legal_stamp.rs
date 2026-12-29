@@ -9,8 +9,7 @@
 //
 // Buyer story: a paralegal opens 200 PDFs, drags them onto Slab, picks
 // "CONFIDENTIAL — Attorney Eyes Only" from a dropdown, hits Apply. Done.
-// Adobe Acrobat makes you script this in JavaScript or buy "Action
-// Wizard" (paid add-on).
+//
 
 use crate::pdf::geometry::PageGeometry;
 use crate::pdf::overlay;

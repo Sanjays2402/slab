@@ -14,16 +14,13 @@
 //! ## Why this exists
 //!
 //! - Paralegals routinely have a 2,000-PDF discovery folder that needs
-//!   to be sliced into per-matter sub-folders. Adobe Acrobat has no
-//!   equivalent — every batch action is per-file dialog hell.
-//! - Hazel ($42) can do generic moves but is mac-only and has no
-//!   PDF-aware predicates (page count, text contains).
+//!   to be sliced into per-matter sub-folders.  Rules can look at page count and text, not just the file name.
 //! - Slab's wedge: enterprise-grade local PDF automation, zero cloud.
 //!
 //! ## Buy-button test
 //!
 //! - **Pick-us**: "drop 4,000 PDFs in inbox, get routed by my rules in
-//!   30 seconds" — Acrobat literally cannot.
+//!   30 seconds" .
 //! - **Tell-a-friend**: the dry-run preview table itself is a wow.
 //!
 //! ## Module layout
@@ -174,9 +171,7 @@ pub struct BackfillRun {
 /// `recursive = true` is the v3.39 round-10 follow-on: paralegals
 /// routinely have a discovery dump shaped like `discovery/2024-Q1/`,
 /// `discovery/2024-Q2/`, … and they want to point Hopper at
-/// `discovery/` once and have every sub-folder swept. Hazel can't do
-/// PDF-aware predicates *and* recurse; Acrobat batch actions can't
-/// recurse at all.
+/// `discovery/` once and have every sub-folder swept.
 ///
 /// `max_depth = None` means "no cap, walk forever". `Some(n)` caps the
 /// recursion at `n` levels below `folder` (0 = same as

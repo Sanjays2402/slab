@@ -6,7 +6,7 @@
 //! Optionally flatten each output and/or pack everything into a ZIP. Always
 //! writes a `_slab_quill_batch_load_file.csv` next to the outputs for review.
 //!
-//! v3.25.0 "Quill Pro" — the buyer-magnet Acrobat-Data-Merge killer.
+//! v3.25.0 "Quill Pro"  — mail merge for PDF forms.
 
 use crate::pdf::forms;
 use serde::{Deserialize, Serialize};
@@ -23,8 +23,7 @@ pub struct BatchSpec {
     /// substitution. If the rendered name has no `.pdf` extension, one is
     /// appended.
     pub filename_template: String,
-    /// If true, flatten the AcroForm after fill so the output PDFs open
-    /// in Preview / Foxit / etc. with no editable widgets left.
+    /// If true, flatten the AcroForm after fill so the output PDFs open in any viewer with no editable widgets left.
     #[serde(default)]
     pub flatten: bool,
     /// If `Some(name)`, also write `<out_dir>/<name>.zip` containing all

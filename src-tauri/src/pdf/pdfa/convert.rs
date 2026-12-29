@@ -23,9 +23,7 @@
 //! The orchestrator is **non-destructive to fonts** — the mutating
 //! embedding pass is deferred to v3.0.1 (Slice 4). For now we refuse
 //! the conversion when fonts are missing rather than emit invalid
-//! PDF/A; the alternative is silently producing a non-conformant file
-//! and that's exactly what Adobe / Ghostscript do today (and what we
-//! refuse to do).
+//! PDF/A; the alternative is silently producing a non-conformant file, which we refuse to do.
 
 use super::font_audit::audit_fonts;
 use super::output_intent::inject_output_intent_and_metadata;

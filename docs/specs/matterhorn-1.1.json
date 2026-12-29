@@ -325,7 +325,7 @@
       "title": "Miscellaneous",
       "isoClause": "—",
       "failureConditions": [
-        { "id": "31-001", "title": "Document fails PAC 2024 ruleset for reasons not enumerated above.", "verdict": "human" },
+        { "id": "31-001", "title": "Document fails a PDF/UA check that is not listed above.", "verdict": "human" },
         { "id": "31-002", "title": "Conformance claim (XMP) does not match actual conformance.", "verdict": "auto" }
       ]
     }

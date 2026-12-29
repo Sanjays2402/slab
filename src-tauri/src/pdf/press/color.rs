@@ -17,12 +17,9 @@
 //! - Insert the output-intent ICC profile as a `/DefaultRGB`-style colour
 //!   space in `/Resources/ColorSpace` on every page that lacks one.
 //! - Leave the content stream untouched. PDF readers, RIPs, and
-//!   validators that honour `/DefaultRGB` (which is all of them since
-//!   Acrobat 6) will see the device colour ops as ICC-tagged.
+//!   validators that honour `/DefaultRGB` (all modern ones) will see the device colour ops as ICC-tagged.
 //!
-//! This is the approach Adobe Acrobat Pro uses for "Convert to PDF/X-4"
-//! and what PitStop and callas pdfToolbox both produce. It's the
-//! lowest-risk path to ISO 15930-7 §6.2.4 compliance.
+//! This is the lowest-risk path to ISO 15930-7 §6.2.4 compliance.
 //!
 //! # Out of scope for Slice 2
 //!

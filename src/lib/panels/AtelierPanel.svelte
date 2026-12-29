@@ -529,8 +529,7 @@
               {:else if s.kind === "convert-to-docx"}
                 <p class="muted small">
                   Terminal step. Output files are written as <code>.docx</code>
-                  (not <code>.pdf</code>) — paralegals open them straight in Word.
-                  Acrobat $239/yr; Slab free + offline.
+                  (not <code>.pdf</code>) and open straight in Word.
                 </p>
                 <label>
                   <input
@@ -581,8 +580,7 @@
               {:else if s.kind === "convert-to-xlsx"}
                 <p class="muted small">
                   Terminal step. Output files are written as <code>.xlsx</code>
-                  — open straight in Excel or Numbers. Adobe Acrobat Pro
-                  $239/yr cloud-only; Slab free + offline + batch.
+                  and open in any spreadsheet app.
                 </p>
                 <label>
                   <input
@@ -629,8 +627,7 @@
               {:else if s.kind === "convert-to-pptx"}
                 <p class="muted small">
                   Terminal step. One slide per PDF page with title + bullets.
-                  Output is <code>.pptx</code> — open in PowerPoint, Keynote,
-                  or Google Slides. Fully offline.
+                  Output is <code>.pptx</code> and opens in any presentation app.
                 </p>
                 <label>
                   <input

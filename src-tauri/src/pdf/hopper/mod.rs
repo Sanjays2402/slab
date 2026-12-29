@@ -8,11 +8,7 @@
 //!
 //! ## Why this exists
 //!
-//! Adobe AutoActions are gated behind enterprise Acrobat licensing
-//! (~$300+/user/yr). Hazel ($42 one-time) has no PDF-aware steps.
-//! PDF Expert ships zero folder automation. Slab v3.20.0 is the only
-//! consumer desktop product that bundles drop-folder PDF automation
-//! with local AI rename — for free.
+//! Drop-folder PDF automation with a local AI rename, running entirely on the user's computer.
 //!
 //! ## Module layout
 //!

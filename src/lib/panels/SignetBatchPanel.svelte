@@ -2,8 +2,7 @@
   // v3.11.0 "Signet Pro" — Batch Sign panel.
   //
   // Drop a folder of PDFs in, get signed PDFs out — in parallel, offline.
-  // Acrobat Pro charges $239/yr for this exact workflow and only on Windows.
-  // Slab does it free, on every desktop OS, with rayon parallelism and a
+  // Works on every desktop OS, with rayon parallelism and a
   // live progress event stream.
 
   import { invoke } from "@tauri-apps/api/core";
@@ -178,7 +177,7 @@
     <h1 class="tool-title">Signet Pro — Batch Sign</h1>
     <p class="subtitle">
       Drop a folder of PDFs, get signed copies out. Runs in parallel across all
-      CPU cores, 100% offline. Acrobat Pro charges $239/yr for this.
+      CPU cores, 100% offline.
     </p>
   </header>
 

@@ -67,7 +67,7 @@
       icon: "🪣",
       title: "Hopper — drop, and it's done",
       body:
-        "Point Hopper at a folder — ~/Downloads, a scanner output, a shared inbox — and every PDF that lands gets your Atelier recipe run on it, an AI-suggested filename, and a final resting place. Hazel + Adobe AutoAction + an AI paralegal, locally, for free.",
+        "Point Hopper at a folder — ~/Downloads, a scanner output, a shared inbox — and every PDF that lands gets your Atelier recipe run on it, an AI-suggested filename, and a final resting place.  All on your computer, for free.",
       hint: keys("⇧⌘H opens Hopper. Watch one folder; thousands of files later you'll wonder how you lived without it."),
     },
     {
@@ -75,7 +75,7 @@
       title: "Hopper Conditions — route by rule",
       body:
         "New in v3.21.0. Drop everything into one inbox; Hopper routes by rules you write once. Tax PDFs → ~/Documents/Taxes with the flatten+OCR recipe. Receipts → ~/Documents/Receipts renamed by vendor. Contracts → ~/Documents/Legal with bates numbering. Everything else falls through to the watch defaults.",
-      hint: "Open Hopper → click ▸ Rules on any watch. The live preview pane shows green ticks against your actual files as you edit — Hazel charges $42 for this; Slab gives it away.",
+      hint: "Open Hopper → click ▸ Rules on any watch. The live preview pane shows green ticks against your actual files as you edit  .",
     },
     {
       icon: "🔎",
@@ -88,7 +88,7 @@
       icon: "🎬",
       title: "Present from any document",
       body:
-        "Press ⇧⌘P (or Ctrl+Shift+P) on any open PDF to enter Theater — audience window fullscreens on your second display while a presenter panel with timer, notes, ink and laser stays on your laptop. Acrobat charges for this; Slab ships it free.",
+        "Press ⇧⌘P (or Ctrl+Shift+P) on any open PDF to enter Theater — audience window fullscreens on your second display while a presenter panel with timer, notes, ink and laser stays on your laptop. ",
       hint: "Esc exits Theater; B blacks out the audience; I toggles the pen.",
     },
     {

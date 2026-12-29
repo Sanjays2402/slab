@@ -2,8 +2,7 @@
 //
 // Round 47 shipped group COLLAPSE in the palette (click a section header to
 // fold it), but the fold set lived only in ephemeral component state — fold
-// "Appearance" away, restart Slab, and it sprang back open. Raycast/Arc
-// remember a folded section across launches; this is the thin localStorage
+// "Appearance" away, restart Slab, and it sprang back open. A folded section should survive a launch; this is the thin localStorage
 // shell that gives the palette the same muscle-memory.
 //
 // The collapse MATH (toggleCollapsedGroup / partitionCollapsedGroups) stays

@@ -1,6 +1,6 @@
 //! Slab Signet Pro — enterprise extensions to v3.10.0 Signet.
 //!
-//! v3.11.0 adds three Acrobat-Pro-parity capabilities on top of the v3.10.0
+//! v3.11.0 adds three capabilities on top of the v3.10.0
 //! PKCS#7-detached signing core:
 //!
 //! - [`tsa`] — RFC 3161 timestamp-authority client. Produces a TimeStampReq,
@@ -12,7 +12,7 @@
 //!
 //! - [`appearance`] — visible signature appearances. Builds a Form XObject
 //!   (AP/N stream) rendered into a Widget annotation so the signature shows
-//!   up as a visible stamp in Acrobat Reader / Preview / Foxit, including
+//!   up as a visible stamp in PDF viewers, including
 //!   signer common name, signing time, reason, and location.
 //!
 //! - [`batch`] — sign every `*.pdf` in a folder in parallel via rayon, with

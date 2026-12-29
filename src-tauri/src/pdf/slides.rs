@@ -17,8 +17,7 @@
 //   3. Page count is between 1 and 500 (decks longer than 500 slides are
 //      almost certainly a print export of a long doc).
 //
-//   4. Producer/Creator metadata bonus: if the Info dict mentions
-//      "PowerPoint", "Keynote", "Google Slides", "Beamer", or "Marp",
+//   4. Producer/Creator metadata bonus: if the Info dict mentions a known presentation app,
 //      we set `producer_hint = true` and bump confidence.
 //
 // Confidence is a 0..100 score combining the rules. The UI auto-enables
@@ -26,8 +25,7 @@
 // "Looks like slides — switch to Slides view?" banner.
 //
 // Speaker-notes extraction: each PDF page can carry `/Annots` with
-// `/Subtype /Text` annotations (the standard "sticky note" annot). Many
-// PowerPoint/Keynote exports use these for speaker notes. We pull
+// `/Subtype /Text` annotations (the standard "sticky note" annot). Many presentation exports use these for speaker notes. We pull
 // `/Contents` from each text-subtype annotation and concatenate per page.
 
 use crate::pdf::PdfError;
@@ -36,13 +34,13 @@ use serde::Serialize;
 use std::collections::HashMap;
 use std::path::Path;
 
-/// Standard PowerPoint / Keynote slide sizes in PDF points (1pt = 1/72").
+/// Standard slide sizes in PDF points (1pt = 1/72").
 /// Matched fuzzily within ±2pt to allow rounding.
 const KNOWN_SIZES: &[(f32, f32, &str)] = &[
-    (720.0, 540.0, "PowerPoint 4:3 (10×7.5 in)"),
-    (960.0, 540.0, "PowerPoint 16:9 (13.3×7.5 in)"),
-    (1024.0, 768.0, "Keynote 4:3 (14.2×10.7 in)"),
-    (1024.0, 576.0, "Keynote 16:9 (14.2×8 in)"),
+    (720.0, 540.0, "Standard 4:3 (10×7.5 in)"),
+    (960.0, 540.0, "Widescreen 16:9 (13.3×7.5 in)"),
+    (1024.0, 768.0, "Standard 4:3 (14.2×10.7 in)"),
+    (1024.0, 576.0, "Widescreen 16:9 (14.2×8 in)"),
     (1280.0, 720.0, "HD 16:9 (17.8×10 in)"),
     (1920.0, 1080.0, "Full-HD 16:9"),
 ];
@@ -72,7 +70,7 @@ pub struct SlideReport {
     pub pages: Vec<SlidePage>,
     /// Dominant page size as `"WIDTHxHEIGHT"` (e.g. `"960x540"`).
     pub dominant_size: String,
-    /// Friendly label like "PowerPoint 16:9" if dominant_size matches a known
+    /// Friendly label like "Widescreen 16:9" if dominant_size matches a known
     /// preset, otherwise just the dominant size in inches at 72 dpi.
     pub dominant_label: String,
     /// Fraction (0..1) of pages whose size matches dominant_size within ±2pt.
@@ -545,7 +543,7 @@ mod tests {
         assert_eq!(r.page_count, 12);
         assert_eq!(r.pages_with_notes, 0);
         assert_eq!(r.dominant_size, "960x540");
-        assert_eq!(r.dominant_label, "PowerPoint 16:9 (13.3×7.5 in)");
+        assert_eq!(r.dominant_label, "Widescreen 16:9 (13.3×7.5 in)");
         assert!(r.producer_hint);
         assert_eq!(r.consistency, 1.0);
         assert_eq!(r.landscape_fraction, 1.0);
@@ -559,7 +557,7 @@ mod tests {
         let r = analyze(&p).unwrap();
         assert!(r.is_slides);
         assert!(r.confidence >= 80);
-        assert_eq!(r.dominant_label, "Keynote 4:3 (14.2×10.7 in)");
+        assert_eq!(r.dominant_label, "Standard 4:3 (14.2×10.7 in)");
         assert!(r.producer_hint);
     }
 

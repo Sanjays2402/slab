@@ -7,7 +7,7 @@
 // Why a single slot? We deliberately only allow ONE active speech at a
 // time. If the user hits the speak button on a second message while
 // the first is still speaking, the second click cancels the first
-// (matches macOS Preview's "Read Aloud" behaviour). This avoids
+// (the usual read-aloud behaviour). This avoids
 // audio-collision chaos.
 
 use std::process::Child;

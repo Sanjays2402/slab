@@ -25,7 +25,7 @@ export interface SlideReport {
   pages: SlidePage[];
   /** Dominant page size as `"WIDTHxHEIGHT"` in PDF points. */
   dominant_size: string;
-  /** Friendly label, e.g. `"PowerPoint 16:9 (13.3×7.5 in)"`. */
+  /** Friendly label, e.g. `"Widescreen 16:9 (13.3×7.5 in)"`. */
   dominant_label: string;
   /** 0..1 fraction of pages matching `dominant_size` within ±2pt. */
   consistency: number;

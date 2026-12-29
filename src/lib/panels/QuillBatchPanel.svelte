@@ -8,8 +8,7 @@
   //   4. Tune filename template + flatten / zip toggles
   //   5. Generate → live progress + hero result card with a download link
   //
-  // The wow: 250 named, sanitized PDFs in 10s. Acrobat charges $20/mo for
-  // Data Merge. We ship it free + offline + cross-platform.
+  // The wow: 250 named, sanitized PDFs in 10s.  Runs offline.
 
   import { invoke } from "@tauri-apps/api/core";
   import { open } from "$lib/dialog";
@@ -249,7 +248,7 @@
       {#if template}
         <p class="picked" title={template}>{basename(template)}</p>
       {:else}
-        <p class="hint">A fillable AcroForm PDF (Acrobat / Foxit / Slab-made).</p>
+        <p class="hint">A PDF with fillable form fields.</p>
       {/if}
       <button class="primary" onclick={pickTemplate}>
         {template ? "Change…" : "Pick PDF…"}

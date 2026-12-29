@@ -30,7 +30,7 @@
 //! Caveats accepted by v3.13.0:
 //!  - Encrypted PDFs are rejected with a clear error.
 //!  - The hint stream uses the loose 0-bit-delta shape from
-//!    `hint_stream.rs` (Acrobat/Preview/pdf.js all accept it).
+//!    `hint_stream.rs` (common PDF readers accept it).
 //!  - We do not (yet) emit a cross-reference stream — we use the classic
 //!    `xref` table to keep the writer simple and reader-compatible.
 

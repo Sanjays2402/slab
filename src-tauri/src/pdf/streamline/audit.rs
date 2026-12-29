@@ -5,10 +5,7 @@
 //!
 //! A paralegal auditing a discovery batch of 500 PDFs needs to know which
 //! files will stream-render in a browser and which will force the reader
-//! to download megabytes before the first page paints. Acrobat ships a
-//! batch action for this (`Action Wizard → Optimize for Web View`) but
-//! it's $239/yr and ships a copy of every file to Adobe's cloud. Slab
-//! does it offline.
+//! to download megabytes before the first page paints.  This runs offline.
 //!
 //! Output is a tabular [`AuditReport`] sized for direct display in the
 //! Streamline UI. Each entry carries enough data to power sort / filter

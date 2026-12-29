@@ -1,6 +1,6 @@
 // v3.29.0 "Forms Tour" — guided onboarding for the unified Forms Hub.
 //
-// Why this exists: v3.28.0 collapsed four scattered Acrobat-killer features
+// Why this exists: v3.28.0 collapsed four scattered form features
 // (Detect · Design · Fill · Batch) into one tabbed workspace. The single
 // "Forms" sidebar entry is great for power users but baffling for someone
 // who opens Slab for the first time: which tab solves their problem?
@@ -37,7 +37,7 @@ export const TOUR_STEPS: ReadonlyArray<TourStep> = [
     placement: "center",
     glyph: "🍰",
     title: "Welcome to Forms",
-    body: "Four Acrobat-killer features, one workspace. This 30-second tour shows you which tab to start on for any PDF form workflow. Press → to begin or Esc to skip.",
+    body: "All your form tools in one workspace. This 30-second tour shows you which tab to start on for any PDF form workflow. Press → to begin or Esc to skip.",
   },
   {
     anchor: "[data-testid='quill-tab-detect']",
@@ -58,14 +58,14 @@ export const TOUR_STEPS: ReadonlyArray<TourStep> = [
     placement: "bottom",
     glyph: "📝",
     title: "Fill — type values into a form",
-    body: "Got a PDF that's already a form? Inspect every field, type values, and flatten the result. Works fully offline, unlike Acrobat's cloud-tied filler.",
+    body: "Got a PDF that's already a form? Inspect every field, type values, and flatten the result.  Works fully offline.",
   },
   {
     anchor: "[data-testid='quill-tab-batch']",
     placement: "bottom",
     glyph: "⋮",
     title: "Batch — merge a CSV across many copies",
-    body: "The headline trick. Drop a CSV, pick a template, get one filled PDF per row. 200 lease agreements in 200 seconds. This is the feature Adobe charges $239/yr for.",
+    body: "The headline trick. Drop a CSV, pick a template, get one filled PDF per row. 200 lease agreements in 200 seconds. ",
   },
 ];
 

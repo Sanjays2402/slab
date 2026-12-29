@@ -33,7 +33,7 @@ const NUM_ID_NUMBER: u32 = 2;
 /// Build a full `.docx` byte blob from a sequence of `Block`s.
 ///
 /// The returned `Vec<u8>` starts with the ZIP local-file signature (`PK\x03\x04`)
-/// and opens cleanly in Word, LibreOffice, Pages, and Google Docs.
+/// and opens in Word and other word processors.
 pub fn write_docx(blocks: &[Block]) -> Result<Vec<u8>, ReflowError> {
     let buf: Vec<u8> = Vec::with_capacity(8 * 1024);
     let cursor = Cursor::new(buf);

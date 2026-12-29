@@ -6,8 +6,7 @@
 //! same recipe over every PDF in a folder, in parallel, with a per-file ×
 //! per-step progress matrix streamed back to the UI.
 //!
-//! This is the Adobe Acrobat Action Wizard equivalent — but free, offline,
-//! and able to chase 200 files at a time without an Adobe seat.
+//! Runs offline, on hundreds of files at a time.
 
 pub mod batch;
 pub mod cmds;

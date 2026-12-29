@@ -1229,8 +1229,7 @@
   // bucket reshape live alongside the bars above.
 
   async function openDrilldown(bucket: SampleBucket) {
-    // Toggle off if clicking the already-open bucket — matches the
-    // Notion-style "click row, then click again to close" pattern.
+    // Toggle off if clicking the already-open bucket — matches the usual "click row, then click again to close" pattern.
     if (openBucket && sampleBucketEquals(openBucket, bucket)) {
       closeDrilldown();
       return;
@@ -1448,7 +1447,7 @@
    *  Slice 127: the coverage Export… popover is ALSO dismissed on
    *  Escape, taking priority over the drilldown popover so a user
    *  who opened both gets the most-recently-opened one closed first
-   *  (Notion-style stacked-overlay chain).
+   *  (a stacked-overlay chain).
    *
    *  Slice 132: the coverage filter clears LAST on Escape — after
    *  any open popover or drilldown is dismissed. A user with a

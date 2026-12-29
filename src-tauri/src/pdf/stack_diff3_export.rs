@@ -5,9 +5,8 @@
 //! classification (unchanged, mine-only, theirs-only, both-agree, conflict).
 //!
 //! Companion to `stack_redline.rs`. Whereas that module ships the 2-way
-//! redline that competes with Litera/DeltaXML, this one ships the 3-way
-//! redline — the canonical legal/dev-team feature Litera Compare charges
-//! $400/seat/year for. Acrobat doesn't ship it at all.
+//! redline, this one ships the 3-way
+//! redline .
 //!
 //! Uses the standard 14 base-PDF fonts via `lopdf` so output stays small
 //! and renders in any viewer (no font embedding, no Slab required to read).

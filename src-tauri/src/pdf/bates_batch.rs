@@ -3,12 +3,10 @@
 // whole production set has one monotonically increasing Bates range.
 //
 // Also emits a "load file" — a CSV or JSON index that legal-discovery
-// software (Relativity, Concordance, Everlaw, CaseMap) ingests to map
+// software ingests to map
 // Bates labels back to the source documents.
 //
-// This is the enterprise-paralegal capability Adobe Acrobat Pro DC charges
-// $239/yr for. Slab does it free, offline, and in one shot for thousands
-// of files.
+// Works offline, in one pass over thousands of files.
 
 use crate::pdf::bates::{apply_bates, BatesOpts, BatesReport};
 use crate::pdf::PdfError;

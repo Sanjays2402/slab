@@ -587,7 +587,7 @@ function pick(text: string, ranges: PaletteRange[]): string {
   expect(entryMatchesScope("Appearance", "appearance"), "scope: Appearance in appearance scope");
   expect(!entryMatchesScope("Panels", "appearance"), "scope: Panels not in appearance scope");
 
-  // Membership: commands scope excludes files (VSCode '>' semantics) but
+  // Membership: commands scope excludes files ('>' semantics) but
   // includes appearance + panels + everything non-file.
   expect(entryMatchesScope("Panels", "commands"), "scope: Panels in commands scope");
   expect(entryMatchesScope("Appearance", "commands"), "scope: Appearance counts as a command");

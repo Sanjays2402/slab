@@ -238,7 +238,7 @@ pub fn embed_timestamp_token(cms_der: &[u8], tst_der: &[u8]) -> Result<Vec<u8>, 
         .map_err(|e| SignetError::InvalidCert(format!("SignedData parse: {e}")))?;
 
     // Parse the TST as a `der::Any` so we attach it without re-encoding —
-    // verifiers (Acrobat, the cms crate) expect the unsigned-attr value to
+    // verifiers expect the unsigned-attr value to
     // be the literal ContentInfo bytes.
     let tst_any = Any::from_der(tst_der)
         .map_err(|e| SignetError::InvalidCert(format!("TST parse as Any: {e}")))?;

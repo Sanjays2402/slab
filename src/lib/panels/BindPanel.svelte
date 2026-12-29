@@ -149,10 +149,8 @@
   <header>
     <h1 class="tool-title">Bind <span class="tool-tag">PDF → EPUB 3</span></h1>
     <p class="subtitle">
-      Drop a research paper, novel, or long-form article. Get a reflowable EPUB 3
-      your Kindle, Apple Books, Kobo, or Calibre will open natively. Adobe Acrobat
-      has no EPUB export at all; Calibre's PDF→EPUB is a 2008 GUI. Slab does it
-      offline, free, on every platform.
+      Drop a research paper, novel, or long-form article. Get a reflowable
+      EPUB 3 for your e-reader, made offline on your computer.
     </p>
   </header>
 
@@ -170,7 +168,7 @@
       <span class="dz-arrow">→</span>
       <span class="dz-icon"><ToolIcon id="bind" size={24} /></span>
     </div>
-    <p class="dropzone-headline">Bind your PDF for the Kindle.</p>
+    <p class="dropzone-headline">Turn your PDF into an e-book.</p>
     <p class="dropzone-tagline">
       Drop a PDF here, get a reflowable <code>.epub</code> back. Offline. Free. No
       cloud, no token limits, no upload.
@@ -284,8 +282,8 @@
         </div>
       </div>
       <p class="result-hint">
-        Open the <code>.epub</code> in Apple Books, Calibre, Kindle Previewer, Kobo,
-        or sideload to your e-reader via USB. It's spec-compliant EPUB 3 with semantic
+        Open the <code>.epub</code> in any e-book app,
+        or copy it to your e-reader over USB. It's spec-compliant EPUB 3 with semantic
         XHTML5 and reflow-friendly CSS.
       </p>
     </div>

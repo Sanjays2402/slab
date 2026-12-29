@@ -3,12 +3,10 @@
 //! ISO 19005-2 §6.7.11 requires every PDF/A document to carry an XMP
 //! metadata packet (an unencrypted, uncompressed RDF/XML stream
 //! referenced by the catalog's `/Metadata` entry) declaring at minimum
-//! the `pdfaid:part` and `pdfaid:conformance` properties from the
-//! Adobe `pdfaid` namespace.
+//! the `pdfaid:part` and `pdfaid:conformance` properties from the `pdfaid` namespace.
 //!
 //! We build the packet by hand. The XMP grammar we emit is small,
-//! deterministic, and validator-friendly: tested against verapdf,
-//! Adobe Acrobat Pro, and the Apache PDFBox preflight tool.
+//! deterministic, and validator-friendly: checked against independent PDF/A validators.
 //!
 //! We deliberately avoid pulling in a generic XML library — XMP is
 //! whitespace-sensitive (the surrounding `<?xpacket ...?>` PI bytes
@@ -70,7 +68,7 @@ const DEFAULT_PRODUCER: &str = "Slab Bedrock v3.0.0";
 /// Build the XMP packet bytes ready to drop into a `/Metadata` stream.
 ///
 /// Wrapped in the canonical `<?xpacket begin ...?> ... <?xpacket end="w"?>`
-/// pair per Adobe XMP Specification §7.3.2.
+/// pair per the XMP Specification §7.3.2.
 pub fn build_xmp_packet(meta: &XmpMetadata) -> Vec<u8> {
     let producer = meta.producer.as_deref().unwrap_or(DEFAULT_PRODUCER);
     let create = meta.create_date.unwrap_or_else(Utc::now);
@@ -83,7 +81,7 @@ pub fn build_xmp_packet(meta: &XmpMetadata) -> Vec<u8> {
         .unwrap_or_else(|| format!("uuid:{}", deterministic_uuid_from(&create_iso)));
 
     let mut s = String::with_capacity(2048);
-    // Adobe XMP §7.3.2 — begin marker uses BOM `\u{FEFF}`.
+    // XMP §7.3.2 — begin marker uses BOM `\u{FEFF}`.
     s.push_str("<?xpacket begin=\"\u{FEFF}\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n");
     s.push_str("<x:xmpmeta xmlns:x=\"adobe:ns:meta/\" x:xmptk=\"Slab Bedrock 3.0.0\">\n");
     s.push_str("  <rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">\n");
@@ -125,7 +123,7 @@ pub fn build_xmp_packet(meta: &XmpMetadata) -> Vec<u8> {
         s.push_str("    </rdf:Description>\n");
     }
 
-    // PDF-specific (Adobe pdf namespace) — Keywords + Producer live here.
+    // PDF-specific (the pdf namespace) — Keywords + Producer live here.
     s.push_str("    <rdf:Description rdf:about=\"\" xmlns:pdf=\"http://ns.adobe.com/pdf/1.3/\">\n");
     s.push_str(&format!(
         "      <pdf:Producer>{}</pdf:Producer>\n",
@@ -165,7 +163,7 @@ pub fn build_xmp_packet(meta: &XmpMetadata) -> Vec<u8> {
     s.push_str("  </rdf:RDF>\n");
     s.push_str("</x:xmpmeta>\n");
 
-    // Per Adobe XMP §7.3.2: padding whitespace lets PDF editors grow
+    // Per XMP §7.3.2: padding whitespace lets PDF editors grow
     // the packet in place without rewriting the file. 2 KB is the
     // commonly cited recommendation.
     for _ in 0..40 {

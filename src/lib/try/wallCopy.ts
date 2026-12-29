@@ -29,7 +29,7 @@ export const WALL_COPY: Record<string, WallCopy> = {
     headline: "Sign PDFs with a real PKCS#7 signature.",
     body:
       "Slab signs in-place with your local certificate. " +
-      "Adobe-validated. No cloud round-trip, no monthly fee.",
+      "A standard, verifiable signature. No cloud round-trip, no monthly fee.",
     whyNot:
       "The browser can't access your system keychain to sign with your real identity.",
   },
@@ -44,7 +44,7 @@ export const WALL_COPY: Record<string, WallCopy> = {
   redact: {
     headline: "True PII redaction — pixels gone, not just hidden.",
     body:
-      "Adobe's 'redact' leaves text in the stream. Slab destroys the " +
+      "Slab doesn't just draw a box. It destroys the " +
       "underlying glyphs and image regions. Auditable, legal-safe.",
     whyNot:
       "Real redaction needs the full rendering pipeline. Desktop only.",
@@ -84,8 +84,8 @@ export const WALL_COPY: Record<string, WallCopy> = {
   bind: {
     headline: "Convert PDF → EPUB locally.",
     body:
-      "Slab Bind produces valid EPUB 3 — load it on a Kindle, Kobo, or " +
-      "Apple Books. 13 languages of hyphenation included.",
+      "Slab Bind produces valid EPUB 3 — load it on your " +
+      "e-reader. 13 languages of hyphenation included.",
     whyNot:
       "The conversion writes a real EPUB ZIP to disk; the browser can do it but the desktop app does it better, and you wanted to try it anyway. (Browser version coming in Marquee-II.)",
   },
@@ -119,7 +119,7 @@ export const WALL_COPY: Record<string, WallCopy> = {
     headline: "This action lives in the desktop app.",
     body:
       "Slab on macOS, Windows, and Linux — same UI as /try, with the full " +
-      "feature set. Free, MIT-licensed, offline.",
+      "feature set. Free, open source, offline.",
     whyNot: "Some features need disk + system access the browser doesn't expose.",
   },
 };

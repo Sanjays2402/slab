@@ -10,9 +10,7 @@
    * Tauri command — so detection, review and commit all reuse the same
    * round-trip the Designer already validated.
    *
-   * Adobe Acrobat Pro's "Prepare Form" is the single most-cited reason
-   * firms keep $239/yr Acrobat seats. PDF Expert and Preview can't do
-   * this at all. Slab does it offline, free, cross-platform.
+   * Runs offline, on every platform.
    *
    * Backend: src-tauri/src/pdf/forms_detect.rs (15 unit tests).
    */

@@ -1,6 +1,6 @@
 //! Non-destructive PDF/A compliance inspector — v3.0.1 "Loupe".
 //!
-//! Slab's answer to Adobe Acrobat Preflight ($239/yr): point this at any
+//! Point this at any
 //! PDF and get back a per-rule, per-level pass/fail report referencing
 //! the relevant ISO 19005-2 clauses, along with a list of human-readable
 //! suggestions and a verdict on which conformance level is achievable.

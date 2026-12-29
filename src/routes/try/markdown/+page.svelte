@@ -23,7 +23,7 @@ Markdown → PDF, **right in your browser.** No upload. No account. No watermark
 
 ## Why this matters
 
-Smallpdf and iLovePDF charge \$7–\$12/mo to do this conversion — *and they upload your file to their servers*. Slab does it free, in this tab, and the bits never leave your machine.
+Slab does this conversion free, in this tab, and the bits never leave your machine.
 
 ### Code example
 
@@ -175,7 +175,7 @@ When you want **image embedding**, **custom fonts**, **footnotes**, or **math ty
   <title>Markdown to PDF — try.slab.app</title>
   <meta
     name="description"
-    content="Convert Markdown to PDF in your browser. Zero upload. Free. The thing Smallpdf and iLovePDF charge for."
+    content="Convert Markdown to PDF in your browser. Zero upload. Free."
   />
 </svelte:head>
 

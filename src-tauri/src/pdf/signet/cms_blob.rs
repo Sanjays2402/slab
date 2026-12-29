@@ -6,7 +6,7 @@
 //!
 //! Conforming to:
 //! - **RFC 5652** (CMS) — SignedData with `eContent = None` (detached).
-//! - **Adobe Acrobat profile** — `Filter /Adobe.PPKLite`,
+//! - **Common PDF signature profile** — `Filter /Adobe.PPKLite`,
 //!   `SubFilter /adbe.pkcs7.detached`, version 1, IssuerAndSerialNumber SID.
 //!
 //! v3.10.0 ships **RSA-SHA-256** signing only. The identity loader accepts
@@ -151,8 +151,7 @@ fn sha256_algorithm_identifier() -> Result<AlgorithmIdentifierOwned, SignetError
             .parse()
             .map_err(|e| SignetError::InvalidCert(format!("bad SHA-256 OID: {e}")))?,
         // RFC 5754 §2: SHA-256 AlgorithmIdentifier SHOULD have absent
-        // parameters; some legacy verifiers expect explicit NULL.  Acrobat
-        // accepts either; we follow modern RFC by omitting.
+        // parameters; some legacy verifiers expect explicit NULL. Readers accept either; we follow modern RFC by omitting.
         parameters: None,
     })
 }

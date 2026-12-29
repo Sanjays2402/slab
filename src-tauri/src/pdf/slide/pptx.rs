@@ -11,7 +11,7 @@
 //!   ppt/notesMasters/notesMaster1.xml + .rels   (only if any notes)
 //!   ppt/notesSlides/notesSlide<N>.xml + .rels   (only for slides with notes)
 //!
-//! Opens cleanly in PowerPoint, Keynote, LibreOffice Impress.
+//! Opens in any presentation app that reads .pptx.
 
 use crate::pdf::slide::errors::SlideError;
 use crate::pdf::slide::types::SlideContent;

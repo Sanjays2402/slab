@@ -136,17 +136,16 @@
     </div>
     <p class="subtitle">
       Shrink large PDFs by <strong>downsampling images, re-encoding as JPEG,
-      and dropping metadata + embedded files + JavaScript</strong>. The same
-      "Reduce File Size" feature Adobe Acrobat Pro charges $239/yr for —
-      free, offline, on your machine.
+      and dropping metadata + embedded files + JavaScript</strong>.
+      Free, offline, on your machine.
     </p>
   </header>
 
   <div class="why">
     <div class="why-row"><span>✓</span> Real downsample (not just stream re-flate — that saves &lt;2%)</div>
-    <div class="why-row"><span>✓</span> Four presets matching Ghostscript naming (Screen / eBook / Printer / Prepress)</div>
+    <div class="why-row"><span>✓</span> Four presets: Screen, eBook, Printer and Prepress</div>
     <div class="why-row"><span>✓</span> Dry-run estimate before you commit — see exactly how much you'll save</div>
-    <div class="why-row"><span>✓</span> 100% offline — files never leave your machine (Smallpdf, iLovePDF: they upload)</div>
+    <div class="why-row"><span>✓</span> 100% offline — files never leave your machine</div>
   </div>
 
   <div class="row">

@@ -7,9 +7,9 @@
   // empty-state that ReaderPanel rendered when no document was open.
   //
   // Buy-Button rationale:
-  //   - Acrobat's Home tab is universally hated for being noisy and slow.
-  //   - PDF Expert's recents are flat — no progress, no resume.
-  //   - We pick the one feature both miss (resume) and make it the hero.
+  //   - A home screen should be quiet and quick.
+  //   - A flat list shows no progress and no way to resume.
+  //   - We pick resume and make it the hero.
   //
   // This component is read-only state: it derives everything from the
   // `listRecent()` store and re-subscribes via `subscribeRecent`. Mutation

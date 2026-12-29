@@ -12,7 +12,9 @@ in this file too.
 ---
 
 
-## [3.46.0] — 2026-12-29 — A Cleaner Look & Drag and Drop
+## [3.46.1] — 2026-12-29 — A Cleaner Look & Drag and Drop
+
+Version 3.46.0 was tagged but never published; its changes are all here.
 
 ### Fixed
 - **Unreadable screens in dark themes.** Reflow, Tabulate, Bind, Markdown export, Press, Streamline, Study, Batch Sign and Loupe drew white boxes with pale text. About 90 colour variables were used but never defined; a test now fails if that happens again.
@@ -28,6 +30,7 @@ in this file too.
 - Sidebar sections fold, and stay folded after a restart.
 
 ### Changed
+- Tool descriptions, the tour and the README now talk only about what Slab does.
 - New Toolbox: one icon per tool, nine categories, and a search that opens the best match on Enter.
 - One set of line icons, headings, form controls and button colours across every screen.
 - Text meets a 4:1 contrast minimum on the opening view of every tool in the Dark, OLED, Light, White and Glass themes, checked by a test.

@@ -848,9 +848,7 @@
         <h3 class="sub-h">Figure descriptions</h3>
         <p class="dim small">
           Generated locally via Beacon — your file never leaves this machine.
-          Adobe Acrobat Pro charges extra for this and uploads to Adobe's
-          servers; Slab does it free, offline, with a content-addressed
-          cache so reruns are instant.
+          Results are cached, so reruns are instant.
         </p>
         {#if altSummary.samples.length > 0}
           <ul class="alt-list">
@@ -886,8 +884,8 @@
             PDF/UA §7.3 and WCAG 2.2 SC 1.1.1 require every meaningful image
             in a PDF to carry an <code>/Alt</code> description so screen
             readers can convey it to blind users. Most teams skip this step
-            because it's tedious; the few that don't hand-write captions or
-            use Adobe Sensei (which uploads your file to Adobe's servers).
+            because it's tedious; the few that don't, write every caption
+            by hand.
           </p>
           <p>
             Slab generates alt-text locally via the Beacon vision provider
@@ -994,12 +992,10 @@
             lists, and figures collapse into noise.
           </p>
           <p>
-            Adobe Acrobat Pro's "Auto-tag" feature does this for $239/yr.
-            CommonLook sells per-seat licenses starting at $1,200. veraPDF
-            tags but won't generate alt-text. Slab does the whole pipeline
+            Slab does the whole pipeline
             in one click — layout extraction, structure classification,
             multi-column reading order, Beacon-generated alt-text, and the
-            marked-content rewrite — without your file leaving this Mac.
+            marked-content rewrite — without your file leaving this computer.
           </p>
           <p>
             Press <kbd>{keys("⌘⇧T")}</kbd> on the loaded PDF to tag it. The result
@@ -1077,16 +1073,14 @@
         <div class="empty">
           <h2>Grade any PDF against ISO 14289-1 — instantly, locally, free</h2>
           <p>
-            Drop a tagged PDF — your own, Acrobat's output, a vendor's — and
+            Drop a tagged PDF — from Slab or any other app — and
             we'll run the eight auto-decidable failure conditions from the
             <strong>Matterhorn Protocol 1.1</strong> against the file. You get a
             green/red verdict and a per-condition list in under a second,
-            without your document ever leaving this Mac.
+            without your document ever leaving this computer.
           </p>
           <p>
-            Commercial PDF/UA validators (PAC 2024, CommonLook Validator,
-            veraPDF Enterprise) start at a few hundred dollars per seat or
-            require a JVM and a CLI. Slab's runs in this panel.
+            There is nothing else to install: the checks run in this panel.
           </p>
           <p>
             Press <kbd>{keys("⌘⇧V")}</kbd> on the loaded PDF to validate. After a Tag
@@ -1156,8 +1150,7 @@
       <h2>What is Loom?</h2>
       <p>
         Loom is Slab's offline accessibility workbench, targeting PDF/UA-1
-        (ISO 14289-1:2014). Adobe charges $239/year for Acrobat Pro;
-        CommonLook charges $1,800/seat for a tagging tool. Loom is free,
+        (ISO 14289-1:2014). Loom is free,
         runs entirely on your machine, and never uploads your file.
       </p>
       <h3>What it does</h3>

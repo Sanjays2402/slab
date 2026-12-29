@@ -93,8 +93,7 @@
 <header class="content-header">
   <h1>Slides</h1>
   <p class="subtitle">
-    Treat PDF decks like slides. Slab auto-detects PowerPoint, Keynote, Google Slides,
-    Beamer, Marp and friends — then shows you the aspect-true thumbnail grid plus
+    Treat PDF decks like slides. Slab detects PDFs exported from presentation apps, then shows you the aspect-true thumbnail grid plus
     any speaker notes embedded as PDF text annotations.
   </p>
 </header>
@@ -105,7 +104,7 @@
       <button class="dropzone" onclick={pickInput}>
         <span class="dz-icon"><ToolIcon id="slides" size={24} /></span>
         <span class="dz-title">Pick a PDF deck</span>
-        <span class="dz-hint">PowerPoint / Keynote / Google Slides exports</span>
+        <span class="dz-hint">A presentation saved as PDF</span>
       </button>
     {:else}
       <div class="file-card">

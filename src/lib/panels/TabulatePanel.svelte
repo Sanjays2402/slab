@@ -123,9 +123,7 @@
     <h1 class="tool-title">Tabulate <span class="tool-tag">PDF → Excel</span></h1>
     <p class="subtitle">
       Detect every table in a PDF and emit a real Excel workbook — one sheet per page,
-      numbers typed as numbers, dates as dates, ready for formulas. Adobe Acrobat Pro
-      charges $239/yr and uploads your file to their cloud. Slab does it free, offline,
-      batchable.
+      numbers typed as numbers, dates as dates, ready for formulas.
     </p>
   </header>
 
@@ -146,7 +144,7 @@
     <p class="dropzone-headline">Drop a PDF here, get an .xlsx back.</p>
     <p class="dropzone-tagline">
       Detects aligned-column tables, types numbers and dates, preserves headers.
-      Open the result in Excel, Numbers, Google Sheets or LibreOffice Calc.
+      Open the result in Excel or any spreadsheet app.
     </p>
   </div>
 
@@ -234,8 +232,7 @@
         </div>
       </div>
       <p class="result-hint">
-        Open in Excel, Numbers, Google Sheets or LibreOffice Calc — it's a real OOXML
-        workbook with typed cells and a date number-format style. Formulas can reference
+        Open it in Excel or any spreadsheet app — it's a real OOXML workbook with typed cells and a date number-format style. Formulas can reference
         any cell directly.
       </p>
     </div>

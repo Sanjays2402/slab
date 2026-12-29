@@ -4,7 +4,7 @@
 //
 // PDF/UA mandates that the structure tree reading order reflect the *logical*
 // reading order of the document, not the order in which operators happen to
-// appear in the content stream. Acrobat's content stream is usually
+// appear in the content stream. A content stream is usually
 // physically left-to-right, top-to-bottom — fine for single-column reports,
 // but disastrous for two-column research papers: a naive screen reader would
 // read row-by-row, jumping back and forth between the columns mid-sentence.

@@ -10,8 +10,7 @@
 //!
 //! v3.20.0 Hopper shipped "one recipe per watched folder." That's the
 //! demo. The product feature is "drop ALL my PDFs in one inbox, Slab
-//! routes them by content/filename/size into the right folders." Hazel
-//! charges $42 for this; Adobe AutoActions requires enterprise licensing.
+//! routes them by content/filename/size into the right folders."
 //!
 //! ## Predicate cookbook
 //!

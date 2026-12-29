@@ -3,8 +3,7 @@
   /**
    * Sign / Stamp
    *
-   * Drop an image (signature scan, logo, "APPROVED" stamp, anything you'd
-   * normally fight Acrobat to insert) and we composite it onto a chosen page
+   * Drop an image (signature scan, logo, "APPROVED" stamp, or any picture) and we composite it onto a chosen page
    * at the position + size you set. Everything happens client-side via
    * pdf-lib so no Rust hop is needed.
    */

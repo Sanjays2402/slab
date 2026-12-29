@@ -1,8 +1,7 @@
 <script lang="ts">
   // v2.4.0 "Stack" — visual PDF diff. Side-by-side raster panes,
   // coral/mint change-box overlay, scroll-locked, n/N jumps between
-  // change clusters. Acrobat Pro charges $239/yr for "Compare Files."
-  // Slab gives it away, offline.
+  // change clusters.  Runs offline.
   import { invoke } from "@tauri-apps/api/core";
   import { open } from "$lib/dialog";
   import { idle, basename, type CmdResult, type Status } from "$lib/types";

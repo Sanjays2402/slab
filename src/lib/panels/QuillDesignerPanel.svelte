@@ -2,8 +2,7 @@
   /**
    * QuillDesignerPanel — v3.26.0 "Quill Designer".
    *
-   * Author AcroForm fields on flat PDFs. Adobe Acrobat Pro charges $239/yr
-   * for the "Prepare Form" tool; Slab ships it offline + free.
+   * Author AcroForm fields on flat PDFs.  Runs offline.
    *
    * Flow:
    *   1. Pick a PDF template (typically flat with no fields).
@@ -343,8 +342,7 @@
   <header class="head">
     <h1 id="quill-designer-heading" class="tool-title">Quill Designer</h1>
     <p class="subtitle">
-      Add, edit, and delete AcroForm fields on any PDF. Acrobat Pro charges
-      $239/yr for this. Slab does it offline, free.
+      Add, edit, and delete AcroForm fields on any PDF, offline.
     </p>
   </header>
 

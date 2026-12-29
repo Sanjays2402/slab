@@ -2,7 +2,7 @@
 //
 // Pure, DOM-free model for the in-document Find bar (Cmd+F) inside
 // `ReaderPanel.svelte`. Round 41 took the cross-document Library Search
-// panel (Cmd+Shift+F) to Raycast/Linear grade on a tested pure core
+// panel (Cmd+Shift+F) onto a tested pure core
 // (`librarySearchView.ts`); this is the parallel treatment for the
 // IN-document find, which shipped thin and untested:
 //

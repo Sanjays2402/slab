@@ -257,8 +257,7 @@
     <h1 class="tool-title">Streamline <span class="tool-tag">Fast Web View</span></h1>
     <p class="subtitle">
       Optimize PDFs so a streaming reader can render page 1 before the rest of the file
-      finishes downloading. Acrobat Pro charges $239/yr for this and ships your files to
-      their cloud. Slab does it offline.
+      finishes downloading, without leaving your computer.
     </p>
   </header>
 

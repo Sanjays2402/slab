@@ -3,7 +3,7 @@
   /**
    * v3.9.0 "Quill" — PDF Forms inspector & fill (Slice 3).
    *
-   * Adobe Acrobat Pro charges $239/yr for form work. Slab does it offline.
+   * Runs offline.
    *
    * Flow:
    *   1. Pick a PDF → call slab_forms_inspect → render a table of fields.
@@ -377,7 +377,7 @@
 
       <div class="note">
         Filled output sets <code>/NeedAppearances=true</code> so any PDF reader
-        (Acrobat, Preview, Firefox, Chrome) regenerates the visible appearance
+        regenerates the visible appearance
         streams when the file is next opened. No cloud round-trip. No telemetry.
       </div>
     {/if}

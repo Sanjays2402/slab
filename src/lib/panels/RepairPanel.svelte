@@ -100,8 +100,7 @@
     </div>
 
     <div class="note">
-      Repair is what people usually mean when they say "open it in Acrobat and
-      Save As to fix it." Most won't-open PDFs are broken xref tables, which
+      Most won't-open PDFs are broken xref tables, which
       this handles. It won't fix encrypted-with-lost-key files or malformed
       content streams.
     </div>

@@ -108,7 +108,7 @@
 }
 
 /* Light theme. Mirror of the dark palette tuned for readability on a
- * white background — Linear-ish chroma, soft borders, near-black text.
+ * white background  — soft borders, near-black text.
  */
 :root[data-theme="light"] {
   --bg: #fafafa;

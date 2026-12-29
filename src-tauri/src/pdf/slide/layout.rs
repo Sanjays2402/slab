@@ -68,12 +68,12 @@ mod tests {
     #[test]
     fn largest_top_run_is_title() {
         let runs = vec![
-            run("Slab Beats Acrobat", 50.0, 700.0, 32.0),
+            run("Quarterly Results", 50.0, 700.0, 32.0),
             run("Bullet one", 50.0, 600.0, 14.0),
             run("Bullet two", 50.0, 580.0, 14.0),
         ];
         let c = cluster(&runs, 612.0, 792.0, true);
-        assert_eq!(c.title.as_deref(), Some("Slab Beats Acrobat"));
+        assert_eq!(c.title.as_deref(), Some("Quarterly Results"));
         assert_eq!(c.body_bullets, vec!["Bullet one", "Bullet two"]);
     }
 

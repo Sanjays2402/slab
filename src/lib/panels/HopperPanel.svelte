@@ -346,7 +346,7 @@
           <p>
             Pick a folder Slab should monitor. Every PDF dropped there is
             renamed by Beacon (local AI) and auto-filed into a destination
-            folder — Hazel meets Acrobat AutoActions, fully offline.
+            folder, fully offline.
           </p>
           <button class="primary big" onclick={() => (draftOpen = true)}>
             Create your first watch

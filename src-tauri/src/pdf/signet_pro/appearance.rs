@@ -1,8 +1,7 @@
 //! Visible signature appearances — Form XObject (AP/N) rendered into a Widget.
 //!
 //! When `SignOptions::appearance` is set, `sign_pdf` swaps the invisible
-//! Widget for one with `/Rect` + `/AP << /N <xobject> >>` so Acrobat /
-//! Preview / Foxit render the signature as a visible stamp on the page.
+//! Widget for one with `/Rect` + `/AP << /N <xobject> >>` so PDF viewers render the signature as a visible stamp on the page.
 //!
 //! This module is _pure stream building_: given an [`AppearanceSpec`] and a
 //! [`SigningIdentity`] it produces the byte content of a PDF Form XObject's
@@ -83,7 +82,7 @@ impl Appearance {
 
 /// Build a Form XObject content stream for the given identity + spec.
 ///
-/// The layout is deliberately Acrobat-classic — left column "Digitally
+/// The layout is the familiar one — left column "Digitally
 /// signed by\n<name>", right column metadata (date, reason, location).
 /// All text uses Helvetica (`/F1`) at `spec.font_size`.
 pub fn build_appearance(identity: &SigningIdentity, spec: &AppearanceSpec) -> Appearance {

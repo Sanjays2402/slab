@@ -231,7 +231,7 @@ pub fn build_pdfx_xmp_packet(creator_tool: &str, title: Option<&str>) -> Vec<u8>
     s.push_str("  </rdf:RDF>\n");
     s.push_str("</x:xmpmeta>\n");
 
-    // Whitespace padding for in-place edits (Adobe XMP §7.3.2).
+    // Whitespace padding for in-place edits (XMP §7.3.2).
     for _ in 0..32 {
         s.push_str("                                                  \n");
     }

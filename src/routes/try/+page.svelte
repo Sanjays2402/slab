@@ -18,7 +18,6 @@
 <section class="hero">
   <h1>Edit a PDF in your browser.<br /><span class="grad">Your file never leaves this tab.</span></h1>
   <p class="lede">
-    Smallpdf and iLovePDF upload your documents to their servers.
     Slab runs entirely on your machine — desktop or right here, in this tab.
     Pick a sample below to feel the difference.
   </p>

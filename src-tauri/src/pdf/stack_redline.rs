@@ -17,7 +17,7 @@
 //   - One section per changed page; page heading + per-line redline
 //   - Per-line gutter showing 1-based line numbers from each side
 //
-// Buyer hook (Litera Compare $400/seat/yr): "Share the redline as a
+// Why a PDF: "Share the redline as a
 // single PDF — recipients don't need Slab installed to read it."
 
 use crate::pdf::diff::{DiffOp, DocDiff, LineDiff, PageDiff, WordOp};

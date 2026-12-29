@@ -6,8 +6,7 @@
   //   2. Sign            — pick input PDF, output path, optional reason/location, sign.
   //   3. Verify          — pick a signed PDF, list every signature with status.
   //
-  // 100% offline. RustCrypto stack — Adobe Acrobat-compatible
-  // adbe.pkcs7.detached signatures, RSA-PKCS#1 v1.5 with SHA-256.
+  // 100% offline. RustCrypto stack — standard adbe.pkcs7.detached signatures, RSA-PKCS#1 v1.5 with SHA-256.
   // ECDSA arrives in v3.10.1.
 
   import { invoke } from "@tauri-apps/api/core";
@@ -237,8 +236,8 @@
   <header>
     <h1 class="tool-title">Signet — Digital Signatures</h1>
     <p class="subtitle">
-      Sign and verify PDFs offline. Adobe Acrobat-compatible PKCS#7 detached
-      signatures (RSA-SHA-256). Revocation checks (CRL/OCSP) are not performed
+      Sign and verify PDFs offline. Standard PKCS#7 detached signatures
+      (RSA-SHA-256). Revocation checks (CRL/OCSP) are not performed
       in this release.
     </p>
   </header>
@@ -329,7 +328,7 @@
       </legend>
       {#if visibleSignature}
         <p class="hint">
-          Renders a Form XObject on the page so Acrobat / Preview / Foxit show
+          Renders a Form XObject on the page so PDF viewers show
           the signature inline. Coordinates are in PDF user-space points
           (72&nbsp;pt&nbsp;=&nbsp;1&nbsp;inch, origin bottom-left).
         </p>

@@ -3,8 +3,7 @@
 //! PDF/UA-1 (ISO 14289-1:2014) §7.3 requires that every meaningful image
 //! carries an `/Alt` entry (or `/ActualText`) so screen readers can
 //! describe the image. WCAG 2.2 SC 1.1.1 says the same thing for the
-//! web. Adobe Acrobat Pro's Sensei alt-text feature ships the image
-//! bytes to Adobe's servers; we generate alt-text 100% offline via the
+//! web.  We generate alt-text 100% offline via the
 //! Beacon vision provider (Ollama llava by default).
 //!
 //! Architecture

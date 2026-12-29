@@ -9,7 +9,7 @@
 // annotations, so the resulting PDF looks identical but has no editable
 // fields and no live annotations.
 //
-// This is what pdftk's `flatten` and Acrobat's "Flatten Form Fields" do.
+// The result looks the same and can no longer be edited as a form.
 //
 // What we DON'T do (out of scope for v0.9.0):
 //   * Bake widget fields that have no `/AP` (i.e. text input boxes that

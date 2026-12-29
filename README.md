@@ -105,7 +105,7 @@ Point Hopper at a folder — `~/Downloads`, a scanner, a shared inbox — and at
 
 Six predicate kinds route each file (filename, regex, text contents, page count, size, catch-all), and a live preview pane shows what each rule would catch against your *actual* recent files. `⇧⌘H` to open it.
 
-Hazel charges $42 and can't read PDFs. Adobe's automation needs an enterprise license and phones home. Hopper is free and local.
+Hopper is free and runs entirely on your computer.
 
 ## Slab Server — the same engine, in 80 megabytes
 

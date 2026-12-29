@@ -1,7 +1,7 @@
 //! End-to-end PDF signing: place a signature widget + ByteRange placeholder,
 //! serialize, hash, build the PKCS#7 blob, splice it back into `/Contents`.
 //!
-//! v3.10.0 first cut. Algorithm (per ISO 32000-1 §12.8 + Adobe profile):
+//! v3.10.0 first cut. Algorithm (per ISO 32000-1 §12.8 and the `adbe.pkcs7.detached` profile):
 //!
 //! 1. Open the PDF with lopdf.
 //! 2. Build a signature dict object with `/ByteRange [0 _________ _________ _________]`
@@ -505,7 +505,7 @@ fn attach_widget_to_page(
 
 fn attach_field_to_acroform(doc: &mut Document, widget_id: ObjectId) -> Result<(), SignetError> {
     // Ensure /Root /AcroForm exists; we add a `SigFlags = 3` (SignaturesExist
-    // | AppendOnly) so Acrobat treats the file as signed for purposes of
+    // | AppendOnly) so readers treat the file as signed for purposes of
     // incremental-update flagging.
     let root_id = doc
         .trailer

@@ -134,10 +134,8 @@
   <header>
     <h1 class="tool-title">Markdown <span class="tool-tag">PDF → MD / HTML</span></h1>
     <p class="subtitle">
-      Drop a PDF, get clean Markdown or semantic HTML. Perfect for Obsidian, ChatGPT,
-      RAG pipelines, and static-site generators. Acrobat has no native Markdown export,
-      and its HTML export produces ugly font-tag soup. Slab is offline, free, and ships
-      headings, lists, and tables intact.
+      Drop a PDF, get clean Markdown or semantic HTML. Good for notes,
+      AI tools, and static-site generators. Headings, lists, and tables come through intact.
     </p>
   </header>
 
@@ -151,7 +149,7 @@
     >
       <span class="big">📝</span>
       <span class="lbl">Markdown <code>.md</code></span>
-      <span class="hint">GFM tables, Obsidian-friendly</span>
+      <span class="hint">GFM tables, for notes apps</span>
     </button>
     <button
       role="tab"
@@ -279,7 +277,7 @@
       </div>
       <p class="result-hint">
         {target === 'md'
-          ? 'Open the .md in Obsidian, VS Code, Typora, or paste straight into ChatGPT — it’s clean CommonMark / GFM.'
+          ? 'Open the .md in any text editor or notes app — it’s clean CommonMark / GFM.'
           : 'Open the .html in any browser — it’s valid semantic HTML5 with optional embedded styles.'}
       </p>
     </div>

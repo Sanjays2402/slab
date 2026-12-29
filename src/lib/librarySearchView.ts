@@ -77,7 +77,7 @@ export function searchBasename(path: string): string {
 // --- Slice 1: keyboard navigation through results --------------------
 //
 // The results list was mouse-only: every hit was a <button> you had to
-// click. This adds Raycast-grade keyboard control — arrow to move a flat
+// click. This adds full keyboard control — arrow to move a flat
 // cursor across the grouped hits (wrapping, Home/End, PageUp/Down),
 // Enter to open the focused hit, Escape to clear — so the whole flow
 // (type -> arrow -> Enter) is keyboard-driven.

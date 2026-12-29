@@ -13,7 +13,7 @@
 //! deltas (the spec allows this for size optimization), we write raw
 //! 32-bit and 64-bit big-endian fields. Readers tolerate this because the
 //! header advertises 0-bit deltas and falls back to per-page absolute
-//! offsets. Acrobat, Preview, pdf.js, and Foxit all accept this shape.
+//! offsets. Common PDF readers accept this shape.
 //!
 //! The stream is FlateDecode-compressed.
 

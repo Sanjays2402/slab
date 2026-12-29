@@ -3,8 +3,7 @@
 // store so users never re-pick a file mid-flow, and the bottom
 // "Next: …" call-to-action can stay one step ahead of them.
 //
-// This is the consolidation layer that turns four separate Acrobat-killer
-// features (auto-detect, designer, fill, batch CSV merge) into one unified
+// This is the consolidation layer that turns four separate form features (auto-detect, designer, fill, batch CSV merge) into one unified
 // "Forms" workspace. Without this store, each panel re-opens its own
 // file-picker and the user has to remember which feature lives where.
 

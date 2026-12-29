@@ -7,7 +7,7 @@
    *   Fill   (v3.9.0)    → inspect + fill an AcroForm
    *   Batch  (v3.25.0)   → mail-merge a CSV onto a template
    *
-   * Why this exists: until v3.28.0 these four Acrobat-killer features
+   * Why this exists: until v3.28.0 these four form features
    * lived as four scattered panels with four shortcuts the user had to
    * memorise. The Hub turns them into one product surface — a single
    * "Forms" tab in the sidebar with a tabbed shell, a shared "current

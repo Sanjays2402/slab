@@ -290,7 +290,7 @@ export function sortRecentView<T extends RecentLike>(files: readonly T[], mode: 
 // Slice 4: keyboard navigation
 // =====================================================================
 //
-// The board was mouse-only. This adds Raycast-grade keyboard control: a
+// The board was mouse-only. This adds full keyboard control: a
 // flat cursor across the pinned + others cards (arrows wrap, Home/End
 // leap, PageUp/Down page — the tested palette nav core), Enter to open
 // the focused card, P to pin/unpin it, Backspace/Delete to remove it,

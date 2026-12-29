@@ -16,9 +16,7 @@
    *      into the existing `slab_forms_fill` engine, which writes a
    *      new PDF with `/NeedAppearances=true`.
    *
-   * Adobe Acrobat charges extra for AI form filling and ships your
-   * file to their cloud. PDF Expert and Foxit don't ship this at all.
-   * Slab does it on-device, free.
+   * The AI runs on this device.
    */
   import { invoke } from "@tauri-apps/api/core";
   import { open, save } from "$lib/dialog";

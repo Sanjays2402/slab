@@ -17,7 +17,7 @@
 //   * `/Title` in the Info dict synced into the XMP `<dc:title>` (Matterhorn
 //     06-001).
 //
-// XMP packet shape: we hand-template the canonical Adobe XMP packet shipped
+// XMP packet shape: we hand-template the canonical XMP packet shipped
 // with PDF/UA-1 sample files. No XML library required — the surface area is
 // small, the output is byte-stable, and we test it.
 //

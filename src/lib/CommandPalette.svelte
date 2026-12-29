@@ -529,7 +529,7 @@
       group: "Stack",
       run: () => onSelectPanel("diff"),
       keywords:
-        "stack diff compare redline litera changes contracts legal markup additions deletions revisions",
+        "stack diff compare redline changes contracts legal markup additions deletions revisions",
     });
     out.push({
       id: "stack:export",
@@ -559,7 +559,7 @@
         });
       },
       keywords:
-        "stack diff export redline pdf share legal litera compare baked markup recipients green strikethrough word level",
+        "stack diff export redline pdf share legal compare baked markup recipients green strikethrough word level",
     });
     out.push({
       id: "stack:rerun",
@@ -575,7 +575,7 @@
       },
       keywords: "stack diff redo again same previous compare",
     });
-    // Stack Pro v3.24.0 — three-way compare. The Litera-Compare killer.
+    // Stack Pro v3.24.0 — three-way compare.
     out.push({
       id: "stack:diff3",
       title: "Stack Pro: Three-way compare (base / mine / theirs)",
@@ -584,20 +584,18 @@
       group: "Stack",
       run: () => onSelectPanel("diff3"),
       keywords:
-        "stack pro three way 3-way diff3 base mine theirs merge conflict litera compare legal contracts revision branch ancestor common",
+        "stack pro three way 3-way diff3 base mine theirs merge conflict compare legal contracts revision branch ancestor common",
     });
-    // Bind v3.18.0 — PDF → EPUB 3. The screenshot-bait wedge: Calibre is
-    // the only mainstream PDF→EPUB tool and it's a 2008 GUI; Acrobat
-    // doesn't ship EPUB at all.
+    // Bind v3.18.0 — PDF → EPUB 3.
     out.push({
       id: "bind:convert",
       title: "Convert PDF to EPUB",
-      subtitle: "For Kindle, Apple Books, Kobo — offline, free",
+      subtitle: "A reflowable book for your e-reader — offline, free",
       icon: "📖",
       group: "Convert",
       run: () => onSelectPanel("bind"),
       keywords:
-        "bind epub ebook kindle apple books kobo calibre reflowable e-reader reader chapter convert export offline",
+        "bind epub ebook book reflowable e-reader reader chapter convert export offline",
     });
     // Theater v2.3.0 — open the presenter-mode control panel. Shortcut
     // ⇧⌘T (⇧^T on win/linux). The detailed key cheat sheet lives inside
@@ -756,7 +754,7 @@
   let titleRangeCache = new Map<string, PaletteRange[]>();
 
   // Lumen II Slice 2: typed scope sigils. A leading ">", "@", or "#"
-  // narrows the list to commands / files / appearance (VSCode ⌘P style)
+  // narrows the list to commands / files / appearance
   // and the rest of the query becomes the search term. Parsed once here so
   // both the filter and the input pill read the same decomposition.
   let scopeParse = $derived(parsePaletteScope(query));
@@ -807,7 +805,7 @@
     return splitHighlight(a.title, titleRangeCache.get(a.id) ?? []);
   }
 
-  // Lumen Slice 5: the bound keyboard chord for a row (Raycast-style hint
+  // Lumen Slice 5: the bound keyboard chord for a row (a hint
   // that teaches the shortcut while you mouse). Resolves the palette
   // action id -> keymap action id -> pretty chord for the active
   // platform. `keymapTick` re-reads when the keymap store changes so a
@@ -834,7 +832,7 @@
     const mruCap = 6;
     for (const a of filtered) {
       // Pinned commands ride a sticky group above everything in browse mode,
-      // surviving frecency churn (Raycast/Arc favourites). A pinned command
+      // surviving frecency churn (like favourites). A pinned command
       // is shown ONLY in the Pinned group (not also in Recently used / its
       // own group) so it appears exactly once.
       if (browse && pinSet.has(a.id)) {
@@ -869,8 +867,7 @@
   // user can FOLD a section header so its rows tuck away; the set of
   // collapsed group names lives here and now PERSISTS across sessions
   // (v3.57.0 — seeded from localStorage on mount, written back on every
-  // toggle) so a folded "Appearance" stays folded after a restart, exactly
-  // like Raycast. Collapse is DISABLED while a query is active — folding a
+  // toggle) so a folded "Appearance" stays folded after a restart. Collapse is DISABLED while a query is active — folding a
   // group during search would hide matching results, which is a footgun —
   // so the effective set is empty then.
   let collapsedGroups = $state<Set<string>>(loadCollapsedGroups());
@@ -1116,7 +1113,7 @@
         return;
       }
     }
-    // Lumen Slice 3: Raycast-grade list movement. Arrows wrap at the
+    // Lumen Slice 3: list movement. Arrows wrap at the
     // ends, Home/End leap to either extreme, PageUp/PageDown page through
     // a long list — all resolved by the tested pure core. Modifiers fall
     // through (Cmd+ArrowDown etc. stays available for future chords).

@@ -2,7 +2,7 @@
   /**
    * v3.29.0 "Forms Tour" — 5-step coachmark overlay for the Forms Hub.
    *
-   * Why this exists: v3.28.0 unified four Acrobat-killer features into one
+   * Why this exists: v3.28.0 unified four form features into one
    * tabbed workspace, but a first-time visitor has no clue which tab solves
    * their problem. This component fires once on first visit and walks the
    * user through Detect → Design → Fill → Batch in 30 seconds.

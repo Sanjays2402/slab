@@ -7,7 +7,7 @@
 // (or copy assertions into the browser console after importing $lib/quill).
 //
 // The store's job is small but load-bearing: it's the single source of
-// truth that lets four separate Acrobat-killer features (auto-detect,
+// truth that lets four separate form features (auto-detect,
 // designer, fill, batch CSV merge) feel like one product surface.
 
 import {

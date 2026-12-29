@@ -1,8 +1,7 @@
 //! v3.6.0 Compactor — real PDF size reduction.
 //!
 //! Distinct from `pdf::compress` (which only re-flates uncompressed streams
-//! and saves <2% on a scanned legal PDF). The Compactor's job is the actual
-//! "Reduce File Size" feature Adobe Acrobat Pro charges $239/yr for:
+//! and saves <2% on a scanned legal PDF). The Compactor's job is the real file-size reduction:
 //!
 //! * Walk every image XObject (`/Subtype /Image`).
 //! * Downsample to the preset's target DPI (Screen 72 / eBook 150 /
@@ -106,7 +105,7 @@ pub fn total_image_bytes(refs: &[ImageRef]) -> u64 {
 // Presets + options
 // ---------------------------------------------------------------------------
 
-/// Ghostscript-equivalent quality presets.
+/// Quality presets.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 pub enum CompactPreset {

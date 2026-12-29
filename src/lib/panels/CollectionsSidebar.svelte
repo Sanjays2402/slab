@@ -1073,8 +1073,7 @@
     opacity: 0.35;
   }
   .cs-row-wrap.reorder-target {
-    /* Insertion-line affordance above the target row, mirroring the
-       Notion/Linear pattern for drag-to-reorder lists. */
+    /* Insertion-line affordance above the target row, as is usual for drag-to-reorder lists. */
     position: relative;
   }
   .cs-row-wrap.reorder-target::before {

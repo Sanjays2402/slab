@@ -2,8 +2,7 @@
 //!
 //! v3.24.0 "Stack Pro". Given a common ancestor PDF and two divergent
 //! revisions, classify every base line as `Unchanged | MineOnly | TheirsOnly
-//! | BothAgree | Conflict`. This is the canonical legal/dev-team feature
-//! Litera Compare charges $400/seat/yr for; Adobe Acrobat doesn't ship it.
+//! | BothAgree | Conflict`.
 //!
 //! Strategy: run two existing 2-way diffs (base→mine, base→theirs) via
 //! `pdf::diff::diff_pdfs`, then merge them per base line. The classification

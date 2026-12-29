@@ -12,9 +12,7 @@
   //   3. Validate — stub. The Slice 5 PDF/X-4 conformance grader ships
   //                 in v3.8.1.
   //
-  // Buy-button frame: Adobe Acrobat Pro is the only mainstream tool that
-  // does PDF/X-4 export at click level; it costs $239/yr and ships your
-  // file to their cloud for any "service" pipeline. Slab does it offline,
+  // PDF/X-4 export in one click, offline,
   // free, cross-platform, in one click.
 
   import { invoke } from "@tauri-apps/api/core";
@@ -169,8 +167,7 @@
     <h1 class="tool-title">Press</h1>
     <p class="subtitle">
       One-click PDF/X-4 conversion (ISO 15930-7). Print-ready, offline,
-      free. Adobe Acrobat Pro charges $239/yr for the same thing — and
-      sends your file to their cloud.
+      free.
     </p>
     <div class="tabs" role="tablist">
       <button

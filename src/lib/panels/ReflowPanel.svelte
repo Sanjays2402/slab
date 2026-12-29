@@ -113,9 +113,8 @@
   <header>
     <h1 class="tool-title">Reflow <span class="tool-tag">PDF → Word</span></h1>
     <p class="subtitle">
-      Turn any PDF into a fully-editable Microsoft Word document — locally, offline, free.
-      Adobe Acrobat Pro charges $239/yr for this and uploads your file to their cloud. Slab
-      doesn't.
+      Turn any PDF into a fully editable Word document. It happens on your computer, and nothing
+      is uploaded.
     </p>
   </header>
 
@@ -196,8 +195,7 @@
         </div>
       </div>
       <p class="result-hint">
-        Open the file in Word, Pages, LibreOffice, or Google Docs — it's a real OOXML
-        document, not an export-by-print stub.
+        Open the file in Word or any app that reads .docx files.
       </p>
     </div>
   {/if}

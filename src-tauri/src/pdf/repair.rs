@@ -9,9 +9,7 @@
 // resulting file has a freshly-built xref table and no orphan objects.
 //
 // This is NOT a full PDF "validator" — we don't fix malformed content
-// streams or repair encrypted-but-no-key files. It IS what people
-// usually mean when they say "open this in Acrobat and Save As to fix
-// it." Most "this PDF won't open" complaints are xref-table problems
+// streams or repair encrypted-but-no-key files.  Most "this PDF won't open" complaints are xref-table problems
 // that this handles.
 
 use crate::pdf::PdfError;

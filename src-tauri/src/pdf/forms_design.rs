@@ -1,7 +1,7 @@
 //! v3.26.0 "Quill Designer" — author AcroForm fields on flat PDFs.
 //!
 //! Companion to v3.9.0 [`forms`] (fill) and v3.25.0 [`forms_batch`] (mail-merge fill).
-//! Replaces Adobe Acrobat Pro's "Prepare Form" tool ($239/yr) offline + free.
+//! Authors form fields on any PDF, offline.
 //!
 //! Three primitives:
 //! - [`add_fields`]   — install a new widget annotation and field entry.

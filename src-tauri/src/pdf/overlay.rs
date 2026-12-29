@@ -258,7 +258,7 @@ pub fn text_operand(bytes: Vec<u8>) -> Object {
     Object::String(bytes, StringFormat::Literal)
 }
 
-/// Advance widths for ASCII 32..=126 in 1/1000 em (Adobe core metrics).
+/// Advance widths for ASCII 32..=126 in 1/1000 em (standard 14 font metrics).
 #[rustfmt::skip]
 const HELVETICA: [u16; 95] = [
     278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278,

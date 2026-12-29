@@ -1,7 +1,6 @@
 //! PDF Forms (AcroForm) inspector + round-trip fill.
 //!
-//! v3.9.0 "Quill" — enterprise PDF form workstation. Adobe Acrobat Pro
-//! charges $239/yr for the equivalent. We do it offline.
+//! v3.9.0 "Quill"  — offline PDF form workstation.
 //!
 //! Two operations:
 //!
@@ -13,8 +12,7 @@
 //! 2. **fill(input, values, output)** — takes a `{ field_name: value }`
 //!    map, walks the same tree, mutates each leaf field's `/V` (and `/AS`
 //!    for button widgets when the value matches a known appearance state),
-//!    sets `/AcroForm /NeedAppearances = true` so any viewer (Acrobat,
-//!    Preview, Firefox, Chrome) regenerates the appearance streams when
+//!    sets `/AcroForm /NeedAppearances = true` so any viewer regenerates the appearance streams when
 //!    the PDF is next opened, and saves atomically. Returns a
 //!    [`FillReport`] listing which fields were set, skipped, or unknown.
 //!

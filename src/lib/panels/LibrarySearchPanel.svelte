@@ -9,8 +9,7 @@
   // open that PDF in a new Reader tab at the matching page (1-based).
   //
   // Why this matters (Buy-Button #1 + #4):
-  //   - Adobe + PDF Expert charge for "search across your library"
-  //     (and ship indexes to the cloud). We do it offline, free,
+  //   - Search across the whole library, offline, free,
   //     instant, with bm25 ranking + locality-preserving snippets.
   //   - The wow moment: paralegal drops 200 contracts into a folder,
   //     types "termination clause", gets every page with a yellow
@@ -734,8 +733,7 @@
     if (!action) return;
     const where = keyTarget(e);
     if (action.kind === "move") {
-      // Up/Down drive the cursor from anywhere (incl. the search / refine
-      // boxes, Raycast-style). Inside a text box, leave Home/End/PageUp/
+      // Up/Down drive the cursor from anywhere (incl. the search / refine boxes). Inside a text box, leave Home/End/PageUp/
       // Down to their normal caret meaning; on a focused row, all nav
       // keys work.
       if (where && action.intent !== "next" && action.intent !== "prev") return;
@@ -956,8 +954,7 @@
         <p>
           Add folders in the Library panel, then come back here to search
           inside them all at once. Tries phrases, partial words, and ranks by
-          relevance. Adobe Acrobat charges $239/yr for this — Slab keeps it
-          free and local.
+          relevance. Everything stays on your computer.
         </p>
         {#if pinned.length > 0}
           <section class="saved" aria-label="Saved searches">
@@ -1664,7 +1661,7 @@
   }
 
   /* Slice 4: sort segmented control — sits at the right of the refine
-     bar. Mirrors the Linear/Raycast segmented toggle: a pill container
+     bar. A segmented toggle: a pill container
      with one active segment. */
   .sort-seg {
     display: inline-flex;

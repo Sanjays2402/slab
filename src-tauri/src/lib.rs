@@ -490,7 +490,7 @@ fn slab_bates_apply(input: PathBuf, output: PathBuf, opts: BatesOpts) -> CmdResu
 
 /// Apply Bates numbering across a whole production set — ordered list of
 /// PDFs, monotonic counter chained across files, optional CSV/JSON load
-/// file for Relativity / Concordance / Everlaw ingest.
+/// file for document review platforms.
 #[tauri::command]
 fn slab_bates_batch(input: BatesBatchInput) -> CmdResult<BatesBatchReport> {
     do_apply_bates_batch(&input).into()
@@ -1143,7 +1143,7 @@ async fn slab_loom_tag_document(input: PathBuf) -> CmdResult<LoomTagResult> {
 /// Slice 6: validate a PDF against ISO 14289-1 (PDF/UA-1).
 ///
 /// Runs the 8 auto-decidable Matterhorn conditions against any PDF — the
-/// freshly-tagged Slab output, an Acrobat-tagged file, or an arbitrary PDF
+/// freshly-tagged Slab output, a file tagged elsewhere, or an arbitrary PDF
 /// the user dropped onto the panel. Returns a `ValidateReport` the UI
 /// renders as a green/red conformance card with per-condition checkmarks.
 #[tauri::command]
@@ -1474,8 +1474,7 @@ fn slab_stack_export_redline(
 /// `base` plus two divergent revisions (`mine`, `theirs`), classifies every
 /// base line as unchanged / mine-only / theirs-only / both-agree / conflict.
 /// Returns a `ThreeWayDiff` the Svelte panel renders as a 3-column view
-/// with a conflict ribbon — the canonical legal/dev-team feature Litera
-/// Compare charges $400/seat/yr for. Acrobat doesn't ship it.
+/// with a conflict ribbon .
 #[tauri::command]
 fn slab_diff3_pdfs(
     base: PathBuf,
@@ -1506,8 +1505,7 @@ fn slab_diff3_materialize(
 ///
 /// The output PDF is a self-contained colour-coded three-column redline
 /// (Base / Mine / Theirs) that any PDF viewer can open — no Slab required
-/// on the recipient's machine. This is the Litera Compare killer feature
-/// ($400/seat/yr) given away free + offline.
+/// on the recipient's machine.
 #[tauri::command]
 fn slab_diff3_export_pdf(
     base: PathBuf,

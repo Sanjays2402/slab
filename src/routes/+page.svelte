@@ -651,7 +651,7 @@
       }
     }
     // Stack Pro (v3.24.0): three-way compare. Cmd/Ctrl+Shift+3 opens the
-    // base/mine/theirs picker — the Litera-Compare killer.
+    // base/mine/theirs picker .
     if (
       e.shiftKey &&
       (e.metaKey || e.ctrlKey) &&

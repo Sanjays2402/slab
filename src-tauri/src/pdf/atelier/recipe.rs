@@ -54,15 +54,13 @@ pub enum Step {
     ///
     /// Rewrites the file so the first page + cross-reference hints come
     /// at the front, letting a browser stream-render page 1 before the
-    /// rest of the document has finished downloading. Adobe Acrobat Pro
-    /// charges $239/yr for this; Slab does it free + offline.
+    /// rest of the document has finished downloading.
     Linearize,
     /// Convert this PDF to a Word `.docx` file (terminal step — must be
     /// the last step in a recipe). Lets paralegals chain
     /// `OCR → AutoRedact → ConvertToDocx` in batch — the killer flow.
     ///
-    /// Adobe Acrobat Pro charges $239/yr for "Export PDF to Word";
-    /// Slab ships it free, offline, on every OS.
+    /// Runs offline, on every OS.
     ConvertToDocx {
         #[serde(default = "default_detect_tables")]
         detect_tables: bool,
@@ -73,10 +71,7 @@ pub enum Step {
     },
     /// Convert this PDF to an Excel `.xlsx` workbook (terminal step — must
     /// be the last step in a recipe). Detects aligned-column tables, types
-    /// numbers and dates, emits one worksheet per page. Adobe Acrobat Pro
-    /// charges $239/yr for "Export PDF to Excel" and ships your file to
-    /// their cloud; PDF Expert doesn't offer it at all; Foxit charges
-    /// $129/yr Pro. Slab ships it free, offline, batchable.
+    /// numbers and dates, emits one worksheet per page.
     ConvertToXlsx {
         #[serde(default = "default_type_numbers")]
         type_numbers: bool,
@@ -90,10 +85,7 @@ pub enum Step {
     /// bullets clustered from the page text and optional speaker notes
     /// pulled from `/Text` annotations.
     ///
-    /// Adobe Acrobat Pro charges $239/yr for "Export PDF to PowerPoint"
-    /// and ships your file to their cloud; PDF Expert doesn't offer it on
-    /// macOS; Foxit charges $129/yr Pro on Windows only. Slab ships it
-    /// free, offline, batchable on every platform.
+    /// Runs offline, on every platform.
     ConvertToPptx {
         #[serde(default = "default_include_speaker_notes")]
         include_speaker_notes: bool,
@@ -102,9 +94,7 @@ pub enum Step {
     },
     /// Convert this PDF to a Markdown `.md` file (terminal step — must be
     /// the last step in a recipe). The AI-era file workflow: drop a folder
-    /// of research papers, walk away with clean Markdown for Obsidian,
-    /// ChatGPT, RAG pipelines, or static-site generators. Adobe Acrobat
-    /// has no native Markdown export.
+    /// of research papers, walk away with clean Markdown  for notes, AI tools or static sites.
     ConvertToMarkdown {
         #[serde(default = "default_detect_tables")]
         detect_tables: bool,
@@ -115,8 +105,7 @@ pub enum Step {
     },
     /// Convert this PDF to a semantic HTML `.html` file (terminal step —
     /// must be the last step in a recipe). Produces real `<article>` /
-    /// `<h1>` / `<table>` markup with an embedded stylesheet — not the
-    /// `<font>`-tag soup Acrobat emits.
+    /// `<h1>` / `<table>` markup with an embedded stylesheet .
     ConvertToHtml {
         #[serde(default = "default_detect_tables")]
         detect_tables: bool,
@@ -127,10 +116,7 @@ pub enum Step {
         #[serde(default = "default_embed_css")]
         embed_css: bool,
     },
-    /// Convert this PDF to an EPUB 3 `.epub` file (terminal step). Drop a
-    /// research paper, read it on your Kindle on the train tonight.
-    /// Calibre is the only mainstream tool that does PDF→EPUB and it's a
-    /// 2008 GUI; Acrobat doesn't ship EPUB export at all.
+    /// Convert this PDF to an EPUB 3 `.epub` file (terminal step).  Reads on any e-reader.
     ConvertToEpub {
         #[serde(default = "default_detect_tables")]
         detect_tables: bool,

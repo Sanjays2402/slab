@@ -2,7 +2,7 @@
 //
 // Tracks, per command id, how OFTEN and how RECENTLY the user invoked it
 // from the ⌘K palette, so the empty-query "Recently used" group ranks by
-// *frecency* (frequency blended with recency) the way Raycast/Arc do —
+// *frecency* (frequency blended with recency)
 // instead of pure recency, where a command tapped once 5s ago buried a
 // daily-driver used 50 times this week.
 //

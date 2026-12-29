@@ -13,7 +13,7 @@
 //!
 //! That layering buys two things:
 //!
-//! 1. **Coalescing** — Word, Acrobat, scanners, browsers all emit
+//! 1. **Coalescing** — Editors, scanners and browsers all emit
 //!    dozens of `Modify`/`Create` events per save. The 700 ms quiet
 //!    period collapses them into one pipeline run.
 //! 2. **Parallelism** — multiple files dropped at once each get their
@@ -48,8 +48,7 @@ use super::registry::{HopperRegistry, Watch};
 
 /// Quiet-period after the last fs event on a path before we treat it
 /// as "settled" and run the pipeline. 700 ms comfortably outlasts the
-/// rapid-fire event bursts emitted by Acrobat, Word, and macOS scan
-/// utilities during a save.
+/// rapid-fire event bursts emitted by editors and scan utilities during a save.
 pub const DEBOUNCE_MS: u64 = 700;
 
 /// How often the flush loop wakes up to check the debounce table.

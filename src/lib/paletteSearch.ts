@@ -5,7 +5,7 @@
 // `fuzzyScore(q, hay)` inline with no tests, no match positions, and a
 // crude tie-break. This module replaces it with a tested contract that
 // also emits the *character ranges* that matched — the missing piece
-// the UI needs to render Raycast/Linear-grade live highlighting.
+// the UI needs to render live highlighting.
 //
 // ## Why a palette-specific matcher (not the marketplace one)?
 //
@@ -242,7 +242,7 @@ export function normalizeRanges(ranges: PaletteRange[], len: number): PaletteRan
 
 // --- Keyboard navigation (Lumen Slice 3) -----------------------------
 //
-// The palette's list cursor needs Raycast-grade movement: arrows that
+// The palette's list cursor needs proper movement: arrows that
 // WRAP at the ends (so ↓ on the last row jumps to the first), Home/End
 // to leap to either extreme, and PageUp/PageDown to page through a long
 // list. The classifier + index math live here as pure functions so
@@ -323,7 +323,7 @@ export function nextPaletteIndex(
 //
 // The empty-query "Recently used" group floated commands by pure
 // recency, so a command invoked once 5 seconds ago outranked one used
-// 50 times a day. Raycast/Arc rank by *frecency* — frequency blended
+// 50 times a day. This ranks by *frecency* — frequency blended
 // with recency — so your daily-driver commands stay on top even if the
 // very last thing you touched was a one-off.
 //
@@ -440,7 +440,7 @@ export function recordFrecency(
 
 // --- Shortcut chord hints (Lumen Slice 5) ----------------------------
 //
-// Raycast prints the bound keyboard shortcut on each palette row that
+// The palette prints the bound keyboard shortcut on each palette row that
 // has one, so users learn the chord as they mouse. Slab already has a
 // full keymap (keymap.ts ActionId -> binding), but the palette never
 // surfaced it on rows. This pure table maps a palette ACTION id (e.g.
@@ -484,8 +484,7 @@ export function paletteKeymapId(paletteActionId: string): string | null {
 
 // --- Empty-state fallback (Lumen II Slice 1) -------------------------
 //
-// When a query matches nothing, a bare "No matches" is a dead end. Raycast
-// instead either offers a typo-corrected "did you mean" (the closest
+// When a query matches nothing, a bare "No matches" is a dead end. Better to offer a typo-corrected "did you mean" (the closest
 // SHORTER query that does match — catches the very common "typed one char
 // too many / fat-fingered the end" case) or, failing that, a curated set
 // of high-value STARTER commands so the user always has a next move.
@@ -584,13 +583,13 @@ function dedupeIds(ids: string[], limit: number): string[] {
 
 // --- Typed scope sigils (Lumen II Slice 2) ---------------------------
 //
-// Power users live in VSCode's ⌘P, where a leading sigil scopes the
+// A leading sigil scopes the
 // search: ">" runs commands, "@" jumps to symbols, "#" searches workspace
 // symbols. The Slab palette mixes files, panel switches, appearance, and
 // commands into one flat list — so a leading sigil that narrows the list
 // to one CLASS of result lets a user who knows what they want skip the
 // noise: "@invoice" only files, "#dark" only themes, ">redact" only
-// commands (excluding file navigation, like VSCode).
+// commands (excluding file navigation).
 //
 // Pure parse + membership predicate; the Svelte shell renders a scope
 // pill and feeds the stripped `term` to the existing scorer.
@@ -606,7 +605,7 @@ export interface PaletteScopeParse {
   sigil: string;
 }
 
-/** Leading-character -> scope. Mirrors VSCode's ⌘P vocabulary. */
+/** Leading-character -> scope.  */
 export const PALETTE_SCOPE_SIGILS: Readonly<Record<string, PaletteScope>> = {
   ">": "commands",
   "@": "files",
@@ -636,7 +635,7 @@ export function parsePaletteScope(query: string): PaletteScopeParse {
  * Whether an entry in `group` belongs to `scope`. "all" matches
  * everything; "files" matches the file groups; "appearance" matches the
  * Appearance group; "commands" matches everything that ISN'T a file
- * (VSCode's ">" excludes file navigation — appearance toggles are still
+ * (">" excludes file navigation — appearance toggles are still
  * commands).
  */
 export function entryMatchesScope(group: string, scope: PaletteScope): boolean {
@@ -672,8 +671,7 @@ export function describePaletteScope(scope: PaletteScope): string {
 //
 // The action catalog is 100+ entries across a dozen labelled groups
 // (Panels, Forms, Appearance, Library, Stack, Theater…). Arrowing one
-// row at a time across that is slow; macOS Finder / Linear / Raycast all
-// let you leap by SECTION. Slab's palette already owns bare arrows for
+// row at a time across that is slow; it helps to leap by SECTION. Slab's palette already owns bare arrows for
 // per-row movement (Lumen Slice 3), so the natural chord for section
 // jumps is Cmd/Ctrl+Arrow — currently unclaimed (the onKey handler bails
 // on any modifier). This pure core resolves the chord + the target index.
@@ -773,8 +771,7 @@ export function nextGroupIndex(
 //
 // The empty-query palette lists recent + pinned PDFs, but the rows only
 // said "Open · 12m ago". The recent store already tracks per-document
-// reading position (lastPage / totalPages); surfacing it as a Raycast-
-// grade progress chip ("p.12/80 · 15%", or "Finished") turns the list
+// reading position (lastPage / totalPages); surfacing it as a progress chip ("p.12/80 · 15%", or "Finished") turns the list
 // into a genuine "continue where I left off" launcher.
 //
 // Pure: takes a minimal structural shape (not the RecentFile import) so
@@ -841,7 +838,7 @@ export function recentReadingProgress(file: RecentProgressInput): RecentProgress
 
 // --- Context-aware footer (Lumen II Slice 5) -------------------------
 //
-// Raycast/Linear give the palette footer a live pulse: the result count
+// The palette footer has a live pulse: the result count
 // ("12 results") and an Enter hint whose VERB matches the selected row —
 // "Open" for a file, "Switch to" for a panel, "Apply" for a theme, "Run"
 // for everything else. That micro-feedback tells the user what Return is
@@ -895,7 +892,7 @@ export function paletteActionVerb(row: PaletteFooterRow | null | undefined): str
 //
 // The empty-query palette is a browse surface: 100+ commands across a
 // dozen labelled sections (Panels, Forms, Appearance, Library, …).
-// Linear / Raycast / Finder all let you FOLD a section you don't care
+// It helps to FOLD a section you don't care
 // about so the ones you do are closer. The palette already owns the
 // per-section group-jump chord (Lumen II Slice 3); collapse is the
 // remaining half. This pure core decides, given the rendered groups and

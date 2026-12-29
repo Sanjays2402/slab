@@ -636,8 +636,7 @@
   //
   // Click semantics:
   //  - Row whose plugin_id != current filter → apply as filter.
-  //  - Row whose plugin_id == current filter → CLEAR (Notion-style
-  //    toggle, matches the slice 86 coverage-row open/close pattern).
+  //  - Row whose plugin_id == current filter → CLEAR (a toggle, matches the slice 86 coverage-row open/close pattern).
   //
   // This makes the histogram bidirectional: it's both a view AND a
   // navigation surface. Without the toggle-off, the only way to
@@ -1245,8 +1244,7 @@
   }
 
   /**
-   * Dismiss the export popover on outside click — matches the
-   * Notion / Linear convention. The check uses .closest() on the
+   * Dismiss the export popover on outside click — the usual convention. The check uses .closest() on the
    * anchor wrapper so clicks INSIDE the menu (its buttons) don't
    * dismiss it before the handler fires.
    *

@@ -508,7 +508,7 @@ export function describeBeaconView(state: BeaconViewState): string {
 //
 // The inspector was mouse-only: you could search and sort, but reaching
 // a row, selecting it, or forgetting it all needed the pointer. This
-// adds Raycast-grade keyboard control to the table -- arrow to move a
+// adds full keyboard control to the table -- arrow to move a
 // cursor (wrapping, Home/End, PageUp/Down), Space to toggle selection,
 // Enter to forget the focused row, "a" to select-all-visible -- so the
 // whole flow (filter -> arrow -> Space -> Enter) is keyboard-driven.

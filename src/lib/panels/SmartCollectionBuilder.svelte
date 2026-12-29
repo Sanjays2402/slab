@@ -4,8 +4,7 @@
   // icon, color, filter rules, sort) without ever writing JSON. The right
   // pane runs a debounced live preview against the current rule set.
   //
-  // BUYER MAGNET: Smart Mailboxes for PDF. Neither Adobe Acrobat nor PDF
-  // Expert ships this. The live-preview + count badge is the wow moment.
+  // Smart folders for PDFs. The live-preview + count badge is the wow moment.
 
   import { onMount, onDestroy } from "svelte";
   import {

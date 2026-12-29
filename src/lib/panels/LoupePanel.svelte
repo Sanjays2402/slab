@@ -2,7 +2,7 @@
   import ToolIcon from "$lib/components/ToolIcon.svelte";
   // LoupePanel — v3.0.1 "Loupe" PDF/A Compliance Inspector.
   //
-  // Slab's answer to Adobe Acrobat Preflight ($239/yr). Drop any PDF,
+  // Drop any PDF,
   // get a per-rule pass/fail report against ISO 19005-2 (PDF/A-2b + 3b),
   // and copy the whole thing as a Markdown audit artifact ready to paste
   // into a compliance ticket.

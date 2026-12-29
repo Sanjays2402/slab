@@ -134,7 +134,7 @@
       "id": "com.slab.community.flashcards",
       "name": "Flashcards",
       "version": "0.6.0",
-      "description": "Highlight any text, turn it into a spaced-repetition flashcard. Built-in Anki export.",
+      "description": "Highlight any text, turn it into a spaced-repetition flashcard.  Export your cards.",
       "author": "Study Tools Collective",
       "download_url": "https://plugins.slab.app/flashcards-0.6.0.tar.gz",
       "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
@@ -142,7 +142,7 @@
       "slab_compat": ">=2.0.0 <3.0.0",
       "signature": "BUNDLED",
       "categories": ["Education", "Reading"],
-      "tags": ["flashcards", "anki", "study", "spaced-repetition", "highlights"],
+      "tags": ["flashcards", "study", "spaced-repetition", "highlights"],
       "screenshots": [],
       "installs": 12480
     },

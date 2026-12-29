@@ -320,8 +320,7 @@ export function flattenShortcutRows<R extends ShortcutRow>(
 //
 // Two actions bound to the SAME chord is a real, shipping bug — e.g.
 // `library.search` and `forms.open` both default to Mod+Shift+F, so the
-// second handler can shadow the first. A pro cheat sheet (VSCode,
-// Raycast) flags these so the user knows WHY a key "doesn't work" and
+// second handler can shadow the first. A good cheat sheet flags these so the user knows WHY a key "doesn't work" and
 // can rebind one. We compute conflicts over the live bindable rows by
 // canonicalizing each binding (case-insensitive, modifier-order-
 // independent) and grouping action ids that collide.

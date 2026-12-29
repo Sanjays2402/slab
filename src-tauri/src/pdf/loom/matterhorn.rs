@@ -633,7 +633,7 @@ const SECTION_30_CONDITIONS: &[FailureCondition] = &[FailureCondition {
 const SECTION_31_CONDITIONS: &[FailureCondition] = &[
     FailureCondition {
         id: "31-001",
-        title: "Document fails PAC 2024 ruleset for reasons not enumerated above.",
+        title: "Document fails a PDF/UA check that is not listed above.",
         verdict: Verdict::Human,
         section_id: "31",
     },
