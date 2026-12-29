@@ -249,8 +249,7 @@ mismatch), so they were never published.
 - **Smart Collections** — saved searches that re-evaluate every time you open
   them. "Recently added" auto-fills as you scan; build your own from any
   filter combo.
-- **Animated count badges** that pulse when membership changes — Linear-quality
-  polish, built-in.
+- **Animated count badges** that pulse when membership changes.
 - **Seeded defaults** — "Recently added" and "All documents" smart collections
   ship pre-loaded on first launch.
 - End-to-end: SQLite tables, 11 Tauri commands, full TS client bindings,
@@ -324,22 +323,20 @@ mismatch), so they were never published.
 
 ### Added
 
-- **Author form fields on flat PDFs (Quill Designer)** — turn any
-  scanned or flat PDF into a fillable AcroForm without buying Adobe
-  Acrobat Pro. Add **Text**, **Checkbox**, **Dropdown**, and
-  **Signature** fields by drawing rects, configure defaults / options /
-  multiline / required / read-only / tooltip per field, then save.
-  Existing fields can be edited in place (default value, tooltip,
-  required flag) or deleted. After every Apply / Edit / Delete the
-  panel re-inspects the output PDF so changes are visible instantly.
-  Pure-Rust engine at `src-tauri/src/pdf/forms_design.rs` (lopdf,
-  AcroForm tree ensure + annot push, 1100 LOC, 15 unit tests). New
-  sidebar entry **Quill Designer (author fields)** under Forms, bound
-  to **Cmd/Ctrl + Shift + D**. Liquid Glass two-card layout (drafts on
-  the left, existing fields on the right) with kind-specific config
-  inputs and a per-field error report panel for unknown / duplicate
-  names. Free, fully offline, cross-platform — the alternative to
-  Acrobat Pro's "Prepare Form" tool.
+- **Author form fields on flat PDFs (Quill Designer)**. Add **Text**,
+  **Checkbox**, **Dropdown**, and **Signature** fields by drawing
+  rects, configure defaults / options / multiline / required /
+  read-only / tooltip per field, then save. Existing fields can be
+  edited in place (default value, tooltip, required flag) or deleted.
+  After every Apply / Edit / Delete the panel re-inspects the output
+  PDF so changes are visible instantly. Pure-Rust engine at
+  `src-tauri/src/pdf/forms_design.rs` (lopdf, AcroForm tree ensure +
+  annot push, 1100 LOC, 15 unit tests). New sidebar entry **Quill
+  Designer (author fields)** under Forms, bound to **Cmd/Ctrl + Shift +
+  D**. Liquid Glass two-card layout (drafts on the left, existing
+  fields on the right) with kind-specific config inputs and a per-field
+  error report panel for unknown / duplicate names. Free, fully
+  offline, cross-platform.
 
 ---
 
@@ -357,8 +354,6 @@ mismatch), so they were never published.
   Pure-Rust pipeline at `src-tauri/src/pdf/forms_batch.rs` (`csv` +
   `lopdf` + `zip`), 13 unit tests, runs on a Tauri `spawn_blocking`
   worker so the UI stays responsive on thousand-row batches.
-  Replaces Adobe Acrobat Pro's $20/month Data Merge — free, offline,
-  cross-platform.
 
 ### Notes
 
@@ -374,7 +369,7 @@ mismatch), so they were never published.
 - **Three-way PDF compare (Stack Pro)** — pick a Base, Mine, and Theirs
   revision, get a side-by-side classified diff (both agree / mine only /
   theirs only / conflict), resolve conflicts, and materialize a merged
-  PDF. The Litera Compare ($400/seat/yr) killer. Free + offline.
+  PDF. Free + offline.
 - **Export redline PDF** — bake the three-way diff to a self-contained
   colour-coded PDF (Base | Mine | Theirs columns) using standard-14
   fonts. Recipient does not need Slab installed.
@@ -388,18 +383,16 @@ mismatch), so they were never published.
 
 The release litigation paralegals have been asking for. Bates numbering is
 the legal-discovery standard for stamping a sequential identifier on every
-page of every document in a production set — and until today it was a
-$239/yr Adobe Acrobat Pro DC feature. Now it's free, offline, and faster
-than Adobe.
+page of every document in a production set. Now it's free, offline.
 
 #### Added
 
 - **Bates numbering panel** — prefix, zero-padded digits (1–12), six
   positions, custom font size and gray. `Cmd/Ctrl + Shift + B`.
 - **Batch mode** — drop a folder of PDFs, get a numbered production set
-  with a single monotonic counter chained across every page of every
-  file, in seconds. Optional Relativity / Concordance / Everlaw–compatible
-  CSV or JSON load file written next to the output.
+  with a single monotonic counter chained across every page of every file,
+  in seconds. Optional document review platforms–compatible CSV or JSON
+  load file written next to the output.
 - **Legal stamp panel** — four canonical preset chips
   (CONFIDENTIAL, ATTORNEY EYES ONLY, PRIVILEGED & CONFIDENTIAL, DRAFT)
   plus custom-text diagonal stamps with opacity, font-size, rotation, and

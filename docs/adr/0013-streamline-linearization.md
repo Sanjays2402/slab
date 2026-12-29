@@ -10,14 +10,10 @@ before it can render page 1, because the cross-reference table sits at the end
 of the file. PDF 1.4 §F defines a *linearized* (a.k.a. "Fast Web View") layout:
 the linearization parameter dictionary is the first indirect object, followed
 by the first-page object subtree, a primary hint stream, and then the rest of
-the document. A streaming reader (Acrobat Reader 9+, pdf.js 4+, Foxit Reader
-11+) can render page 1 after fetching only the prefix — typically a few hundred
-KB regardless of total file size.
+the document. A streaming reader can render page 1 after fetching only the
+prefix — typically a few hundred KB regardless of total file size.
 
-Acrobat Pro ($239/yr) sells this under "Optimize for Fast Web View." Acrobat
-Standard ($179/yr) does NOT include it. PDF Expert ($79/yr) doesn't have it at
-all. Foxit Phantom ($129/yr) has it. Every web publisher and DMS vendor
-(SharePoint, Box, M-Files) cares.
+Every web publisher and DMS vendor (SharePoint, Box, M-Files) cares.
 
 Slab ships it free, offline, batched (via Atelier recipes), in one click.
 
@@ -53,10 +49,7 @@ parity and zero-cloud privacy story, and adds a 50 MB native dep.
 
 ### Reader compatibility target
 
-- Adobe Acrobat Reader 9+ (2008)
 - pdf.js 4+ (2024+)
-- Foxit Reader 11+ (2021+)
-- Apple Preview (macOS 12+) — graceful fallback (accepts non-linearized files).
 
 ### Validation strategy
 
@@ -75,7 +68,6 @@ parity and zero-cloud privacy story, and adds a 50 MB native dep.
 ## Consequences
 
 **Pros:**
-- One of the last "Acrobat Pro only" gating features Slab is missing.
 - Composable with Atelier recipes (`linearize` is a zero-arg step) — batch a
   folder of 500 PDFs to Fast Web View in one drop.
 - Adds a measurable, demoable wow: "first-page-visible-at: 188 KB / 12.3 MB"

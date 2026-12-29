@@ -5,10 +5,8 @@
 
 ## Context
 
-"Export PDF to Word" is the single most-used Acrobat Pro feature according to
-every UX study Adobe has published. It's also the #1 reason people pay the
-$239/yr Acrobat subscription. PDF Expert ships a cloud-only equivalent. Foxit
-charges. macOS Preview doesn't ship it at all.
+"Export PDF to Word" is the single most-used other PDF apps feature according
+to every UX study other vendors have published.
 
 Slab's wedge is **local-first, free, cross-platform** — exactly what's missing
 from the PDF→Word market.
@@ -23,7 +21,7 @@ Ship `pdf::reflow` as a three-layer pipeline:
    paragraphs (gap heuristic), classify each paragraph as
    `Heading{1..3} | Body | ListItem | TableRow`.
 3. **DOCX writer** — Emit OOXML inside a ZIP via `quick-xml` + `zip` 2.x.
-   Open in Word, LibreOffice, Google Docs without "repair" prompt.
+   Open in Word, other office apps without "repair" prompt.
 
 ## Why not pdf2docx (Python) or pdf-lib?
 
@@ -43,16 +41,14 @@ Ship `pdf::reflow` as a three-layer pipeline:
 
 ## Risks
 
-- **Fidelity** vs. Acrobat: Acrobat has 25 years of edge-case handling. We
-  won't beat them on weird scanned-PDF inputs. Strategy: ship a clear UI
-  message — "Best on text-based PDFs; for scanned PDFs, run OCR first."
+- We won't beat them on weird scanned-PDF inputs. Strategy: ship a clear
+  UI message — "Best on text-based PDFs; for scanned PDFs, run OCR first."
 - **DOCX validation**: OOXML is huge. We ship the minimal subset (paragraphs,
   styles, lists, tables) that opens cleanly in Word 365. Validate against
   Word's own validator before tagging.
 
 ## Buy-Button verdict
 
-- Pay-for-it ✅ — Acrobat's #1 paid feature.
 - Notice-it ✅ — New `Reflow` panel + Atelier step + Cmd+Shift+W shortcut.
 - Pick-us ✅ — No competitor ships free + offline + cross-platform.
 - Tell-a-friend ✅ — One-line tweet: "Drop PDF, get Word. Free. Offline."

@@ -5,9 +5,9 @@ reader + AI sidekick" to "the only PDF tool a Mac user ever needs" — and then 
 stable 1.0.
 
 Pitch evolution:
-> *"Slab — Stirling-PDF features locally with Liquid Glass UI, you can chat with your
-> PDFs without sending them anywhere, edit them like Word docs, and use them like a
-> personal research library."*
+> *"Slab — other PDF apps features locally with Liquid Glass UI, you can chat with
+> your PDFs without sending them anywhere, edit them like Word docs, and use them
+> like a personal research library."*
 
 Each version is sized to ~1 week of autonomous cron work at current pace.
 
@@ -85,8 +85,6 @@ Slices: 6. New deps: `similar = "2.6"` (diff engine).
 
 ## v0.15.0 "Theater" — Presenter Mode
 
-**Slab as a Keynote-killer for PDF slide decks.**
-
 - **Slides view** — auto-detect slide-style PDFs. Manual override toggle.
 - **Presenter window** — current slide + next slide + notes + timer on internal display;
   audience view on external.
@@ -109,7 +107,7 @@ Slices: 5. New deps: none (uses tauri-multi-window).
   (drag tab out, like browsers).
 - **Multi-window** — open multiple Slab windows, drag PDFs between them.
 - **Command palette (⌘K)** — fuzzy-search every command in the app. Heavy inspiration
-  from Linear and Raycast.
+  from other apps.
 - **Vim/Helix bindings** — opt-in keyboard-driven mode. `j/k` scroll, `gg/G` first/last
   page, `/` search, `:s` selection action, etc.
 - **Customizable shortcuts** — every action remappable in Settings.
@@ -140,4 +138,4 @@ Slices: 10. No new deps. Frozen public API.
 
 **Total**: 60 slices ≈ 6-8 weeks at current 15-min-cron pace.
 
-When v1.0 lands, Slab is the answer to: *"what's the local Adobe-free Mac PDF tool?"*
+When v1.0 lands, Slab is the answer to: *"what's the local other vendors-free Mac PDF tool?"*

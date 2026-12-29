@@ -16,7 +16,7 @@ The existing SvelteKit app (`@sveltejs/adapter-static`, SPA fallback) already bu
 - No Beacon AI in v1 (Ollama is desktop-only); show a "Beacon AI is desktop-only" wall with a 6-second screen recording
 
 **Buy-Button audit:** 4/4 PASS
-1. **Pay-for-it:** Adobe / PDF Expert / Foxit have no free in-browser editor that respects privacy. (Smallpdf / iLovePDF send files to their servers.) `try.slab.app` becomes the only zero-upload PDF playground on the web.
+1. **Pay-for-it:** (other PDF apps send files to their servers.) `try.slab.app` becomes the only zero-upload PDF playground on the web.
 2. **Notice-it:** Returning user sees a "Try Slab in your browser" CTA on the landing page that didn't exist yesterday.
 3. **Pick-us:** Visitor lands → manipulates a PDF in 5 seconds → realizes the desktop app is the same UI with more power → downloads. This IS the funnel.
 4. **Tell-a-friend:** "You can edit a PDF without uploading it anywhere — here, look" → URL share, Twitter screenshot. Beats every competitor's marketing site.
@@ -77,7 +77,7 @@ Accepted, 2026-05-24.
 
 ## Context
 Slab's landing page has a "Download free" CTA but no way to evaluate the
-product without installing. Competitors (Smallpdf, iLovePDF) trade evaluation
+product without installing. Competitors (other PDF apps) trade evaluation
 ease for cloud uploads, which is exactly what Slab markets against. We need a
 zero-install evaluation surface that does NOT compromise the privacy wedge.
 

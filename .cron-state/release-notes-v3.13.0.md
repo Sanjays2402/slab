@@ -1,9 +1,7 @@
 v3.13.0 "Streamline" — Fast Web View, free and offline.
 
-Adobe Acrobat Pro charges $239/yr for "Optimize for Fast Web View".
-PDF Expert doesn't ship it. Foxit Phantom locks it behind a $129/yr
-seat. As of today, Slab does it in one click — entirely on your
-machine, no cloud, no subscription.
+As of today, Slab does it in one click — entirely on your machine,
+no cloud, no subscription.
 
 Drop a PDF onto the Streamline panel and watch the headline: your
 reader starts showing page 1 after a few KB of header instead of
@@ -17,9 +15,8 @@ What's new
   conformant layout — first page reachable set up front, linearization
   parameter dictionary right after the header, hint stream pointing
   at every page offset.
-- Batch audit: drop a folder, get a sortable / filterable Fast Web
-  View report with CSV export — the paralegal-auditing-500-discovery-PDFs
-  workflow Adobe charges Acrobat Pro seats for.
+- Batch audit: drop a folder, get a sortable / filterable Fast Web View
+  report with CSV export.
 - Atelier step: new `linearize` recipe step. Bundle it with OCR,
   redact, flatten, bates into a one-click pipeline.
 - Streamline panel UI: live inspector, one-click "Optimize for Fast

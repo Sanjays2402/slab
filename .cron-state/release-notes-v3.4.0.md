@@ -1,8 +1,6 @@
 # Slab v3.4.0 — Discovery
 
-**The Adobe Acrobat Pro DC discovery workflow, free and offline.**
-
-Paralegals and litigation support teams spend their day Bates-numbering productions and stamping documents CONFIDENTIAL. Adobe charges $239/yr for it, batches ~5 files at a time, and ships your privileged documents to their cloud to do it. Slab now does the entire production in one click, emits a Relativity-compatible load file, and never touches the network.
+Paralegals and litigation support teams spend their day Bates-numbering productions and stamping documents CONFIDENTIAL. Slab now does the entire production in one click, emits a load file for document review platforms, and never touches the network.
 
 ## ✨ Bates numbering
 
@@ -13,7 +11,7 @@ Paralegals and litigation support teams spend their day Bates-numbering producti
 
 ## 📑 Batch driver + load file
 
-Drop a folder. Slab numbers every page of every file, threads the Bates counter from one document to the next, and writes a `loadfile.csv` (or JSON) that imports straight into Relativity, Concordance, or Everlaw. The whole production, one click.
+Drop a folder. Slab numbers every page of every file, threads the Bates counter from one document to the next. The whole production, one click.
 
 ## 🏷️ Legal stamps
 

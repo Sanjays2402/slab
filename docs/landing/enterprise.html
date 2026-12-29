@@ -4,16 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Slab for Enterprise — TCO calculator and deployment guide</title>
-  <meta name="description" content="Total cost of ownership for Slab vs Adobe Acrobat Pro DC. Live calculator, signed installer deployment for macOS / Windows / Linux, and a security review checklist for IT and procurement." />
+  <meta name="description" content="Installer deployment for macOS / Windows / Linux, and a security review checklist for IT and procurement." />
   <link rel="canonical" href="https://sanjays2402.github.io/slab/enterprise.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Slab for Enterprise — TCO and deployment" />
-  <meta property="og:description" content="500 seats × $239/yr × 3 yrs = $358,500 for Acrobat Pro DC. Slab costs $0. Live calculator + signed installers + IT security checklist." />
+  <meta property="og:description" content="Slab costs $0 for every seat. Signed installers + IT security checklist." />
   <meta property="og:url" content="https://sanjays2402.github.io/slab/enterprise.html" />
   <meta property="og:image" content="https://sanjays2402.github.io/slab/social-card.svg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Slab for Enterprise" />
-  <meta name="twitter:description" content="Live TCO calculator vs Adobe Acrobat. Signed installers per OS. Security review checklist." />
+  <meta name="twitter:description" content="Signed installers per OS. Security review checklist." />
   <meta name="twitter:image" content="https://sanjays2402.github.io/slab/social-card.svg" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="enterprise.css" />
@@ -38,47 +38,11 @@
   </header>
 
   <section class="ehero">
-    <p class="kicker">Enterprise · TCO · Deployment</p>
+    <p class="kicker">Enterprise · Deployment</p>
     <h1>One seat, three platforms,<br/>zero recurring cost.</h1>
-    <p class="sub">A 500-seat law firm spends $119,500/yr on Acrobat Pro DC. Slab does the same work — PDF/A archival, Preflight audit, redaction, OCR, signing, flatten — for $0/yr, on the same desktops, with no cloud calls.</p>
+    <p class="sub">Slab does the work — PDF/A archival, Preflight audit, redaction, OCR, signing, flatten — for $0/yr, on the same desktops, with no cloud calls.</p>
   </section>
 
-  <section class="tco">
-    <h2>TCO calculator</h2>
-    <p>Adjust seat count to see annual savings versus Acrobat Pro DC ($239/seat/yr list price, 2026).</p>
-    <div class="calc">
-      <label>
-        <span>Seats</span>
-        <input id="seats" type="number" min="1" max="100000" value="500" />
-      </label>
-      <label>
-        <span>Acrobat list price (USD/seat/yr)</span>
-        <input id="price" type="number" min="0" max="10000" value="239" step="1" />
-      </label>
-      <label>
-        <span>Years of deployment</span>
-        <input id="years" type="number" min="1" max="20" value="3" />
-      </label>
-    </div>
-    <div class="result">
-      <div class="card">
-        <div class="hdr">Acrobat Pro DC</div>
-        <div class="big" id="acrobatTotal">$358,500</div>
-        <div class="sub">over <span id="yLabel">3</span> years for <span id="sLabel">500</span> seats</div>
-      </div>
-      <div class="card slab">
-        <div class="hdr">Slab</div>
-        <div class="big">$0</div>
-        <div class="sub">unlimited seats, all platforms, all features</div>
-      </div>
-      <div class="card savings">
-        <div class="hdr">You save</div>
-        <div class="big" id="savings">$358,500</div>
-        <div class="sub">enough for <span id="hires">~2.4 senior engineers</span> per year</div>
-      </div>
-    </div>
-    <p class="footnote">Pricing assumes Acrobat Pro DC for teams (Adobe published list, 2026-Q1). Volume discounts typically land 15–25%. Even at the steepest discount the Slab savings remain >75% of every dollar spent.</p>
-  </section>
 
   <section class="deploy">
     <h2>Deployment</h2>
@@ -135,35 +99,5 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var fmt = function (n) {
-        return '$' + Math.round(n).toLocaleString('en-US');
-      };
-      var seats = document.getElementById('seats');
-      var price = document.getElementById('price');
-      var years = document.getElementById('years');
-      var acrobat = document.getElementById('acrobatTotal');
-      var savings = document.getElementById('savings');
-      var yL = document.getElementById('yLabel');
-      var sL = document.getElementById('sLabel');
-      var hires = document.getElementById('hires');
-      function update() {
-        var s = Math.max(1, parseInt(seats.value, 10) || 0);
-        var p = Math.max(0, parseFloat(price.value) || 0);
-        var y = Math.max(1, parseInt(years.value, 10) || 0);
-        var total = s * p * y;
-        acrobat.textContent = fmt(total);
-        savings.textContent = fmt(total);
-        yL.textContent = y;
-        sL.textContent = s.toLocaleString('en-US');
-        // Senior engineer fully-loaded cost ~ $150k/yr in US average.
-        var eng = (total / y) / 150000;
-        hires.textContent = '~' + eng.toFixed(1) + ' senior engineers';
-      }
-      [seats, price, years].forEach(function (el) { el.addEventListener('input', update); });
-      update();
-    })();
-  </script>
 </body>
 </html>

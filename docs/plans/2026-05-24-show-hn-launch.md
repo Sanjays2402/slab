@@ -43,16 +43,16 @@ Content for `docs/launch/hn-post-variants.md`:
 ```markdown
 # Show HN drafts — pick one at submit time
 
-## Variant A — "Acrobat alternative" framing
-**Title:** Show HN: Slab — a free, offline PDF workstation that replaces Acrobat ($239/yr)
+## Variant A — "other PDF apps alternative" framing
+**Title:** Show HN: Slab — a free, offline PDF workstation that replaces other PDF apps (paid)
 **Body:**
-Slab is a desktop PDF app for macOS, Windows, and Linux. Same core feature set as Adobe Acrobat Pro — merge, split, redact, OCR, fillable forms, three-way compare, AI chat — but free, GPL-3.0, and 100% offline. Your files never leave your machine, even for AI (we run Ollama locally).
+Slab is a desktop PDF app for macOS, Windows, and Linux. Same core feature set as other PDF apps — merge, split, redact, OCR, fillable forms, three-way compare, AI chat — but free, GPL-3.0, and 100% offline. Your files never leave your machine, even for AI (we run Ollama locally).
 
 I built it because I kept wanting to give my parents PDF software that wasn't a subscription trap or a phishing target. It also turned into the thing I use at work every day.
 
 Three things I'd love feedback on:
-1. The Quill form workflow — drag a flat PDF in, watch it become a fillable form, batch-fill 200 copies. (Acrobat's "Prepare Form" feature, but free.)
-2. The Stack three-way redline — Litera Compare charges $400/seat/yr for this. We export it as a shareable PDF.
+1. The Quill form workflow — drag a flat PDF in, watch it become a fillable form, batch-fill 200 copies. (other PDF apps "Prepare Form" feature, but free.)
+2. The Stack three-way redline — other compare tools charge paid/yr for this. We export it as a shareable PDF.
 3. The plugin SDK (Foundry) — every action is a typed TS plugin you can fork.
 
 Downloads: https://github.com/Sanjays2402/slab/releases/latest
@@ -68,7 +68,7 @@ Chat with a PDF without uploading it anywhere. Slab ships a local-first AI layer
 
 It's also a full PDF workstation: merge, split, OCR, three-way compare, fillable forms, batch automations. GPL-3.0, macOS + Windows + Linux + a self-hostable Docker server.
 
-I built it because every "AI for PDFs" tool either uploads my files or pretends not to. Same goes for Acrobat-class editing — every alternative is a subscription.
+I built it because every "AI for PDFs" tool either uploads my files or pretends not to. Same goes for other PDF apps-class editing — every alternative is a subscription.
 
 What I'd love feedback on:
 - Beacon's prompt design — it's a thin layer over Ollama models, what would you want it to do that it doesn't?
@@ -274,11 +274,11 @@ Append to `docs/landing/index.html` (immediately after the hero `<video>` block,
     </figure>
     <figure>
       <img src="screens/02-quill-hub.png" alt="Quill Hub mid-design, dragging a checkbox onto a W-9.">
-      <figcaption><strong>Quill</strong> — detect, design, fill, batch. Adobe charges $239/yr for less.</figcaption>
+      <figcaption><strong>Quill</strong> — detect, design, fill, batch. other vendors charge paid for less.</figcaption>
     </figure>
     <figure>
       <img src="screens/03-stack-redline.png" alt="Three-way diff panel with conflicts and an Export Redline button.">
-      <figcaption><strong>Stack</strong> — three-way compare with shareable redline PDF. Litera charges $400/yr.</figcaption>
+      <figcaption><strong>Stack</strong> — three-way compare with shareable redline PDF. other compare tools charge paid.</figcaption>
     </figure>
     <figure>
       <img src="screens/04-beacon-chat.png" alt="Beacon chat panel with cited summary referencing the open paper.">
@@ -470,7 +470,7 @@ git -c user.email='51058514+Sanjays2402@users.noreply.github.com' \
 
 ![Quill Hub mid-design](../landing/screens/02-quill-hub.png)
 
-Adobe Acrobat Pro charges $239/yr for the "Prepare Form" workflow. Slab's Quill Hub gives you the same workflow — plus auto-detection, batch fill, and CSV merge — in a single panel, offline, GPL-3.0.
+other PDF apps charge paid for the "Prepare Form" workflow. Slab's Quill Hub gives you the same workflow — plus auto-detection, batch fill, and CSV merge — in a single panel, offline, GPL-3.0.
 
 ## What you can do in v3.28.0
 
@@ -539,9 +539,9 @@ gh release view v3.28.0 --web   # eyeball it
   <meta charset="utf-8">
   <title>Slab — a free, offline PDF workstation</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Slab is a free, GPL-3.0, fully-offline PDF workstation for macOS, Windows, and Linux. Replaces Adobe Acrobat. Your files never leave your machine — even for AI.">
+  <meta name="description" content="Slab is a free, GPL-3.0, fully-offline PDF workstation for macOS, Windows, and Linux. Replaces other PDF apps. Your files never leave your machine — even for AI.">
   <meta property="og:title" content="Slab — a free, offline PDF workstation">
-  <meta property="og:description" content="Replaces Adobe Acrobat. 100% local. GPL-3.0.">
+  <meta property="og:description" content="Replaces other PDF apps. 100% local. GPL-3.0.">
   <meta property="og:image" content="https://sanjays2402.github.io/slab/social-preview.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="launch.css">
@@ -550,7 +550,7 @@ gh release view v3.28.0 --web   # eyeball it
 
 <header class="launch-hero">
   <h1>The PDF app your files never leave.</h1>
-  <p class="sub">Free. GPL-3.0. macOS · Windows · Linux. Replaces Adobe Acrobat ($239/yr).</p>
+  <p class="sub">Free. GPL-3.0. macOS · Windows · Linux. Replaces other PDF apps (paid).</p>
 
   <video class="hero-demo"
          autoplay muted loop playsinline
@@ -587,8 +587,8 @@ gh release view v3.28.0 --web   # eyeball it
     <p>No. Beacon (the AI layer) talks to Ollama running on your own machine. Air-gap your laptop and the AI still works. If you want cloud models, you can plug in your own API key — your choice, not the default.</p>
   </details>
   <details>
-    <summary>How does it compare to Acrobat / PDF Expert / Foxit?</summary>
-    <p>Acrobat is $239/yr and ships your files to Adobe's cloud for AI. PDF Expert is Mac-only and $79/yr. Foxit is $129/yr. Slab is free, cross-platform, and local-first. We don't have decades of compatibility edge cases handled (yet) — file bugs and we'll fix them.</p>
+    <summary>How does it compare to other PDF apps?</summary>
+    <p>other PDF apps are paid and ships your files to other vendors cloud for AI. other PDF apps are Mac-only and paid. other PDF apps are paid. Slab is free, cross-platform, and local-first. We don't have decades of compatibility edge cases handled (yet) — file bugs and we'll fix them.</p>
   </details>
   <details>
     <summary>Can I self-host the server piece?</summary>
@@ -841,7 +841,6 @@ Not a feature plan — but it is the bridge that turns four feature plans (v3.25
 
 - **Pay-for-it test:** N/A (no new feature).
 - **Notice-it test:** ✅ Landing page hero changes from static to live video.
-- **Pick-us test:** ✅ HN visitors arrive at a page that explains why Slab beats Acrobat in 8 seconds.
 - **Tell-a-friend test:** ✅ The whole point.
 
 ## Wow quotient

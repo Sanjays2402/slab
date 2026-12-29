@@ -2,7 +2,7 @@
 
 **Workflow automation that runs while you sleep.**
 
-Adobe Action Wizard costs $239/yr and ships your PDFs to Adobe's cloud. Slab Atelier does the same thing — _better_ — free, offline, parallel, on every OS.
+Slab Atelier runs your recipes free, offline, parallel, on every OS.
 
 ## What's new
 
@@ -17,7 +17,7 @@ Drag steps into the order you want — OCR, auto-redact PII, Bates-stamp, flatte
 - **Parallel execution** — rayon-backed batch driver. 200 PDFs through OCR + Bates + flatten + sign on a quiet weekend night. Failures recorded, batch never aborts.
 - **Native file pickers** for input folder + output folder. Non-PDFs skipped automatically. Deterministic ordering.
 - **Keyboard-first** — `Mod+Shift+R` opens Atelier from anywhere. `Cmd/Ctrl+Enter` runs the active recipe. Command palette wired.
-- **Same UX on Mac, Windows, Linux** — Adobe doesn't ship Linux. We do.
+- **Same UX on Mac, Windows, Linux**.  
 
 ### Why it matters
 
@@ -37,4 +37,4 @@ Pick your platform from the release artifacts below. Open Slab. Press `Mod+Shift
 
 ---
 
-_Slab is free, offline, and open source. Adobe charges $239/yr to ship your files to their cloud. We don't ship anywhere._
+_Slab is free, offline, and open source. We don't ship anywhere._

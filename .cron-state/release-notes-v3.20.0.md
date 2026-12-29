@@ -13,12 +13,6 @@ All of it on your machine. No cloud, no API key, no quota, no upload.
 
 ## Why this matters
 
-The competitors:
-
-- **Hazel** ($42) is general-purpose and doesn't understand PDFs — it can move files by name, but can't OCR, flatten, redact, or rename based on contents.
-- **Adobe AutoActions** require an enterprise Acrobat seat (~$300/yr per user), only run on Windows, and ship your file to Adobe's cloud for AI features.
-- **Power Automate / Zapier** are SaaS, charge per run, and require uploading every file.
-
 Slab Hopper is local, free, cross-platform, and does the full chain in one drop.
 
 ## Use cases shipped today
@@ -62,6 +56,6 @@ Every build is reproducible from source. Tag `v3.20.0` is signed; CI artifacts a
 
 ## Thanks
 
-Hopper started as a back-of-napkin "Hazel but it speaks PDF" sketch on 2026-05-24 and shipped end-to-end the same day across 4 cron ticks. If it changes your workflow, [tell us](https://github.com/Sanjays2402/slab/discussions).
+Hopper started as a back-of-napkin sketch on 2026-05-24 and shipped end-to-end the same day across 4 cron ticks. If it changes your workflow, [tell us](https://github.com/Sanjays2402/slab/discussions).
 
 — The Slab team

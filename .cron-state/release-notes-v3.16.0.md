@@ -2,7 +2,7 @@
 
 **Turn any PDF into an editable PowerPoint deck. Offline. Free. One folder at a time.**
 
-Sales engineer with 40 one-pager PDFs to convert into a pitch deck before Monday? Drop the folder into Slab's Atelier, add the **Convert to PowerPoint** step, hit run. You get back one editable `.pptx` per page — title, bullets, and (optionally) speaker notes pulled from the PDF's text annotations. No upload, no subscription, no Adobe Export PDF add-on.
+Sales engineer with 40 one-pager PDFs to convert into a pitch deck before Monday? Drop the folder into Slab's Atelier, add the **Convert to PowerPoint** step, hit run. You get back one editable `.pptx` per page — title, bullets, and (optionally) speaker notes pulled from the PDF's text annotations. No upload, no subscription.
 
 ## What's new
 
@@ -14,11 +14,11 @@ Sales engineer with 40 one-pager PDFs to convert into a pitch deck before Monday
 
 ## Why it matters
 
-| | Adobe Acrobat Pro | PDF Expert | Foxit | **Slab v3.16.0** |
-|---|---|---|---|---|
-| PDF → PPTX | Cloud add-on $24/yr | ❌ | Paid tier | ✅ free, offline |
-| Batch folder convert | ❌ | ❌ | Enterprise SKU | ✅ via Atelier |
-| Cross-platform (mac/win/linux) | partial | mac-only | ✅ | ✅ |
+|  | **Slab v3.16.0** |
+| --- | --- |
+| PDF → PPTX | ✅ free, offline |
+| Batch folder convert | ✅ via Atelier |
+| Cross-platform (mac/win/linux) | ✅ |
 
 ## Downloads
 

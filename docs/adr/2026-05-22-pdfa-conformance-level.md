@@ -54,8 +54,8 @@ Conformance levels:
   (annotated contracts, scanned-then-flattened invoices) contain
   transparency or JBIG2 that downconverts poorly. Forcing 1b would
   require flattening + recompression, costing fidelity for ~no gain.
-- **Wrap Ghostscript `gs -dPDFA=2`**: rejected. Adds a 35 MB native
-  dependency, output is frequently non-compliant (well-known issue),
-  and it would break the offline-pure-Rust promise. We do, however,
-  opportunistically pipe through `verapdf` *if installed* as a
-  third-party sanity check.
+- **Wrap other PDF tools `gs -dPDFA=2`**: rejected. Adds a 35 MB
+  native dependency, output is frequently non-compliant (well-known
+  issue), and it would break the offline-pure-Rust promise. We do,
+  however, opportunistically pipe through `an independent validator`
+  *if installed* as a third-party sanity check.

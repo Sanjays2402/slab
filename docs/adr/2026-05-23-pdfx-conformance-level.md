@@ -26,9 +26,8 @@ There are multiple ISO 15930 parts in active use:
 
 ### Why X-4 (not X-1a)
 
-- Modern files routinely contain transparency (drop shadows, soft masks,
-  modern InDesign exports). X-1a forbids transparency, forcing flattening
-  which is destructive and slow.
+- Modern files routinely contain transparency. X-1a forbids transparency,
+  forcing flattening which is destructive and slow.
 - X-4 allows ICC-tagged RGB images alongside CMYK, matching how design
   studios actually work.
 - Every major print shop's RIP since 2012 accepts X-4. Pre-2012 X-1a
@@ -36,8 +35,7 @@ There are multiple ISO 15930 parts in active use:
 
 ### Why not X-6
 
-- PDF 2.0 base; <2% real-world adoption. Adobe Acrobat doesn't even
-  preview X-6 reliably. Premature.
+- PDF 2.0 base; <2% real-world adoption. Premature.
 
 ### Why not "X-4p" (referenced profile)
 

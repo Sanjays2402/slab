@@ -1,8 +1,7 @@
 # Slab v3.19.0 — Marquee
 
-**Slab now lives in your browser too.**
-`try.slab.app` opens, drops a PDF in, and you're editing it offline before
-the Acrobat installer would have finished downloading.
+**Slab now lives in your browser too.** `try.slab.app` opens, drops a PDF
+in.
 
 Same SvelteKit SPA that ships inside the desktop app. Same pdf-lib +
 pdfjs-dist pipeline. Same zero-upload promise. Now reachable from any
@@ -39,8 +38,7 @@ account, no install, no ads, no upload.
 ## 🎯 Why this matters
 
 Slab is the privacy-first, free, cross-platform PDF workstation. But
-"download a desktop app" is a hill — and Adobe's $239/yr subscription
-has trained users to type "edit PDF online" into Google instead.
+"download a desktop app" is a hill.
 
 `try.slab.app` flips that funnel. Anyone with a browser can do the
 common PDF chores instantly — reorder pages, fix metadata, write a
@@ -69,7 +67,6 @@ guarantee is the same on both ends.
 - **Web:** runs entirely in your browser. No server. No analytics.
   No third-party scripts. We can't see your PDFs even if we wanted to.
 
-Adobe charges $239/year and ships your file to their cloud.
 We charge $0 and never touch it.
 
 ---

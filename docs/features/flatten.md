@@ -1,7 +1,6 @@
 # Flatten
 
-Slab's **Flatten** action makes a PDF un-editable. It's the same operation
-Adobe Acrobat Pro charges $239/yr for; Slab does it offline, free.
+Slab's **Flatten** action makes a PDF un-editable.
 
 ## Two modes
 
@@ -61,11 +60,10 @@ annotation-only path has no external dependencies — it's pure Rust.
 
 ## Why it matters
 
-Adobe Acrobat Pro ships flatten behind a $239/yr subscription. PDF Expert
-$79/yr; Foxit $129/yr. The open-source alternatives (`pdftk`, `qpdf`)
-handle annotation flatten but don't ship a raster path — you have to chain
-`pdftoppm`, `img2pdf`, and a metadata stripper together. Slab ships both
-modes in one button, fully offline, no telemetry.
+The open-source alternatives handle annotation flatten but don't ship a
+raster path — you have to chain `pdftoppm`, `img2pdf`, and a metadata
+stripper together. Slab ships both modes in one button, fully offline, no
+telemetry.
 
 ## Closes
 

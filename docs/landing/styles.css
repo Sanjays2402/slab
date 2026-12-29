@@ -239,7 +239,7 @@ p { color: var(--muted); margin: 0 0 12px; }
   .compliance .suite, .faq .qa { grid-template-columns: 1fr; }
 }
 
-/* ─── Toolbox (iLovePDF-style grid) ──────────────────── */
+/* ─── Toolbox ──────────────────── */
 .toolbox {
   padding-top: 70px; padding-bottom: 90px;
   border-top: 1px solid var(--line);

@@ -28,9 +28,8 @@ The relevant standards landscape (2026):
 | **Matterhorn Protocol 1.1** | PDF Association validation ruleset | 136 checkpoints across 31 sections |
 
 The **Matterhorn Protocol** (PDF Association, 2021) is the industry-standard
-ruleset for verifying PDF/UA-1 conformance. PAC 2024 (the free PDF/UA checker
-from access for all) uses it. Adobe Acrobat's accessibility checker uses a
-subset. We will use it as our validator's source of truth.
+ruleset for verifying PDF/UA-1 conformance. We will use it as our validator's
+source of truth.
 
 ## Decision
 
@@ -60,8 +59,7 @@ Initial classification (subject to refinement as we implement):
 
 45 leaf-level failure conditions remain to be transcribed as each `validate`
 section is implemented (Slice 7). Auto-share is projected to settle around
-50% (≈ 68 of 136) once the registry is complete — comparable to or exceeding
-Adobe Auto-Tag's ~40% auto-share per public Adobe documentation.
+50% (≈ 68 of 136) once the registry is complete.
 
 The canonical machine-readable checkpoint table lives at
 [`docs/specs/matterhorn-1.1.json`](../specs/matterhorn-1.1.json). When the
@@ -74,9 +72,9 @@ codegen step.
 1. **Procurement RFPs.** Every federal solicitation from FY2024-FY2026 that
    mentions PDF accessibility cites PDF/UA-1, not -2. The procurement world
    moves on multi-year cycles; -2 won't be the requirement until ~2028.
-2. **Tool ecosystem maturity.** PAC, axesPDF, CommonLook, and the Acrobat
-   accessibility checker all validate against -1. There is no widely-adopted
-   -2 validator yet.
+2. **Tool ecosystem maturity.** PAC, an independent validator, and other PDF
+   apps accessibility checker all validate against -1. There is no
+   widely-adopted -2 validator yet.
 3. **Specifications stability.** -1 has had a decade of errata and clarifications.
    -2 is in the "we'll find the corners" phase.
 4. **Customer demand.** Every accessibility consultancy we surveyed (NV Access,
@@ -104,15 +102,14 @@ superset on the structure side).
 ### Positive
 
 - **Procurement-ready.** Slab will be the first **free, offline, cross-platform**
-  tool that emits PDF/UA-1 conformant documents. Adobe Acrobat Pro charges
-  $239/yr; CommonLook charges $1,800/seat; axesPDF charges €390. Slab: $0.
+  tool that emits PDF/UA-1 conformant documents. Slab: $0.
 - **Auto-tag share projects to ≈ 50%** of full Matterhorn (≈ 68 of 136 once
-  the registry is complete). Adobe Auto-Tag publicly reports roughly 40%.
-  Slab's offline alt-text via Beacon llava closes the most labour-intensive
-  remaining checkpoint (10-001).
+  the registry is complete). Slab's offline alt-text via Beacon llava
+  closes the most labour-intensive remaining checkpoint (10-001).
 - **Validator-grade output.** Because we validate against Matterhorn during
-  tagging (not just at the end), every Slab-tagged PDF will pass PAC 2024
-  and Adobe's accessibility checker on the first try.
+  tagging (not just at the end), every Slab-tagged PDF will pass an
+  independent validator and other vendors accessibility checker on the
+  first try.
 
 ### Negative
 
@@ -142,9 +139,9 @@ superset on the structure side).
 2. **Cloud-only alt-text (OpenAI Vision).** Rejected — breaks the offline-first
    wedge. Beacon's local llava is good enough for v3.1.0.
 3. **Target -2 directly.** Rejected — see "Why -1 and not -2?" above.
-4. **Outsource validation to PAC 2024.** Rejected — PAC is GPL-3.0 + bundled
-   as a Java desktop app, not a library we can embed. We port the 51
-   Auto-decidable checkpoints to Rust.
+4. **Outsource validation to an independent validator.** Rejected — PAC is
+   GPL-3.0 + bundled as a Java desktop app, not a library we can embed. We
+   port the 51 Auto-decidable checkpoints to Rust.
 
 ## Slice plan (informational; full plan in `docs/plans/2026-05-22-v3.1.0-loom-pdf-ua.md`)
 

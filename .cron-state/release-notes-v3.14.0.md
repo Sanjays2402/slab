@@ -2,11 +2,8 @@
 
 > **Convert any PDF to Word — offline, free, forever.**
 
-Adobe Acrobat Pro charges $239/year for one of its flagship features:
-"Export PDF to Word." It runs in the cloud, ships your files to Adobe's
-servers, and locks the result behind a subscription. Slab does it on
-your laptop — no upload, no signup, no recurring bill — and on every
-operating system you use.
+Slab converts PDF to Word on your laptop — no upload, no
+signup, no recurring bill — and on every operating system you use.
 
 This release ships the **Reflow** engine: a from-scratch, pure-Rust
 PDF→DOCX converter wired into Slab's Reflow panel and into the Atelier
@@ -18,8 +15,8 @@ walk away with 200 editable Word documents.
 ### Drag-and-drop conversion
 Open the new **Reflow (PDF → Word)** panel from the sidebar. Drag a PDF
 onto the dropzone. Two seconds later, a real `.docx` opens cleanly in
-Microsoft Word, Apple Pages, or LibreOffice — paragraphs, headings,
-bullet lists and tables preserved.
+Microsoft Word and other office apps — paragraphs, headings, bullet lists
+and tables preserved.
 
 ### Batch in Atelier
 The Atelier recipe palette now has a **📝 Convert to Word** card. Drag
@@ -45,12 +42,9 @@ installer.
 
 ## Why it matters
 
-| Tool                     | Price/yr | Offline? | Cross-platform? | Batch? |
-|--------------------------|---------:|:--------:|:---------------:|:------:|
-| Adobe Acrobat Pro        | $239     | ❌       | macOS / Win      | ❌    |
-| PDF Expert Pro           | $79      | ❌       | macOS only       | ❌    |
-| Foxit PhantomPDF         | $129     | ❌       | macOS / Win      | ❌    |
-| **Slab v3.14.0 Reflow**  | **$0**   | ✅       | mac / win / linux | ✅   |
+| Tool | Price/yr | Offline? | Cross-platform? | Batch? |
+| -------------------------- | ---------: | :--------: | :---------------: | :------: |
+| **Slab v3.14.0 Reflow** | **$0** | ✅ | mac / win / linux | ✅ |
 
 If you're a legal team converting briefs for redlining, a research lab
 exporting figures from old PDF papers, or anyone who's ever pasted PDF
@@ -63,7 +57,7 @@ release that fixes it for free.
   types, errors (~2,053 lines of new Rust + 25 unit tests)
 - **OOXML writer** is a hand-rolled `quick-xml` emitter producing 5
   built-in styles: Normal, Heading1-3, ListBullet, ListNumber,
-  TableNormal — Word opens the output identically to Acrobat's export
+  TableNormal
 - **Atelier wiring** — `Step::ConvertToDocx` is a first-class terminal
   step. Recipe output extension auto-flips from `.pdf` to `.docx` so
   batch outputs are immediately editable

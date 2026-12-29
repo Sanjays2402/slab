@@ -2,7 +2,7 @@
 
 **Turn any PDF into a typed Excel workbook — offline, free, and batchable.**
 
-Adobe Acrobat Pro charges $239/yr for cloud-only PDF → Excel export. PDF Expert doesn't ship the feature. Foxit doesn't support Linux. Slab does it all locally, with one click — or 10,000 clicks at a time via Atelier batch recipes.
+Slab does it all locally, with one click — or 10,000 clicks at a time via Atelier batch recipes.
 
 ## What's new
 

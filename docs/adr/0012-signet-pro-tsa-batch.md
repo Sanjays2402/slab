@@ -8,20 +8,16 @@
 ## Context
 
 v3.10.0 Signet shipped offline PKCS#7-detached signing and verification
-(CAdES-BES grade). That closes the basic "sign a PDF" gap with Adobe Acrobat,
-but three enterprise capabilities remain before a 500-person law firm or IT
-admin would buy seats of Slab over Acrobat Pro:
+(CAdES-BES grade).
 
 1. **Long-term validation (RFC 3161 timestamping).** Courts and regulated
    archives require signatures to remain verifiable after the signing
    certificate expires. CAdES-BES alone doesn't provide that — only an
    external timestamp from a trusted TSA does.
-2. **Visible appearances.** Acrobat Reader is the canonical PDF viewer, and
-   it renders signatures as visible stamps on the page (signer name, date,
-   reason). Without that, end users believe the document "isn't signed."
+2. **Visible appearances.** Without that, end users believe the document
+   "isn't signed."
 3. **Bulk signing.** A paralegal processing 200 contracts a day cannot
-   click-sign each one. Acrobat Pro charges $239/yr in part for this
-   workflow; LibreOffice and macOS Preview don't ship it at all.
+   click-sign each one.
 
 ## Decision
 
@@ -58,10 +54,9 @@ default-on TSA call would phone home on every sign and break the promise.
 - Optional `image: Vec<u8>` (PNG/JPEG) is embedded as an Image XObject and
   drawn as a background watermark.
 
-**Why a Form XObject, not raw page content?** PDF spec §12.7.4.5 — Acrobat
-will only re-render an appearance on viewer changes (zoom, print) if it's
-inside `/AP /N`. Drawing directly on the page bakes the appearance at sign
-time and looks wrong at other zoom levels.
+**Why a Form XObject, not raw page content?** PDF spec §12.7.4.5. Drawing
+directly on the page bakes the appearance at sign time and looks wrong at
+other zoom levels.
 
 ### 3. Batch sign — rayon over input folder
 
@@ -81,7 +76,7 @@ multiplexing benefit. Rayon's work-stealing scheduler matches the workload.
 **Positive:**
 - CAdES-T grade signatures unlock long-term archival use cases (notaries,
   legal contracts, regulatory filings).
-- Visible appearances make signatures look right in Acrobat Reader —
+- Visible appearances make signatures look right in other PDF apps —
   removes the "is this even signed?" support question.
 - Batch sign is a flagship demo: 50 contracts in 8 seconds, offline.
 

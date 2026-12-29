@@ -1,4 +1,4 @@
-// The app and the README describe Slab only, and never name or compare
+// The app, the README and the docs describe Slab only, and never name or compare
 // themselves with other companies' products. The names are stored as hashes so
 // that this file doesn't list them either.
 import assert from "node:assert/strict";
@@ -70,9 +70,9 @@ const NAMES = new Set([
   "ee9021c84f33366b",
 ]);
 
-// Identifiers fixed by the PDF and XMP standards. Files and signatures stop
+// Identifiers fixed by the PDF and XMP standards, or by macOS. Files and signatures stop
 // working without them, and nobody sees them on screen.
-const STANDARD = [/https?:\/\/ns\.[a-z]+\.com\/(xap|pdf)\/[\w./]*/g, /"[a-z]+:ns:meta\/\\?"/g, /\/?\b[A-Z][a-z]+\.PPKLite\b/g];
+const STANDARD = [/https?:\/\/ns\.[a-z]+\.com\/(xap|pdf)\/[\w./]*/g, /"[a-z]+:ns:meta\/\\?"/g, /\/?\b[A-Z][a-z]+\.PPKLite\b/g, /\bcom\.[a-z]+\.pdf\b/g];
 // Reads the producer name inside a PDF to tell slides from documents.
 const DETECTOR = join("src-tauri", "src", "pdf", "slides.rs");
 
@@ -93,7 +93,7 @@ const files = (dir: string): string[] =>
         : [],
   );
 
-const found = ["README.md", ...files("src"), ...files(join("src-tauri", "src")), ...files(join("src-tauri", "resources"))]
+const found = ["README.md", "CHANGELOG.md", ...files("docs"), ...files("src"), ...files(join("src-tauri", "src")), ...files(join("src-tauri", "resources"))]
   .filter((file) => file !== DETECTOR)
   .flatMap((file) =>
     readFileSync(file, "utf8")
@@ -102,4 +102,4 @@ const found = ["README.md", ...files("src"), ...files(join("src-tauri", "src")),
   );
 
 assert.deepEqual(found, [], "no other products are named");
-console.log("ok: the app and README name no other products");
+console.log("ok: the app, README and docs name no other products");

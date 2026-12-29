@@ -7,8 +7,7 @@ Affects: v3.10.0 "Signet"
 
 Slab needs to embed and verify PKCS#7-detached digital signatures inside PDFs
 (ISO 32000-1 §12.8, subfilter `adbe.pkcs7.detached`). This is the headline
-v3.10.0 "Signet" capability — Adobe Acrobat Pro charges $239/yr for it; we
-ship it free, offline, cross-platform.
+v3.10.0 "Signet" capability.
 
 Three viable crypto stacks were on the table:
 
@@ -89,5 +88,4 @@ via `cms` — the duplication is ~80 KiB of compiled code, acceptable.)
 
 - ISO 32000-1 §12.8 Digital Signatures
 - RFC 5652 Cryptographic Message Syntax (CMS)
-- Adobe PDF Signature Profile (`adbe.pkcs7.detached`)
 - RustCrypto `cms` crate: <https://github.com/RustCrypto/formats/tree/master/cms>

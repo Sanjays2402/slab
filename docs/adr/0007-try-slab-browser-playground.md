@@ -5,9 +5,9 @@ Accepted, 2026-05-24.
 
 ## Context
 Slab's landing page has a "Download free" CTA but no way to evaluate the
-product without installing. Competitors (Smallpdf, iLovePDF) trade evaluation
-ease for cloud uploads, which is exactly what Slab markets against. We need a
-zero-install evaluation surface that does NOT compromise the privacy wedge.
+product without installing. Competitors trade evaluation ease for cloud
+uploads, which is exactly what Slab markets against. We need a zero-install
+evaluation surface that does NOT compromise the privacy wedge.
 
 ## Decision
 Ship `try.slab.app` — the existing SvelteKit SPA, served as a static bundle on

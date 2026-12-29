@@ -16,8 +16,6 @@ base font. The output is a fully ISO 19005-2 conformant PDF/A-2b.
 
 - **Any PDF in → archival PDF out.** No more "re-export from the source app
   with embed-all-fonts enabled" dance.
-- **Adobe parity, achieved.** Acrobat Pro's $239/yr font-embed pipeline is
-  now matched by free, offline, cross-platform Slab.
 - **Visible feedback.** The Bedrock panel shows a new "fonts auto-embedded"
   stat tile after every conversion — you can see exactly which substitutes
   were spliced in.
@@ -42,8 +40,8 @@ base font. The output is a fully ISO 19005-2 conformant PDF/A-2b.
 1. Open any PDF that previously failed PDF/A conversion in Slab.
 2. `Cmd/Ctrl+Shift+B` for the Bedrock panel.
 3. Convert. Watch the new "N fonts auto-embedded" stat in the report.
-4. Drop the output into [veraPDF](https://verapdf.org) or Adobe Preflight.
-   It passes.
+4. Drop the output into [an independent validator](https://verapdf.org) or
+   other PDF apps. It passes.
 
 ## Credits
 

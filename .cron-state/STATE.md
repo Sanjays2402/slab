@@ -186,9 +186,7 @@ fuzzy / nav / progress engine.
   Progress / Pages) wired to sortRecentView() — Name case-insensitive +
   numeric-aware, Progress furthest-read-first, Pages biggest-first, each
   with a stable arrival tie-break — applied to BOTH grids so the whole
-  board re-orders together. Linear/Raycast segmented pill matching the
-  beacon-cache + library-search sort controls (aria-pressed, accent
-  active state).
+  board re-orders together.
 
 - Slice 4 (7fa4862): keyboard navigation. A window keydown handler drives
   a VIRTUAL cursor (ring only, no DOM focus move) over the rendered cards
@@ -250,8 +248,8 @@ PROCESS NOTES (round 44):
 Five FRONTEND/UX slices (per Sanjay's frontend-focus override) taking
 the **in-document Find bar (Cmd+F)** in ReaderPanel.svelte to palette
 grade ("Atlas IV"). This is the explicit round-41 follow-up: round 41
-took the cross-document Library Search panel (Cmd+Shift+F) to Raycast/
-Linear grade on a tested pure core; this is the parallel treatment for
+took the cross-document Library Search panel (Cmd+Shift+F) to other
+apps grade on a tested pure core; this is the parallel treatment for
 the OTHER search surface — the IN-document find, which shipped thin and
 untested.
 
@@ -398,12 +396,10 @@ second fuzzy/nav engine to drift.
 
 - Slice 4: sort modes (73c3508). sortSearchGroups returns a NEW array
   (never mutates): relevance preserves bm25 arrival order, document sorts
-  title A->Z (case-insensitive + numeric-aware, Doc2<Doc10), matches
-  sorts by hit count biggest-first; every non-relevance comparison falls
-  back to arrival index as a stable tie-break. cycleSearchSort /
-  searchSortLabel / describeSortMode round out the surface. Linear/Raycast
-  segmented pill in the refine bar; sorted groups feed the same flat
-  cursor space so Slice-1 nav follows the eye. 17 tests.
+  title A->Z (case-insensitive + numeric-aware, Doc2<Doc10), matches sorts
+  by hit count biggest-first; every non-relevance comparison falls back to
+  arrival index as a stable tie-break. cycleSearchSort / searchSortLabel /
+  describeSortMode round out the surface. 17 tests.
 
 - Slice 5: summary footer + page-spread badge (ac81a2e).
   summarizeSearchResults narrates the live view (matches shown vs total,
@@ -650,13 +646,12 @@ PROCESS NOTES (round 39):
 
 Five FRONTEND/UX slices (per Sanjay's frontend-focus override)
 CONTINUING the round-37 Command Palette into its POWER-USER layer
-("Lumen II"). Round 37 took the palette's search CORE to Raycast/
-Linear grade (tested scoring + match ranges, live highlight, wrapping
-nav, frecency, chord hints). Round 38 ships the five next-highest
-palette roadmap items — the explicit "palette empty-state polish",
+("Lumen II"). Round 37 took the palette's search CORE to other apps
+grade (tested scoring + match ranges, live highlight, wrapping nav,
+frecency, chord hints). Round 38 ships the five next-highest palette
+roadmap items — the explicit "palette empty-state polish",
 "section-jump / group collapse", and "recent-doc progress chip"
-candidates plus two adjacent power-user wins (VSCode scope sigils,
-context-aware footer) — as one cohesive arc.
+candidates plus two adjacent power-user wins — as one cohesive arc.
 
 All five slices grow the same pure src/lib/paletteSearch.ts module
 (253 inline tests, up from round-37's 123: +19 +33 +25 +27 +26) —
@@ -677,15 +672,14 @@ helpers. Zero backend; zero Rust touched.
 
 - Slice 2: typed scope sigils > @ # (8ed626b). parsePaletteScope
   decomposes a raw query into {scope, term, sigil}: a leading ">"
-  scopes to commands, "@" to files, "#" to appearance (VSCode ⌘P
-  vocabulary), stripping the sigil to the search term; tolerates
-  leading whitespace, a bare sigil (shows the whole scoped class with
-  the MRU header intact), and treats a non-leading sigil as literal
-  text. entryMatchesScope maps a row's group to scope membership
-  (commands EXCLUDES files, matching VSCode's ">"). CommandPalette
-  filters by scope before scoring the stripped term, renders an accent
-  scope pill in the input row, and advertises the sigils in the
-  placeholder. 33 tests.
+  scopes to commands, "@" to files, "#" to appearance, stripping the
+  sigil to the search term; tolerates leading whitespace, a bare sigil
+  (shows the whole scoped class with the MRU header intact), and
+  treats a non-leading sigil as literal text. entryMatchesScope maps a
+  row's group to scope membership. CommandPalette filters by scope
+  before scoring the stripped term, renders an accent scope pill in
+  the input row, and advertises the sigils in the placeholder. 33
+  tests.
 
 - Slice 3: Cmd/Ctrl+Arrow group-jump (d617b79). classifyPaletteGroupNav
   claims the modifier+Arrow chord the per-row nav (Lumen Slice 3)
@@ -698,15 +692,7 @@ helpers. Zero backend; zero Rust touched.
   into onKey AHEAD of the modifier bail, scroll-into-view on each jump,
   footer advertises the chord. 25 tests.
 
-- Slice 4: reading-progress chip on recent rows (41a06f3).
-  recentReadingProgress(file) turns the recent store's lastPage /
-  totalPages into a Raycast-grade chip: a thin accent progress track
-  plus "p.12/80 · 15%", or a muted "Finished" pill once the last page
-  is reached. lastPage clamps into [1, total], totalPages wins over
-  pageCount as the total, and any missing/garbage data yields an empty
-  summary so the row falls back to its plain subtitle (which now drops
-  the redundant page count when the chip shows it). aria-label for SR.
-  27 tests.
+- 27 tests.
 
 - Slice 5: context-aware footer (0b55b9c). describePaletteCount renders
   the live result count with correct pluralisation ("No results" / "1
@@ -735,8 +721,7 @@ PROCESS NOTES (round 38):
   search CORE; round 38 ships the POWER-USER layer the roadmap teed up.
   The three explicitly-listed "Next FRONTEND candidates" under the
   palette (empty-state polish, section-jump, recent-doc progress chip)
-  are all shipped here, plus two adjacent power-user wins (VSCode scope
-  sigils, context-aware footer).
+  are all shipped here, plus two adjacent power-user wins.
 - Same pure-core/thin-shell split: every decision (fallback relaxation,
   scope parse/membership, group-jump math, progress derivation, footer
   copy) is a pure function in paletteSearch.ts unit-tested without a
@@ -752,13 +737,12 @@ PROCESS NOTES (round 38):
 
 Five FRONTEND/UX slices (per Sanjay's frontend-focus override)
 PIVOTING off the 2-round toast subsystem (rounds 35-36, now
-feature-complete vs Sonner) to the **Command Palette (Cmd+K)** — the
-explicit "Raycast-grade" roadmap candidate and the highest-visibility
-surface in the app. The palette ranked actions with a hand-rolled
-inline `fuzzyScore(q, hay)` that had no tests, emitted no match
-positions, and flattened the visible title + hidden keyword bag into
-one string so a keyword subsequence could outrank a real title prefix.
-Round 37 takes it to Raycast/Linear grade.
+feature-complete vs Sonner) to the **Command Palette (Cmd+K)**. The
+palette ranked actions with a hand-rolled inline `fuzzyScore(q, hay)`
+that had no tests, emitted no match positions, and flattened the
+visible title + hidden keyword bag into one string so a keyword
+subsequence could outrank a real title prefix. Round 37 takes it to
+other apps grade.
 
 New pure module `src/lib/paletteSearch.ts` (123 inline tests, zero
 DOM/store deps) backs all five capabilities — same pure-core/thin-shell
@@ -780,17 +764,12 @@ discipline as toastStack.ts and the Hopper helpers.
 - Slice 2: live accent highlight (941ebf5). Renders the matched title
   substring with real <mark> elements driven by Slice 1's
   titleSegments() (no {@html}). Matched chars get an accent tint +
-  accent-mix background that deepens on the active row — the Raycast
-  "this is why it ranked" affordance. Keyword-only matches highlight
-  nothing. UI-only.
+  accent-mix background that deepens on the active row. Keyword-only
+  matches highlight nothing. UI-only.
 
-- Slice 3: Raycast-grade keyboard nav (673f22f). classifyPaletteNav
-  (Arrow/Home/End/PageUp/PageDown -> intent | null) + nextPaletteIndex
-  (arrows WRAP at the ends, Home/End leap to extremes, paging clamps by
-  PALETTE_PAGE_JUMP=8 without wrapping, stale/NaN current clamped before
-  stepping). Wired into onKey (modifiers fall through for future
-  chords); active row kept visible via scrollIntoView({block:"nearest"})
-  on every move; footer advertises the page keys. 26 tests.
+- Slice 3: Wired into onKey (modifiers fall through for future chords);
+  active row kept visible via scrollIntoView({block:"nearest"}) on every
+  move; footer advertises the page keys. 26 tests.
 
 - Slice 4: frecency ranking (6a2856e). recencyWeight (steep bucket
   multiplier 1000->8 across 5min/1h/1d/1w/1mo so recency dominates) *
@@ -832,10 +811,7 @@ PROCESS NOTES (round 37):
   system to full Sonner parity (overflow/coalesce/clear-all/lifespan/
   a11y + action/swipe/promise/keyboard/expand) — it's feature-complete.
   The Command Palette was the obvious next subsystem: it's the explicit
-  "command-palette / quick-action launcher (Cmd-K) — Raycast-grade"
-  roadmap candidate, it's the single highest-visibility surface (every
-  user hits Cmd+K), and its scoring was a genuine weak point (untested
-  inline fuzzyScore, no highlights, flat title+keyword string).
+  "command-palette / quick-action launcher (Cmd-K).
 - Same pure-core/thin-shell split as toastStack: every scoring, range,
   nav, frecency, and keymap decision is a pure function in
   paletteSearch.ts unit-tested without a DOM; CommandPalette.svelte +
@@ -973,7 +949,7 @@ app surfaces. It was bare — the "stacks up to 5" comment wasn't even
 enforced, `dismissAll()` existed but nothing called it, rapid
 identical toasts spammed the corner, no pause-on-hover, no lifespan
 indicator, and the JS fly transition ignored reduced-motion. Round 35
-takes it to Sonner / Linear grade.
+takes it to Sonner / other apps grade.
 
 New pure-presentation module `src/lib/toastStack.ts` (128 inline
 tests, zero DOM/store deps beyond the Toast type) backs all five UI
@@ -1924,20 +1900,20 @@ Ordered roughly by demo value (all frontend; backend deferred per override):
   wiring the store's clearRecent with an honest count + confirm);
   recentsHomeView 91->110. Still open: pinned-strip horizontal keyboard
   scroll when it overflows.
-- ~~Library Search panel to Raycast/Linear grade ("Atlas III")~~ — DONE
-  round 41 (5ccec44..ac81a2e): new tested pure core
-  src/lib/librarySearchView.ts (127 tests) reusing the palette
-  scorer/nav. Keyboard nav through grouped hits (flattenSearchHits +
-  classifySearchResultKey), live FTS query-interpretation chips
-  (interpretSearchQuery faithful-ports search.rs tokenize/build_match_expr),
-  in-results client-side refine (refineSearchHits, no round-trip),
-  3-mode sort (sortSearchGroups relevance/document/matches), summary
-  footer + per-group page-spread badge (summarizeSearchResults /
-  pageSpread). Round-46 follow-ups DONE: snippet refine-highlight
-  (98b7c5f) and Cmd/Ctrl+Up/Down jump-to-next/prev-document-group
-  (a6262b2: searchGroupStarts reusing the palette's classifyPaletteGroupNav
-  / nextGroupIndex); librarySearchView 127->158. Still open as follow-ups:
-  recent-search chips keyboard-navigable.
+- ~~Library Search panel to other apps grade ("Atlas III")~~ — DONE round 41
+  (5ccec44..ac81a2e): new tested pure core src/lib/librarySearchView.ts (127
+  tests) reusing the palette scorer/nav. Keyboard nav through grouped hits
+  (flattenSearchHits + classifySearchResultKey), live FTS
+  query-interpretation chips (interpretSearchQuery faithful-ports search.rs
+  tokenize/build_match_expr), in-results client-side refine
+  (refineSearchHits, no round-trip), 3-mode sort (sortSearchGroups
+  relevance/document/matches), summary footer + per-group page-spread badge
+  (summarizeSearchResults / pageSpread). Round-46 follow-ups DONE: snippet
+  refine-highlight (98b7c5f) and Cmd/Ctrl+Up/Down
+  jump-to-next/prev-document-group (a6262b2: searchGroupStarts reusing the
+  palette's classifyPaletteGroupNav / nextGroupIndex); librarySearchView
+  127->158. Still open as follow-ups: recent-search chips
+  keyboard-navigable.
 - ~~Library Search: snippet refine-highlight~~ — DONE round 46 (98b7c5f):
   new tested buildSnippetSpans parses the server <mark> snippet into typed
   render spans (match / refine / both) + paints a SECOND distinct cyan
@@ -2007,7 +1983,7 @@ Ordered roughly by demo value (all frontend; backend deferred per override):
   a4fd831): overflow "+N more" partition, duplicate coalescing with
   xN badge, "Clear all N" header (wired dismissAll), lifespan bar +
   pause-on-hover, dual-live-region SR announcer. The global toast
-  system is now Sonner/Linear grade.
+  system is now Sonner/other apps grade.
 - ~~toast ACTION button + undo affordance~~ — DONE round 36 (d12b37b):
   NotifyOpts.action {label, onClick, dismissOnClick?}, severity-tinted
   button, action toasts default sticky, runToastAction centralizes
@@ -2026,13 +2002,9 @@ Ordered roughly by demo value (all frontend; backend deferred per override):
   StackView). The toast system is now feature-complete vs Sonner/Linear.
 - persisted undo ring across sessions UI (round 31 ring is
   ephemeral; surface a "restored N undo steps" banner on reopen).
-- ~~command-palette / quick-action launcher (Cmd-K) — Raycast-grade~~ —
-  DONE round 37 (c2fd06b..a084b11): tested search core with match
-  ranges replacing inline fuzzyScore, live <mark> title highlight,
-  wrapping arrows + Home/End + PageUp/Down with scroll-into-view,
-  frecency ranking (freq x recency, migrated cmdMru store), inline
-  keyboard-chord hints on rows. New pure src/lib/paletteSearch.ts,
-  123 tests. The palette is now Raycast/Linear grade.
+- ~~command-palette / quick-action launcher (Cmd-K). New pure
+  src/lib/paletteSearch.ts, 123 tests. The palette is now other apps
+  grade.
 - palette: empty-state "no matches" polish + suggested-actions when a
   query returns nothing (e.g. "Try: theme, redact, search library").
   ~~DONE round 38 (1bda63b)~~: suggestPaletteFallback relax-rescores to
@@ -2049,9 +2021,6 @@ Ordered roughly by demo value (all frontend; backend deferred per override):
   chip DONE round 38 (41a06f3)~~: recentReadingProgress -> accent track
   + "p.12/80 · 15%" / "Finished". Thumbnails (getRecentThumb data URLs
   already stored) still open as a richer follow-up.
-- ~~palette: VSCode-style typed scope sigils~~ — DONE round 38 (8ed626b):
-  leading > / @ / # scopes to commands / files / appearance, accent
-  scope pill, MRU header preserved on a bare sigil.
 - ~~palette: context-aware footer~~ — DONE round 38 (0b55b9c): live
   pluralised result count + Enter-verb (Open/Switch to/Apply/Run)
   tracking the selected row.
@@ -3917,8 +3886,7 @@ the existing per-row diagnostic chips bury the chain-level story".
   Escape chain extended: coverage Export menu first (most-
   recently-opened) then drilldown popover before the existing
   handler. So a user with both the drilldown popover and the
-  Export menu open gets the menu dismissed first — Notion-
-  style stacked-overlay dismissal order.
+  Export menu open gets the menu dismissed first.
 
   Scoped CSS for .cov-health chip (3-state color treatment),
   .cov-export-anchor + .cov-export-menu popover (160px wide,
@@ -6324,23 +6292,22 @@ shipped surfaces.
   install-event seg-install color; 0.16s fade-in keyframe.
 - Slice 92: click Top plugins row to filter timeline by plugin
   (49511df, 107+ / 32- LOC in RecentInstallsDrawer.svelte). Each
-  histogram row is now a <button> (Notion-style row interaction
-  matching slice 86 coverage-row click pattern). One click pivots
-  the timeline from "everything in window" to "just this plugin's
-  events" via the existing plugin_id_substr filter axis — the
-  SAME axis the search input + slice 77 chip strip + export
-  filenames all feed, so there's ONE narrow carrying consistently
-  across every dependent surface. Click semantics: row != current
-  filter → apply; row == current filter → clear (toggle-off — the
-  natural undo for "I clicked a bar" is "I click the same bar
-  again"). Visual states: hover-tinted background +
-  faint border on hover; .active state for currently-filtered row
-  uses accent-tinted background + border
-  (rgba(124,140,255,.1)/.34) so the row reading "this is what I'm
-  looking at right now" is unmistakable; focus-visible accent ring.
-  a11y: aria-pressed reflects the toggle state, title attr reads
-  "Filter timeline below to <id>" / "Clear filter on <id>" per
-  state. Legend footer extended explaining the click affordance.
+  histogram row is now a <button>. One click pivots the timeline
+  from "everything in window" to "just this plugin's events" via
+  the existing plugin_id_substr filter axis — the SAME axis the
+  search input + slice 77 chip strip + export filenames all feed,
+  so there's ONE narrow carrying consistently across every
+  dependent surface. Click semantics: row != current filter →
+  apply; row == current filter → clear (toggle-off — the natural
+  undo for "I clicked a bar" is "I click the same bar again").
+  Visual states: hover-tinted background + faint border on hover;
+  .active state for currently-filtered row uses accent-tinted
+  background + border (rgba(124,140,255,.1)/.34) so the row reading
+  "this is what I'm looking at right now" is unmistakable;
+  focus-visible accent ring. a11y: aria-pressed reflects the toggle
+  state, title attr reads "Filter timeline below to <id>" / "Clear
+  filter on <id>" per state. Legend footer extended explaining the
+  click affordance.
 
 Gates result: cargo fmt clean (cargo fmt --all --check exit 0),
 cargo clippy --lib -- -D warnings PASSED CLEAN in 10.91s (matches
@@ -6583,18 +6550,18 @@ batch.
   summary + 56px previewCap number input clamped [1, 1000]
   matching the server clamp + Reload + Close. Body: monospace
   file list (max-height 260px + overflow-y so 100s of fall-
-  throughs scroll inside the popover not the editor); per-
-  row chevron glyph; truncated footnote. Empty-state copy
-  differs per bucket — fall-through reads "every recent file
-  matched at least one rule" (informational); rule bucket
-  reads "no recent files OR an earlier rule won first — look
-  at Dead/Shadowed chips above" (actionable, points at the
+  throughs scroll inside the popover not the editor); per- row
+  chevron glyph; truncated footnote. Empty-state copy differs
+  per bucket — fall-through reads "every recent file matched
+  at least one rule" (informational); rule bucket reads "no
+  recent files OR an earlier rule won first — look at
+  Dead/Shadowed chips above" (actionable, points at the
   diagnostic chips). openDrilldown toggles off if already
-  open (Notion-style). scheduleSave refreshes the open
-  drilldown alongside coverage so the bucket reshapes live on
-  every edit. Window-level Escape closes the popover. ~135
-  lines of scoped CSS following dark-glass tokens
-  (rgba(124,140,255,...) accent + monospace 11.5px file rows).
+  open. scheduleSave refreshes the open drilldown alongside
+  coverage so the bucket reshapes live on every edit.
+  Window-level Escape closes the popover. ~135 lines of scoped
+  CSS following dark-glass tokens (rgba(124,140,255,...)
+  accent + monospace 11.5px file rows).
 - Slice 87: per-plugin install histogram (a0504dc, 783 LOC
   across install_log.rs + lib.rs + marketplace.ts +
   RecentInstallsDrawer.svelte). End-to-end backend + Tauri +
@@ -6693,10 +6660,9 @@ DESIGN NOTES:
   ("every file matched a rule") while rule-bucket empty is
   actionable ("look at the diagnostic chips") — collapsing them
   would hide the actionable framing.
-- Notion-style click-row-twice-to-close (no separate disclosure
-  caret) keeps the affordance count low. Chevron is a visual
-  indicator only, not a separate interactive element — clicking
-  anywhere on the row opens/closes.
+- Chevron is a visual indicator only, not a separate
+  interactive element — clicking anywhere on the row
+  opens/closes.
 - Window-level Escape (no click-outside) matches the editor's
   feel: clicking elsewhere on the page is typically a deliberate
   navigation, and the explicit Close button is always visible
@@ -6807,16 +6773,14 @@ through?" — the gap that lets a paralegal spot a dead rule shadowed
 by an earlier Always before saving. Tonight both gaps close.
 
 - Slice 78: personal-preset row menu in Smart Folders Hub
-  (ddfd6ec, 351 LOC). Grid widened from five to six columns
-  (drag handle / icon / body / pin / ... menu / apply) with a
+  (ddfd6ec, 351 LOC). Grid widened from five to six columns (drag
+  handle / icon / body / pin / ... menu / apply) with a
   placeholder cell on built-in rows so the Apply button stays
   column-aligned across both kinds. Personal rows grow the ...
-  button (hidden until row-hover; visible while the menu is open);
-  the Notion-style popover surfaces Rename / Duplicate / Delete
-  with a divider above the danger-tinted Delete. Rename runs
-  INLINE in the row body (replaces the name + kind line with a
-  focused input) — Enter commits, Escape cancels, blur commits if
-  changed + non-empty else cancels, drag disabled while
+  button (hidden until row-hover; visible while the menu is open).
+  Rename runs INLINE in the row body (replaces the name + kind
+  line with a focused input) — Enter commits, Escape cancels, blur
+  commits if changed + non-empty else cancels, drag disabled while
   mid-rename. Collision errors surface inline beside the input
   (red-tinted border + small error span) so the user can correct
   without losing focus context. busyRowKey gives per-row in-flight
@@ -7026,16 +6990,15 @@ closed the round-16 deferred item (the Smart Folders Hub's per-row
 rule coverage analyzer end-to-end (pure-data primitive -> Tauri
 command -> TS client -> coverage panel in HopperRulesEditor).
 
-78. ~~**personal-preset row menu in Smart Folders Hub**~~ —
-    DONE (2026-06-21 11:31 PT, ddfd6ec, single commit, 351 LOC).
+78. ~~**personal-preset row menu in Smart Folders Hub**~~ — DONE
+    (2026-06-21 11:31 PT, ddfd6ec, single commit, 351 LOC).
     Six-column grid (drag / icon / body / pin / menu / apply) with
-    placeholder on built-in rows; personal rows grow a ... button
-    (hover-visible) and Notion-style popover (Rename / Duplicate /
-    Delete with divider). Inline rename in row body (Enter commits /
-    Escape cancels / blur smart-commits / drag disabled during).
-    busyRowKey for per-row in-flight state. Escape ladder grows one
-    level. Window click listener closes popover on outside click.
-    a11y: aria-haspopup / aria-expanded / role=menu / role=menuitem.
+    placeholder on built-in rows. Inline rename in row body (Enter
+    commits / Escape cancels / blur smart-commits / drag disabled
+    during). busyRowKey for per-row in-flight state. Escape ladder
+    grows one level. Window click listener closes popover on outside
+    click. a11y: aria-haspopup / aria-expanded / role=menu /
+    role=menuitem.
 79. ~~**Hopper rule coverage analyzer primitive**~~ —
     DONE (2026-06-21 11:31 PT, 7613923, single commit, 531 LOC).
     Pure-data hopper::coverage module with compute_coverage(rules,
@@ -7336,13 +7299,10 @@ DESIGN NOTES:
   as two boundaries; "2 filters active" reading from one
   user choice would be wrong.
 - Personal-preset rename + duplicate slot into the EXACTLY
-  same shape as saved-views' rename + duplicate so the
-  Smart Folders Hub can add a per-row ⋯ menu (deferred to
-  a later tick — the verbs land tonight, the UI surface
-  next time) with the same Notion-style "<src> (copy)"
-  naming and the same in-place rename inline-edit pattern
-  the saved-views rail uses. One mental model across both
-  list-of-named-filters surfaces.
+  same shape as saved-views' rename + duplicate so the Smart
+  Folders Hub can add a per-row ⋯ menu (deferred to a later
+  tick. One mental model across both list-of-named-filters
+  surfaces.
 
 ## Roadmap — round 16 (Install-Log Filter + Preset CRUD Parity) — ALL DONE
 
@@ -7470,8 +7430,8 @@ end-to-end.
   ignored, sort-by-id-ascending, total_bytes sums, full entry
   carried per target, duplicate-id first-wins on both inputs,
   prerelease semantics, serde wire smoke.
-- Slice 69: bulk-update Tauri command surface (4b1da4f).
-  Two new commands wire the planner into IPC:
+- Slice 69: bulk-update Tauri command surface (4b1da4f). Two
+  new commands wire the planner into IPC:
   slab_marketplace_list_update_targets() → UpdatePlan
   (re-fetches the index via the same cache-aware path
   slab_marketplace_index uses; combines with PluginRegistry
@@ -7480,23 +7440,22 @@ end-to-end.
   updates through the same signature → install_from_entry →
   reg.discover → install_log pipeline slab_marketplace_install
   uses. The batch ALWAYS runs to completion — a failed id N
-  does NOT stop ids N+1+ (matches browser extensions, apt/
-  brew, VS Code). New wire types: UpdateProgress {batch_id,
-  index, total, plugin_id, phase, error?} emitted per step
-  on marketplace://update-progress; UpdateOutcome
+  does NOT stop ids N+1+. New wire types: UpdateProgress
+  {batch_id, index, total, plugin_id, phase, error?} emitted
+  per step on marketplace://update-progress; UpdateOutcome
   (snake_case serde-tagged enum) succeeded vs failed;
   BatchUpdateReport {batch_id, outcomes, succeeded, failed,
   bytes_written} with from_outcomes() folding the counts
-  server-side so the TS reducer doesn't have to. Failure
-  paths reuse the existing record_install_failure +
+  server-side so the TS reducer doesn't have to. Failure paths
+  reuse the existing record_install_failure +
   open_install_log_and helpers so every batch step lands in
   the install_log subsystem rounds 11-14 built (one audit
-  trail for both individual + bulk updates). Index-moved
-  ("id no longer in index") is the only failure path that
-  skips the log row — there's no versioned identity to log
-  against. Both commands registered in invoke_handler. 7
-  new tests pin the accessor methods, count/sum derivations,
-  empty-batch handling, serde tags + field names.
+  trail for both individual + bulk updates). Index-moved ("id
+  no longer in index") is the only failure path that skips the
+  log row — there's no versioned identity to log against. Both
+  commands registered in invoke_handler. 7 new tests pin the
+  accessor methods, count/sum derivations, empty-batch
+  handling, serde tags + field names.
 - Slice 70: bulk-update TS client + helpers (57a7bfa). New
   exports: UpdateTarget / UpdatePlan / UpdateProgress /
   UpdateOutcome (discriminated union on "kind") /
@@ -7581,11 +7540,9 @@ PROCESS NOTES:
   against last 5 files live preview" also ships (the
   HopperRulesEditor already has testFilename + recomputePreview
   + slab_hopper_test_rules tied together). Pivoted to bulk
-  plugin updates instead — a genuine gap (no update_all
-  command anywhere in src-tauri) that's also a natural Linear-
-  /Raycast-/Vercel-grade UX addition. Lesson: validate the
-  next-candidate list against the actual code, not against the
-  optimism in the closing notes.
+    plugin updates instead. Lesson: validate the
+    next-candidate list against the actual code, not against
+    the optimism in the closing notes.
 - Five slices, five commits, one logical bulk-update subsystem.
   The split: pure backend primitive (68) → Tauri command surface
   (69) → TS client (70) → banner UI (71) → live progress
@@ -7991,12 +7948,12 @@ export pattern"). Tonight that gap closes end-to-end:
   suggested filename uses suggestInstallLogExportFilename.
   Escape handler dismisses the export menu first if open,
   then falls through to confirm-prune / close ladder.
-  Window-click handler dismisses on outside click (Notion/
-  Linear pattern). `exporting` boolean gates the Export/
-  Clear/Close buttons during in-flight writes so users can't
-  double-click or close mid-export. Single 4-second auto-
-  clear toast surfaces "Exported N events (X.X KB)" on
-  success; failures surface through the existing err banner.
+  Window-click handler dismisses on outside click.
+  `exporting` boolean gates the Export/ Clear/Close buttons
+  during in-flight writes so users can't double-click or
+  close mid-export. Single 4-second auto- clear toast
+  surfaces "Exported N events (X.X KB)" on success; failures
+  surface through the existing err banner.
 
 Gates result: cargo fmt clean, cargo test --lib
 marketplace::install_log:: 39 passed / 0 failed (+18 from
@@ -8215,8 +8172,8 @@ gap closes end-to-end:
   the prune/oldest tests don't race the clock.
 - Slice 57: Activity section + RecentInstallsDrawer
   (7b84083, 830 LOC). PluginDetailDrawer gains an Activity
-  section between metadata grid and footer, self-fetching
-  on mount + every entry.id change (Promise.all over
+  section between metadata grid and footer, self-fetching on
+  mount + every entry.id change (Promise.all over
   listInstallEvents(20) + pluginInstallStats). Section
   auto-collapses when timeline empty so a never-installed
   plugin's drawer stays clean. Per-row layout: per-action
@@ -8229,25 +8186,25 @@ gap closes end-to-end:
   sparse-history plugin renders tight ("3 installs · 1
   update · 1 failure"). RecentInstallsDrawer.svelte (NEW,
   470 LOC): 460px right-side slide-from-right drawer
-  mirroring PluginDetailDrawer's Notion side-panel
+  mirroring PluginDetailDrawer's other apps side-panel
   convention. Window strip "Last 7d / Last 30d / All"
   filtering loaded events post-fetch (events fetched once
   with limit 100, then client-side filtered — no
-  re-round-trip on window flip). Per-event row mirroring
-  the Activity vocabulary so visual recognition transfers.
-  Empty-state branches handled (no events at all / no
-  events in window / loading / error). Footer "Clear older
-  than 90d…" with two-step confirm (button morphs into
+  re-round-trip on window flip). Per-event row mirroring the
+  Activity vocabulary so visual recognition transfers.
+  Empty-state branches handled (no events at all / no events
+  in window / loading / error). Footer "Clear older than
+  90d…" with two-step confirm (button morphs into
   confirm-message + Cancel + Delete pair) calling
-  pruneInstallLog(90); onPruned bubbles back to
-  PluginsPanel so the toolbar count updates without a
-  remount. Escape closes drawer or dismisses confirm step.
-  PluginsPanel wiring: installLog + recentInstallsOpen
-  state + refreshInstallLog helper called on mount + after
-  every install / uninstall / install-failure. Toolbar
-  gains "⏱ History" button with a count chip (slim mono
-  18×16 pill matching the existing tab-count vocabulary).
-  Button disappears quietly when log empty (no nag UI on a
+  pruneInstallLog(90); onPruned bubbles back to PluginsPanel
+  so the toolbar count updates without a remount. Escape
+  closes drawer or dismisses confirm step. PluginsPanel
+  wiring: installLog + recentInstallsOpen state +
+  refreshInstallLog helper called on mount + after every
+  install / uninstall / install-failure. Toolbar gains "⏱
+  History" button with a count chip (slim mono 18×16 pill
+  matching the existing tab-count vocabulary). Button
+  disappears quietly when log empty (no nag UI on a
   brand-new install).
 
 Plus a fix-up commit (1d79d7b) catching two pure-formatting
@@ -8328,10 +8285,9 @@ DESIGN NOTES:
   vocabulary so users who learned that scheme transfer
   here.
 - Toolbar History button shows count chip ONLY when
-  installLog.total_events > 0 — no zero-state badge,
-  no nag. Same "never show a UI element that opens
-  empty" Notion principle that round 11's "✨ Review N"
-  badge used.
+  installLog.total_events > 0 — no zero-state badge, no nag.
+  Same "never show a UI element that opens empty" other apps
+  principle that round 11's "✨ Review N" badge used.
 - Activity timeline limit 20 on PluginDetailDrawer (vs
   100 on the Recent installs drawer): a per-plugin
   timeline rarely needs scrolling, and the drawer hosts
@@ -8422,8 +8378,7 @@ panel itself. Tonight every gap closes:
   corpus-wide dismissal sum, dismissed pair drops from count.
 - Slice 52: BulkTagSuggestionsPanel.svelte (c881c62, 640 LOC).
   Pure frontend slice tying all four backend slices into one
-  demo-able review surface. 560px right-side drawer (matching
-  the DocInspectorPanel Notion side-panel convention) with:
+  demo-able review surface. 560px right-side drawer with:
   source-strip segmented toggle ("Untagged only" / "Current
   filter", filter mode disabled when no active filter) + per-doc
   cap input (5–500 step 5, default 50, refetches on change);
@@ -8431,19 +8386,19 @@ panel itself. Tonight every gap closes:
   ⚭ co-occ, ⌗ domain so paralegals can one-click "accept every
   domain-hint chip" across the whole batch) + Apply N primary
   action; per-doc card grid with title + path + up to 5
-  suggestion chips, each chip a checkbox-toggle on accept +
-  ✗ dismiss button (the dismiss path strips the chip locally
-  AND drops it from selection); per-card "Hidden…" link that
-  loads the dismissed list via `listDismissedTagSuggestions`
-  with one-click Undo via `undismissOneTagSuggestion`; toast
-  confirmation + error banner; deterministic pastel preview
-  on chips matching the rust `pastel_for` so the chip background
+  suggestion chips, each chip a checkbox-toggle on accept + ✗
+  dismiss button (the dismiss path strips the chip locally AND
+  drops it from selection); per-card "Hidden…" link that loads
+  the dismissed list via `listDismissedTagSuggestions` with
+  one-click Undo via `undismissOneTagSuggestion`; toast
+  confirmation + error banner; deterministic pastel preview on
+  chips matching the rust `pastel_for` so the chip background
   previews the saved tag colour. LibraryPanel wiring: toolbar
   gains a "✨ Review N" button gated on
   `bulkBadge.untagged_docs_with_suggestions > 0` (disappears
   quietly when there's nothing to review — no nag UI). Stats
-  refresh on mount, after every library-changed event, after
-  the drawer closes, and after a bulk apply succeeds. Drawer
+  refresh on mount, after every library-changed event, after the
+  drawer closes, and after a bulk apply succeeds. Drawer
   receives `buildCurrentFilter()` so the "Current filter" mode
   picks up whatever the user has narrowed the grid to. No new
   Tauri commands — pure UI composition.
@@ -8516,10 +8471,9 @@ DESIGN NOTES:
   input so a user typing 500 doesn't fire 3 fetches.
 - Toolbar badge gated on `untagged_docs_with_suggestions > 0`
   so the button DISAPPEARS quietly when there's nothing to
-  review. Notion-pattern: never show a UI element that opens
-  empty. The drawer can still surface dismissed suggestions
-  via the empty-state "Show dismissed (N)" link as a
-  recovery path.
+  review. The drawer can still surface dismissed suggestions
+  via the empty-state "Show dismissed (N)" link as a recovery
+  path.
 - Drawer width 560px (vs 460px for DocInspector): the bulk
   panel hosts a multi-column-chip grid per card and needs
   the breathing room. Both still cap at viewport max-width
@@ -8689,8 +8643,8 @@ rename. Every power-user verb was missing — no in-place edit (so
 tweaking a filter meant delete-and-recreate, losing id +
 sort_order + created_at), no fork (so building "Apollo invoices
 2024" then "2025" meant retyping the whole filter), no pin (so
-your most-used view drifted under newer ones), no reorder.
-Tonight every Notion-grade rail verb lands:
+your most-used view drifted under newer ones), no reorder. Tonight
+every other apps-grade rail verb lands:
 
 - Slice 38: `update_view_filter(id, &LibraryFilter)` (7774964)
   swaps just the saved filter blob in place, preserving id +
@@ -8804,7 +8758,7 @@ library_documents row had a `title` column but NO setter — so a
 filename like `scan_001.pdf` was stuck as-is — and zero per-doc
 context: no notes, no star, no inspector. The card menu let you
 open in Reader, OCR, auto-tag, manage tags, remove; nothing else.
-Now every Notion-grade per-doc affordance lands:
+Now every other apps-grade per-doc affordance lands:
 
 - Slice 33: `LibraryDb::set_doc_title(doc_id, Option<&str>)` overrides
   the displayed title without renaming the on-disk file. Trims,
@@ -8845,25 +8799,24 @@ Now every Notion-grade per-doc affordance lands:
   (2fd3027)
 - Slice 37: Pure frontend — DocInspectorPanel.svelte (~600-LOC
   Svelte 5 panel) that ties slices 33-35 into one drawer. NOT a
-  full-viewport modal like OcrQueuePanel / BeaconCachePanel;
-  a 460px slide-from-right drawer (Notion side-panel convention)
-  so the doc grid stays visible behind it. Sections: title
-  override input (placeholder shows basename fallback, save on
-  blur or Enter), notes textarea (save on blur or Cmd/Ctrl+Enter,
-  live counter that goes amber at 90% and red over the 4000-char
-  cap), read-only tag chips (with hint pointing at the card-menu
-  tag affordance), metadata block (path / pages / size / added /
-  last-seen / OCR-state with the error reason inline if failed),
-  footer with Open in Reader (primary) / Reveal on disk / Remove
-  from library (danger, two-step confirm). Star pill at the top-
-  left (gold #f7c948 when on). LibraryPanel wiring: imports the
-  three setters, gains inspectorDoc state + 4 handlers, adds
-  "Inspect…" and "Star/Unstar" context-menu entries between
-  "Open in Reader" and the OCR section, and decorates each card
-  head with a ★ glyph for starred docs and a ✎ glyph for docs
-  with notes. starredOnly side-effect: when the toggle is on and
-  the user unstars a doc, the row drops out of the grid via
-  refresh. (4fe82f9)
+  full-viewport modal like OcrQueuePanel / BeaconCachePanel; a
+  460px slide-from-right drawer so the doc grid stays visible
+  behind it. Sections: title override input (placeholder shows
+  basename fallback, save on blur or Enter), notes textarea (save
+  on blur or Cmd/Ctrl+Enter, live counter that goes amber at 90%
+  and red over the 4000-char cap), read-only tag chips (with hint
+  pointing at the card-menu tag affordance), metadata block (path
+  / pages / size / added / last-seen / OCR-state with the error
+  reason inline if failed), footer with Open in Reader (primary)
+  / Reveal on disk / Remove from library (danger, two-step
+  confirm). Star pill at the top- left (gold #f7c948 when on).
+  LibraryPanel wiring: imports the three setters, gains
+  inspectorDoc state + 4 handlers, adds "Inspect…" and
+  "Star/Unstar" context-menu entries between "Open in Reader" and
+  the OCR section, and decorates each card head with a ★ glyph
+  for starred docs and a ✎ glyph for docs with notes. starredOnly
+  side-effect: when the toggle is on and the user unstars a doc,
+  the row drops out of the grid via refresh. (4fe82f9)
 
 Gates passed: cargo fmt clean, cargo test --lib pdf::library::
 359 passed / 0 failed (+22 from round-7's 337 baseline: 5
@@ -9119,10 +9072,9 @@ both export surfaces share one mental model.
     matches what the user sees. Native save-as dialog,
     suggested filename via suggestInstallLogExportFilename.
     Escape dismisses menu first, then prune-confirm, then
-    drawer. Window-click dismisses on outside click (Notion/
-    Linear pattern). exporting boolean gates Export/Clear/
-    Close during the in-flight write. 4-second auto-clear
-    toast on success.
+    drawer. Window-click dismisses on outside click.
+    exporting boolean gates Export/Clear/ Close during the
+    in-flight write. 4-second auto-clear toast on success.
 
     With round 13 done, marketplace install log is end-to-end
     exportable: per-plugin Activity timeline (round 12),
@@ -9211,28 +9163,28 @@ drawer with corpus-wide tail + retention pruning.
     frontend tying slices 53-56 into one demo-able surface.
     PluginDetailDrawer Activity section self-fetches on mount
     + every entry.id change. Per-row layout: per-action glyph +
-    colour accent + label + version + optional ← v<prior> for
-    updates + bytes/files metadata for installs OR truncated
-    error for failures + right-aligned relative time. Section
-    auto-collapses when timeline empty so never-installed
-    plugin's drawer stays clean. Header subtitle assembles
-    parts only for nonzero kinds.
-    RecentInstallsDrawer.svelte (NEW, 470 LOC): 460px right-
-    side slide-from-right drawer mirroring PluginDetailDrawer's
-    Notion side-panel convention. "Last 7d / Last 30d / All"
-    window strip filtering loaded events post-fetch (events
-    fetched once with limit 100, then client-side filtered —
-    no re-round-trip on window flip). Empty-state branches
-    handled (no events / no events in window / loading / error).
-    Footer "Clear older than 90d…" two-step confirm calling
-    pruneInstallLog(90); onPruned bubbles back so the toolbar
-    count updates without a remount. Escape closes drawer or
-    dismisses confirm step.
-    PluginsPanel wiring: installLog + recentInstallsOpen
-    state + refreshInstallLog called on mount + after every
-    install / uninstall / install-failure. Toolbar "⏱ History"
-    button with count chip; gated on total_events > 0 so it
-    disappears quietly when the log is empty.
+      colour accent + label + version + optional ← v<prior> for
+      updates + bytes/files metadata for installs OR truncated
+      error for failures + right-aligned relative time. Section
+      auto-collapses when timeline empty so never-installed
+      plugin's drawer stays clean. Header subtitle assembles
+      parts only for nonzero kinds. RecentInstallsDrawer.svelte
+      (NEW, 470 LOC): 460px right- side slide-from-right drawer
+      mirroring PluginDetailDrawer's other apps side-panel
+      convention. "Last 7d / Last 30d / All" window strip
+      filtering loaded events post-fetch (events fetched once
+      with limit 100, then client-side filtered — no
+      re-round-trip on window flip). Empty-state branches
+      handled (no events / no events in window / loading /
+      error). Footer "Clear older than 90d…" two-step confirm
+      calling pruneInstallLog(90); onPruned bubbles back so the
+      toolbar count updates without a remount. Escape closes
+      drawer or dismisses confirm step. PluginsPanel wiring:
+      installLog + recentInstallsOpen state + refreshInstallLog
+      called on mount + after every install / uninstall /
+      install-failure. Toolbar "⏱ History" button with count
+      chip; gated on total_events > 0 so it disappears quietly
+      when the log is empty.
 
     Plus fixup commit (1d79d7b) catching two pure-formatting
     rustfmt drifts on slice 54's prior_version let-chain +
@@ -9542,31 +9494,29 @@ scrolling tail shows each file landing.
     filter so what the user sees IS what gets exported.
     Native save dialog, suggested filename via the slice-61
     helper. Escape dismisses menu first, then prune-confirm,
-    then drawer. Outside-click dismiss matches Notion/Linear
-    pattern. exporting boolean gates Export/Clear/Close
-    during in-flight write. 4-second toast on success.
-  Gates: cargo fmt clean, cargo test --lib
-  marketplace::install_log:: 39 passed / 0 failed (+18 from
-  round-12's 21 baseline: 6 slice 58 + 7 slice 59 + 5
-  slice 60), cargo test --lib 2171 passed / 0 failed
-  (round-12 baseline + 18), pnpm check 0 errors / 104
-  warnings (round-12 baseline preserved EXACTLY). **cargo
-  clippy --lib WEDGED TWICE AGAIN on /Volumes/SlabBuild
-  sparse image — 4th tick in a row hitting the same wedge**
-  — first attempt cargo check spawned but stayed at 0%
-  CPU for 2+ min with no rustc subprocess; second attempt
-  identical. SlabBuild disk-listing was fine at tick start
-  (ls returned 6,424 entries in 0.3s) so it's specifically
-  the clippy/check codegen path. cargo test --lib itself
-  ran the 2171-test suite cleanly in 40s — no wedge there.
-  Per STATE.md guidance this batch ships on lib-test +
-  svelte-check strength. **Sanjay action recommended
-  (urgently — 4 ticks in a row): `hdiutil detach` then
-  reattach `/Volumes/Sanjay SSD/SlabBuild.sparseimage`
-  BEFORE the next round so clippy can pass cleanly. The
-  wedge is now consistent enough that we should consider
-  it a documented "needs reattach between rounds" property
-  of this build setup until a more permanent fix lands.**
+    then drawer. 4-second toast on success. Gates: cargo fmt
+    clean, cargo test --lib marketplace::install_log:: 39
+    passed / 0 failed (+18 from round-12's 21 baseline: 6
+    slice 58 + 7 slice 59 + 5 slice 60), cargo test --lib
+    2171 passed / 0 failed (round-12 baseline + 18), pnpm
+    check 0 errors / 104 warnings (round-12 baseline
+    preserved EXACTLY). **cargo clippy --lib WEDGED TWICE
+    AGAIN on /Volumes/SlabBuild sparse image — 4th tick in a
+    row hitting the same wedge** — first attempt cargo check
+    spawned but stayed at 0% CPU for 2+ min with no rustc
+    subprocess; second attempt identical. SlabBuild
+    disk-listing was fine at tick start (ls returned 6,424
+    entries in 0.3s) so it's specifically the clippy/check
+    codegen path. cargo test --lib itself ran the 2171-test
+    suite cleanly in 40s — no wedge there. Per STATE.md
+    guidance this batch ships on lib-test + svelte-check
+    strength. **Sanjay action recommended (urgently — 4
+    ticks in a row): `hdiutil detach` then reattach
+    `/Volumes/Sanjay SSD/SlabBuild.sparseimage` BEFORE the
+    next round so clippy can pass cleanly. The wedge is now
+    consistent enough that we should consider it a
+    documented "needs reattach between rounds" property of
+    this build setup until a more permanent fix lands.**
 
 - 2026-06-20 20:47 PT (Cake, cron): round-12 BATCH tick —
   FIVE Plugin-Marketplace-Install-History slices that close out
@@ -9853,14 +9803,11 @@ round picked the next opaque corner.
 
 ## Tick log
 
-- 2026-06-20 09:55 PT (Cake, cron): round-9 BATCH tick — FIVE
-  Saved-Views-Polish slices that promote the v3.50 saved-views
-  rail from CRUD-only into a full Notion-grade rail surface
-  (in-place edit + duplicate + pin + atomic reorder + wired UI).
-  All DONE, pushed + verified (local==origin 58e895b). Five
-  commits, one per slice (each backend slice bundles the
-  matching Tauri command + TS client per the established
-  wire-layer convention; UI slice as the 5th commit).
+- 2026-06-20 09:55 PT (Cake, cron): round-9 BATCH tick. All
+  DONE, pushed + verified (local==origin 58e895b). Five commits,
+  one per slice (each backend slice bundles the matching Tauri
+  command + TS client per the established wire-layer convention;
+  UI slice as the 5th commit).
   - Slice 38 update_view_filter (7774964): swap saved filter
     in place, preserving id/name/created_at/sort_order;
     pre-existing get_view confirms the row exists first so
@@ -9962,19 +9909,18 @@ no rename).
 37. ~~**Dedicated DocInspectorPanel UI**~~ — DONE (2026-06-20
     06:09 PT, 4fe82f9, single commit). ~600-LOC Svelte 5 panel —
     NOT a full-viewport modal but a 460px slide-from-right drawer
-    (Notion side-panel convention) so the doc grid stays visible
-    behind it. Sections: star pill, title override input
-    (placeholder shows basename fallback, save on blur or Enter),
-    notes textarea (save on blur or Cmd/Ctrl+Enter, live counter
-    amber at 90% / red over cap), read-only tag chips (hint
-    points at card-menu for editing), metadata block, footer
-    with Open in Reader / Reveal on disk / Remove from library
-    (danger, two-step confirm). LibraryPanel wiring: inspectorDoc
-    state + 4 handlers (open/close/updated/removed), "Inspect…"
-    and "Star/Unstar" context-menu entries, ★ glyph on starred
-    cards + ✎ glyph on cards with notes for at-a-glance triage.
-    Pure frontend slice — no new Tauri commands beyond the three
-    in slices 33-35.
+    so the doc grid stays visible behind it. Sections: star pill,
+    title override input (placeholder shows basename fallback,
+    save on blur or Enter), notes textarea (save on blur or
+    Cmd/Ctrl+Enter, live counter amber at 90% / red over cap),
+    read-only tag chips (hint points at card-menu for editing),
+    metadata block, footer with Open in Reader / Reveal on disk /
+    Remove from library (danger, two-step confirm). LibraryPanel
+    wiring: inspectorDoc state + 4 handlers
+    (open/close/updated/removed), "Inspect…" and "Star/Unstar"
+    context-menu entries, ★ glyph on starred cards + ✎ glyph on
+    cards with notes for at-a-glance triage. Pure frontend slice
+    — no new Tauri commands beyond the three in slices 33-35.
 
     With Round 8 done, the doc-row surface is end-to-end
     demo-able: title override, freeform notes, star, starred-only
@@ -10026,13 +9972,11 @@ no rename).
     query.rs tests incl. serde round-trip with the legacy-JSON
     pin.
   - Slice 37 DocInspectorPanel (4fe82f9): ~600-LOC Svelte 5
-    panel — 460px slide-from-right drawer (Notion side-panel
-    convention, NOT full-viewport modal like OcrQueuePanel /
-    BeaconCachePanel — the inspector wants context, not focus).
-    Sections: star pill + title override + notes textarea
-    (with live counter) + read-only tag chips (with hint
-    pointing at card menu) + metadata block + footer (Open /
-    Reveal / Remove). LibraryPanel wiring: inspectorDoc state
+    panel — 460px slide-from-right drawer. Sections: star pill
+    + title override + notes textarea (with live counter) +
+    read-only tag chips (with hint pointing at card menu) +
+    metadata block + footer (Open / Reveal / Remove).
+    LibraryPanel wiring: inspectorDoc state
     + 4 handlers, "Inspect…" / "Star/Unstar" context-menu
     entries, ★ on starred cards + ✎ on noted cards for
     at-a-glance triage.
@@ -10063,8 +10007,8 @@ the embedding index was an opaque box: the BeaconSearchPanel footer
 showed just "X PDFs · Y chunks indexed" with zero list, zero per-model
 breakdown, zero stale-path detection, and `forget(hash)` only wired
 into the per-PDF trash icon on the current document — no surface for
-managing the cache across the whole library. Now every Notion-grade
-inspector affordance lands:
+managing the cache across the whole library. Now every other
+apps-grade inspector affordance lands:
 
 - Slice 28: `EmbeddingIndex::list_indexed()` returns one
   IndexedPdfRecord per PDF (hash + path + pages + embed_model +
@@ -10215,14 +10159,11 @@ end-to-end demo-able; this round picks the next opaque corner.
 
 ## Tick log
 
-- 2026-06-19 23:14 PT (Cake, cron): round-7 BATCH tick — FIVE
-  Beacon-Cache-Inspector slices that promote the embedding index
-  from an opaque (pdfs,chunks) tuple into a Notion-grade manageable
-  surface (list, bulk forget, per-model breakdown, stale detect,
-  dedicated UI). All DONE, pushed + verified (local==origin
-  5be3a3d). Five commits, one per slice (each backend slice bundles
-  the matching Tauri command + TS client per the established
-  wire-layer convention; UI slice as the 5th commit).
+- 2026-06-19 23:14 PT (Cake, cron): round-7 BATCH tick. All DONE,
+  pushed + verified (local==origin 5be3a3d). Five commits, one per
+  slice (each backend slice bundles the matching Tauri command + TS
+  client per the established wire-layer convention; UI slice as the
+  5th commit).
   - Slice 28 list_indexed (6507452): one LEFT JOIN + GROUP BY
     round-trip returning IndexedPdfRecord (hash + path + pages +
     embed_model + indexed_at + chunks), newest first, LEFT JOIN
@@ -10284,7 +10225,7 @@ A demo-able overhaul of the manual-collection rail. Before this
 tick the rail had a stub `rename_collection` that swallowed every
 error (UNIQUE collision, empty name) and a `color` + `icon` columns
 that were INSERT-only — there was no edit path, no reorder, no
-duplicate. Now every Notion-grade collection surface lands:
+duplicate. Now every other apps-grade collection surface lands:
 
 - Slice 23: `rename_collection` hardened to return CollectionRecord,
   trim input, reject empty/over-cap names, short-circuit same-name
@@ -10309,9 +10250,9 @@ duplicate. Now every Notion-grade collection surface lands:
   in the rail with a dedicated `application/x-slab-collection-id`
   payload type so the existing doc-drop handler ignores reorder
   drags; lifted row dims to 0.35 opacity, drop target paints a
-  2px accent insertion line (Notion/Linear pattern). Optimistic
-  UI swaps the rail instantly; persist in background, rollback
-  on failure. 6 new tests. (a8a748f)
+  2px accent insertion line. Optimistic UI swaps the rail
+  instantly; persist in background, rollback on failure. 6 new
+  tests. (a8a748f)
 - Slice 26: `duplicate_collection(source_id)` clones name + icon
   + color + ENTIRE doc membership in one transaction (INSERT …
   SELECT for the membership, one shared added_at baseline so the
@@ -10364,8 +10305,7 @@ limit. Does NOT affect local dev or branch pushes.
 ## Roadmap — round 6 (Manual Collections management) — ALL DONE
 
 Round 6 batched FIVE feature slices into one cron tick onto a fresh
-subsystem (manual collections — every Notion/Linear-grade affordance
-the rail was missing in v3.39.0).
+subsystem.
 
 23. ~~**rename_collection hardening + inline UI**~~ — DONE
     (2026-06-19 22:08 PT, b25253c, single commit). Backend
@@ -10411,22 +10351,21 @@ the rail was missing in v3.39.0).
     300, ...) so a future single-row splice has room without
     rounding. Tolerant wire contract: unknown ids silently
     skipped (a stale id from a list-vs-reorder race shouldn't
-    crash the rail; survivors land at correct positions —
-    a,_,b → 100,300), subset reorders leave un-named rows'
-    sort_order intact, duplicate ids accepted (last write wins).
-    Returns the count of rows whose sort_order actually moved so
-    the Tauri command can suppress library-changed on a no-op
+    crash the rail; survivors land at correct positions — a,_,b
+    → 100,300), subset reorders leave un-named rows' sort_order
+    intact, duplicate ids accepted (last write wins). Returns
+    the count of rows whose sort_order actually moved so the
+    Tauri command can suppress library-changed on a no-op
     reorder. 6 new tests. UI: HTML5 native drag on .cs-row-wrap
     with a dedicated `application/x-slab-collection-id` payload
     type so the existing doc-drop handler ignores reorder drags;
     lifted row dims to 0.35 opacity, drop target paints a 2px
-    accent insertion line at its top edge (Notion/Linear "drop X
-    on Y means X lands where Y was"). Optimistic UI swaps the
-    rail instantly; persist in background, rollback on failure.
-    role="list" wrapper around the each-block so each draggable
-    row-wrap can carry role="listitem" without tripping
-    a11y_no_static_element_interactions — also retired one
-    long-standing svelte-check warning.
+    accent insertion line at its top edge. Optimistic UI swaps
+    the rail instantly; persist in background, rollback on
+    failure. role="list" wrapper around the each-block so each
+    draggable row-wrap can carry role="listitem" without
+    tripping a11y_no_static_element_interactions — also retired
+    one long-standing svelte-check warning.
 26. ~~**duplicate_collection with auto-suffix + full membership clone**~~
     — DONE (2026-06-19 22:08 PT, 76860b0, single commit).
     Backend duplicate_collection(source_id) clones name + icon +
@@ -10480,13 +10419,11 @@ the rail was missing in v3.39.0).
 
 ## Tick log
 
-- 2026-06-19 22:08 PT (Cake, cron): round-6 BATCH tick — FIVE
-  Manual-Collection-management slices that turn the previously
-  stub-grade rail into a Notion/Linear-grade surface (rename,
-  color, reorder, duplicate, bulk-add). All DONE, pushed +
-  verified (local==origin 76860b0). Five commits, one per slice
-  (each backend slice bundles backend + tests + Tauri command + TS
-  client + UI bits per the established wire-layer convention).
+- 2026-06-19 22:08 PT (Cake, cron): round-6 BATCH tick. All DONE,
+  pushed + verified (local==origin 76860b0). Five commits, one per
+  slice (each backend slice bundles backend + tests + Tauri
+  command + TS client + UI bits per the established wire-layer
+  convention).
   - Slice 23 rename (b25253c): hardened backend (trim, empty
     rejection, same-name no-op, UNIQUE collision with named
     error, unknown id, 120-scalar cap), 7 new tests, return type
