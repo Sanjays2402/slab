@@ -3,522 +3,171 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Slab — Every PDF tool you'll ever need</title>
-  <meta name="description" content="Slab is a complete, free PDF toolkit for macOS, Windows, and Linux that runs entirely on your computer. On-device AI, watched-folder automations, zero telemetry.">
-  <meta property="og:title" content="Slab — Every PDF tool you'll ever need">
-  <meta property="og:description" content="A complete, free PDF toolkit that runs entirely on your computer. On-device AI. Zero telemetry.">
+  <title>Slab: free PDF tools that run on your computer</title>
+  <meta name="description" content="A free app with 74 PDF tools for Windows, macOS and Linux. Merge, split, sign, redact and convert on your own computer, with no account and no uploads.">
   <link rel="canonical" href="https://sanjays2402.github.io/slab/">
+  <meta property="og:title" content="Slab: free PDF tools that run on your computer">
+  <meta property="og:description" content="A free app with 74 PDF tools for Windows, macOS and Linux. Merge, split, sign, redact and convert on your own computer, with no account and no uploads.">
   <meta property="og:url" content="https://sanjays2402.github.io/slab/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://sanjays2402.github.io/slab/social-preview.png?v=2">
+  <meta property="og:image" content="https://sanjays2402.github.io/slab/social-preview.png?v=3">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Slab — Every PDF tool you'll ever need">
-  <meta name="twitter:description" content="A complete, free PDF toolkit that runs entirely on your computer. On-device AI. Zero telemetry.">
-  <meta name="twitter:image" content="https://sanjays2402.github.io/slab/social-preview.png?v=2">
-  <meta name="theme-color" content="#060607">
+  <meta name="twitter:title" content="Slab: free PDF tools that run on your computer">
+  <meta name="twitter:description" content="A free app with 74 PDF tools for Windows, macOS and Linux. Merge, split, sign, redact and convert on your own computer, with no account and no uploads.">
+  <meta name="twitter:image" content="https://sanjays2402.github.io/slab/social-preview.png?v=3">
+  <meta name="theme-color" content="#ff7a59">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400..600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400..600&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Slab","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","description":"Free, open-source PDF toolkit that runs on your computer.","license":"https://www.gnu.org/licenses/gpl-3.0.html","url":"https://sanjays2402.github.io/slab/","downloadUrl":"https://github.com/Sanjays2402/slab/releases/latest","softwareVersion":"3.46.1","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <link rel="preload" href="fonts/zilla-slab-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Slab","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS, Windows, Linux","description":"Free, open-source PDF toolkit that runs on your computer.","license":"https://www.gnu.org/licenses/gpl-3.0.html","url":"https://sanjays2402.github.io/slab/","downloadUrl":"https://github.com/Sanjays2402/slab/releases/latest","softwareVersion":"3.47.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
-  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
-
-  <header class="nav" id="top">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#top" aria-label="Slab home">
-        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-          <rect x="10" y="8"  width="44" height="11" rx="5.5" fill="#f5b32b"/>
-          <rect x="10" y="26" width="44" height="11" rx="5.5" fill="#e09b12"/>
-          <rect x="10" y="44" width="44" height="11" rx="5.5" fill="#b97a0a"/>
-        </svg>
-        <span>Slab</span>
-      </a>
-      <nav class="links" aria-label="Primary">
-        <a href="#features">Features</a>
-        <a href="#beacon">Beacon</a>
-        <a href="#hopper">Hopper</a>
-        <a href="#server">Server</a>
-        <a href="#gallery">Screenshots</a>
-      </nav>
-      <div class="nav-cta">
-        <a class="btn solid sm" href="#download">Download</a>
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-    <nav class="mobile-links" id="mobileLinks" aria-label="Mobile">
-      <a href="#features">Features</a>
-      <a href="#beacon">Beacon</a>
-      <a href="#hopper">Hopper</a>
-      <a href="#server">Server</a>
-      <a href="#gallery">Screenshots</a>
-      <a href="#download">Download</a>
-    </nav>
-  </header>
-
+  <header class="nav"><div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Slab home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="13" rx="4"/><rect x="8" y="26" width="48" height="13" rx="4"/><rect x="8" y="44" width="48" height="13" rx="4"/></svg><span>Slab</span></a>
+    <nav class="links" aria-label="Primary"><a href="#features">Tools</a><a href="#beacon">Ask your PDFs</a><a href="#hopper">Automate</a><a href="#faq">Questions</a><a href="https://github.com/Sanjays2402/slab">GitHub</a></nav>
+    <a class="btn solid sm" href="#download">Download</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileLinks"><span></span><span></span></button>
+  </div>
+  <nav class="mobile-links" id="mobileLinks" aria-label="Mobile"><a href="#features">Tools</a><a href="#beacon">Ask your PDFs</a><a href="#hopper">Automate</a><a href="#faq">Questions</a><a href="https://github.com/Sanjays2402/slab">GitHub</a></nav></header>
   <main id="main">
-    <!-- HERO -->
     <section class="hero">
-      <div class="wrap hero-inner">
-        <p class="pill reveal"><span class="dot"></span>v3.46&ensp;·&ensp;A New Look, Drag &amp; Drop</p>
-        <p class="display reveal" aria-hidden="true">SLAB</p>
-        <h1 class="reveal">Every PDF tool you&rsquo;ll<br><em class="grad">ever</em> need.</h1>
-        <p class="lede reveal">A complete PDF toolkit for macOS, Windows, and Linux that runs entirely on your computer. Merge, OCR, redact, sign, and automate — with on-device AI and zero telemetry. Free forever, open source, no accounts.</p>
-        <div class="cta-row reveal">
-          <a class="btn white big" href="#download">Download Slab</a>
-          <a class="btn outline big" id="ghStar" href="https://github.com/Sanjays2402/slab" target="_blank" rel="noopener">Star on GitHub</a>
-          <span class="dl-count" id="dlCount" hidden></span>
+      <div class="wrap hero-grid">
+        <div class="pitch">
+          <h1>Fix your PDFs without uploading them.</h1>
+          <p class="lede">Slab is a free app with 74 PDF tools for Windows, macOS and Linux. Merge, split, sign, redact and convert, all on your own computer.</p>
+          <div class="cta-row"><a class="btn solid" id="getSlab" href="#download">Download Slab</a><a class="btn line" href="#features">See all 74 tools</a></div>
+          <p class="proof"><span>No account. No ads. Open source.</span> <span class="live"><a id="ghStar" href="https://github.com/Sanjays2402/slab" hidden></a><span id="dlCount" hidden></span></span></p>
         </div>
-        <div class="stack-row reveal" aria-label="Built with open source">
-          <span class="stack-label">Built in the open</span>
-          <span class="stack-marks">
-            <span>GitHub</span><span>Tauri</span><span>Rust</span><span>Svelte</span><span>Docker</span>
-          </span>
+        <div class="stage">
+        <div class="demo" id="demo-redact" role="tabpanel" aria-labelledby="tab-redact">
+          <div class="compare" style="--pos:38%"><img src="img/letter-before.webp" width="1012" height="1292" alt="Before: a clinic letter"><img class="over" src="img/letter-after.webp" width="1012" height="1292" alt="After: the same page of a clinic letter, processed by Slab"><span class="tag l" aria-hidden="true">Before</span><span class="tag r" aria-hidden="true">After</span><span class="handle" aria-hidden="true"></span><input type="range" min="0" max="100" value="38" aria-label="Compare a clinic letter before and after"></div>
+          <p class="cap">Auto-redact found two phone numbers, two email addresses and an ID number. The text is deleted, not just covered.</p>
         </div>
-        <div class="appearance">
-          <p><strong>A little glass. Your favorite color.</strong><br>Choose this website&rsquo;s accent. Saved only in this browser.</p>
-          <div class="accent-options" role="group" aria-label="Website accent color"><button class="accent-choice" aria-label="Orange" data-site-accent="orange" aria-pressed="true" style="--swatch:#ff7a59"><span aria-hidden="true"></span>Orange</button>
-<button class="accent-choice" aria-label="Cobalt" data-site-accent="blue" aria-pressed="false" style="--swatch:#4f8cff"><span aria-hidden="true"></span>Cobalt</button>
-<button class="accent-choice" aria-label="Iris" data-site-accent="purple" aria-pressed="false" style="--swatch:#a780ff"><span aria-hidden="true"></span>Iris</button>
-<button class="accent-choice" aria-label="Emerald" data-site-accent="green" aria-pressed="false" style="--swatch:#3fc88c"><span aria-hidden="true"></span>Emerald</button>
-<button class="accent-choice" aria-label="Coral" data-site-accent="pink" aria-pressed="false" style="--swatch:#ff6aa3"><span aria-hidden="true"></span>Coral</button>
-<button class="accent-choice" aria-label="Teal" data-site-accent="teal" aria-pressed="false" style="--swatch:#2dd4bf"><span aria-hidden="true"></span>Teal</button>
-<button class="accent-choice" aria-label="Amber" data-site-accent="amber" aria-pressed="false" style="--swatch:#fbbf24"><span aria-hidden="true"></span>Amber</button>
-<button class="accent-choice" aria-label="Lime" data-site-accent="lime" aria-pressed="false" style="--swatch:#a3e635"><span aria-hidden="true"></span>Lime</button>
-<button class="accent-choice" aria-label="Slate" data-site-accent="slate" aria-pressed="false" style="--swatch:#a8b8d0"><span aria-hidden="true"></span>Slate</button></div>
+        <div class="demo" id="demo-spreads" role="tabpanel" aria-labelledby="tab-spreads" hidden>
+          <div class="spread" style="--pull:.55"><div class="leaves"><img src="img/book-page-1.webp" width="714" height="1012" alt="Left page of the scanned book, now on its own" loading="lazy"><img src="img/book-page-2.webp" width="714" height="1012" alt="Right page of the scanned book, now on its own" loading="lazy"></div><label>Pull the pages apart<input type="range" min="0" max="100" value="55"></label></div>
+          <p class="cap">One wide scan of an open book becomes two separate pages, each with its text still searchable.</p>
         </div>
-        <figure class="mock reveal">
-          <figcaption class="mock-head"><span>The PDF studio</span></figcaption>
-          <div class="mock-body">
-            <img src="screenshots/00-hero-reader.webp" srcset="screenshots/00-hero-reader.webp 1440w, screenshots/00-hero-reader@2x.webp 2880w" sizes="(min-width: 1000px) 945px, 100vw" alt="Slab reader with a PDF open" loading="eager" width="1440" height="900">
-          </div>
-        </figure>
-        <p class="watermark" aria-hidden="true">sanjays2402</p>
+        <div class="demo" id="demo-night" role="tabpanel" aria-labelledby="tab-night" hidden>
+          <div class="compare" style="--pos:46%"><img src="img/report-before.webp" width="1012" height="1292" alt="Before: a library report" loading="lazy"><img class="over" src="img/report-after.webp" width="1012" height="1292" alt="After: the same page of a library report, processed by Slab" loading="lazy"><span class="tag l" aria-hidden="true">Before</span><span class="tag r" aria-hidden="true">After</span><span class="handle" aria-hidden="true"></span><input type="range" min="0" max="100" value="46" aria-label="Compare a library report before and after"></div>
+          <p class="cap">Invert colors saves a dark copy of the file, charts included, that works in any PDF reader.</p>
+        </div>
+        <div class="demo" id="demo-draft" role="tabpanel" aria-labelledby="tab-draft" hidden>
+          <div class="compare" style="--pos:16%"><img src="img/draft-before.webp" width="1012" height="1292" alt="Before: a tenancy agreement" loading="lazy"><img class="over" src="img/draft-after.webp" width="1012" height="1292" alt="After: the same page of a tenancy agreement, processed by Slab" loading="lazy"><span class="tag l" aria-hidden="true">Before</span><span class="tag r" aria-hidden="true">After</span><span class="handle" aria-hidden="true"></span><input type="range" min="0" max="100" value="16" aria-label="Compare a tenancy agreement before and after"></div>
+          <p class="cap">Watermark puts your own word across every page. You choose the size, angle and strength.</p>
+        </div>
+        </div>
       </div>
+      <div class="wrap"><div class="tabs" role="tablist" aria-label="See what Slab does"><button role="tab" id="tab-redact" aria-controls="demo-redact" aria-selected="true">Hide private details</button><button role="tab" id="tab-spreads" aria-controls="demo-spreads" aria-selected="false" tabindex="-1">Split a scanned book</button><button role="tab" id="tab-night" aria-controls="demo-night" aria-selected="false" tabindex="-1">Read at night</button><button role="tab" id="tab-draft" aria-controls="demo-draft" aria-selected="false" tabindex="-1">Mark a draft</button></div></div>
     </section>
 
-    <!-- MARQUEE + STATS -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <div class="mq"><span>Merge</span><b>✦</b><span>OCR</span><b>✦</b><span>Redact</span><b>✦</b><span>Sign</span><b>✦</b><span>Compress</span><b>✦</b><span>Encrypt</span><b>✦</b><span>Watermark</span><b>✦</b><span>Bates numbering</span><b>✦</b><span>N-up</span><b>✦</b><span>Diff</span><b>✦</b><span>Flatten</span><b>✦</b><span>Sanitize</span><b>✦</b><span>Grayscale</span><b>✦</b><span>Split</span><b>✦</b><span>Convert</span><b>✦</b><span>Metadata</span><b>✦</b><span>Forms</span><b>✦</b><span>Repair</span><b>✦</b><span>Hopper</span><b>✦</b><span>Beacon AI</span><b>✦</b></div>
-        <div class="mq"><span>Merge</span><b>✦</b><span>OCR</span><b>✦</b><span>Redact</span><b>✦</b><span>Sign</span><b>✦</b><span>Compress</span><b>✦</b><span>Encrypt</span><b>✦</b><span>Watermark</span><b>✦</b><span>Bates numbering</span><b>✦</b><span>N-up</span><b>✦</b><span>Diff</span><b>✦</b><span>Flatten</span><b>✦</b><span>Sanitize</span><b>✦</b><span>Grayscale</span><b>✦</b><span>Split</span><b>✦</b><span>Convert</span><b>✦</b><span>Metadata</span><b>✦</b><span>Forms</span><b>✦</b><span>Repair</span><b>✦</b><span>Hopper</span><b>✦</b><span>Beacon AI</span><b>✦</b></div>
-      </div>
-    </div>
-    <div class="stats">
-      <div class="wrap stats-grid reveal">
-        <div class="stat"><span class="num" data-count="73">0</span><span class="lbl">PDF tools</span></div>
-        <div class="stat"><span class="num" data-count="3">0</span><span class="lbl">Platforms</span></div>
-        <div class="stat"><span class="num" data-count="0">0</span><span class="lbl">Trackers</span></div>
-        <div class="stat"><span class="free">$0</span><span class="lbl">Forever</span></div>
-      </div>
-    </div>
-
-    <!-- TOOLKIT -->
-    <section class="section" id="toolkit">
+    <section class="section" id="how">
       <div class="wrap">
-        <p class="sec-label reveal">01 — The toolkit</p>
-        <h2 class="sec-title reveal">Everything a PDF suite does.<br>None of what it <em class="grad">costs.</em></h2>
-        <p class="sec-sub reveal">Seventy-one tools, one <kbd>⌘K</kbd> palette to reach them all. The short list:</p>
-        <div class="toolwall reveal">
-          <span>Merge</span><span>Split</span><span>Resize pages</span><span>Booklet</span><span>Compress</span><span>OCR</span><span>Redact</span><span>Sign</span><span>Encrypt</span><span>Watermark</span><span>Flatten</span><span>Sanitize</span><span>Bates numbering</span><span>N-up</span><span>Diff</span><span>Crop</span><span>Extract text</span><span>Extract tables</span><span>Grayscale</span><span>Page labels</span><span>Headers &amp; footers</span><span>Repair</span><span>Markdown → PDF</span><span>Office → PDF</span><span>ePub → PDF</span><span>Edit text</span><span>Presenter mode</span><span>Vim mode</span><span>Library &amp; tags</span><span>+ more</span>
+        <h2>Three steps, whatever the job</h2>
+        <div class="how">
+          <ol class="steps"><li><button data-step="0" aria-pressed="true"><strong>Pick a tool</strong><span>Search by name, or browse by the job you want done. Star the ones you use most and they stay at the top.</span></button></li><li><button data-step="1" aria-pressed="false"><strong>Drop in your file</strong><span>Drag a PDF from your desktop onto the tool. The result is saved as a new copy, wherever you choose.</span></button></li><li><button data-step="2" aria-pressed="false"><strong>Save, or keep going</strong><span>Open the result, show it in its folder, or hand it straight to another tool.</span></button></li></ol>
+          <div class="screens"><img class="shot on" src="img/app-toolbox-light.webp" width="2000" height="1250" alt="The Slab toolbox, with search, categories and favorite tools" loading="lazy"><img class="shot" src="img/app-pages-light.webp" width="2000" height="1250" alt="The Pages tool with four pages of a leaflet ready to reorder" loading="lazy"><img class="shot" src="img/app-saved-light.webp" width="2000" height="1250" alt="A finished job, with buttons to open the result or use it in another tool" loading="lazy"></div>
         </div>
       </div>
     </section>
 
-    <!-- FEATURE EXPLORER: all cards remain readable without JavaScript. -->
-    <section class="section" id="features" aria-labelledby="features-title">
+    <section class="section tint" id="features">
       <div class="wrap">
-        <p class="sec-label reveal">Built for the whole workflow</p>
-        <h2 class="sec-title reveal" id="features-title">What do you want<br>to <em class="grad">do with your PDF?</em></h2>
-        <p class="sec-sub reveal">From a scanned receipt to a print-ready report. Explore eighteen workflows already available in Slab.</p>
-        <div class="feature-controls" id="featureControls" hidden>
-          <div class="feature-search">
-            <label for="featureSearch">Find a feature</label>
-            <input id="featureSearch" type="search" placeholder="Try OCR, Word, signatures…" autocomplete="off" aria-controls="featureGrid">
-          </div>
-          <div class="feature-filters" role="group" aria-label="Filter features by task">
-            <button type="button" data-feature-filter="all" aria-pressed="true" aria-controls="featureGrid">All features</button>
-            <button type="button" data-feature-filter="organize" aria-pressed="false" aria-controls="featureGrid">Organize</button>
-            <button type="button" data-feature-filter="convert" aria-pressed="false" aria-controls="featureGrid">Convert</button>
-            <button type="button" data-feature-filter="protect" aria-pressed="false" aria-controls="featureGrid">Protect</button>
-            <button type="button" data-feature-filter="automate" aria-pressed="false" aria-controls="featureGrid">Automate</button>
-            <button type="button" data-feature-filter="review" aria-pressed="false" aria-controls="featureGrid">Review</button>
-            <button type="button" data-feature-filter="create" aria-pressed="false" aria-controls="featureGrid">Create</button>
-          </div>
-          <p class="feature-count" id="featureCount" role="status" aria-live="polite" aria-atomic="true">18 features</p>
+        <div class="tools-head"><div><h2>All 74 tools</h2><p class="sub">Every one is included, and every one is free.</p></div>
+          <div class="find" id="featureControls" hidden><label for="featureSearch">Find a tool</label><input id="featureSearch" type="search" placeholder="Try Word, scan or password" autocomplete="off"></div></div>
+        <div class="filters" id="filters" role="group" aria-label="Tool categories" hidden><button data-filter="all" aria-pressed="true">All tools <span aria-hidden="true">74</span></button><button data-filter="organize" aria-pressed="false">Organize <span aria-hidden="true">13</span></button><button data-filter="edit" aria-pressed="false">Edit <span aria-hidden="true">12</span></button><button data-filter="convert" aria-pressed="false">Convert <span aria-hidden="true">12</span></button><button data-filter="optimize" aria-pressed="false">Optimize <span aria-hidden="true">4</span></button><button data-filter="security" aria-pressed="false">Security <span aria-hidden="true">9</span></button><button data-filter="standards" aria-pressed="false">Standards <span aria-hidden="true">4</span></button><button data-filter="automate" aria-pressed="false">Forms &amp; automation <span aria-hidden="true">6</span></button><button data-filter="present" aria-pressed="false">Compare &amp; present <span aria-hidden="true">5</span></button><button data-filter="intelligence" aria-pressed="false">Read &amp; research <span aria-hidden="true">9</span></button></div>
+        <p class="sr" id="featureCount" role="status"></p>
+        <div class="groups">
+        <section class="group" data-group="organize"><h3>Organize</h3><ul><li data-tool="merge"><strong>Merge</strong><span>Combine PDFs in any order, whole or by page.</span></li><li data-tool="interleave"><strong>Interleave</strong><span>Zip front and back scans into reading order.</span></li><li data-tool="split"><strong>Split</strong><span>Split by ranges, page count, file size, or odd and even pages.</span></li><li data-tool="split-chapter"><strong>Split by chapter</strong><span>One file per chapter, from the outline or a text pattern.</span></li><li data-tool="spreads"><strong>Split spreads</strong><span>Cut the double pages of a scanned book into single ones.</span></li><li data-tool="pages"><strong>Pages</strong><span>Drag thumbnails to reorder, rotate, duplicate or delete.</span></li><li data-tool="pages-list"><strong>Pages (list)</strong><span>Rotate, delete or reorder by page number.</span></li><li data-tool="insert"><strong>Insert</strong><span>Add another PDF or blank pages at any position.</span></li><li data-tool="blank-pages"><strong>Remove blank pages</strong><span>Find the empty pages in a scan and drop them.</span></li><li data-tool="labels"><strong>Page labels</strong><span>Roman front matter, Arabic body, custom prefixes.</span></li><li data-tool="nup"><strong>N-up</strong><span>2, 4, 6 or 9 pages per sheet for handouts.</span></li><li data-tool="booklet"><strong>Booklet</strong><span>Order pages for fold-and-staple printing.</span></li><li data-tool="resize"><strong>Resize pages</strong><span>Fit every page onto A4, Letter and other paper sizes.</span></li></ul></section>
+        <section class="group" data-group="edit"><h3>Edit</h3><ul><li data-tool="edit-text"><strong>Edit text</strong><span>Click text on the page and retype it.</span></li><li data-tool="crop"><strong>Crop</strong><span>Trim margins by dragging or by number.</span></li><li data-tool="rotate"><strong>Rotate</strong><span>Turn sideways scans the right way up.</span></li><li data-tool="watermark"><strong>Watermark</strong><span>Stamp diagonal text across the pages.</span></li><li data-tool="stamp"><strong>Legal stamp</strong><span>Confidential, privileged, draft, or your own words.</span></li><li data-tool="headerfooter"><strong>Header &amp; footer</strong><span>Add a line to the top or bottom of every page.</span></li><li data-tool="numbers"><strong>Page numbers</strong><span>Choose the position, style and starting number.</span></li><li data-tool="bates"><strong>Bates numbering</strong><span>Sequential IDs across a whole production set.</span></li><li data-tool="metadata"><strong>Metadata</strong><span>View, edit or strip title, author and keywords.</span></li><li data-tool="flatten"><strong>Flatten</strong><span>Bake annotations and form fields into the page.</span></li><li data-tool="grayscale"><strong>Grayscale</strong><span>Turn colored text and shapes gray.</span></li><li data-tool="invert"><strong>Invert colors</strong><span>Make a dark-mode copy for night reading.</span></li></ul></section>
+        <section class="group" data-group="convert"><h3>Convert</h3><ul><li data-tool="convert"><strong>Convert</strong><span>Pages to images, or images to a PDF.</span></li><li data-tool="images"><strong>PDF to Images</strong><span>Save pages as PNG or JPEG at the resolution you pick.</span></li><li data-tool="reflow"><strong>PDF to Word</strong><span>An editable .docx with headings, lists and tables.</span></li><li data-tool="tabulate"><strong>PDF to Excel</strong><span>Detected tables as a typed .xlsx workbook.</span></li><li data-tool="tables"><strong>Tables to CSV</strong><span>Find the tables on a page and export them.</span></li><li data-tool="mdexport"><strong>PDF to Markdown</strong><span>Clean Markdown or semantic HTML.</span></li><li data-tool="markdown"><strong>Markdown to PDF</strong><span>Type Markdown, get a tidy PDF.</span></li><li data-tool="bind"><strong>PDF to EPUB</strong><span>A reflowable book for your e-reader.</span></li><li data-tool="extract"><strong>Extract text</strong><span>Pull out the plain text, preview it, save it.</span></li><li data-tool="extract-images"><strong>Extract images</strong><span>Save the pictures inside at full resolution.</span></li><li data-tool="attachments"><strong>Attachments</strong><span>Save, add or remove files carried inside a PDF.</span></li><li data-tool="ocr"><strong>OCR</strong><span>Turn scans into searchable, selectable text.</span></li></ul></section>
+        <section class="group" data-group="optimize"><h3>Optimize</h3><ul><li data-tool="compress"><strong>Compress</strong><span>Lossless: a smaller file with the same quality.</span></li><li data-tool="compact"><strong>Compact</strong><span>Shrink images for much smaller files, with presets.</span></li><li data-tool="streamline"><strong>Fast web view</strong><span>Show page one before the rest has downloaded.</span></li><li data-tool="repair"><strong>Repair</strong><span>Rebuild a damaged PDF so it opens again.</span></li></ul></section>
+        <section class="group" data-group="security"><h3>Security</h3><ul><li data-tool="redact"><strong>Redact</strong><span>Remove text and images under the boxes you place.</span></li><li data-tool="autoredact"><strong>Auto-redact</strong><span>Delete emails, phone, card and SSN numbers wherever they appear.</span></li><li data-tool="pii"><strong>Personal info finder</strong><span>Find personal details, then redact them.</span></li><li data-tool="veil"><strong>Veil</strong><span>Redact and scrub metadata, history and annotations.</span></li><li data-tool="encrypt"><strong>Encrypt &amp; unlock</strong><span>Add an AES-256 password, or remove one you know.</span></li><li data-tool="sanitize"><strong>Sanitize</strong><span>Strip JavaScript, embedded files and other active content.</span></li><li data-tool="sign"><strong>Sign</strong><span>Place a signature or logo on any page.</span></li><li data-tool="signet"><strong>Digital signature</strong><span>Sign with a certificate and verify signed files.</span></li><li data-tool="signet-batch"><strong>Batch sign</strong><span>Sign a whole folder of PDFs in one go.</span></li></ul></section>
+        <section class="group" data-group="standards"><h3>Standards</h3><ul><li data-tool="loom"><strong>Accessibility</strong><span>Tag and check documents for PDF/UA.</span></li><li data-tool="bedrock"><strong>Archive (PDF/A)</strong><span>Convert for long-term storage.</span></li><li data-tool="loupe"><strong>PDF/A check</strong><span>See what stops a file being archive-ready.</span></li><li data-tool="press"><strong>Print-ready (PDF/X-4)</strong><span>Prepare a file for a commercial printer.</span></li></ul></section>
+        <section class="group" data-group="automate"><h3>Forms &amp; automation</h3><ul><li data-tool="forms"><strong>Forms</strong><span>Detect, design and fill PDF forms.</span></li><li data-tool="quill-autodetect"><strong>Detect form fields</strong><span>Turn a flat PDF into a fillable one.</span></li><li data-tool="quill-designer"><strong>Form designer</strong><span>Draw and edit form fields by hand.</span></li><li data-tool="quill-batch"><strong>Form mail-merge</strong><span>One filled PDF for each row of a CSV.</span></li><li data-tool="atelier"><strong>Recipes</strong><span>Chain tools and run them on a folder.</span></li><li data-tool="hopper"><strong>Watched folders</strong><span>Process new PDFs as soon as they arrive.</span></li></ul></section>
+        <section class="group" data-group="present"><h3>Compare &amp; present</h3><ul><li data-tool="diff"><strong>Text diff</strong><span>See the lines added, removed and changed.</span></li><li data-tool="stack"><strong>Visual compare</strong><span>Two versions side by side, changes highlighted.</span></li><li data-tool="diff3"><strong>Three-way compare</strong><span>Two revisions against the original they came from.</span></li><li data-tool="slides"><strong>Slides</strong><span>Treat a PDF as a deck, with speaker notes.</span></li><li data-tool="theater"><strong>Theater</strong><span>Present with a timer, laser pointer and notes.</span></li></ul></section>
+        <section class="group" data-group="intelligence"><h3>Read &amp; research</h3><ul><li data-tool="reader"><strong>Reader</strong><span>Read, search, highlight and annotate.</span></li><li data-tool="library"><strong>Library</strong><span>Your folders of PDFs, with tags and smart filters.</span></li><li data-tool="library-search"><strong>Search library</strong><span>Full-text search across every indexed PDF.</span></li><li data-tool="beacon"><strong>Beacon AI</strong><span>Ask questions about a PDF with a local model.</span></li><li data-tool="search"><strong>Beacon search</strong><span>Search by meaning, not just keywords.</span></li><li data-tool="citations"><strong>Citations</strong><span>Link in-text citations to the bibliography.</span></li><li data-tool="study"><strong>Study</strong><span>Flashcards with spaced repetition.</span></li><li data-tool="glossary"><strong>Glossary</strong><span>Collect jargon and acronyms with definitions.</span></li><li data-tool="voice"><strong>Voice</strong><span>Have text and answers read aloud.</span></li></ul></section>
         </div>
-        <div class="feature-grid" id="featureGrid">
-          <article class="panel feature-card" data-feature-category="organize">
-            <span class="feature-category">Organize</span><h3>Bring PDFs together</h3>
-            <p>Merge documents in your chosen order, select pages from each file, and save one combined PDF.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>Merge</li><li>Insert</li></ul>
-          </article>
-          <article class="panel feature-card" data-feature-category="organize">
-            <span class="feature-category">Organize</span><h3>Split without the page math</h3>
-            <p>Choose an exact number of balanced files, custom ranges, every-N-page chunks, or a largest file size. Preview the outputs before saving.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>Split</li><li>Split by Chapter</li></ul>
-          </article>
-          <article class="panel feature-card" data-feature-category="organize">
-            <span class="feature-category">Organize</span><h3>Keep pages and files in order</h3>
-            <p>Reorder, rotate, delete, or duplicate pages. Use the library, folders, and tags to find your documents again.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>Pages</li><li>Library</li></ul>
-          </article>
-          <article class="panel feature-card" data-feature-category="convert">
-            <span class="feature-category">Convert</span><h3>Take it to Word or Excel</h3>
-            <p>Export PDF content to an editable Word document, or turn detected tables into an Excel workbook or CSV.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>Reflow</li><li>Tabulate</li><li>Tables → CSV</li></ul>
-          </article>
-          <article class="panel feature-card" data-feature-category="convert">
-            <span class="feature-category">Convert</span><h3>Read beyond the PDF</h3>
-            <p>Export to EPUB for your e-reader, or extract content as Markdown and HTML. Turn Markdown back into a PDF, too.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>Bind</li><li>Markdown</li></ul>
-          </article>
-          <article class="panel feature-card" data-feature-category="convert">
-            <span class="feature-category">Convert</span><h3>Make scans searchable</h3>
-            <p>Run OCR on scanned pages to add searchable text. Extract text without retyping it, and save the pictures and attached files inside.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>OCR</li><li>Extract</li><li>Extract Images</li><li>Attachments</li></ul>
-          </article>
-          <article class="panel feature-card" data-feature-category="protect">
-            <span class="feature-category">Protect</span><h3>Remove sensitive content</h3>
-            <p>Redact content, detect common personal information, and sanitize hidden metadata before sharing a document.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>Redact</li><li>Auto-Redact</li><li>Sanitize</li></ul>
-          </article>
-          <article class="panel feature-card" data-feature-category="protect">
-            <span class="feature-category">Protect</span><h3>Sign one file or a whole batch</h3>
-            <p>Place a visible signature, or use Signet for certificate-based digital signatures and offline verification.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>Sign</li><li>Signet</li><li>Batch Sign</li></ul>
-          </article>
-          <article class="panel feature-card" data-feature-category="protect">
-            <span class="feature-category">Protect</span><h3>Control how you share</h3>
-            <p>Add password protection and permissions. Watermark copies and flatten form fields when preparing a final version.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>Encrypt</li><li>Watermark</li><li>Flatten</li></ul>
-          </article>
-          <article class="panel feature-card" data-feature-category="automate">
-            <span class="feature-category">Automate</span><h3>Let folders do the filing</h3>
-            <p>Watch a folder and route incoming PDFs by filename, contents, page count, or size. Preview matches before enabling a rule.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>Hopper</li></ul>
-          </article>
-          <article class="panel feature-card" data-feature-category="automate">
-            <span class="feature-category">Automate</span><h3>Save your routine as a recipe</h3>
-            <p>Chain repeated PDF operations into an Atelier recipe, then reuse the same sequence across your documents.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>Atelier</li><li>Recipes</li></ul>
-          </article>
-          <article class="panel feature-card" data-feature-category="automate">
-            <span class="feature-category">Automate</span><h3>One template, many filled PDFs</h3>
-            <p>Map CSV columns to a fillable PDF template and generate a personalized copy for each row.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>Quill Batch</li><li>CSV mail merge</li></ul>
-          </article>
-          <article class="panel feature-card" data-feature-category="review">
-            <span class="feature-category">Review</span><h3>See what changed</h3>
-            <p>Compare document versions with text and visual comparisons. Use a three-way comparison when revisions share a common original.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>Diff</li><li>Compare</li><li>Compare 3-way</li></ul>
-          </article>
-          <article class="panel feature-card" data-feature-category="review">
-            <span class="feature-category">Review</span><h3>Prepare for long-term storage</h3>
-            <p>Convert to PDF/A and inspect archival compliance with a per-rule report, including warnings that need attention.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>Archive</li><li>Loupe</li></ul>
-          </article>
-          <article class="panel feature-card" data-feature-category="review">
-            <span class="feature-category">Review</span><h3>Get ready for the print shop</h3>
-            <p>Use Press to export PDF/X-4 with a print output intent. Add Bates numbers and page labels to organize a large set.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>Press</li><li>Bates</li><li>Page Labels</li></ul>
-          </article>
-          <article class="panel feature-card" data-feature-category="create">
-            <span class="feature-category">Create</span><h3>Build a form people can fill</h3>
-            <p>Fill existing PDF forms, author fields in Quill Designer, or use Auto-Detect to propose fields for review.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>Forms</li><li>Quill Designer</li><li>Quill Auto-Detect</li></ul>
-          </article>
-          <article class="panel feature-card" data-feature-category="create">
-            <span class="feature-category">Create</span><h3>Give every page a finishing touch</h3>
-            <p>Crop margins, add headers and footers, and arrange multiple pages on a sheet with N-up layouts.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>Crop</li><li>Header/Footer</li><li>N-up</li></ul>
-          </article>
-          <article class="panel feature-card" data-feature-category="create">
-            <span class="feature-category">Create</span><h3>Present a deck. Read in peace.</h3>
-            <p>Present your PDF with Slides, or settle into Theater&rsquo;s distraction-free workspace for long-form reading.</p>
-            <ul class="feature-tools" aria-label="Tools"><li>Slides</li><li>Theater</li></ul>
-          </article>
-        </div>
-        <div class="feature-empty panel" id="featureEmpty" hidden>
-          <h3>No matching features</h3><p>Try a different phrase or browse all tasks.</p>
-          <button class="btn outline" type="button" id="featureReset">Show all features</button>
-        </div>
-        <div class="feature-footer"><p>All of these tools run in the desktop app.</p><a class="btn outline" href="#download">Get Slab &rarr;</a></div>
+        <div class="none" id="featureEmpty" hidden><p>No tool matches that. Try a shorter word.</p><button class="btn line" id="featureReset">Show all tools</button></div>
       </div>
     </section>
 
-    <!-- WHAT'S NEW -->
     <section class="section" id="whats-new">
       <div class="wrap">
-        <p class="sec-label reveal">New in v3.46</p>
-        <h2 class="sec-title reveal">Drop it in.<br>Get it <em class="grad">done.</em></h2>
-        <div class="split">
-          <div class="reveal">
-            <p class="sec-sub">Drag a file from your desktop onto the tool you need, or onto the Reader to open it. On Windows, you can now drag pages and files to reorder them, too.</p>
-            <ul class="chips"><li>Drag and drop</li><li>New Toolbox</li><li>Every theme readable</li></ul>
-            <p class="sec-sub">The new <strong>Toolbox</strong> gives every tool its own icon and a search that opens the best match. Screens that were hard to read in dark themes are fixed.</p>
-            <p class="preview-note">Redacted a file or stripped its metadata with a version older than v3.43.0? Run the original through the current release before sharing it.</p>
-            <a class="btn outline" href="https://github.com/Sanjays2402/slab/releases/tag/v3.46.1">See what&rsquo;s new &rarr;</a>
-          </div>
-          <figure class="frame reveal">
-            <img src="screenshots/toolbox.png" alt="The Slab Toolbox, with tools grouped by category, an icon for each tool and a search box" loading="lazy" width="1060" height="690">
-          </figure>
+        <h2>New in version 3.47</h2>
+        <div class="news">
+          <div><h3>Split spreads</h3><p>Cut each double page of a scanned book into two. Keep the cover whole, or read right to left.</p></div>
+          <div><h3>Favorites</h3><p>Star a tool to keep it at the top of the Toolbox and in the sidebar. Recent tools show up there too.</p></div>
+          <div><h3>Next steps</h3><p>When a job is done, send the result to the Reader, its folder or another tool in one click.</p></div>
         </div>
+        <p class="after"><a href="https://github.com/Sanjays2402/slab/releases/tag/v3.47.0">Read the release notes</a></p>
+        <p class="heads-up"><strong>Redacted a file with a version older than 3.43.0?</strong> Run the original through the current version before you share it. The same goes for files you stripped of metadata.</p>
       </div>
     </section>
 
-    <!-- PLAYGROUND -->
-    <section class="section" id="playground">
-      <div class="wrap">
-        <p class="sec-label reveal">Try it</p>
-        <h2 class="sec-title reveal">One palette.<br><em class="grad">Every tool.</em></h2>
-        <p class="sec-sub reveal">The real <kbd>&#8984;K</kbd> palette from the app, running right here. Type to filter all 73 tools.</p>
-        <div class="palette reveal">
-          <div class="palette-input">
-            <kbd>&#8984;K</kbd>
-            <input id="paletteInput" type="text" placeholder="Type a tool name&hellip;  (try &ldquo;redact&rdquo;)" autocomplete="off" spellcheck="false" aria-label="Filter Slab tools">
-          </div>
-          <ul class="palette-list" id="paletteList"></ul>
-          <p class="palette-count" id="paletteCount">73 tools</p>
-        </div>
+    <section class="section night" id="beacon">
+      <div class="wrap two">
+        <div><h2>Ask a PDF a question, with the internet off</h2></div>
+        <div><p class="sub">Beacon answers from your document and cites the pages it used. With a local model from Ollama, it all happens on your computer. If you would rather use a cloud model, you can connect one, and only then does text leave your machine.</p>
+          <ul class="plain"><li><strong>Search by meaning</strong> across your documents, not just by keyword</li><li><strong>Find personal details</strong> in a file, then redact them</li><li><strong>Study a paper</strong> with flashcards, a glossary and linked citations</li><li><strong>Listen</strong> to text and answers read aloud</li></ul></div>
+      </div>
+      <div class="wrap two lower" id="hopper">
+        <div><h2>Folders that file themselves</h2><p class="sub">Tell Hopper which folder to watch. When a new PDF lands there, it checks your rules and runs the recipe that fits.</p><p class="sub">Rules can look at the file name, the text inside, the page count or the size, and you can preview what each rule would catch before you turn it on.</p></div>
+        <figure class="flow" aria-label="Example: a scan arrives in Downloads, is made searchable and compressed, and is saved to Invoices"><div class="slip in"><b>scan-0412.pdf</b><span>arrives in Downloads</span></div><div class="rule"><span>If the text contains</span> <b>invoice</b></div><div class="rule"><span>Then</span> <b>OCR</b><b>Compress</b></div><div class="slip out"><b>scan-0412.pdf</b><span>saved to Invoices</span></div><figcaption>An example rule</figcaption></figure>
       </div>
     </section>
 
-    <!-- BEACON -->
-    <section class="section" id="beacon">
-      <div class="wrap">
-        <p class="sec-label reveal">02 — Beacon</p>
-        <h2 class="sec-title reveal">An AI that <em class="grad">can&rsquo;t reach</em><br>the internet.</h2>
-        <div class="split">
-          <div class="reveal">
-            <p class="sec-sub">Chat with citations, summaries, semantic search, PII redaction, study mode, voice — running on-device by default. No API keys, no quotas, no &ldquo;AI plan.&rdquo; Unplug the network and keep working.</p>
-            <ul class="chips">
-              <li>Beacon Chat</li><li>Summary</li><li>Semantic Search</li><li>PII Redact</li><li>Smart Outline</li><li>Citations</li><li>Study Mode</li><li>Glossary</li><li>Voice Mode</li>
-            </ul>
-          </div>
-          <figure class="frame reveal">
-            <img src="screenshots/03-beacon-ai.webp" srcset="screenshots/03-beacon-ai.webp 1440w, screenshots/03-beacon-ai@2x.webp 2880w" sizes="(min-width: 1000px) 945px, 100vw" alt="Beacon AI answering a question about a PDF" loading="lazy" width="1440" height="900">
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- HOPPER -->
-    <section class="section" id="hopper">
-      <div class="wrap">
-        <p class="sec-label reveal">03 — Hopper</p>
-        <h2 class="sec-title reveal">Teach your folders to<br><em class="grad">file themselves.</em></h2>
-        <p class="sec-sub reveal">Point Hopper at a folder — <code>~/Downloads</code>, a scanner, a shared inbox — and attach a recipe. New PDFs get flattened, OCR&rsquo;d, redacted, watermarked, renamed by Beacon, and filed away. A live log streams every run. <kbd>⇧⌘H</kbd> to open it.</p>
-        <div class="hopper-grid">
-          <div class="panel reveal">
-            <h3>Rules you write once</h3>
-            <p>Six predicate kinds route each file — first match wins, the rest fall through.</p>
-            <ul class="preds"><li>filename glob</li><li>regex</li><li>text contents</li><li>page count</li><li>file size</li><li>catch-all</li></ul>
-          </div>
-          <div class="panel reveal">
-            <h3>Preview before it runs</h3>
-            <p>Edit a predicate and green ✓ chips light up beside your <em>actual</em> recent files, showing what each rule would catch.</p>
-          </div>
-          <div class="panel reveal">
-            <h3>Free and local</h3>
-            <p>Hopper reads what&rsquo;s inside each PDF, runs entirely on your computer, and costs nothing.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SERVER -->
     <section class="section" id="server">
-      <div class="wrap">
-        <p class="sec-label reveal">04 — Slab Server</p>
-        <h2 class="sec-title reveal">The same engine,<br><em class="grad">in 80 megabytes.</em></h2>
-        <div class="split">
-          <div class="reveal">
-            <p class="sec-sub">Headless Slab: an HTTP API plus a drag-and-drop web UI in a single Docker image. Put it on your NAS, script it, hide it behind a reverse proxy. Same Rust core as the desktop app.</p>
-            <button class="term block" data-copy="docker run --rm -p 8080:8080 ghcr.io/sanjays2402/slab:latest" title="Click to copy">
-              <span class="prompt">$</span><code>docker run --rm -p 8080:8080 ghcr.io/sanjays2402/slab:latest</code>
-              <span class="copy-hint" aria-hidden="true">copy</span>
-            </button>
-          </div>
-          <div class="reveal">
-            <p class="sec-label">05 — Foundry</p>
-            <h3 class="mini-title">Yours, down to the theme.</h3>
-            <p class="sec-sub">A declarative plugin system — themes, locales, commands, AI providers, PDF actions — without writing Rust. A typed TypeScript SDK ships three working examples inside the app, and Bench is the signed marketplace.</p>
-          </div>
+      <div class="wrap two">
+        <div><h2>Run it on a server too</h2></div>
+        <div><p class="sub">Slab Server puts the same engine behind a web page and an HTTP API, in one Docker image. Run it on a home server and use it from any browser on your network. There is also a <code>slab</code> command line for scripts.</p>
+          <button class="term" data-copy="docker run --rm -p 8080:8080 ghcr.io/sanjays2402/slab:latest"><code>docker run --rm -p 8080:8080 ghcr.io/sanjays2402/slab:latest</code><span>Copy</span></button></div>
+      </div>
+      <div class="wrap yours">
+        <div class="two"><div><h2>Make it look like yours</h2></div><div><p class="sub">Light, dark, black, white or glass, with nine accent colors. Pick a color to try it on this page.</p>
+          <div class="accents" role="group" aria-label="Website accent color"><button aria-label="Orange" title="Orange" data-site-accent="orange" aria-pressed="true" style="--swatch:#ff7a59"></button><button aria-label="Cobalt" title="Cobalt" data-site-accent="blue" aria-pressed="false" style="--swatch:#6b9dff"></button><button aria-label="Iris" title="Iris" data-site-accent="purple" aria-pressed="false" style="--swatch:#b294ff"></button><button aria-label="Emerald" title="Emerald" data-site-accent="green" aria-pressed="false" style="--swatch:#3fc88c"></button><button aria-label="Coral" title="Coral" data-site-accent="pink" aria-pressed="false" style="--swatch:#ff7fae"></button><button aria-label="Teal" title="Teal" data-site-accent="teal" aria-pressed="false" style="--swatch:#2dd4bf"></button><button aria-label="Amber" title="Amber" data-site-accent="amber" aria-pressed="false" style="--swatch:#fbbf24"></button><button aria-label="Lime" title="Lime" data-site-accent="lime" aria-pressed="false" style="--swatch:#a3e635"></button><button aria-label="Slate" title="Slate" data-site-accent="slate" aria-pressed="false" style="--swatch:#a8b8d0"></button></div></div></div>
+        <div class="compare wide" style="--pos:50%"><img src="img/app-reader-light.webp" width="2000" height="1250" alt="The Slab reader in the light theme" loading="lazy"><img class="over" src="img/app-reader-dark.webp" width="2000" height="1250" alt="The same screen in the dark theme" loading="lazy"><span class="tag l" aria-hidden="true">Light</span><span class="tag r" aria-hidden="true">Dark</span><span class="handle" aria-hidden="true"></span><input type="range" min="0" max="100" value="50" aria-label="Compare the light and dark themes"></div>
+      </div>
+    </section>
+
+    <section class="section tint" id="faq">
+      <div class="wrap two">
+        <div><h2>Questions people ask</h2></div>
+        <div class="faq">
+          <details open><summary>Is it really free?</summary><p>Yes. Slab is free software under the GPL-3.0. There is no paid version, no trial and no account.</p></details>
+          <details><summary>Where do my files go?</summary><p>They stay on your computer. The app has no analytics or tracking. Text is only sent elsewhere if you connect a cloud AI service yourself, or use a plugin that does so.</p></details>
+          <details><summary>Does it work without the internet?</summary><p>Yes, the PDF tools need no connection. AI features work offline too, once you have downloaded a local model.</p></details>
+          <details><summary>My computer warns me when I open it. Why?</summary><p>Slab isn&rsquo;t signed with a paid developer certificate. On a Mac, right-click Slab and choose Open, or go to System Settings, Privacy &amp; Security, and choose Open Anyway. Windows may ask you to confirm as well. The release page lists checksums so you can verify your download.</p></details>
+          <details><summary>Do I need anything else for scans?</summary><p>Making scans searchable uses Tesseract and Poppler, two free programs. Slab tells you if one is missing.</p></details>
+          <details><summary>Who makes it?</summary><p>It is built in the open on <a href="https://github.com/Sanjays2402/slab">GitHub</a>. You can read the code, <a href="https://github.com/Sanjays2402/slab/issues">report a problem</a> or send a change.</p></details>
         </div>
       </div>
     </section>
 
-    <!-- MAIN-BRANCH PREVIEW -->
-    <section class="section" id="coming-next">
+    <section class="get" id="download">
       <div class="wrap">
-        <p class="sec-label reveal">In the current release</p>
-        <h2 class="sec-title reveal">A calmer workspace.<br>A little more <em class="grad">you.</em></h2>
-        <div class="split">
-          <div class="reveal">
-            <p class="sec-sub">The new Glass appearance pairs translucent panels with nine accent colors. Choose a warm Orange, a quiet Slate, or a fresh Teal, with comfortable and compact spacing.</p>
-            <ul class="chips"><li>Glass theme</li><li>Nine accent colors</li><li>Keyboard-friendly settings</li></ul>
-            <p class="sec-sub">Split and Merge also get clearer output previews, saved-file confirmations, and a <strong>Show in folder</strong> action to take you straight to the results.</p>
-            <p class="preview-note">The current download is v3.46.1 and includes these improvements.</p>
-            <a class="btn outline" href="https://github.com/Sanjays2402/slab#glass-theme--make-it-yours">Explore the Glass theme &rarr;</a>
-          </div>
-          <figure class="frame reveal">
-            <a href="screenshots/glass-settings.png" aria-label="View the Glass settings screenshot at full size"><img src="screenshots/glass-settings.png" alt="Slab Settings with Glass appearance, Teal accent, and all nine color choices" loading="lazy" width="1100" height="1000"></a>
-            <figcaption>Glass appearance with the Teal accent.</figcaption>
-          </figure>
+        <h2>Get Slab 3.47.0</h2>
+        <p class="sub">Free for every platform. <a href="https://github.com/Sanjays2402/slab/releases/tag/v3.47.0">Release notes and checksums</a></p>
+        <div class="platforms">
+          <div data-os="windows"><h3>Windows</h3><a class="btn solid" href="https://github.com/Sanjays2402/slab/releases/download/v3.47.0/Slab_3.47.0_x64-setup.exe">Download installer</a><a href="https://github.com/Sanjays2402/slab/releases/download/v3.47.0/Slab_3.47.0_x64_en-US.msi">MSI package</a></div>
+          <div data-os="mac"><h3>macOS</h3><a class="btn solid" href="https://github.com/Sanjays2402/slab/releases/download/v3.47.0/Slab_3.47.0_aarch64.dmg">Apple Silicon (M1 or later)</a><a href="https://github.com/Sanjays2402/slab/releases/download/v3.47.0/Slab_3.47.0_x64.dmg">Intel Mac</a></div>
+          <div data-os="linux"><h3>Linux</h3><a class="btn solid" href="https://github.com/Sanjays2402/slab/releases/download/v3.47.0/Slab_3.47.0_amd64.AppImage">Download AppImage</a><a href="https://github.com/Sanjays2402/slab/releases/download/v3.47.0/Slab_3.47.0_amd64.deb">Debian and Ubuntu (.deb)</a><a href="https://github.com/Sanjays2402/slab/releases/download/v3.47.0/Slab-3.47.0-1.x86_64.rpm">Fedora and others (.rpm)</a></div>
+          <div data-os="server"><h3>Server</h3><button class="btn solid" data-copy="docker run --rm -p 8080:8080 ghcr.io/sanjays2402/slab:latest">Copy Docker command</button><a href="https://github.com/Sanjays2402/slab/pkgs/container/slab">Container image</a></div>
         </div>
-      </div>
-    </section>
-
-    <!-- GALLERY -->
-    <section class="section" id="gallery">
-      <div class="wrap">
-        <p class="sec-label reveal">Screenshots</p>
-        <h2 class="sec-title reveal">Looks like <em class="grad">this.</em></h2>
-        <div class="gallery">
-          <figure class="frame reveal"><img src="screenshots/02-library.webp" srcset="screenshots/02-library.webp 1440w, screenshots/02-library@2x.webp 2880w" sizes="(min-width: 1000px) 945px, 100vw" alt="Slab library with folders and tags" loading="lazy" width="1440" height="900"><figcaption>Library — folders, tags, watched-folder auto-indexing</figcaption></figure>
-          <figure class="frame reveal"><img src="screenshots/39-command-palette.webp" srcset="screenshots/39-command-palette.webp 1440w, screenshots/39-command-palette@2x.webp 2880w" sizes="(min-width: 1000px) 945px, 100vw" alt="Slab command palette" loading="lazy" width="1440" height="900"><figcaption><kbd>⌘K</kbd> — every tool, a few keystrokes away</figcaption></figure>
-          <figure class="frame reveal"><img src="screenshots/19-sign.webp" srcset="screenshots/19-sign.webp 1440w, screenshots/19-sign@2x.webp 2880w" sizes="(min-width: 1000px) 945px, 100vw" alt="Signing a PDF in Slab" loading="lazy" width="1440" height="900"><figcaption>Sign — on your machine, not in a cloud</figcaption></figure>
-          <figure class="frame reveal"><img src="screenshots/23-redact.webp" srcset="screenshots/23-redact.webp 1440w, screenshots/23-redact@2x.webp 2880w" sizes="(min-width: 1000px) 945px, 100vw" alt="Redacting a PDF in Slab" loading="lazy" width="1440" height="900"><figcaption>Redact — true redaction, plus auto PII detection</figcaption></figure>
-          <figure class="frame workflow-frame reveal"><a href="screenshots/split-output-preview.png" aria-label="View the Split output preview screenshot at full size"><img src="screenshots/split-output-preview.png" alt="Split PDF showing three output filenames, page ranges and counts, and a saved-files confirmation" loading="lazy" width="390" height="1000"></a><figcaption>Split — review every output and reveal saved PDFs.</figcaption></figure>
-          <figure class="frame workflow-frame reveal"><a href="screenshots/merge-saved-files.png" aria-label="View the Merge results screenshot at full size"><img src="screenshots/merge-saved-files.png" alt="Merge PDFs with ordered input files, page selection fields, and a Show in folder action after saving" loading="lazy" width="390" height="1000"></a><figcaption>Merge — arrange inputs and find the saved result.</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMPARE -->
-    <section class="section" id="compare">
-      <div class="wrap">
-        <p class="sec-label reveal">At a glance</p>
-        <h2 class="sec-title reveal">What you <em class="grad">get.</em></h2>
-        <div class="table-wrap reveal">
-          <table>
-            <thead><tr><th></th><th class="hl">Slab</th></tr></thead>
-            <tbody>
-              <tr><td>Price</td><td class="hl">Free, GPL-3.0</td></tr>
-              <tr><td>Files stay on your machine</td><td class="hl">Yes</td></tr>
-              <tr><td>Offline AI inside PDFs</td><td class="hl">Yes, on-device</td></tr>
-              <tr><td>Watched-folder PDF automation</td><td class="hl">Hopper, free</td></tr>
-              <tr><td>PDF tools</td><td class="hl">73</td></tr>
-              <tr><td>Plugin marketplace</td><td class="hl">Foundry, signed</td></tr>
-              <tr><td>Telemetry</td><td class="hl">None</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="section" id="faq">
-      <div class="wrap">
-        <p class="sec-label reveal">Questions</p>
-        <h2 class="sec-title reveal">Asked <em class="grad">often.</em></h2>
-        <div class="faq reveal">
-          <details open>
-            <summary>Is Slab really free?</summary>
-            <p>Yes — free software under the GPL-3.0, free forever. No accounts, no trials, no upsells, no &ldquo;pro&rdquo; tier.</p>
-          </details>
-          <details>
-            <summary>Does it work offline?</summary>
-            <p>Completely. Every tool runs on your machine — including Beacon, the AI. Unplug the network and keep working.</p>
-          </details>
-          <details>
-            <summary>Which platforms are supported?</summary>
-            <p>macOS (Apple Silicon and Intel), Windows, and Linux. Slab Server ships as a Docker image for your NAS or homelab.</p>
-          </details>
-          <details>
-            <summary>Where do my files go?</summary>
-            <p>Nowhere. They never leave your computer — no cloud round-trips, no telemetry, no analytics. This site sets zero cookies too.</p>
-          </details>
-          <details>
-            <summary>What makes Slab different?</summary>
-            <p>It&rsquo;s free, local-first, and open source. No subscription, no cloud lock-in, and your documents are never uploaded anywhere.</p>
-          </details>
-          <details>
-            <summary>Who builds Slab?</summary>
-            <p>It&rsquo;s built in the open on GitHub — star the repo, file issues, send pull requests. That&rsquo;s the whole business model: there isn&rsquo;t one.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- DOWNLOAD -->
-    <section class="section" id="download">
-      <div class="wrap">
-        <p class="sec-label reveal">Download</p>
-        <h2 class="sec-title reveal">Free. <em class="grad">Take it.</em></h2>
-        <p class="sec-sub reveal">v3.46.1 — a new look, plus drag and drop. <a href="https://github.com/Sanjays2402/slab/releases/latest" target="_blank" rel="noopener">Release notes &rarr;</a></p>
-        <p class="dl-stats reveal"><a class="dl-count" id="dlStars" href="https://github.com/Sanjays2402/slab" target="_blank" rel="noopener" hidden></a><span class="dl-count" id="dlTotal" hidden></span></p>
-        <div class="grid dl">
-          <article class="panel dl-card reveal">
-            <h3>macOS</h3><p>Apple Silicon &amp; Intel</p>
-            <div class="dl-btns">
-              <a class="btn white" href="https://github.com/Sanjays2402/slab/releases/download/v3.46.1/Slab_3.46.1_aarch64.dmg">.dmg — Apple Silicon</a>
-              <a class="btn outline" href="https://github.com/Sanjays2402/slab/releases/download/v3.46.1/Slab_3.46.1_x64.dmg">.dmg — Intel</a>
-            </div>
-          </article>
-          <article class="panel dl-card reveal">
-            <h3>Windows</h3><p>Installer &amp; MSI</p>
-            <div class="dl-btns">
-              <a class="btn white" href="https://github.com/Sanjays2402/slab/releases/download/v3.46.1/Slab_3.46.1_x64-setup.exe">.exe — Setup</a>
-              <a class="btn outline" href="https://github.com/Sanjays2402/slab/releases/download/v3.46.1/Slab_3.46.1_x64_en-US.msi">.msi — Installer</a>
-            </div>
-          </article>
-          <article class="panel dl-card reveal">
-            <h3>Linux</h3><p>AppImage, Debian &amp; RPM</p>
-            <div class="dl-btns">
-              <a class="btn white" href="https://github.com/Sanjays2402/slab/releases/download/v3.46.1/Slab_3.46.1_amd64.AppImage">.AppImage</a>
-              <a class="btn outline" href="https://github.com/Sanjays2402/slab/releases/download/v3.46.1/Slab_3.46.1_amd64.deb">.deb</a>
-              <a class="btn outline" href="https://github.com/Sanjays2402/slab/releases/download/v3.46.1/Slab-3.46.1-1.x86_64.rpm">.rpm</a>
-            </div>
-          </article>
-          <article class="panel dl-card reveal">
-            <h3>Docker</h3><p>Self-host Slab Server</p>
-            <div class="dl-btns">
-              <button class="btn white" data-copy="docker run --rm -p 8080:8080 ghcr.io/sanjays2402/slab:latest">Copy docker command</button>
-              <a class="btn outline" href="https://github.com/Sanjays2402/slab/pkgs/container/slab" target="_blank" rel="noopener">Container registry</a>
-            </div>
-          </article>
-        </div>
+        <p class="live"><a id="dlStars" href="https://github.com/Sanjays2402/slab" hidden></a><span id="dlTotal" hidden></span></p>
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="wrap foot">
-      <a class="brand" href="#top">
-        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-          <rect x="10" y="8"  width="44" height="11" rx="5.5" fill="#f5b32b"/>
-          <rect x="10" y="26" width="44" height="11" rx="5.5" fill="#e09b12"/>
-          <rect x="10" y="44" width="44" height="11" rx="5.5" fill="#b97a0a"/>
-        </svg>
-        <span>Slab</span>
-      </a>
-      <p>Free software under the <a href="https://github.com/Sanjays2402/slab/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0</a>. PDF tools run locally. Optional cloud AI uses your chosen provider. No tracking cookies or analytics.</p>
-      <nav aria-label="Footer">
-        <a href="https://github.com/Sanjays2402/slab" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/Sanjays2402/slab/releases" target="_blank" rel="noopener">Releases</a>
-        <a href="https://github.com/Sanjays2402/slab/issues" target="_blank" rel="noopener">Contact</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms &amp; conditions</a>
-        <a href="fair-use.html">Fair use</a>
-      </nav>
-    </div>
-  </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
-  <div class="sticky-cta" id="stickyCta">
-    <a class="btn white" href="#download">Download Slab — free</a>
-  </div>
+  <footer><div class="wrap foot">
+    <a class="brand" href="#top" aria-label="Slab home"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="13" rx="4"/><rect x="8" y="26" width="48" height="13" rx="4"/><rect x="8" y="44" width="48" height="13" rx="4"/></svg><span>Slab</span></a>
+    <p>Free software under the <a href="https://github.com/Sanjays2402/slab/blob/main/LICENSE">GPL-3.0</a>. No analytics and no tracking cookies, in the app or on this site.</p>
+    <nav aria-label="Footer"><a href="https://github.com/Sanjays2402/slab">GitHub</a><a href="https://github.com/Sanjays2402/slab/releases">All releases</a><a href="https://github.com/Sanjays2402/slab/issues">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="fair-use.html">Fair use</a></nav>
+  </div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="script.js" defer></script>
 </body>
 </html>

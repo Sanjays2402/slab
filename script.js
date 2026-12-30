@@ -1,274 +1,187 @@
-// Slab site interactions: mobile menu, copy-to-clipboard, scroll reveal.
+// Slab website: everything here is optional. The page works without it.
 (function () {
   "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var all = function (sel, root) { return Array.from((root || document).querySelectorAll(sel)); };
+  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Website appearance. Does not change desktop app settings.
-  var accents = document.querySelectorAll("[data-site-accent]");
-  function selectAccent(id) {
+  // Accent color, remembered in this browser only (see theme.js).
+  var accents = all("[data-site-accent]");
+  function setAccent(id) {
     document.documentElement.dataset.accent = id;
-    accents.forEach(function (button) {
-      button.setAttribute("aria-pressed", button.dataset.siteAccent === id ? "true" : "false");
-    });
+    accents.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.siteAccent === id)); });
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
   }
-  accents.forEach(function (button) {
-    button.addEventListener("click", function () {
-      var id = button.dataset.siteAccent;
-      selectAccent(id);
-      try { localStorage.setItem("slab.site.accent.v1", id); } catch (_) {}
+  accents.forEach(function (b) {
+    b.addEventListener("click", function () {
+      setAccent(b.dataset.siteAccent);
+      try { localStorage.setItem("slab.site.accent.v1", b.dataset.siteAccent); } catch (_) {}
     });
   });
-  selectAccent(document.documentElement.dataset.accent || "orange");
+  setAccent(document.documentElement.dataset.accent || "orange");
 
-  // Enhance the static feature showcase with task filters and search.
-  var featureControls = document.getElementById("featureControls");
-  var featureSearch = document.getElementById("featureSearch");
-  var featureCards = Array.from(document.querySelectorAll("[data-feature-category]"));
-  var featureFilters = document.querySelectorAll("[data-feature-filter]");
-  var featureCount = document.getElementById("featureCount");
-  var featureEmpty = document.getElementById("featureEmpty");
-  var featureReset = document.getElementById("featureReset");
-  if (featureControls && featureSearch && featureCount && featureEmpty && featureReset && featureCards.length) {
-    var featureCategory = "all";
-    function filterFeatures() {
-      var words = featureSearch.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      var count = 0;
-      featureCards.forEach(function (card) {
-        var content = card.textContent.toLowerCase();
-        var matches = (featureCategory === "all" || card.dataset.featureCategory === featureCategory) && words.every(function (word) { return content.indexOf(word) !== -1; });
-        card.hidden = !matches;
-        if (matches) count++;
-      });
-      featureFilters.forEach(function (button) {
-        button.setAttribute("aria-pressed", String(button.dataset.featureFilter === featureCategory));
-      });
-      featureCount.textContent = count + (count === 1 ? " feature" : " features") + " shown";
-      featureEmpty.hidden = count > 0;
-    }
-    featureFilters.forEach(function (button) {
-      button.addEventListener("click", function () {
-        featureCategory = button.dataset.featureFilter;
-        filterFeatures();
-      });
-    });
-    featureSearch.addEventListener("input", filterFeatures);
-    featureReset.addEventListener("click", function () {
-      featureSearch.value = "";
-      featureCategory = "all";
-      filterFeatures();
-      featureSearch.focus();
-    });
-    filterFeatures();
-    featureControls.hidden = false;
-  }
-
-  // Mobile menu
-  var menuBtn = document.getElementById("menuBtn");
-  var mobileLinks = document.getElementById("mobileLinks");
-  if (menuBtn && mobileLinks) {
-    menuBtn.addEventListener("click", function () {
-      var open = mobileLinks.classList.toggle("open");
-      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  // Menu on small screens
+  var menuBtn = $("menuBtn"), menu = $("mobileLinks");
+  if (menuBtn && menu) {
+    var setMenu = function (open) {
+      menu.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
       menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    });
-    mobileLinks.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () {
-        mobileLinks.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
-        menuBtn.setAttribute("aria-label", "Open menu");
-      });
+    };
+    menuBtn.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+    menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
     });
   }
 
-  // Copy to clipboard
-  var toast = document.getElementById("toast");
-  var toastTimer = null;
-  function showToast(msg) {
-    if (!toast) return;
-    toast.textContent = msg || "Copied to clipboard";
+  // Before-and-after sliders
+  all(".compare").forEach(function (box) {
+    var range = box.querySelector("input");
+    var show = function () { box.style.setProperty("--pos", range.value + "%"); };
+    range.addEventListener("input", function () { range.dataset.used = "1"; show(); });
+  });
+  all(".spread").forEach(function (box) {
+    var range = box.querySelector("input");
+    range.addEventListener("input", function () { range.dataset.used = "1"; box.style.setProperty("--pull", range.value / 100); });
+  });
+  // Sweep the slider once when a demo appears, so it is clear that it moves.
+  function sweep(demo) {
+    var range = demo.querySelector("input");
+    if (calm || range.dataset.used || range.dataset.swept) return;
+    range.dataset.swept = "1";
+    var to = Number(range.value), from = demo.querySelector(".compare") ? 96 : 0, start = null;
+    requestAnimationFrame(function step(t) {
+      if (range.dataset.used) return;
+      start = start || t;
+      var p = Math.min((t - start) / 1100, 1), v = from + (to - from) * (1 - Math.pow(1 - p, 4));
+      range.value = v;
+      var box = range.closest(".compare");
+      if (box) box.style.setProperty("--pos", v + "%");
+      else range.closest(".spread").style.setProperty("--pull", v / 100);
+      if (p < 1) requestAnimationFrame(step);
+    });
+  }
+  var tabs = all('[role="tab"]');
+  function pickTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      $(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+    sweep($(tab.getAttribute("aria-controls")));
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () {
+      pickTab(tab);
+      // On a phone the demo sits above the tabs and may be off screen.
+      var stage = document.querySelector(".stage");
+      if (stage.getBoundingClientRect().top < 68) stage.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+    });
+    tab.addEventListener("keydown", function (e) {
+      var to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      pickTab(tabs[(to + tabs.length) % tabs.length], true);
+    });
+  });
+  if (tabs.length) sweep($(tabs[0].getAttribute("aria-controls")));
+
+  // Three steps and their screenshots
+  var steps = all("[data-step]"), shots = all(".shot");
+  steps.forEach(function (b, i) {
+    b.addEventListener("click", function () {
+      steps.forEach(function (x, n) { x.setAttribute("aria-pressed", String(n === i)); });
+      shots.forEach(function (x, n) { x.classList.toggle("on", n === i); x.setAttribute("aria-hidden", String(n !== i)); });
+    });
+  });
+  shots.forEach(function (x, n) { x.setAttribute("aria-hidden", String(n !== 0)); });
+
+  // Find a tool
+  var search = $("featureSearch"), filters = all("[data-filter]");
+  if (search && filters.length) {
+    var groups = all(".group"), current = "all";
+    var refresh = function () {
+      var words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean), found = 0;
+      groups.forEach(function (g) {
+        var inGroup = 0, name = g.querySelector("h3").textContent.toLowerCase();
+        all("[data-tool]", g).forEach(function (li) {
+          var text = li.textContent.toLowerCase() + " " + li.dataset.tool + " " + name;
+          var on = (current === "all" || current === g.dataset.group) && words.every(function (w) { return text.indexOf(w) !== -1; });
+          li.hidden = !on;
+          if (on) inGroup++;
+        });
+        g.hidden = !inGroup;
+        found += inGroup;
+      });
+      filters.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.filter === current)); });
+      $("featureCount").textContent = found + (found === 1 ? " tool" : " tools") + " shown";
+      $("featureEmpty").hidden = found > 0;
+    };
+    filters.forEach(function (b) { b.addEventListener("click", function () { current = b.dataset.filter; refresh(); }); });
+    search.addEventListener("input", function () {
+      // A search looks through every tool, whatever category was open.
+      if (search.value.trim()) current = "all";
+      refresh();
+    });
+    $("featureReset").addEventListener("click", function () { search.value = ""; current = "all"; refresh(); search.focus(); });
+    // The full list is long on a phone, so start with one category there.
+    if (matchMedia("(max-width: 560px)").matches) current = "organize";
+    $("featureControls").hidden = false;
+    $("filters").hidden = false;
+    refresh();
+  }
+
+  // Point the main button at the right download for this computer.
+  var ua = navigator.userAgent;
+  var os = /Android|iPhone|iPad/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) ? "" : /Windows/.test(ua) ? "windows" : /Mac/.test(ua) ? "mac" : /Linux/.test(ua) ? "linux" : "";
+  var card = os && document.querySelector('[data-os="' + os + '"]');
+  if (card) {
+    $("getSlab").textContent = "Download for " + { windows: "Windows", mac: "macOS", linux: "Linux" }[os];
+    // Two kinds of Mac look the same to a website, so Mac visitors choose below.
+    if (os === "windows") $("getSlab").href = card.querySelector(".btn").href;
+    var here = document.createElement("small");
+    here.textContent = "Your computer";
+    card.querySelector("h3").append(here);
+  }
+
+  // Copy buttons
+  var toast = $("toast"), timer;
+  function say(message) {
+    toast.textContent = message;
     toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 1800);
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
   }
-  function copyText(text, done) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
-    } else {
-      fallback();
-    }
-    function fallback() {
-      var ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); } catch (e) {}
-      document.body.removeChild(ta);
-      done();
-    }
-  }
-  document.querySelectorAll("[data-copy]").forEach(function (el) {
+  all("[data-copy]").forEach(function (el) {
     el.addEventListener("click", function () {
-      copyText(el.getAttribute("data-copy"), function () { showToast("Copied to clipboard"); });
+      var done = navigator.clipboard ? navigator.clipboard.writeText(el.dataset.copy) : Promise.reject();
+      done.then(function () { say("Docker command copied"); }, function () { say("Copying is blocked. Select the command and copy it."); });
     });
   });
 
-  // Sticky mobile CTA: show after the hero, hide at the download section
-  var stickyCta = document.getElementById("stickyCta");
-  var downloadSec = document.getElementById("download");
-  if (stickyCta) {
-    var past = false, atDownload = false;
-    function renderCta() {
-      stickyCta.classList.toggle("show", past && !atDownload);
-    }
-    window.addEventListener("scroll", function () {
-      past = window.scrollY > window.innerHeight * 0.75;
-      renderCta();
-    }, { passive: true });
-    if (downloadSec && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        atDownload = entries[0].isIntersecting;
-        renderCta();
-      }, { threshold: 0.15 }).observe(downloadSec);
-    }
-  }
-
-  // Image loading states
-  document.querySelectorAll("img").forEach(function (img) {
-    if (!img.complete) {
-      img.classList.add("is-loading");
-      img.addEventListener("load", function () { img.classList.remove("is-loading"); });
-      img.addEventListener("error", function () { img.classList.remove("is-loading"); });
-    }
-  });
-
-  // Scroll reveal
-  var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && revealEls.length) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    revealEls.forEach(function (el) { io.observe(el); });
-  } else {
-    revealEls.forEach(function (el) { el.classList.add("in"); });
-  }
-
-  // Live GitHub star count (graceful fallback keeps the static label)
-  var ghStar = document.getElementById("ghStar");
-  if (ghStar) {
-    fetch("https://api.github.com/repos/Sanjays2402/slab")
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (d && typeof d.stargazers_count === "number") {
-          var n = d.stargazers_count;
-          var s = n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n);
-          ghStar.textContent = "\u2605 " + s + " \u2014 Star on GitHub";
-          var dlStars = document.getElementById("dlStars");
-          if (dlStars) {
-            dlStars.textContent = "\u2605 " + s + " on GitHub";
-            dlStars.hidden = false;
-          }
-        }
-      })
-      .catch(function () {});
-  }
-
-  // Total installer downloads across every release (checksum files not counted).
-  var dlCount = document.getElementById("dlCount");
-  if (dlCount) {
+  // Stars and downloads from GitHub. If it can't be reached, nothing is shown.
+  function put(ids, text) { ids.forEach(function (id) { var el = $(id); if (el) { el.textContent = text; el.hidden = false; } }); }
+  if ($("ghStar")) {
+    var api = "https://api.github.com/repos/Sanjays2402/slab";
+    var get = function (url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+    get(api).then(function (d) {
+      var n = d.stargazers_count;
+      if (typeof n === "number") put(["ghStar", "dlStars"], n.toLocaleString("en-US") + (n === 1 ? " star" : " stars") + " on GitHub");
+    }).catch(function () {});
     var total = 0;
     var addPage = function (page) {
-      return fetch("https://api.github.com/repos/Sanjays2402/slab/releases?per_page=100&page=" + page)
-        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(function (releases) {
-          releases.forEach(function (release) {
-            release.assets.forEach(function (asset) {
-              if (/\.(dmg|msi|exe|deb|appimage|rpm)$/i.test(asset.name)) total += asset.download_count;
-            });
-          });
-          if (releases.length === 100) return addPage(page + 1);
+      return get(api + "/releases?per_page=100&page=" + page).then(function (releases) {
+        releases.forEach(function (r) {
+          r.assets.forEach(function (a) { if (/\.(dmg|msi|exe|deb|appimage|rpm)$/i.test(a.name)) total += a.download_count; });
         });
-    };
-    addPage(1)
-      .then(function () {
-        if (!total) return;
-        // Shown under the hero buttons and again in the Download section.
-        [dlCount, document.getElementById("dlTotal")].forEach(function (el) {
-          if (!el) return;
-          el.textContent = "\u2193 " + total.toLocaleString("en-US") + " downloads";
-          el.hidden = false;
-        });
-      })
-      // A partial total would be wrong, so show nothing when GitHub is unavailable.
-      .catch(function () {});
-  }
-
-  // Count-up stats
-  document.querySelectorAll(".num[data-count]").forEach(function (el) {
-    var target = parseInt(el.dataset.count, 10) || 0;
-    var seen = new IntersectionObserver(function (entries, ob) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        ob.disconnect();
-        var start = null, dur = 1100;
-        function step(ts) {
-          if (!start) start = ts;
-          var p = Math.min((ts - start) / dur, 1);
-          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
+        if (releases.length === 100) return addPage(page + 1);
       });
-    }, { threshold: 0.4 });
-    seen.observe(el);
-  });
-
-  // Playground: the real 73-tool palette, filterable
-  var TOOLS = ["Reader","Library","Search Library","Beacon AI","Beacon Search","PII Redact","Citations","Study","Glossary","Voice","Merge","Interleave","Split","Split by Chapter","Booklet","Resize Pages","Pages","Pages (list)","Edit Text","Compress","Extract","Extract Images","Attachments","Encrypt","Watermark","Convert","Metadata","Numbers","Sign","Loom (PDF/UA)","Crop","Rotate","PDF \u2192 Images","Remove Blank Pages","Insert","Header/Footer","Bates","Legal Stamp","Signet","Batch Sign","Redact","Veil","Compact","Streamline (Fast Web View)","Reflow (PDF \u2192 Word)","Tabulate (PDF \u2192 Excel)","Markdown (PDF \u2192 MD / HTML)","Bind (PDF \u2192 EPUB)","Auto-Redact","N-up","Markdown \u2192 PDF","Grayscale","Invert Colors","Page Labels","Flatten","Sanitize","Repair","OCR","Tables \u2192 CSV","Diff","Compare 3-way","Compare","Archive (PDF/A)","Press (PDF/X-4)","Forms","Quill Batch (CSV merge)","Quill Designer (author fields)","Quill Auto-Detect (\u2728 propose fields)","Atelier (Recipes)","Hopper (Watched Folders)","Loupe (PDF/A check)","Slides","Theater"];
-  var pInput = document.getElementById("paletteInput");
-  var pList = document.getElementById("paletteList");
-  var pCount = document.getElementById("paletteCount");
-  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  if (pInput && pList) {
-    var matches = [], sel = 0;
-    function paint() {
-      pList.innerHTML = matches.length
-        ? matches.map(function (t, i) {
-            return '<li data-i="' + i + '" class="' + (i === sel ? "on" : "") + '"><span class="k">\u29c9</span>' + esc(t) + "</li>";
-          }).join("")
-        : '<li class="empty">No tool matches &mdash; <a href="#download">it&rsquo;s still free though.</a></li>';
-      if (pCount) pCount.textContent = matches.length + " of " + TOOLS.length + " tools";
-    }
-    function filter() {
-      var q = pInput.value.trim().toLowerCase();
-      matches = TOOLS.filter(function (t) { return t.toLowerCase().indexOf(q) !== -1; }).slice(0, 8);
-      sel = 0;
-      paint();
-    }
-    function pick(i) {
-      var t = matches[i];
-      if (t) showToast("\u201c" + t + "\u201d lives in the app \u2014 download Slab to use it.");
-    }
-    pList.addEventListener("click", function (e) {
-      var li = e.target.closest("li[data-i]");
-      if (li) pick(parseInt(li.dataset.i, 10));
-    });
-    pList.addEventListener("mousemove", function (e) {
-      var li = e.target.closest("li[data-i]");
-      if (li) { sel = parseInt(li.dataset.i, 10); paint(); }
-    });
-    pInput.addEventListener("input", filter);
-    pInput.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowDown") { e.preventDefault(); sel = Math.min(sel + 1, matches.length - 1); paint(); }
-      else if (e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(sel - 1, 0); paint(); }
-      else if (e.key === "Enter") { e.preventDefault(); pick(sel); }
-    });
-    filter();
+    };
+    // A partial total would be wrong, so it only appears once every page is in.
+    addPage(1).then(function () { if (total) put(["dlCount", "dlTotal"], total.toLocaleString("en-US") + " downloads"); }).catch(function () {});
   }
-
 })();
