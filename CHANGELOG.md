@@ -12,6 +12,22 @@ in this file too.
 ---
 
 
+## [Unreleased]
+
+### Added
+- **Split spreads**: cut the double pages of a scanned book into single ones, with options for covers and right-to-left books (app panel and `slab spreads`).
+- **Favorites**: star a tool in the Toolbox to keep it at the top there and in the sidebar. The Toolbox also shows the tools you used last.
+- **Next steps after saving**: open the result in the Reader, show it in its folder, or carry on with it in another tool.
+
+### Changed
+- Thirteen tools that asked for typed file paths now use the same file picker as the rest, and ask where to save when they run.
+- The command palette's hints stay on one line, and its pin no longer covers the Enter symbol.
+- Shorter names in the sidebar, with a description on hover.
+
+### Fixed
+- Sign & Stamp showed the full path instead of the file name on Windows.
+- Compactor reported a smaller copy even when nothing had shrunk.
+
 ## [3.46.1] — 2026-12-29 — A Cleaner Look & Drag and Drop
 
 Version 3.46.0 was tagged but never published; its changes are all here.

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ResultCard from "$lib/components/ResultCard.svelte";
   import ToolIcon from "$lib/components/ToolIcon.svelte";
   import { keys } from "$lib/platform";
   import { pdfAssets } from "$lib/pdfAssets";
@@ -485,7 +486,7 @@
         status = { kind: "err", msg: res.message };
         return;
       }
-      status = { kind: "ok", msg: `Saved ${res.value} pages → ${basename(out)}` };
+      status = { kind: "ok", msg: `Saved ${res.value} pages → ${basename(out)}`, saved: [out] };
     } catch (e) {
       status = { kind: "err", msg: String(e) };
     } finally {
@@ -677,7 +678,7 @@
   {/if}
 
   {#if status.kind === "ok"}
-    <div class="status ok">✓ {status.msg}</div>
+    <ResultCard msg={status.msg} saved={status.saved} />
   {:else if status.kind === "err"}
     <div class="status err">✕ {status.msg}</div>
   {/if}
@@ -940,11 +941,6 @@
     padding: 8px 12px;
     border-radius: var(--r-sm);
     border: 1px solid var(--border);
-  }
-  .status.ok {
-    color: var(--success);
-    border-color: color-mix(in srgb, var(--success) 26.7%, transparent);
-    background: color-mix(in srgb, var(--success) 6.7%, transparent);
   }
   .status.err {
     color: var(--danger);

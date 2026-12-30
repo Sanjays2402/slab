@@ -105,16 +105,43 @@
   import ChevronDown from "@lucide/svelte/icons/chevron-down";
   import SearchIcon from "@lucide/svelte/icons/search";
   import PictureInPicture from "@lucide/svelte/icons/picture-in-picture-2";
-  import { watchFileDrops } from "$lib/fileDrop";
+  import { giveFile, watchFileDrops } from "$lib/fileDrop";
+  import { USE_FILE, type UseFile } from "$lib/useFile";
+  import { favorites, noteUsed, recentTools } from "$lib/toolPrefs";
+  import { TOOL_CARDS } from "$lib/toolbox";
+  import SpreadsPanel from "$lib/panels/SpreadsPanel.svelte";
   import { installDragShim } from "$lib/dragShim";
 
   /** Sidebar nav sections, in display order. Items stay in `features` order. */
   const groupedFeatures = $derived(
-    NAV_GROUPS.map((g) => ({
-      id: g,
-      items: features.filter((f) => f.group === g),
-    })).filter((g) => g.items.length > 0),
+    [
+      {
+        id: "favorites",
+        items: $favorites.flatMap((id) => features.find((f) => f.id === id) ?? []),
+      },
+      ...NAV_GROUPS.map((g) => ({
+        id: g as string,
+        items: features.filter((f) => f.group === g),
+      })),
+    ].filter((g) => g.items.length > 0),
   );
+
+  const about = new Map(TOOL_CARDS.map((c) => [c.id, c.blurb]));
+  const toolIds = new Set(TOOL_CARDS.map((c) => c.id));
+
+  /** A tool passed its result on: open the next tool and give it the file. */
+  async function onUseFile(e: Event) {
+    const { path, tool } = (e as CustomEvent<UseFile>).detail;
+    if (tool === "reader") return openDropped(path);
+    if (!toolIds.has(tool)) return;
+    active = tool;
+    await tick();
+    const root = document.querySelector("main.content");
+    const wanted = () => active === tool;
+    if (root && !(await giveFile(root, path, wanted)) && wanted()) {
+      notify.info("Choose the file in this tool to carry on.");
+    }
+  }
 
   let active = $state("toolbox");
 
@@ -138,6 +165,10 @@
   function toggleGroup(id: string) {
     setFolded(folded.includes(id) ? folded.filter((g) => g !== id) : [...folded, id]);
   }
+  $effect(() => {
+    const id = active;
+    if (toolIds.has(id)) untrack(() => noteUsed(id));
+  });
   $effect(() => {
     const group = features.find((f) => f.id === active)?.group;
     untrack(() => {
@@ -816,6 +847,11 @@
         .catch(() => {});
     }
 
+    favorites.load(toolIds);
+    recentTools.load(toolIds);
+    window.addEventListener(USE_FILE, onUseFile);
+    cleanups.push(() => window.removeEventListener(USE_FILE, onUseFile));
+
     // Files dropped from the desktop, and drag to reorder where the webview
     // can't do it by itself. Both run in the main and the detached windows.
     if (isInTauri()) {
@@ -986,6 +1022,7 @@
             class:locked={!f.ready}
             disabled={!f.ready}
             aria-current={active === f.id ? "page" : undefined}
+            title={about.get(f.id)}
             onclick={() => (active = f.id)}
           >
             <span class="nav-icon"><ToolIcon id={f.id} size={15} /></span>
@@ -1224,6 +1261,8 @@
     <NupPanel />
   {:else if active === "booklet"}
     <BookletPanel />
+  {:else if active === "spreads"}
+    <SpreadsPanel />
   {:else if active === "resize"}
     <ResizePanel />
   {:else if active === "attachments"}

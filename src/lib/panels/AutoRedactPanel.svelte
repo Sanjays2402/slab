@@ -1,6 +1,8 @@
 <script lang="ts">
+  import FilePick from "$lib/components/FilePick.svelte";
+  import ResultCard from "$lib/components/ResultCard.svelte";
   import { invokeCmd } from '$lib/invoke';
-  import { open as openDialog, save as saveDialog } from '$lib/dialog';
+  import { chooseOutput, open as openDialog } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
 
   type Preset = { id: string; label: string; description: string };
@@ -12,7 +14,7 @@
   ];
 
   let inputPath = $state('');
-  let outputPath = $state('');
+  let saved = $state<string[]>([]);
   let selected: Record<string, boolean> = $state({ email: true, ssn: true, phone: false, cc: false });
   let customPatterns: string[] = $state([]);
   let newPattern = $state('');
@@ -32,24 +34,21 @@
   }
 
   async function pickInput() {
-    if (!isInTauri()) return;
+    if (!isInTauri()) {
+      error = 'This tool needs the Slab desktop app.';
+      return;
+    }
     const sel = await openDialog({ filters: [{ name: 'PDF', extensions: ['pdf'] }] });
-    if (typeof sel === 'string') inputPath = sel;
+    if (typeof sel !== 'string') return;
+    inputPath = sel;
+    saved = [];
+    error = '';
   }
-  async function pickOutput() {
-    if (!isInTauri()) return;
-    const sel = await saveDialog({
-      defaultPath: 'redacted.pdf',
-      filters: [{ name: 'PDF', extensions: ['pdf'] }]
-    });
-    if (typeof sel === 'string') outputPath = sel;
-  }
-
   async function run() {
     error = '';
     result = '';
-    if (!inputPath || !outputPath) {
-      error = 'Pick input and output PDFs';
+    if (!isInTauri()) {
+      error = 'This tool needs the Slab desktop app.';
       return;
     }
     const presets = Object.entries(selected).filter(([, v]) => v).map(([k]) => k);
@@ -57,18 +56,22 @@
       error = 'Select at least one preset or add a custom pattern';
       return;
     }
-    busy = true;
     try {
+      const output = await chooseOutput(inputPath, 'redacted');
+      if (!output) return;
+      busy = true;
+      saved = [];
       const n = await invokeCmd<number>('slab_auto_redact', {
         input: inputPath,
-        output: outputPath,
+        output,
         opts: { presets, patterns: customPatterns, gray }
       });
       result = n === 0
-        ? `No matches found. Copy of input written → ${outputPath}`
-        : `Redacted ${n} match${n === 1 ? '' : 'es'} → ${outputPath}`;
+        ? `No matches found. The copy is unchanged.`
+        : `Redacted ${n} match${n === 1 ? '' : 'es'}`;
+      saved = [output];
     } catch (e) {
-      error = String(e);
+      error = e instanceof Error ? e.message : String(e);
     } finally {
       busy = false;
     }
@@ -84,21 +87,8 @@
     </p>
   </header>
 
-  <div class="row">
-    <span class="row-label">Input PDF</span>
-    <div class="path-row">
-      <input type="text" bind:value={inputPath} placeholder="/path/to/input.pdf" aria-label="Input PDF path" />
-      <button onclick={pickInput} disabled={!isInTauri()}>Browse</button>
-    </div>
-  </div>
+  <FilePick path={inputPath} onpick={pickInput} disabled={busy} />
 
-  <div class="row">
-    <span class="row-label">Output PDF</span>
-    <div class="path-row">
-      <input type="text" bind:value={outputPath} placeholder="/path/to/redacted.pdf" aria-label="Output PDF path" />
-      <button onclick={pickOutput} disabled={!isInTauri()}>Save as</button>
-    </div>
-  </div>
 
   <div class="row" role="group" aria-label="Built-in Presets">
     <span class="row-label">Built-in Presets</span>
@@ -150,13 +140,13 @@
   </div>
 
   <div class="actions">
-    <button class="primary" onclick={run} disabled={busy}>
+    <button class="primary" onclick={run} disabled={busy || !inputPath}>
       {busy ? 'Scanning…' : 'Find & Redact'}
     </button>
   </div>
 
   {#if result}
-    <div class="result ok">✅ {result}</div>
+    <ResultCard msg={result} saved={saved} />
   {/if}
   {#if error}
     <div class="result err">⚠ {error}</div>
@@ -177,8 +167,6 @@
   .row { display: flex; flex-direction: column; gap: 0.375rem; }
   .row.inline { flex-direction: row; gap: 1rem; }
   label { color: var(--muted); font-size: 0.8125rem; font-weight: 500; }
-  .path-row { display: flex; gap: 0.5rem; }
-  .path-row input { flex: 1; }
   input[type="text"] {
     padding: 0.5rem 0.75rem;
     background: var(--bg-2);
@@ -256,11 +244,6 @@
   .muted { color: var(--muted); font-size: 0.75rem; }
   .actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
   .result { padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.875rem; }
-  .ok {
-    background: color-mix(in srgb, var(--success) 10%, transparent);
-    color: var(--success);
-    border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
-  }
   .err {
     background: color-mix(in srgb, var(--danger) 10%, transparent);
     color: var(--danger);

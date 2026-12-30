@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ResultCard from "$lib/components/ResultCard.svelte";
   import ToolIcon from "$lib/components/ToolIcon.svelte";
   import { pdfAssets } from "$lib/pdfAssets";
   import type { PDFDocumentLoadingTask } from "pdfjs-dist";
@@ -281,6 +282,7 @@
         status = {
           kind: "ok",
           msg: `Wrote ${pages.length} image(s) → ${basename(output)}`,
+          saved: [output],
         };
       } else {
         // Browser: trigger download
@@ -516,6 +518,7 @@
         status = {
           kind: "ok",
           msg: `Built ${images.length}-page PDF → ${basename(output)}`,
+          saved: [output],
         };
       } else {
         downloadBlob(new Blob([new Uint8Array(outBytes)], { type: "application/pdf" }), cleanName);
@@ -757,7 +760,7 @@
   {/if}
 
   {#if status.kind === "ok"}
-    <div class="status ok">✓ {status.msg}</div>
+    <ResultCard msg={status.msg} saved={status.saved} />
   {:else if status.kind === "err"}
     <div class="status err">✕ {status.msg}</div>
   {:else if status.kind === "working" && !progress}

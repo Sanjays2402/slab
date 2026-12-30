@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ResultCard from "$lib/components/ResultCard.svelte";
   import ToolIcon from "$lib/components/ToolIcon.svelte";
   import { invoke } from "@tauri-apps/api/core";
   import { open, save } from "$lib/dialog";
@@ -59,6 +60,7 @@
             mode === "encrypt"
               ? `Locked → ${basename(output)}`
               : `Unlocked → ${basename(output)}`,
+          saved: [output],
         };
         password = "";
         confirm = "";
@@ -145,7 +147,7 @@
   {/if}
 
   {#if status.kind === "ok"}
-    <div class="status ok">✓ {status.msg}</div>
+    <ResultCard msg={status.msg} saved={status.saved} />
   {:else if status.kind === "err"}
     <div class="status err">✕ {status.msg}</div>
   {/if}

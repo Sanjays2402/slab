@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ResultCard from "$lib/components/ResultCard.svelte";
   import ToolIcon from "$lib/components/ToolIcon.svelte";
   /**
    * v3.9.0 "Quill" — PDF Forms inspector & fill (Slice 3).
@@ -150,6 +151,7 @@
         status = {
           kind: "ok",
           msg: `Filled ${r.filled.length} field(s)${skipped} → ${basename(output)}`,
+          saved: [output],
         };
       } else {
         status = { kind: "err", msg: res.message };
@@ -384,7 +386,7 @@
   {/if}
 
   {#if status.kind === "ok"}
-    <div class="status ok">✓ {status.msg}</div>
+    <ResultCard msg={status.msg} saved={status.saved} />
   {:else if status.kind === "err"}
     <div class="status err">✕ {status.msg}</div>
   {/if}

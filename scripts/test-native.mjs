@@ -47,6 +47,14 @@ try {
   run(["resize","input.pdf","--paper","a4","-o",join(dir,"a4.pdf")]);
   for(const page of (await pdf("a4.pdf",3)).getPages()) { assert.deepEqual([page.getWidth(),page.getHeight()].map(Math.round),[595,842]); checks++; }
   run(["resize","input.pdf","--paper","b9","-o",join(dir,"bad.pdf")],2);
+  // A scanned book: a cover, then wide pages that each hold two.
+  const book=await PDFDocument.create(); book.addPage([300,400]); for(const t of ["one","two"]) { const p=book.addPage([600,400]); p.drawText(`Left ${t}`,{x:40,y:200}); p.drawText(`Right ${t}`,{x:340,y:200}); }
+  writeFileSync(join(dir,"book.pdf"),await book.save());
+  assert.match(run(["spreads","book.pdf","-o",join(dir,"book-pages.pdf")]),/cut 2 spread\(s\), 3 → 5 page\(s\)/);
+  for(const page of (await pdf("book-pages.pdf",5)).getPages()) { assert.equal(page.getWidth(),300); checks++; }
+  assert.deepEqual((await pdf("book-pages.pdf",5)).getPages().map(p=>p.getMediaBox().x),[0,0,300,0,300]); checks++;
+  run(["spreads","book.pdf","--right-first","-o",join(dir,"book-rtl.pdf")]);
+  assert.deepEqual((await pdf("book-rtl.pdf",5)).getPages().map(p=>p.getMediaBox().x),[0,300,0,300,0]); checks++;
   run(["split-size","input.pdf","--max-mb","1","-o",join(dir,"sized")]);
   assert.deepEqual(readdirSync(join(dir,"sized")),["input-part-01.pdf"]); await pdf(join("sized","input-part-01.pdf"),3);
   // Attachments written by another library must be readable, and vice versa.

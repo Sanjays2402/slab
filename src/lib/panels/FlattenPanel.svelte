@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ResultCard from "$lib/components/ResultCard.svelte";
   import ToolIcon from "$lib/components/ToolIcon.svelte";
   import { invoke } from "@tauri-apps/api/core";
   import { open, save } from "$lib/dialog";
@@ -69,7 +70,7 @@
       });
       if (res.kind === "ok") {
         report = res.value;
-        status = { kind: "ok", msg: `Flattened → ${basename(output)}` };
+        status = { kind: "ok", msg: `Flattened → ${basename(output)}`, saved: [output] };
       } else {
         status = { kind: "err", msg: res.message };
       }
@@ -163,7 +164,7 @@
   {/if}
 
   {#if status.kind === "ok"}
-    <div class="status ok">✓ {status.msg}</div>
+    <ResultCard msg={status.msg} saved={status.saved} />
   {:else if status.kind === "err"}
     <div class="status err">✕ {status.msg}</div>
   {/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ResultCard from "$lib/components/ResultCard.svelte";
   import ToolIcon from "$lib/components/ToolIcon.svelte";
   // v3.4.0 "Discovery" Slice 5 — Legal stamp panel.
   //
@@ -141,6 +142,7 @@
         status = {
           kind: "ok",
           msg: `Stamped ${res.value.pages_stamped} pages with "${res.value.text}" → ${basename(output)}`,
+          saved: [output],
         };
       } else {
         status = { kind: "err", msg: res.message };
@@ -290,7 +292,7 @@
   {/if}
 
   {#if status.kind === "ok"}
-    <div class="status ok">✓ {status.msg}</div>
+    <ResultCard msg={status.msg} saved={status.saved} />
   {:else if status.kind === "err"}
     <div class="status err">✕ {status.msg}</div>
   {/if}

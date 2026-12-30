@@ -309,3 +309,68 @@ test("files dropped from the desktop go to the tool, and rows reorder by draggin
   await page.waitForTimeout(600); await page.getByRole("button",{name:/Choose a PDF/}).click();
   expect(await page.evaluate(()=>(window as unknown as {pickers:number}).pickers)).toBe(1);
 });
+
+test("favorites stay at the top of the Toolbox and the sidebar", async ({ page }) => {
+  await page.goto("/"); const main=page.locator("main.content"); const nav=page.locator('nav[aria-label="Primary"]');
+  await expect(main.locator("h2").first()).toHaveText("Organize",{timeout:20000});
+  const star=main.getByRole("button",{name:"Keep Encrypt & unlock in favorites"});
+  await star.click(); await expect(star.first()).toHaveAttribute("aria-pressed","true");
+  await expect(main.locator("h2").first()).toHaveText("Favorites");
+  await expect(nav.locator(".nav-group-label").first()).toContainText("Favorites");
+  await nav.getByRole("button",{name:"Encrypt",exact:true}).first().click();
+  await expect(main.locator("h1")).toHaveText("Encrypt & Unlock");
+  await nav.getByRole("button",{name:"Merge",exact:true}).click();
+  await page.reload();
+  await expect(main.locator("h2")).toContainText(["Favorites","Recently used","Organize"]);
+  await expect(main.getByRole("region",{name:"Recently used"}).locator(".name")).toHaveText(["Merge"]);
+  await star.first().click(); await expect(main.locator("h2").first()).toHaveText("Recently used");
+});
+
+test("a saved PDF can be carried on to every tool offered next", async ({ page }) => {
+  await page.addInitScript(() => {
+    const state=window as unknown as {__TAURI_INTERNALS__:unknown; calls:{cmd:string;args:unknown}[]; pickers:number};
+    state.calls=[]; state.pickers=0; localStorage.setItem("slab.quill.tour.completed.v1","1");
+    state.__TAURI_INTERNALS__={
+      metadata:{currentWindow:{label:"main"},currentWebview:{label:"main",windowLabel:"main"}},
+      transformCallback:()=>0, unregisterCallback:()=>{},
+      invoke:async (cmd:string,args:unknown) => {
+        state.calls.push({cmd,args});
+        if(cmd==="plugin:dialog|open") { state.pickers++; return state.pickers===1 ? "/in/book.pdf" : null; }
+        if(cmd==="plugin:dialog|save") return "/out/handed.pdf";
+        if(cmd==="slab_split_spreads") return {kind:"ok",value:{pages_in:3,pages_out:5,split:2}};
+        if(cmd==="slab_page_count") return {kind:"ok",value:5};
+        if(cmd==="slab_ui_config_read") return {kind:"ok",value:{onboarded:true}};
+        if(cmd==="slab_first_launch_probe") return {kind:"ok",value:{should_prompt:false}};
+        if(cmd.startsWith("slab_plugins_active_") || cmd.includes("list")) return [];
+        return null;
+      }};
+  });
+  await page.goto("/"); const main=page.locator("main.content");
+  await page.locator('nav[aria-label="Primary"]').getByRole("button",{name:"Split Spreads",exact:true}).click();
+  await main.getByRole("button",{name:"Choose PDF"}).click(); await expect(main.locator(".file-meta")).toHaveText("book.pdf");
+  await main.getByLabel("Keep page 1 whole, as a cover").check();
+  await main.getByRole("button",{name:"Split spreads"}).click();
+  await expect(main.locator(".saved-files")).toContainText("Split 2 spreads: 3 pages became 5.");
+  expect(await page.evaluate(()=>(window as unknown as {calls:{cmd:string;args:unknown}[]}).calls.find(c=>c.cmd==="slab_split_spreads")!.args))
+    .toEqual({input:"/in/book.pdf",output:"/out/handed.pdf",opts:{keep_first:true,right_first:false,all_pages:false}});
+  const tools=await main.getByLabel("Use the saved PDF in another tool").locator("option").evaluateAll(o=>o.map(x=>(x as HTMLOptionElement).value).filter(Boolean));
+  expect(tools.length).toBeGreaterThan(20);
+  await main.getByLabel("Use the saved PDF in another tool").selectOption("compress");
+  await expect(main.locator("h1")).toHaveText("Compress PDF"); await expect(main.locator(".file-name").first()).toHaveText("handed.pdf");
+  const missed:string[]=[];
+  for(const tool of tools) {
+    await page.evaluate(tool=>{
+      (window as unknown as {calls:unknown[]}).calls.length=0;
+      window.dispatchEvent(new CustomEvent("slab:use-file",{detail:{path:`/out/handed.pdf`,tool}}));
+    },tool);
+    const arrived=async () => {
+      const seen=await main.evaluate(el=>(el.textContent ?? "")+[...el.querySelectorAll("[title]")].map(e=>e.getAttribute("title")).join(" "));
+      // Tools that draw the pages read the file straight away; there is none here.
+      const asked=await page.evaluate(()=>JSON.stringify((window as unknown as {calls:unknown[]}).calls).includes("/out/handed.pdf"));
+      return seen.includes("handed") || asked;
+    };
+    if(!await expect.poll(arrived,{timeout:6000}).toBe(true).then(()=>true,()=>false)) missed.push(tool);
+  }
+  expect(missed).toEqual([]);
+  expect(await page.evaluate(()=>(window as unknown as {pickers:number}).pickers)).toBe(1);
+});

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { basename } from "$lib/types";
   // SmartCollectionBuilder — visual builder for Smart Collections (v3.33.0
   // "Atlas Smart"). Lets a user create or edit a smart collection (name,
   // icon, color, filter rules, sort) without ever writing JSON. The right
@@ -504,7 +505,7 @@
             {#each previewDocs as d}
               <li class="doc-row">
                 <span class="doc-title" title={d.path}>
-                  {d.title ?? d.path.split("/").pop() ?? d.path}
+                  {d.title ?? basename(d.path) ?? d.path}
                 </span>
               </li>
             {/each}

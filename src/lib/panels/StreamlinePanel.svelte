@@ -1,4 +1,5 @@
 <script lang="ts">
+  import FilePick from "$lib/components/FilePick.svelte";
   import { invokeCmd } from '$lib/invoke';
   import { open as openDialog, save as saveDialog } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
@@ -90,7 +91,10 @@
   }
 
   async function pickInput() {
-    if (!isInTauri()) return;
+    if (!isInTauri()) {
+      error = 'This tool needs the Slab desktop app.';
+      return;
+    }
     const sel = await openDialog({ filters: [{ name: 'PDF', extensions: ['pdf'] }] });
     if (typeof sel === 'string') {
       inputPath = sel;
@@ -100,7 +104,10 @@
   }
 
   async function pickAuditFolder() {
-    if (!isInTauri()) return;
+    if (!isInTauri()) {
+      auditError = 'This tool needs the Slab desktop app.';
+      return;
+    }
     const sel = await openDialog({ directory: true, multiple: false });
     if (typeof sel === 'string') {
       auditFolder = sel;
@@ -281,15 +288,7 @@
   </div>
 
   {#if mode === 'single'}
-    <div class="row">
-      <label>
-        Input PDF
-        <div class="input-row">
-          <input type="text" bind:value={inputPath} placeholder="/path/to/document.pdf" />
-          <button onclick={pickInput} disabled={busy || !isInTauri()}>Browse…</button>
-        </div>
-      </label>
-    </div>
+    <FilePick path={inputPath} onpick={pickInput} disabled={busy} />
 
     <div class="actions">
       <button class="primary" onclick={inspect} disabled={!inputPath || busy}>
@@ -361,19 +360,7 @@
       </div>
     {/if}
   {:else}
-    <div class="row">
-      <label>
-        Folder
-        <div class="input-row">
-          <input
-            type="text"
-            bind:value={auditFolder}
-            placeholder="/path/to/folder/of/pdfs"
-          />
-          <button onclick={pickAuditFolder} disabled={auditBusy || !isInTauri()}>Browse…</button>
-        </div>
-      </label>
-    </div>
+    <FilePick label="Folder of PDFs" path={auditFolder} onpick={pickAuditFolder} disabled={auditBusy} action="Choose folder" />
     <div class="row">
       <label class="checkbox-row">
         <input type="checkbox" bind:checked={recursive} disabled={auditBusy} />
@@ -492,20 +479,6 @@
     font-size: 13px;
     font-weight: 500;
     color: var(--text-2);
-  }
-  .input-row {
-    display: flex;
-    gap: 8px;
-    margin-top: 4px;
-  }
-  input[type='text'] {
-    flex: 1;
-    padding: 7px 10px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--bg-2);
-    color: inherit;
-    font-size: 13px;
   }
   button {
     padding: 7px 12px;

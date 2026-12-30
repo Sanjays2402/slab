@@ -68,6 +68,7 @@ import ShieldAlert from "@lucide/svelte/icons/shield-alert";
 import Signature from "@lucide/svelte/icons/signature";
 import Sparkles from "@lucide/svelte/icons/sparkles";
 import Split from "@lucide/svelte/icons/split";
+import SquareSplitHorizontal from "@lucide/svelte/icons/square-split-horizontal";
 import SquarePen from "@lucide/svelte/icons/square-pen";
 import Stamp from "@lucide/svelte/icons/stamp";
 import Table from "@lucide/svelte/icons/table";
@@ -95,6 +96,7 @@ export const toolIcons: Record<string, Component<any>> = {
   interleave: ArrowDownUp,
   split: Split,
   "split-chapter": Scissors,
+  spreads: SquareSplitHorizontal,
   pages: Grip,
   "pages-list": List,
   insert: FilePlus2,

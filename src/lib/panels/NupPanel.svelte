@@ -1,10 +1,12 @@
 <script lang="ts">
+  import FilePick from "$lib/components/FilePick.svelte";
+  import ResultCard from "$lib/components/ResultCard.svelte";
   import { invokeCmd } from '$lib/invoke';
-  import { open as openDialog, save as saveDialog } from '$lib/dialog';
+  import { chooseOutput, open as openDialog } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
 
   let inputPath = $state('');
-  let outputPath = $state('');
+  let saved = $state<string[]>([]);
   let n = $state(4);
   let gap = $state(6);
   let margin = $state(12);
@@ -25,37 +27,38 @@
   let layout = $derived(layouts[n]);
 
   async function pickInput() {
-    if (!isInTauri()) return;
+    if (!isInTauri()) {
+      error = 'This tool needs the Slab desktop app.';
+      return;
+    }
     const sel = await openDialog({ filters: [{ name: 'PDF', extensions: ['pdf'] }] });
-    if (typeof sel === 'string') inputPath = sel;
-  }
-
-  async function pickOutput() {
-    if (!isInTauri()) return;
-    const sel = await saveDialog({
-      defaultPath: `${n}up.pdf`,
-      filters: [{ name: 'PDF', extensions: ['pdf'] }]
-    });
-    if (typeof sel === 'string') outputPath = sel;
+    if (typeof sel !== 'string') return;
+    inputPath = sel;
+    saved = [];
+    error = '';
   }
 
   async function run() {
     error = '';
     result = '';
-    if (!inputPath || !outputPath) {
-      error = 'Pick input and output PDFs';
+    if (!isInTauri()) {
+      error = 'This tool needs the Slab desktop app.';
       return;
     }
-    busy = true;
     try {
+      const output = await chooseOutput(inputPath, 'n-up');
+      if (!output) return;
+      busy = true;
+      saved = [];
       const sheets = await invokeCmd<number>('slab_nup', {
         input: inputPath,
-        output: outputPath,
+        output,
         opts: { n, gap, margin }
       });
-      result = `${sheets} sheet${sheets === 1 ? '' : 's'} → ${outputPath}`;
+      result = `Made ${sheets} sheet${sheets === 1 ? '' : 's'}.`;
+      saved = [output];
     } catch (e) {
-      error = String(e);
+      error = e instanceof Error ? e.message : String(e);
     } finally {
       busy = false;
     }
@@ -68,21 +71,8 @@
     <p class="subtitle">Combine multiple pages onto a single sheet — great for printing handouts or saving paper.</p>
   </header>
 
-  <div class="row">
-    <label for="nup-l1">Input PDF</label>
-    <div class="path-row">
-      <input id="nup-l1" type="text" bind:value={inputPath} placeholder="/path/to/input.pdf" aria-label="Input PDF path" />
-      <button onclick={pickInput} disabled={!isInTauri()}>Browse</button>
-    </div>
-  </div>
+  <FilePick path={inputPath} onpick={pickInput} disabled={busy} />
 
-  <div class="row">
-    <label for="nup-l2">Output PDF</label>
-    <div class="path-row">
-      <input id="nup-l2" type="text" bind:value={outputPath} placeholder="/path/to/nup.pdf" aria-label="Output PDF path" />
-      <button onclick={pickOutput} disabled={!isInTauri()}>Save as</button>
-    </div>
-  </div>
 
   <div class="row">
     <label for="nup-l3">Pages per sheet</label>
@@ -126,13 +116,13 @@
   </div>
 
   <div class="actions">
-    <button class="primary" onclick={run} disabled={busy}>
+    <button class="primary" onclick={run} disabled={busy || !inputPath}>
       {busy ? 'Composing…' : `Make ${n}-up PDF`}
     </button>
   </div>
 
   {#if result}
-    <div class="result ok">✅ Wrote {result}</div>
+    <ResultCard msg={result} saved={saved} />
   {/if}
   {#if error}
     <div class="result err">⚠ {error}</div>
@@ -160,14 +150,6 @@
     font-size: 0.8125rem;
     font-weight: 500;
   }
-  .path-row {
-    display: flex;
-    gap: 0.5rem;
-  }
-  .path-row input {
-    flex: 1;
-  }
-  input[type="text"],
   input[type="number"] {
     padding: 0.5rem 0.75rem;
     background: var(--bg-2);
@@ -262,11 +244,6 @@
     padding: 0.75rem 1rem;
     border-radius: 6px;
     font-size: 0.875rem;
-  }
-  .ok {
-    background: rgba(34, 197, 94, 0.1);
-    color: rgb(74, 222, 128);
-    border: 1px solid rgba(34, 197, 94, 0.3);
   }
   .err {
     background: rgba(239, 68, 68, 0.1);

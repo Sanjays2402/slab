@@ -1,28 +1,27 @@
 <script lang="ts">
+  import FilePick from "$lib/components/FilePick.svelte";
+  import ResultCard from "$lib/components/ResultCard.svelte";
   import { invokeCmd } from '$lib/invoke';
-  import { open as openDialog, save as saveDialog } from '$lib/dialog';
+  import { chooseOutput, open as openDialog } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
 
   let inputPath = $state('');
-  let outputPath = $state('');
+  let saved = $state<string[]>([]);
   let pagesText = $state('');
   let busy = $state(false);
   let result = $state('');
   let error = $state('');
 
   async function pickInput() {
-    if (!isInTauri()) return;
+    if (!isInTauri()) {
+      error = 'This tool needs the Slab desktop app.';
+      return;
+    }
     const sel = await openDialog({ filters: [{ name: 'PDF', extensions: ['pdf'] }] });
-    if (typeof sel === 'string') inputPath = sel;
-  }
-
-  async function pickOutput() {
-    if (!isInTauri()) return;
-    const sel = await saveDialog({
-      defaultPath: 'grayscale.pdf',
-      filters: [{ name: 'PDF', extensions: ['pdf'] }]
-    });
-    if (typeof sel === 'string') outputPath = sel;
+    if (typeof sel !== 'string') return;
+    inputPath = sel;
+    saved = [];
+    error = '';
   }
 
   function parsePages(s: string): number[] {
@@ -49,21 +48,25 @@
   async function run() {
     error = '';
     result = '';
-    if (!inputPath || !outputPath) {
-      error = 'Pick input and output PDFs';
+    if (!isInTauri()) {
+      error = 'This tool needs the Slab desktop app.';
       return;
     }
-    busy = true;
     try {
+      const output = await chooseOutput(inputPath, 'gray');
+      if (!output) return;
+      busy = true;
+      saved = [];
       const pages = parsePages(pagesText);
       const n = await invokeCmd<number>('slab_grayscale', {
         input: inputPath,
-        output: outputPath,
+        output,
         opts: { pages }
       });
-      result = `Rewrote ${n} content stream${n === 1 ? '' : 's'} → ${outputPath}`;
+      result = n > 0 ? 'Turned the text and shapes gray.' : 'Nothing to change: the text and shapes have no colors.';
+      saved = [output];
     } catch (e) {
-      error = String(e);
+      error = e instanceof Error ? e.message : String(e);
     } finally {
       busy = false;
     }
@@ -74,49 +77,33 @@
   <header>
     <h1 class="tool-title">Color → Grayscale</h1>
     <p class="subtitle">
-      Convert RGB and CMYK fills/strokes to gray inside the PDF's content streams.
-      Uses ITU-R BT.601 luminance (0.299R + 0.587G + 0.114B). Vector-true — no rasterization.
+      Turn colored text, lines and shapes gray. They stay sharp, and text stays selectable.
     </p>
   </header>
 
-  <div class="row">
-    <label for="gs-l1">Input PDF</label>
-    <div class="path-row">
-      <input id="gs-l1" type="text" bind:value={inputPath} placeholder="/path/to/input.pdf" aria-label="Input PDF path" />
-      <button onclick={pickInput} disabled={!isInTauri()}>Browse</button>
-    </div>
-  </div>
+  <FilePick path={inputPath} onpick={pickInput} disabled={busy} />
+
 
   <div class="row">
-    <label for="gs-l2">Output PDF</label>
-    <div class="path-row">
-      <input id="gs-l2" type="text" bind:value={outputPath} placeholder="/path/to/grayscale.pdf" aria-label="Output PDF path" />
-      <button onclick={pickOutput} disabled={!isInTauri()}>Save as</button>
-    </div>
-  </div>
-
-  <div class="row">
-    <label for="gs-pages">Pages (1-based, comma-separated — empty = all)</label>
-    <input id="gs-pages" type="text" bind:value={pagesText} placeholder="e.g. 1,2,5  (or leave blank for every page)" />
+    <label for="gs-pages">Pages</label>
+    <input id="gs-pages" type="text" bind:value={pagesText} placeholder="All pages — or e.g. 1-3, 5" />
   </div>
 
   <div class="actions">
-    <button class="primary" onclick={run} disabled={busy}>
+    <button class="primary" onclick={run} disabled={busy || !inputPath}>
       {busy ? 'Converting…' : 'Convert to Grayscale'}
     </button>
   </div>
 
   {#if result}
-    <div class="result ok">✅ {result}</div>
+    <ResultCard msg={result} saved={saved} />
   {/if}
   {#if error}
     <div class="result err">⚠ {error}</div>
   {/if}
 
   <div class="note">
-    <strong>Note:</strong> This rewrites color operators in vector content. Embedded raster
-    images are <em>not</em> converted in this pass — for those, use a future "Image Compress"
-    pipeline. Text and shapes go gray instantly.
+    <strong>Pictures keep their colors.</strong> Only text, lines and shapes are changed.
   </div>
 </div>
 
@@ -128,8 +115,6 @@
   }
   .row { display: flex; flex-direction: column; gap: 0.375rem; }
   label { color: var(--muted); font-size: 0.8125rem; font-weight: 500; }
-  .path-row { display: flex; gap: 0.5rem; }
-  .path-row input { flex: 1; }
   input[type="text"] {
     padding: 0.5rem 0.75rem;
     background: var(--bg-2);
@@ -160,11 +145,6 @@
   button.primary:hover { background: var(--accent-2); }
   .actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
   .result { padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.875rem; }
-  .ok {
-    background: color-mix(in srgb, var(--success) 10%, transparent);
-    color: var(--success);
-    border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
-  }
   .err {
     background: color-mix(in srgb, var(--danger) 10%, transparent);
     color: var(--danger);

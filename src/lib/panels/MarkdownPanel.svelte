@@ -1,6 +1,7 @@
 <script lang="ts">
+  import ResultCard from "$lib/components/ResultCard.svelte";
   import { invokeCmd } from '$lib/invoke';
-  import { save as saveDialog } from '$lib/dialog';
+  import { chooseOutput } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
 
   const SAMPLE = `# Welcome to Slab
@@ -24,40 +25,35 @@ Try editing this and clicking **Convert**.
 
   let markdown = $state(SAMPLE);
   let pageSize = $state<'A4' | 'Letter' | 'Legal'>('A4');
-  let outputPath = $state('');
+  let saved = $state<string[]>([]);
   let busy = $state(false);
   let result = $state('');
   let error = $state('');
 
-  async function pickOutput() {
-    if (!isInTauri()) return;
-    const sel = await saveDialog({
-      defaultPath: 'document.pdf',
-      filters: [{ name: 'PDF', extensions: ['pdf'] }]
-    });
-    if (typeof sel === 'string') outputPath = sel;
-  }
-
   async function run() {
     error = '';
     result = '';
-    if (!outputPath) {
-      error = 'Pick an output path first';
+    if (!isInTauri()) {
+      error = 'This tool needs the Slab desktop app.';
       return;
     }
     if (!markdown.trim()) {
       error = 'Markdown is empty';
       return;
     }
-    busy = true;
     try {
+      const output = await chooseOutput('', '');
+      if (!output) return;
+      busy = true;
+      saved = [];
       const n = await invokeCmd<number>('slab_md2pdf', {
-        output: outputPath,
+        output,
         opts: { markdown, page_size: pageSize }
       });
-      result = `Wrote ${n} page${n === 1 ? '' : 's'} → ${outputPath}`;
+      result = `Wrote ${n} page${n === 1 ? '' : 's'}`;
+      saved = [output];
     } catch (e) {
-      error = String(e);
+      error = e instanceof Error ? e.message : String(e);
     } finally {
       busy = false;
     }
@@ -89,13 +85,6 @@ Try editing this and clicking **Convert**.
     </div>
   </div>
 
-  <div class="row">
-    <label for="md-l1">Output PDF</label>
-    <div class="path-row">
-      <input id="md-l1" type="text" bind:value={outputPath} placeholder="/path/to/document.pdf" aria-label="Output PDF path" />
-      <button onclick={pickOutput} disabled={!isInTauri()}>Save as</button>
-    </div>
-  </div>
 
   <div class="actions">
     <button class="primary" onclick={run} disabled={busy}>
@@ -104,7 +93,7 @@ Try editing this and clicking **Convert**.
   </div>
 
   {#if result}
-    <div class="result ok">✅ {result}</div>
+    <ResultCard msg={result} saved={saved} />
   {/if}
   {#if error}
     <div class="result err">⚠ {error}</div>
@@ -154,22 +143,6 @@ Try editing this and clicking **Convert**.
     font-weight: 400;
     font-size: 0.75rem;
   }
-  .path-row {
-    display: flex;
-    gap: 0.5rem;
-  }
-  .path-row input {
-    flex: 1;
-  }
-  input[type="text"], select {
-    padding: 0.5rem 0.75rem;
-    background: var(--bg-2);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 0.875rem;
-  }
   button {
     padding: 0.5rem 1rem;
     background: var(--bg-2);
@@ -194,11 +167,6 @@ Try editing this and clicking **Convert**.
     padding: 0.75rem 1rem;
     border-radius: 6px;
     font-size: 0.875rem;
-  }
-  .ok {
-    background: color-mix(in srgb, var(--success) 10%, transparent);
-    color: var(--success);
-    border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
   }
   .err {
     background: color-mix(in srgb, var(--danger) 10%, transparent);

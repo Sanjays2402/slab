@@ -5,7 +5,7 @@ export type CmdResult<T> =
 export type Status =
   | { kind: "idle"; msg: "" }
   | { kind: "working"; msg: string }
-  | { kind: "ok"; msg: string }
+  | { kind: "ok"; msg: string; /** Files written, so the result can offer a next step. */ saved?: string[] }
   | { kind: "err"; msg: string };
 
 export const idle: Status = { kind: "idle", msg: "" };

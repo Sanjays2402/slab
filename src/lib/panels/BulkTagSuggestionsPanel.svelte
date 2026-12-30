@@ -27,6 +27,7 @@
     5. Empty/loading skeletons + toast confirmation row.
 -->
 <script lang="ts">
+  import { basename } from "$lib/types";
   import { onMount } from "svelte";
   import {
     tagSuggestionsBulk,
@@ -426,7 +427,7 @@
             <article class="bts-card">
               <header class="bts-card-head">
                 <div class="bts-card-title" title={g.path}>
-                  {g.title ?? g.path.split("/").pop() ?? `Doc #${g.doc_id}`}
+                  {g.title ?? basename(g.path) ?? `Doc #${g.doc_id}`}
                 </div>
                 <button
                   class="bts-card-hidden"

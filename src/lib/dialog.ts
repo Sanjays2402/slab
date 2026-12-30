@@ -2,7 +2,8 @@
 // when a file has just been dropped on a tool, the tool's own "Choose PDF"
 // button receives that file instead of opening the picker. That gives every
 // tool drag and drop without each one having to know about it.
-import { open as nativeOpen, type OpenDialogOptions } from "@tauri-apps/plugin-dialog";
+import { open as nativeOpen, save as nativeSave, type OpenDialogOptions } from "@tauri-apps/plugin-dialog";
+import { basename, stripExt } from "$lib/types";
 
 export { save } from "@tauri-apps/plugin-dialog";
 
@@ -48,3 +49,18 @@ export const open = (async (options: OpenDialogOptions = {}) => {
   if (files === null) complain?.();
   return files;
 }) as typeof nativeOpen;
+
+/** Ask where to save the result of working on `input`. Null when cancelled. */
+export async function chooseOutput(input: string, suffix: string, ext = "pdf"): Promise<string | null> {
+  const stem = input ? stripExt(basename(input)) : "document";
+  const output = await nativeSave({
+    defaultPath: suffix ? `${stem}-${suffix}.${ext}` : `${stem}.${ext}`,
+    filters: [{ name: ext.toUpperCase(), extensions: [ext] }],
+  });
+  if (typeof output !== "string") return null;
+  const norm = (p: string) => p.replace(/\\/g, "/").toLowerCase();
+  if (norm(output) === norm(input)) {
+    throw new Error("Choose a new file name, so the original stays as it is.");
+  }
+  return output;
+}

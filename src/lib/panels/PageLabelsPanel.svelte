@@ -1,12 +1,14 @@
 <script lang="ts">
+  import FilePick from "$lib/components/FilePick.svelte";
+  import ResultCard from "$lib/components/ResultCard.svelte";
   import { invokeCmd } from '$lib/invoke';
-  import { open as openDialog, save as saveDialog } from '$lib/dialog';
+  import { chooseOutput, open as openDialog } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
 
   type Range = { start_page: number; style: string; prefix: string; start: number };
 
   let inputPath = $state('');
-  let outputPath = $state('');
+  let saved = $state<string[]>([]);
   let ranges: Range[] = $state([
     { start_page: 0, style: 'r', prefix: '', start: 1 },
     { start_page: 5, style: 'D', prefix: '', start: 1 }
@@ -27,40 +29,41 @@
   }
 
   async function pickInput() {
-    if (!isInTauri()) return;
+    if (!isInTauri()) {
+      error = 'This tool needs the Slab desktop app.';
+      return;
+    }
     const sel = await openDialog({ filters: [{ name: 'PDF', extensions: ['pdf'] }] });
-    if (typeof sel === 'string') inputPath = sel;
+    if (typeof sel !== 'string') return;
+    inputPath = sel;
+    saved = [];
+    error = '';
   }
-  async function pickOutput() {
-    if (!isInTauri()) return;
-    const sel = await saveDialog({
-      defaultPath: 'labeled.pdf',
-      filters: [{ name: 'PDF', extensions: ['pdf'] }]
-    });
-    if (typeof sel === 'string') outputPath = sel;
-  }
-
   async function run() {
     error = '';
     result = '';
-    if (!inputPath || !outputPath) {
-      error = 'Pick input and output PDFs';
+    if (!isInTauri()) {
+      error = 'This tool needs the Slab desktop app.';
       return;
     }
     if (ranges.length === 0) {
       error = 'Add at least one label range';
       return;
     }
-    busy = true;
     try {
+      const output = await chooseOutput(inputPath, 'labeled');
+      if (!output) return;
+      busy = true;
+      saved = [];
       const n = await invokeCmd<number>('slab_page_labels', {
         input: inputPath,
-        output: outputPath,
+        output,
         opts: { ranges }
       });
-      result = `Set labels for ${n} page${n === 1 ? '' : 's'} → ${outputPath}`;
+      result = `Set labels for ${n} page${n === 1 ? '' : 's'}`;
+      saved = [output];
     } catch (e) {
-      error = String(e);
+      error = e instanceof Error ? e.message : String(e);
     } finally {
       busy = false;
     }
@@ -104,21 +107,8 @@
     </p>
   </header>
 
-  <div class="row">
-    <label for="pl-l1">Input PDF</label>
-    <div class="path-row">
-      <input id="pl-l1" type="text" bind:value={inputPath} placeholder="/path/to/input.pdf" aria-label="Input PDF path" />
-      <button onclick={pickInput} disabled={!isInTauri()}>Browse</button>
-    </div>
-  </div>
+  <FilePick path={inputPath} onpick={pickInput} disabled={busy} />
 
-  <div class="row">
-    <label for="pl-l2">Output PDF</label>
-    <div class="path-row">
-      <input id="pl-l2" type="text" bind:value={outputPath} placeholder="/path/to/labeled.pdf" aria-label="Output PDF path" />
-      <button onclick={pickOutput} disabled={!isInTauri()}>Save as</button>
-    </div>
-  </div>
 
   <div class="row">
     <label for="pl-l3">Label Ranges</label>
@@ -157,13 +147,13 @@
   </div>
 
   <div class="actions">
-    <button class="primary" onclick={run} disabled={busy}>
+    <button class="primary" onclick={run} disabled={busy || !inputPath}>
       {busy ? 'Applying…' : 'Apply Labels'}
     </button>
   </div>
 
   {#if result}
-    <div class="result ok">✅ {result}</div>
+    <ResultCard msg={result} saved={saved} />
   {/if}
   {#if error}
     <div class="result err">⚠ {error}</div>
@@ -178,8 +168,6 @@
   }
   .row { display: flex; flex-direction: column; gap: 0.375rem; }
   label { color: var(--muted); font-size: 0.8125rem; font-weight: 500; }
-  .path-row { display: flex; gap: 0.5rem; }
-  .path-row input { flex: 1; }
   input[type="text"], input[type="number"], select {
     padding: 0.5rem 0.75rem;
     background: var(--bg-2);
@@ -246,11 +234,6 @@
   }
   .actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
   .result { padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.875rem; }
-  .ok {
-    background: color-mix(in srgb, var(--success) 10%, transparent);
-    color: var(--success);
-    border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
-  }
   .err {
     background: color-mix(in srgb, var(--danger) 10%, transparent);
     color: var(--danger);

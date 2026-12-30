@@ -1,6 +1,8 @@
 <script lang="ts">
+  import FilePick from "$lib/components/FilePick.svelte";
+  import ResultCard from "$lib/components/ResultCard.svelte";
   import { invokeCmd } from '$lib/invoke';
-  import { open as openDialog, save as saveDialog } from '$lib/dialog';
+  import { chooseOutput, open as openDialog } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
 
   /** A redaction rectangle in page-percentage space. */
@@ -28,7 +30,7 @@
   };
 
   let inputPath = $state('');
-  let outputPath = $state('');
+  let saved = $state<string[]>([]);
   let gray = $state(0);
   let rects: Rect[] = $state([
     { page: 1, left_pct: 10, bottom_pct: 70, right_pct: 50, top_pct: 78 }
@@ -53,39 +55,40 @@
   }
 
   async function pickInput() {
-    if (!isInTauri()) return;
+    if (!isInTauri()) {
+      error = 'This tool needs the Slab desktop app.';
+      return;
+    }
     const sel = await openDialog({ filters: [{ name: 'PDF', extensions: ['pdf'] }] });
-    if (typeof sel === 'string') inputPath = sel;
+    if (typeof sel !== 'string') return;
+    inputPath = sel;
+    saved = [];
+    error = '';
   }
-  async function pickOutput() {
-    if (!isInTauri()) return;
-    const sel = await saveDialog({
-      defaultPath: 'redacted-true.pdf',
-      filters: [{ name: 'PDF', extensions: ['pdf'] }]
-    });
-    if (typeof sel === 'string') outputPath = sel;
-  }
-
   async function run() {
     error = '';
     report = null;
-    if (!inputPath || !outputPath) {
-      error = 'Pick an input PDF and choose where to save the redacted copy.';
+    if (!isInTauri()) {
+      error = 'This tool needs the Slab desktop app.';
       return;
     }
     if (rects.length === 0) {
       error = 'Add at least one redaction rectangle.';
       return;
     }
-    busy = true;
     try {
+      const output = await chooseOutput(inputPath, 'redacted');
+      if (!output) return;
+      busy = true;
+      saved = [];
       report = await invokeCmd<TrueRedactReport>('slab_redact_true', {
         input: inputPath,
-        output: outputPath,
+        output,
         opts: { rects, gray }
       });
+      saved = [output];
     } catch (e) {
-      error = String(e);
+      error = e instanceof Error ? e.message : String(e);
     } finally {
       busy = false;
     }
@@ -111,31 +114,8 @@
     <div class="why-row"><span>✓</span> Visible black bars painted on top for the human-eye check</div>
   </div>
 
-  <div class="row">
-    <span class="row-label">Input PDF</span>
-    <div class="path-row">
-      <input
-        type="text"
-        bind:value={inputPath}
-        placeholder="/path/to/input.pdf"
-        aria-label="Input PDF path"
-      />
-      <button onclick={pickInput} disabled={!isInTauri()}>Browse</button>
-    </div>
-  </div>
+  <FilePick path={inputPath} onpick={pickInput} disabled={busy} />
 
-  <div class="row">
-    <span class="row-label">Output PDF</span>
-    <div class="path-row">
-      <input
-        type="text"
-        bind:value={outputPath}
-        placeholder="/path/to/redacted-true.pdf"
-        aria-label="Output PDF path"
-      />
-      <button onclick={pickOutput} disabled={!isInTauri()}>Save as</button>
-    </div>
-  </div>
 
   <div class="row" role="group" aria-label="Rectangles">
     <span class="row-label">Redaction rectangles (page %)</span>
@@ -211,14 +191,14 @@
   </div>
 
   <div class="actions">
-    <button class="primary" onclick={run} disabled={busy}>
+    <button class="primary" onclick={run} disabled={busy || !inputPath}>
       {busy ? 'Redacting…' : 'Veil it'}
     </button>
   </div>
 
   {#if report}
+    <ResultCard msg="Redacted copy saved." saved={saved} />
     <div class="result ok">
-      <div class="ok-title">✓ Saved {outputPath}</div>
       <div class="report">
         <div><strong>{report.rects_painted}</strong> rectangle{report.rects_painted === 1 ? '' : 's'} painted</div>
         <div><strong>{report.text_runs_excised}</strong> text run{report.text_runs_excised === 1 ? '' : 's'} excised</div>
@@ -280,14 +260,6 @@
     font-size: 0.8125rem;
     font-weight: 500;
   }
-  .path-row {
-    display: flex;
-    gap: 0.5rem;
-  }
-  .path-row input {
-    flex: 1;
-  }
-  input[type='text'],
   input[type='number'] {
     padding: 0.5rem 0.75rem;
     background: var(--bg-2);
@@ -388,11 +360,6 @@
     background: color-mix(in srgb, var(--accent) 8%, transparent);
     color: var(--text);
     border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-  }
-  .ok-title {
-    color: var(--accent-text);
-    font-weight: 600;
-    margin-bottom: 0.5rem;
   }
   .report {
     display: flex;

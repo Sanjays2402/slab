@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ResultCard from "$lib/components/ResultCard.svelte";
   import ToolIcon from "$lib/components/ToolIcon.svelte";
   import { invoke } from "@tauri-apps/api/core";
   import { open, save } from "$lib/dialog";
@@ -67,7 +68,7 @@
       });
       status =
         res.kind === "ok"
-          ? { kind: "ok", msg: `Stamped ${res.value} pages → ${basename(output)}` }
+          ? { kind: "ok", msg: `Stamped ${res.value} pages → ${basename(output)}`, saved: [output] }
           : { kind: "err", msg: res.message };
     } catch (e) {
       status = { kind: "err", msg: String(e) };
@@ -163,7 +164,7 @@
   {/if}
 
   {#if status.kind === "ok"}
-    <div class="status ok">✓ {status.msg}</div>
+    <ResultCard msg={status.msg} saved={status.saved} />
   {:else if status.kind === "err"}
     <div class="status err">✕ {status.msg}</div>
   {/if}

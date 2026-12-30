@@ -149,6 +149,7 @@ use pdf::split_pattern::{
     find_matching_pages, outline_top_level_pages, split_by_pattern as do_split_by_pattern,
 };
 use pdf::split_size::{split_by_size, SizeSplitReport};
+use pdf::spreads::{split_spreads, SpreadOpts, SpreadReport};
 use pdf::stamp_annotations::{stamp_annotations as do_stamp_annotations, StampAnnotationsOpts};
 use pdf::table_extract::{
     extract_tables as do_extract_tables, to_csv as do_table_to_csv, Table as TableDto, TableOpts,
@@ -212,6 +213,16 @@ fn slab_merge(inputs: Vec<PathBuf>, output: PathBuf) -> CmdResult<PathBuf> {
 #[tauri::command]
 fn slab_resize_pages(input: PathBuf, output: PathBuf, opts: ResizeOpts) -> CmdResult<u32> {
     resize_pages(&input, &output, opts).into()
+}
+
+/// Cut the double-page spreads of a scanned book into single pages.
+#[tauri::command]
+fn slab_split_spreads(
+    input: PathBuf,
+    output: PathBuf,
+    opts: SpreadOpts,
+) -> CmdResult<SpreadReport> {
+    split_spreads(&input, &output, opts).into()
 }
 
 #[tauri::command]
@@ -7810,6 +7821,7 @@ pub fn run() {
             slab_merge_ranges,
             slab_interleave,
             slab_resize_pages,
+            slab_split_spreads,
             slab_split_size,
             slab_booklet,
             slab_attachments_list,

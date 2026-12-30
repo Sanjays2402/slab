@@ -1,6 +1,8 @@
 <script lang="ts">
+  import FilePick from "$lib/components/FilePick.svelte";
+  import ResultCard from "$lib/components/ResultCard.svelte";
   import { invokeCmd } from '$lib/invoke';
-  import { open as openDialog, save as saveDialog } from '$lib/dialog';
+  import { chooseOutput, open as openDialog } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
 
   type Preset = 'screen' | 'ebook' | 'printer' | 'prepress' | 'custom';
@@ -36,7 +38,7 @@
   };
 
   let inputPath = $state('');
-  let outputPath = $state('');
+  let saved = $state<string[]>([]);
   let preset: Preset = $state('ebook');
   let busy = $state(false);
   let estimating = $state(false);
@@ -61,25 +63,17 @@
   }
 
   async function pickInput() {
-    if (!isInTauri()) return;
+    if (!isInTauri()) {
+      error = 'This tool needs the Slab desktop app.';
+      return;
+    }
     const sel = await openDialog({ filters: [{ name: 'PDF', extensions: ['pdf'] }] });
     if (typeof sel === 'string') {
       inputPath = sel;
       estimate = null;
       report = null;
-      // Auto-derive a sensible default output path.
-      outputPath = inputPath.replace(/\.pdf$/i, '') + '-compact.pdf';
     }
   }
-  async function pickOutput() {
-    if (!isInTauri()) return;
-    const sel = await saveDialog({
-      defaultPath: outputPath || 'compact.pdf',
-      filters: [{ name: 'PDF', extensions: ['pdf'] }]
-    });
-    if (typeof sel === 'string') outputPath = sel;
-  }
-
   async function runEstimate() {
     if (!inputPath) {
       error = 'Pick an input PDF first.';
@@ -102,22 +96,26 @@
   }
 
   async function runCompact() {
-    if (!inputPath || !outputPath) {
-      error = 'Pick an input PDF and an output path.';
+    if (!isInTauri()) {
+      error = 'This tool needs the Slab desktop app.';
       return;
     }
     error = '';
     report = null;
-    busy = true;
     try {
+      const output = await chooseOutput(inputPath, 'compact');
+      if (!output) return;
+      busy = true;
+      saved = [];
       report = await invokeCmd<CompactReport>('slab_compactor_compact', {
         input: inputPath,
-        output: outputPath,
+        output,
         preset,
         custom: null
       });
+      saved = [output];
     } catch (e) {
-      error = String(e);
+      error = e instanceof Error ? e.message : String(e);
     } finally {
       busy = false;
     }
@@ -148,21 +146,8 @@
     <div class="why-row"><span>✓</span> 100% offline — files never leave your machine</div>
   </div>
 
-  <div class="row">
-    <span class="row-label">Input PDF</span>
-    <div class="path-row">
-      <input type="text" bind:value={inputPath} placeholder="/path/to/input.pdf" />
-      <button onclick={pickInput} disabled={!isInTauri()}>Browse</button>
-    </div>
-  </div>
+  <FilePick path={inputPath} onpick={pickInput} disabled={busy} />
 
-  <div class="row">
-    <span class="row-label">Output PDF</span>
-    <div class="path-row">
-      <input type="text" bind:value={outputPath} placeholder="/path/to/compact.pdf" />
-      <button onclick={pickOutput} disabled={!isInTauri()}>Save as</button>
-    </div>
-  </div>
 
   <div class="row">
     <span class="row-label">Quality preset</span>
@@ -192,7 +177,7 @@
     >
       {estimating ? 'Estimating…' : 'Estimate savings'}
     </button>
-    <button class="primary" onclick={runCompact} disabled={busy || !inputPath || !outputPath}>
+    <button class="primary" onclick={runCompact} disabled={busy || !inputPath}>
       {busy ? 'Compacting…' : 'Compact'}
     </button>
   </div>
@@ -218,6 +203,12 @@
   {/if}
 
   {#if report}
+    <ResultCard
+      msg={report.new_bytes < report.original_bytes
+        ? `Saved a copy that is ${reductionPct(report.original_bytes, report.new_bytes)}% smaller.`
+        : "Copy saved, but this PDF was already as small as this preset can make it."}
+      {saved}
+    />
     <div class="dial-wrap done" aria-live="polite">
       <div class="dial">
         <div class="dial-num">{reductionPct(report.original_bytes, report.new_bytes)}%</div>
@@ -302,32 +293,6 @@
     font-size: 12px;
     color: var(--text-2);
     font-weight: 500;
-  }
-  .path-row {
-    display: flex;
-    gap: 8px;
-  }
-  .path-row input {
-    flex: 1;
-    background: color-mix(in srgb, var(--text) 3%, transparent);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 10px;
-    color: inherit;
-    font-size: 13px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  }
-  .path-row button {
-    background: color-mix(in srgb, var(--text) 6%, transparent);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 12px;
-    color: inherit;
-    cursor: pointer;
-    font-size: 12.5px;
-  }
-  .path-row button:hover {
-    background: color-mix(in srgb, var(--text) 10%, transparent);
   }
   .preset-grid {
     display: grid;

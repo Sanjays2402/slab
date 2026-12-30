@@ -1,9 +1,11 @@
 <script lang="ts">
   // The start screen: every tool, by category, searchable.
   import { createEventDispatcher } from "svelte";
+  import Star from "@lucide/svelte/icons/star";
   import SearchIcon from "@lucide/svelte/icons/search";
   import ToolIcon from "$lib/components/ToolIcon.svelte";
   import { CATEGORIES, TOOL_CARDS, searchTools, type Category, type ToolCard } from "$lib/toolbox";
+  import { favorites, recentTools, toggleFavorite } from "$lib/toolPrefs";
 
   let selected = $state<Category | "all">("all");
   let query = $state("");
@@ -13,11 +15,22 @@
   const count = (cat: Category | "all") =>
     cat === "all" ? matches.length : matches.filter((c) => c.cat === cat).length;
 
+  const cards = (ids: readonly string[]) => ids.flatMap((id) => TOOL_CARDS.find((c) => c.id === id) ?? []);
+  // Your own tools come first, but only on the full, unfiltered page.
+  const mine = $derived(
+    query.trim() || selected !== "all"
+      ? []
+      : [
+          { id: "favorites", label: "Favorites", cards: cards($favorites) },
+          { id: "recent", label: "Recently used", cards: cards($recentTools.filter((id) => !$favorites.includes(id)).slice(0, 4)) },
+        ],
+  );
+
   // Searching gives one ranked list; browsing keeps the categories apart.
   const sections = $derived<{ id: string; label: string; cards: ToolCard[] }[]>(
     query.trim()
       ? [{ id: "results", label: "", cards: shown }]
-      : CATEGORIES.map((c) => ({ ...c, cards: shown.filter((t) => t.cat === c.id) })).filter(
+      : [...mine, ...CATEGORIES.map((c) => ({ ...c, cards: shown.filter((t) => t.cat === c.id) }))].filter(
           (s) => s.cards.length > 0,
         ),
   );
@@ -71,13 +84,24 @@
       {#if s.label}<h2>{s.label}</h2>{/if}
       <div class="grid">
         {#each s.cards as t (t.id)}
-          <button class="tile" onclick={() => pick(t.id)}>
-            <span class="ic"><ToolIcon id={t.id} size={19} /></span>
-            <span class="words">
-              <span class="name">{t.label}</span>
-              <span class="blurb">{t.blurb}</span>
-            </span>
-          </button>
+          {@const starred = $favorites.includes(t.id)}
+          <div class="cell">
+            <button class="tile" onclick={() => pick(t.id)}>
+              <span class="ic"><ToolIcon id={t.id} size={19} /></span>
+              <span class="words">
+                <span class="name">{t.label}</span>
+                <span class="blurb">{t.blurb}</span>
+              </span>
+            </button>
+            <button
+              class="star"
+              class:on={starred}
+              aria-pressed={starred}
+              aria-label={`Keep ${t.label} in favorites`}
+              title={starred ? "Remove from favorites" : "Add to favorites"}
+              onclick={() => toggleFavorite(t.id)}
+            ><Star size={15} fill={starred ? "currentColor" : "none"} aria-hidden="true" /></button>
+          </div>
         {/each}
       </div>
     </section>
@@ -171,11 +195,41 @@
     grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
     gap: 10px;
   }
+  .cell {
+    position: relative;
+    display: grid;
+  }
+  .star {
+    position: absolute;
+    top: 7px;
+    inset-inline-end: 7px;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: var(--r-sm);
+    color: var(--text-3);
+    opacity: 0;
+    transition: opacity 0.12s ease, color 0.12s ease;
+  }
+  .cell:hover .star,
+  .star:focus-visible,
+  .star.on {
+    opacity: 1;
+  }
+  .star:hover,
+  .star.on {
+    background: transparent;
+    color: var(--accent-text);
+  }
   .tile {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    padding: 13px 14px;
+    padding: 13px 34px 13px 14px;
     background: var(--bg-2);
     border-radius: var(--r-lg);
     text-align: start;

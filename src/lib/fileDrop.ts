@@ -26,6 +26,25 @@ function zoneAt(root: ParentNode, x: number, y: number): Element | null {
   return [...root.querySelectorAll(ZONES)].find(buttonIn) ?? null;
 }
 
+/** Give a tool a file as if it had been dropped on it. Some tools need a
+ *  moment before their button works, so this waits for up to eight seconds,
+ *  or until `stillWanted` says the person has moved on. */
+export async function giveFile(
+  root: ParentNode,
+  path: string,
+  stillWanted: () => boolean,
+): Promise<boolean> {
+  for (let tries = 0; tries < 160 && stillWanted(); tries++) {
+    const button = [...root.querySelectorAll(ZONES)].map(buttonIn).find(Boolean);
+    if (button) {
+      answerPickerWith([path], () => button.click(), () => notify.info("This tool can't open that file."));
+      return true;
+    }
+    await new Promise((done) => setTimeout(done, 50));
+  }
+  return false;
+}
+
 /** `openInReader` handles drops on screens that have no file button. */
 export async function watchFileDrops(
   screen: () => { root: Element | null; opensInReader: boolean },

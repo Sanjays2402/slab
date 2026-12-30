@@ -58,6 +58,7 @@ use slab_lib::pdf::sanitize::{sanitize as do_sanitize, SanitizeOpts};
 use slab_lib::pdf::scan_audit::{audit as scan_audit, PageClassification, Recommendation};
 use slab_lib::pdf::split::{page_count, split_by_ranges, split_every, split_odd_even, PageRange};
 use slab_lib::pdf::split_size::split_by_size;
+use slab_lib::pdf::spreads::{split_spreads, SpreadOpts};
 use slab_lib::pdf::table_extract::{extract_tables, to_csv as table_to_csv, TableOpts};
 use slab_lib::pdf::watermark::{watermark, WatermarkOpts};
 use slab_lib::pdf::PdfError;
@@ -87,6 +88,7 @@ fn main() -> ExitCode {
         "merge" => cmd_merge(rest),
         "interleave" => cmd_interleave(rest),
         "resize" => cmd_resize(rest),
+        "spreads" => cmd_spreads(rest),
         "split-size" => cmd_split_size(rest),
         "watermark" => cmd_watermark(rest),
         "page-numbers" => cmd_page_numbers(rest),
@@ -167,6 +169,9 @@ Commands:
                                      --reverse-second reads <back> last to first.
   resize <file> --paper a4|letter|legal|a3|a5 -o <out> [--margin <pt>] [--orientation auto|portrait|landscape]
                                      Fit every page onto one paper size.
+  spreads <file> -o <out> [--keep-first] [--right-first] [--all-pages]
+                                     Cut the double-page spreads of a scanned
+                                     book into single pages.
   split-size <file> --max-mb <n> -o <dir>
                                      Split into parts no larger than <n> MB.
   attachments <file>                 List the files attached to a PDF
@@ -494,6 +499,26 @@ fn cmd_resize(args: &[String]) -> Result<(), CliError> {
     };
     let pages = resize_pages(&input, &output, opts)?;
     println!("✓ resized {pages} page(s) → {}", output.display());
+    Ok(())
+}
+
+fn cmd_spreads(args: &[String]) -> Result<(), CliError> {
+    let input = require_arg(args, 0, "<file>")?;
+    let output = output_path(args)?;
+    let has = |flag: &str| args.iter().any(|a| a == flag);
+    let opts = SpreadOpts {
+        keep_first: has("--keep-first"),
+        right_first: has("--right-first"),
+        all_pages: has("--all-pages"),
+    };
+    let r = split_spreads(&input, &output, opts)?;
+    println!(
+        "✓ cut {} spread(s), {} → {} page(s) → {}",
+        r.split,
+        r.pages_in,
+        r.pages_out,
+        output.display()
+    );
     Ok(())
 }
 

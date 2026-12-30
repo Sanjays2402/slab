@@ -1,12 +1,14 @@
 <script lang="ts">
+  import FilePick from "$lib/components/FilePick.svelte";
+  import ResultCard from "$lib/components/ResultCard.svelte";
   import { invokeCmd } from '$lib/invoke';
-  import { open as openDialog, save as saveDialog } from '$lib/dialog';
+  import { chooseOutput, open as openDialog } from '$lib/dialog';
   import { isInTauri } from '$lib/tauri';
 
   type Rect = { page: number; x: number; y: number; w: number; h: number };
 
   let inputPath = $state('');
-  let outputPath = $state('');
+  let saved = $state<string[]>([]);
   let rects: Rect[] = $state([{ page: 1, x: 10, y: 10, w: 30, h: 5 }]);
   let busy = $state(false);
   let result = $state('');
@@ -23,37 +25,37 @@
   }
 
   async function pickInput() {
-    if (!isInTauri()) return;
+    if (!isInTauri()) {
+      error = 'This tool needs the Slab desktop app.';
+      return;
+    }
     const sel = await openDialog({ filters: [{ name: 'PDF', extensions: ['pdf'] }] });
-    if (typeof sel === 'string') inputPath = sel;
-  }
-
-  async function pickOutput() {
-    if (!isInTauri()) return;
-    const sel = await saveDialog({
-      defaultPath: 'redacted.pdf',
-      filters: [{ name: 'PDF', extensions: ['pdf'] }]
-    });
-    if (typeof sel === 'string') outputPath = sel;
+    if (typeof sel !== 'string') return;
+    inputPath = sel;
+    saved = [];
+    error = '';
   }
 
   async function run() {
     error = '';
     result = '';
-    if (!inputPath || !outputPath) {
-      error = 'Pick input and output PDFs';
+    if (!isInTauri()) {
+      error = 'This tool needs the Slab desktop app.';
       return;
     }
     if (rects.length === 0) {
       error = 'Add at least one redaction rectangle';
       return;
     }
-    busy = true;
     try {
+      const output = await chooseOutput(inputPath, 'redacted');
+      if (!output) return;
+      busy = true;
+      saved = [];
       const report = await invokeCmd<{ text_runs_excised: number; images_redacted: number }>(
         'slab_redact_true', {
         input: inputPath,
-        output: outputPath,
+        output,
         // The fields are a box measured from the top-left corner.
         opts: {
           gray: 0,
@@ -66,9 +68,10 @@
           }))
         }
       });
-      result = `${outputPath} (removed ${report.text_runs_excised} text run(s), ${report.images_redacted} image area(s))`;
+      result = `Redacted. Removed ${report.text_runs_excised} text run(s) and ${report.images_redacted} image area(s).`;
+      saved = [output];
     } catch (e) {
-      error = String(e);
+      error = e instanceof Error ? e.message : String(e);
     } finally {
       busy = false;
     }
@@ -81,21 +84,8 @@
     <p class="subtitle">Remove what is under each box and cover it in black. Boxes are in % of page size, measured from the top left.</p>
   </header>
 
-  <div class="row">
-    <span class="row-label">Input PDF</span>
-    <div class="path-row">
-      <input type="text" bind:value={inputPath} placeholder="/path/to/input.pdf" aria-label="Input PDF path" />
-      <button onclick={pickInput} disabled={!isInTauri()}>Browse</button>
-    </div>
-  </div>
+  <FilePick path={inputPath} onpick={pickInput} disabled={busy} />
 
-  <div class="row">
-    <span class="row-label">Output PDF</span>
-    <div class="path-row">
-      <input type="text" bind:value={outputPath} placeholder="/path/to/redacted.pdf" aria-label="Output PDF path" />
-      <button onclick={pickOutput} disabled={!isInTauri()}>Save as</button>
-    </div>
-  </div>
 
   <div class="row" role="group" aria-label="Rectangles">
     <span class="row-label">Rectangles</span>
@@ -130,13 +120,13 @@
   </div>
 
   <div class="actions">
-    <button class="primary" onclick={run} disabled={busy}>
+    <button class="primary" onclick={run} disabled={busy || !inputPath}>
       {busy ? 'Redacting…' : 'Redact'}
     </button>
   </div>
 
   {#if result}
-    <div class="result ok">✅ Wrote {result}</div>
+    <ResultCard msg={result} saved={saved} />
   {/if}
   {#if error}
     <div class="result err">⚠ {error}</div>
@@ -164,14 +154,6 @@
     font-size: 0.8125rem;
     font-weight: 500;
   }
-  .path-row {
-    display: flex;
-    gap: 0.5rem;
-  }
-  .path-row input {
-    flex: 1;
-  }
-  input[type="text"],
   input[type="number"] {
     padding: 0.5rem 0.75rem;
     background: var(--bg-2);
@@ -254,11 +236,6 @@
     padding: 0.75rem 1rem;
     border-radius: 6px;
     font-size: 0.875rem;
-  }
-  .ok {
-    background: rgba(34, 197, 94, 0.1);
-    color: rgb(74, 222, 128);
-    border: 1px solid rgba(34, 197, 94, 0.3);
   }
   .err {
     background: rgba(239, 68, 68, 0.1);

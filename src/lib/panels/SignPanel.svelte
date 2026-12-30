@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { open, save } from "$lib/dialog";
+  import ResultCard from "$lib/components/ResultCard.svelte";
   import ToolIcon from "$lib/components/ToolIcon.svelte";
   /**
    * Sign / Stamp
@@ -10,7 +12,7 @@
   import { onMount } from "svelte";
   import { PDFDocument } from "pdf-lib";
   import { isInTauri } from "$lib/tauri";
-  import { idle, type Status } from "$lib/types";
+  import { idle, type Status, basename } from "$lib/types";
 
   type Corner = "top-left" | "top-right" | "bottom-left" | "bottom-right" | "center";
 
@@ -40,7 +42,6 @@
 
   async function pickPdf() {
     if (isInTauri()) {
-      const { open } = await import("$lib/dialog");
       const picked = await open({
         multiple: false,
         filters: [{ name: "PDF", extensions: ["pdf"] }],
@@ -48,7 +49,7 @@
       if (typeof picked !== "string") return;
       const fs = await import("@tauri-apps/plugin-fs");
       const data = await fs.readFile(picked);
-      await loadPdf(picked.split("/").pop() || "input.pdf", data);
+      await loadPdf(basename(picked) || "input.pdf", data);
     } else {
       pdfInput?.click();
     }
@@ -75,7 +76,6 @@
 
   async function pickStamp() {
     if (isInTauri()) {
-      const { open } = await import("$lib/dialog");
       const picked = await open({
         multiple: false,
         filters: [{ name: "Image", extensions: ["png", "jpg", "jpeg"] }],
@@ -83,7 +83,7 @@
       if (typeof picked !== "string") return;
       const fs = await import("@tauri-apps/plugin-fs");
       const data = await fs.readFile(picked);
-      await loadStamp(picked.split("/").pop() || "stamp", data);
+      await loadStamp(basename(picked) || "stamp", data);
     } else {
       stampInput?.click();
     }
@@ -152,7 +152,6 @@
       const outBytes = new Uint8Array(out);
 
       if (isInTauri()) {
-        const { save } = await import("$lib/dialog");
         const fs = await import("@tauri-apps/plugin-fs");
         const base = (pdfName ?? "output").replace(/\.pdf$/i, "");
         const target = await save({
@@ -164,7 +163,7 @@
           return;
         }
         await fs.writeFile(target, outBytes);
-        status = { kind: "ok", msg: `Saved → ${target.split("/").pop()}` };
+        status = { kind: "ok", msg: `Saved → ${basename(target)}`, saved: [target] };
       } else {
         const base = (pdfName ?? "output").replace(/\.pdf$/i, "");
         const blob = new Blob([outBytes as unknown as ArrayBuffer], { type: "application/pdf" });
@@ -298,7 +297,7 @@
   {/if}
 
   {#if status.kind === "ok"}
-    <div class="status ok">✓ {status.msg}</div>
+    <ResultCard msg={status.msg} saved={status.saved} />
   {:else if status.kind === "err"}
     <div class="status err">✕ {status.msg}</div>
   {/if}

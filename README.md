@@ -13,7 +13,7 @@ Core tools run locally; optional AI uses your configured provider.
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/Sanjays2402/slab?label=release)](https://github.com/Sanjays2402/slab/releases/latest)
 
-<a href="https://github.com/Sanjays2402/slab/releases/latest"><img src="docs/screenshots/00-hero-reader.png" alt="Slab Reader with a PDF open" width="800"></a>
+<a href="https://github.com/Sanjays2402/slab/releases/latest"><img src="docs/screenshots/00-hero-reader.png" alt="The Slab Toolbox, with favorite tools at the top" width="800"></a>
 
 **[Download Slab](https://github.com/Sanjays2402/slab/releases/latest)** ·
 [Website](https://sanjays2402.github.io/slab/) ·
@@ -67,13 +67,13 @@ OCR requires Poppler and Tesseract. AI uses your configured local or cloud provi
 
 ![Merge, Sign, Redact, Auto-Redact](docs/screenshots/showcase-craft.png)
 
-**Find anything, instantly.** A browsable library across every PDF you've imported, line-level diff between any two documents, and one `⌘K` palette to reach all 73 tools.
+**Find anything, instantly.** A browsable library across every PDF you've imported, line-level diff between any two documents, and one `⌘K` palette to reach all 74 tools.
 
-![Library, Pages, Command palette](docs/screenshots/showcase-flow.png)
+![Toolbox, Split spreads, Command palette](docs/screenshots/showcase-flow.png)
 
 ## OLED theme — true black
 
-A fifth appearance option for emissive displays: true-black `#000000` surfaces, so pixels switch off instead of glowing dark grey. Pick it in Settings, or press `⌘K` and type "theme".
+An appearance option for emissive displays: true-black `#000000` surfaces, so pixels switch off instead of glowing dark grey. Pick it in Settings, or press `⌘K` and type "theme".
 
 | | |
 |---|---|
@@ -83,8 +83,6 @@ A fifth appearance option for emissive displays: true-black `#000000` surfaces, 
 ## Glass theme — make it yours
 
 Translucent panels over a softly tinted background, with nine accent colors: Orange, Cobalt, Iris, Emerald, Coral, Teal, Amber, Lime, and Slate. Choose Glass and your accent in Settings.
-
-These screenshots show the current `main` branch. The Glass theme and PDF workflow polish will ship in the next release.
 
 <img src="docs/screenshots/glass-settings.png" alt="Slab Settings with the Glass theme, Teal accent, and all nine accent colors visible" width="800">
 
@@ -125,7 +123,7 @@ docker run --rm -p 8080:8080 -e SLAB_API_KEY=change-me ghcr.io/sanjays2402/slab:
 
 Full API, configuration and Compose example: [docs/server.md](docs/server.md).
 
-## 73 tools, one palette
+## 74 tools, one palette
 
 <details>
 <summary><strong>See every tool</strong> — press <kbd>⌘K</kbd> anywhere in the app to jump to any of them</summary>
@@ -133,7 +131,7 @@ Full API, configuration and Compose example: [docs/server.md](docs/server.md).
 | Group | Tools |
 |---|---|
 | Read & organize | Reader · Library · Search Library · Pages · Pages (list) · Slides · Theater |
-| Assemble | Merge · Interleave · Split (balanced N files, odd/even pages, live preview, overlap validation) · Split by Chapter · Insert · N-up · Booklet · Flatten · Bind (PDF → EPUB) |
+| Assemble | Merge · Interleave · Split (balanced N files, odd/even pages, live preview, overlap validation) · Split by Chapter · Split Spreads · Insert · N-up · Booklet · Flatten · Bind (PDF → EPUB) |
 | Convert | PDF → Images · Extract Images · Attachments · Convert · Reflow (PDF → Word) · Tabulate (PDF → Excel) · Markdown (PDF → MD/HTML) · Markdown → PDF · Compress · Compact · Streamline (Fast Web View) · Archive (PDF/A) · Press (PDF/X-4) · Grayscale |
 | Edit | Remove Blank Pages · Edit Text · Crop · Rotate · Resize Pages · Invert Colors · Watermark · Header/Footer · Page Labels · Numbers · Bates · Legal Stamp · Metadata |
 | Protect | Encrypt · Redact · Auto-Redact · Veil · Sanitize · Sign · Signet · Batch Sign |
@@ -253,7 +251,7 @@ flowchart LR
     Core <-.-> Server["Slab Server\nDocker, 80 MB"]
 ```
 
-Tauri 2 shell, Svelte 5 front-end, pure-Rust PDF core (`lopdf`), `pdfjs-dist` rendering, Tesseract OCR, local embeddings + on-device chat for Beacon. 730+ Rust tests, clippy-clean, cross-platform CI.
+Tauri 2 shell, Svelte 5 front-end, pure-Rust PDF core (`lopdf`), `pdfjs-dist` rendering, Tesseract OCR, local embeddings + on-device chat for Beacon. 2,600+ Rust tests, clippy-clean, cross-platform CI.
 
 ## A small promise
 

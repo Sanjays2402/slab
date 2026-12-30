@@ -1461,6 +1461,10 @@
     display: flex;
     align-items: center;
   }
+  /* Room on the right for the pin, which sits on top of the row. */
+  .palette-item-wrap .palette-item {
+    padding-right: 40px;
+  }
   .palette-item {
     width: 100%;
     background: transparent;
@@ -1617,13 +1621,12 @@
   .palette-footer {
     display: flex;
     gap: 14px;
-    padding: 8px 12px;
+    padding: 9px 12px;
     border-top: 1px solid var(--border);
-    font-size: 10px;
+    font-size: 11.5px;
     color: var(--text-3);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
     align-items: center;
+    overflow: hidden;
   }
   /* Lumen II Slice 5: result count on the left, key hints on the right. */
   .palette-footer-count {
@@ -1641,8 +1644,7 @@
     background: transparent;
     border: none;
     font: inherit;
-    font-size: 10px;
-    text-transform: uppercase;
+    font-size: 11.5px;
     letter-spacing: 0.5px;
     color: var(--text-2);
     cursor: pointer;
@@ -1670,6 +1672,9 @@
     letter-spacing: 0.4px;
     color: var(--text-3);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .palette-footer-keys > span {
     white-space: nowrap;
   }
   .palette-footer-keys {

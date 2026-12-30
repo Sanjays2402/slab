@@ -1,4 +1,6 @@
 <script lang="ts">
+  import FilePick from "$lib/components/FilePick.svelte";
+  import ResultCard from "$lib/components/ResultCard.svelte";
   import ToolIcon from "$lib/components/ToolIcon.svelte";
   import { invoke } from '@tauri-apps/api/core';
   import { open as openDialog, save as saveDialog } from '$lib/dialog';
@@ -27,7 +29,6 @@
   let report: Report | null = $state(null);
   let outputPath = $state('');
   let error = $state('');
-  let dragging = $state(false);
 
   function formatBytes(n: number): string {
     if (n < 1024) return `${n} B`;
@@ -36,7 +37,10 @@
   }
 
   async function pickInput() {
-    if (!isInTauri()) return;
+    if (!isInTauri()) {
+      error = 'This tool needs the Slab desktop app.';
+      return;
+    }
     const sel = await openDialog({ filters: [{ name: 'PDF', extensions: ['pdf'] }] });
     if (typeof sel === 'string') {
       inputPath = sel;
@@ -104,30 +108,7 @@
     }
   }
 
-  function onDragOver(ev: DragEvent) {
-    ev.preventDefault();
-    dragging = true;
-  }
-  function onDragLeave(ev: DragEvent) {
-    ev.preventDefault();
-    dragging = false;
-  }
-  async function onDrop(ev: DragEvent) {
-    ev.preventDefault();
-    dragging = false;
-    const file = ev.dataTransfer?.files?.[0];
-    if (!file) return;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const anyFile = file as any;
-    if (typeof anyFile.path === 'string') {
-      inputPath = anyFile.path;
-      report = null;
-      outputPath = '';
-      error = '';
-    } else {
-      error = 'Drag-and-drop is only available inside the desktop app — use Browse instead.';
-    }
-  }
+
 </script>
 
 <div class="panel">
@@ -164,38 +145,20 @@
     </button>
   </div>
 
-  <div
-    class="dropzone"
-    class:dragging
-    ondragover={onDragOver}
-    ondragleave={onDragLeave}
-    ondrop={onDrop}
-    role="region"
-    aria-label="Drop a PDF here"
-  >
-    <div class="dropzone-flow" aria-hidden="true">
-      <span class="dz-icon"><ToolIcon id="extract" size={24} /></span>
-      <span class="dz-arrow">→</span>
-      <span class="dz-icon"><ToolIcon id={target === 'md' ? "markdown" : "mdexport"} size={24} /></span>
-    </div>
-    <p class="dropzone-headline">
-      Drop a PDF here, get a {target === 'md' ? '.md' : '.html'} back.
-    </p>
-    <p class="dropzone-tagline">
-      Headings, bullets, numbered lists, and tables come through. No cloud, no
-      telemetry, no token limits.
-    </p>
-  </div>
-
-  <div class="row">
-    <label>
-      Input PDF
-      <div class="input-row">
-        <input type="text" bind:value={inputPath} placeholder="/path/to/document.pdf" />
-        <button onclick={pickInput} disabled={busy || !isInTauri()}>Browse…</button>
-      </div>
-    </label>
-  </div>
+  {#if inputPath}
+    <FilePick path={inputPath} onpick={pickInput} disabled={busy} />
+  {:else}
+    <button type="button" class="dropzone" onclick={pickInput} disabled={busy}>
+      <span class="dropzone-flow" aria-hidden="true">
+        <span class="dz-icon"><ToolIcon id="extract" size={24} /></span>
+        <span class="dz-arrow">→</span>
+        <span class="dz-icon"><ToolIcon id={target === 'md' ? "markdown" : "mdexport"} size={24} /></span>
+      </span>
+      <span class="dz-title">Drop a PDF here, get a {target === 'md' ? '.md' : '.html'} back.</span>
+      <span class="dz-hint">Headings, bullets, numbered lists, and tables come through. No cloud, no
+      telemetry, no token limits.</span>
+    </button>
+  {/if}
 
   <details class="opts">
     <summary>Conversion options</summary>
@@ -242,9 +205,7 @@
 
   {#if report && outputPath}
     <div class="result">
-      <div class="result-headline">
-        <span class="check">✓</span> Done — saved as <code>{outputPath}</code>
-      </div>
+      <ResultCard msg="File saved." saved={[outputPath]} />
       <div class="stats-grid">
         <div class="stat">
           <div class="stat-value">{report.pages}</div>
@@ -322,60 +283,9 @@
     font-size: 12px;
     color: var(--text-2);
   }
-  .dropzone {
-    border: 2px dashed var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    text-align: center;
-    background: var(--bg-3);
-    transition:
-      background 120ms ease,
-      border-color 120ms ease;
-  }
-  .dropzone.dragging {
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 8%, transparent);
-  }
-  .dropzone-flow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    font-size: 32px;
-    margin-bottom: 10px;
-  }
   .dz-arrow {
     color: var(--text-2);
     font-size: 20px;
-  }
-  .dropzone-headline {
-    font-size: 16px;
-    font-weight: 600;
-    margin: 0 0 4px 0;
-  }
-  .dropzone-tagline {
-    margin: 0;
-    color: var(--text-2);
-    font-size: 13px;
-    line-height: 1.5;
-  }
-  .row label {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 13px;
-    color: var(--text-2);
-  }
-  .input-row {
-    display: flex;
-    gap: 8px;
-  }
-  .input-row input {
-    flex: 1;
-    padding: 8px 10px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    font-size: 13px;
   }
   .opts {
     border: 1px solid var(--border);
@@ -433,25 +343,6 @@
     border-radius: 12px;
     padding: 20px;
     background: var(--bg-2);
-  }
-  .result-headline {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 600;
-    margin-bottom: 16px;
-    word-break: break-all;
-  }
-  .result-headline .check {
-    display: inline-flex;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--success);
-    color: white;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
   }
   .stats-grid {
     display: grid;

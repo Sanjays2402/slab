@@ -31,6 +31,7 @@ export const TOOL_CARDS: ToolCard[] = [
   { id: "interleave", cat: "organize", label: "Interleave", blurb: "Zip front and back scans into reading order." },
   { id: "split", cat: "organize", label: "Split", blurb: "Split by ranges, page count, file size, or odd and even pages." },
   { id: "split-chapter", cat: "organize", label: "Split by chapter", blurb: "One file per chapter, from the outline or a text pattern." },
+  { id: "spreads", cat: "organize", label: "Split spreads", blurb: "Cut the double pages of a scanned book into single ones." },
   { id: "pages", cat: "organize", label: "Pages", blurb: "Drag thumbnails to reorder, rotate, duplicate or delete." },
   { id: "pages-list", cat: "organize", label: "Pages (list)", blurb: "Rotate, delete or reorder by page number." },
   { id: "insert", cat: "organize", label: "Insert", blurb: "Add another PDF or blank pages at any position." },
@@ -108,6 +109,14 @@ export const TOOL_CARDS: ToolCard[] = [
   { id: "study", cat: "intelligence", label: "Study", blurb: "Flashcards with spaced repetition." },
   { id: "glossary", cat: "intelligence", label: "Glossary", blurb: "Collect jargon and acronyms with definitions." },
   { id: "voice", cat: "intelligence", label: "Voice", blurb: "Have text and answers read aloud." },
+];
+
+/** Tools that can carry on with a PDF another tool has just saved. */
+export const NEXT_TOOLS = [
+  "merge", "split", "pages", "rotate", "resize", "nup", "booklet",
+  "watermark", "headerfooter", "numbers", "metadata", "flatten", "grayscale", "invert",
+  "images", "reflow", "tabulate", "mdexport", "extract", "ocr",
+  "compress", "compact", "redact", "autoredact", "veil", "encrypt", "sanitize", "sign",
 ];
 
 /** Every word of the query must appear in the name, the description or the id. */
