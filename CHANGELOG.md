@@ -12,7 +12,7 @@ in this file too.
 ---
 
 
-## [Unreleased]
+## [3.47.0] — 2026-12-29 — Split Spreads & Favorites
 
 ### Added
 - **Split spreads**: cut the double pages of a scanned book into single ones, with options for covers and right-to-left books (app panel and `slab spreads`).
