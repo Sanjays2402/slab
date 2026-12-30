@@ -2324,7 +2324,7 @@
     font-size: 12px;
     text-align: center;
   }
-  .tb-pg-total { font-size: 12px; color: var(--text-3); }
+  .tb-pg-total { font-size: 12px; color: var(--text-3); white-space: nowrap; }
   .tb-zoom {
     font-size: 12px;
     color: var(--text-2);
