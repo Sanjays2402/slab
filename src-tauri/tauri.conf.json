@@ -34,7 +34,7 @@
     "category": "Productivity",
     "shortDescription": "The PDF toolkit your files never leave.",
     "longDescription": "Slab is the local-first PDF toolkit for macOS, Windows, and Linux. Merge, split, reorder, compress, OCR, encrypt, and watermark \u2014 all without uploading a single file, signing up for anything, or paying a subscription. Built in Rust, ships under 10 MB, runs at native speed.",
-    "copyright": "Copyright \u00a9 2026 Sanjay Santhanam. GPL-3.0.",
+    "copyright": "Copyright \u00a9 2027 Sanjay Santhanam. GPL-3.0.",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
