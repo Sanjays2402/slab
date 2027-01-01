@@ -10,6 +10,8 @@ use lopdf::{Document, Object, ObjectId};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
+mod acroform;
+
 /// Merge the given PDFs in order, writing the result to `output`.
 ///
 /// Returns the number of pages in the resulting document.
@@ -63,6 +65,7 @@ pub fn merge_selected(
     // pages into its catalog / page tree.
     let mut documents_pages: BTreeMap<ObjectId, Object> = BTreeMap::new();
     let mut documents_objects: BTreeMap<ObjectId, Object> = BTreeMap::new();
+    let mut forms = acroform::Forms::default();
 
     for (doc, ranges) in &mut docs {
         // Resolve the 1-indexed page numbers to keep. None = whole file.
@@ -82,6 +85,7 @@ pub fn merge_selected(
             }
             Some(set)
         };
+        forms.append(doc, keep.as_ref())?;
         documents_pages.extend(
             doc.get_pages()
                 .into_iter()
@@ -174,6 +178,7 @@ pub fn merge_selected(
         let mut dict = dict.clone();
         dict.set("Pages", pages_id);
         dict.remove(b"Outlines");
+        forms.install(&mut dict);
         document
             .objects
             .insert(catalog_id, Object::Dictionary(dict));
