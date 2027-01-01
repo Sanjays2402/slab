@@ -164,7 +164,13 @@ fn flush_runs(r: &mut Renderer, runs: &mut Vec<(InlineState, String)>, size: f32
     }
     let line_h = size * LINE_HEIGHT_RATIO;
     let max_x = r.page_w - MARGIN;
-    let start_x = MARGIN + indent;
+    // Even a deeply nested list needs room for at least one glyph.
+    let start_x = (MARGIN + indent).min(max_x - 2.0 * size);
+    let next_line = |r: &mut Renderer| {
+        r.y -= line_h;
+        r.ensure_room(line_h);
+        r.move_to(start_x, r.y - size);
+    };
     let words: Vec<(InlineState, String)> = runs
         .drain(..)
         .flat_map(|(st, txt)| {
@@ -186,18 +192,32 @@ fn flush_runs(r: &mut Renderer, runs: &mut Vec<(InlineState, String)>, size: f32
         let bytes = encode_text_lossy(word);
         let w = word_width(st, &bytes, size);
         if current_x > start_x && current_x + w > max_x {
-            r.y -= line_h;
-            r.ensure_room(line_h);
-            r.move_to(start_x, r.y - size);
+            next_line(r);
             current_x = start_x;
         }
         r.set_font(st.font(), size);
-        r.show(bytes);
-        current_x += w;
+        if w > max_x - start_x {
+            // WinAnsi uses one byte per glyph. Split only words that cannot
+            // fit on an empty line, measuring them in the active font.
+            let mut part = Vec::new();
+            for byte in bytes {
+                let advance = word_width(st, &[byte], size);
+                if current_x + advance > max_x {
+                    r.show(std::mem::take(&mut part));
+                    next_line(r);
+                    r.set_font(st.font(), size);
+                    current_x = start_x;
+                }
+                part.push(byte);
+                current_x += advance;
+            }
+            r.show(part);
+        } else {
+            r.show(bytes);
+            current_x += w;
+        }
         if ends_line {
-            r.y -= line_h;
-            r.ensure_room(line_h);
-            r.move_to(start_x, r.y - size);
+            next_line(r);
             current_x = start_x;
         }
     }
@@ -541,6 +561,62 @@ mod tests {
                 "c    d"
             ]
         );
+    }
+
+    #[test]
+    fn long_words_stay_inside_the_margins_without_losing_text() {
+        let url = format!("https://example.com/{}", "a".repeat(140));
+        let code = "Wi".repeat(2000);
+        for (md, expected, indent) in [
+            (url.clone(), url.clone(), 0.0),
+            (format!("- {url} tail"), format!("• {url} tail"), 20.0),
+            (
+                format!("```\n{code}\nnext\n```"),
+                format!("{code}next"),
+                20.0,
+            ),
+        ] {
+            let dir = tempfile::tempdir().unwrap();
+            let out = dir.path().join("out.pdf");
+            render(
+                &md,
+                &out,
+                Md2PdfOpts {
+                    markdown: md.clone(),
+                    page_size: "A4".into(),
+                },
+            )
+            .unwrap();
+            let doc = Document::load(&out).unwrap();
+            let mut text = String::new();
+            for page in doc.get_pages().into_values() {
+                for glyph in crate::pdf::redact_true::page_glyphs(&doc, page).unwrap() {
+                    assert!(glyph.origin.0 >= MARGIN + indent);
+                    assert!(glyph.bbox[2] <= PT_A4.0 - MARGIN + 0.01, "{:?}", glyph.bbox);
+                    text.push_str(&glyph.text);
+                }
+            }
+            assert_eq!(text, expected);
+        }
+    }
+
+    #[test]
+    fn ordinary_words_move_to_the_next_line_intact() {
+        let mut renderer = Renderer::new(2.0 * MARGIN + 45.0, PT_A4.1);
+        let mut runs = vec![(InlineState::default(), "one two three".into())];
+        flush_runs(&mut renderer, &mut runs, BASE_FONT_SIZE, 0.0);
+        let mut lines = Vec::new();
+        for op in &renderer.current {
+            match op.operator.as_str() {
+                "Tm" => lines.push(Vec::new()),
+                "Tj" => lines
+                    .last_mut()
+                    .unwrap()
+                    .extend_from_slice(op.operands[0].as_str().unwrap()),
+                _ => {}
+            }
+        }
+        assert_eq!(lines, [b"one two ".to_vec(), b"three".to_vec()]);
     }
 
     #[test]
