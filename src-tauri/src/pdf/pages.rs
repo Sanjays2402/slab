@@ -5,7 +5,7 @@
 
 use crate::pdf::split::extract_pages_to;
 use crate::pdf::PdfError;
-use lopdf::{Document, Object};
+use lopdf::{Dictionary, Document, Object, Stream};
 use std::collections::BTreeSet;
 use std::path::Path;
 
@@ -246,20 +246,27 @@ fn bake_rotation_on_page(
         page.remove(b"Rotate");
     }
 
-    if let (Some(c), Some(matrix)) = (contents_obj, matrix) {
-        let stream_ids: Vec<lopdf::ObjectId> = match c {
-            Object::Reference(id) => vec![id],
-            Object::Array(arr) => arr.iter().filter_map(|o| o.as_reference().ok()).collect(),
-            _ => Vec::new(),
+    if let (Some(contents), Some(matrix)) = (contents_obj, matrix) {
+        // Other pages may share these streams (duplicated pages do), so leave
+        // them as they are and wrap them in this page's own `/Contents` list.
+        let (id, target) = doc.dereference(&contents)?;
+        let streams = match (id, target) {
+            (_, Object::Array(items)) => items.clone(),
+            (Some(id), other) => {
+                other.as_stream()?;
+                vec![Object::Reference(id)]
+            }
+            (None, _) => Vec::new(),
         };
-        for sid in stream_ids {
-            let s = doc.get_object_mut(sid)?.as_stream_mut()?;
-            // Decompress if needed so the prepended operators land in plain text.
-            let _ = s.decompress();
-            let mut new_content = format!("q {} cm\n", matrix).into_bytes();
-            new_content.extend_from_slice(&s.content);
-            new_content.extend_from_slice(b"\nQ");
-            s.set_content(new_content);
+        if !streams.is_empty() {
+            let before = format!("q {matrix} cm\n").into_bytes();
+            let before = doc.add_object(Stream::new(Dictionary::new(), before));
+            let after = doc.add_object(Stream::new(Dictionary::new(), b"\nQ".to_vec()));
+            let mut wrapped = vec![Object::Reference(before)];
+            wrapped.extend(streams);
+            wrapped.push(Object::Reference(after));
+            let page = doc.get_object_mut(page_id)?.as_dict_mut()?;
+            page.set("Contents", wrapped);
         }
     }
     Ok(())
@@ -332,8 +339,11 @@ fn write_rotate(doc: &mut Document, page_id: lopdf::ObjectId, rot: i64) -> Resul
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::pdf::duplicate::duplicate_pages;
+    use crate::pdf::geometry::page_content;
     use crate::pdf::split::page_count;
     use crate::pdf::test_fixtures::make_n_page_pdf;
+    use lopdf::dictionary;
 
     #[test]
     fn delete_rejects_out_of_range_and_zero() {
@@ -571,5 +581,95 @@ mod tests {
         let err = rotate_pages_permanent(&src, &[5], Rotation::Cw90, &dst).unwrap_err();
         let msg = format!("{err}");
         assert!(msg.contains("out of range"), "got: {msg}");
+    }
+
+    /// One 200x300 page whose `/Contents` is whatever `contents` returns.
+    fn save_page_with_contents(path: &Path, contents: impl FnOnce(&mut Document) -> Object) {
+        let mut doc = Document::with_version("1.5");
+        let contents = contents(&mut doc);
+        let pages = doc.new_object_id();
+        let page = doc.add_object(dictionary! {
+            "Type" => "Page",
+            "Parent" => pages,
+            "MediaBox" => vec![0.into(), 0.into(), 200.into(), 300.into()],
+            "Contents" => contents,
+        });
+        doc.objects.insert(
+            pages,
+            dictionary! { "Type" => "Pages", "Kids" => vec![page.into()], "Count" => 1 }.into(),
+        );
+        let catalog = doc.add_object(dictionary! { "Type" => "Catalog", "Pages" => pages });
+        doc.trailer.set("Root", catalog);
+        doc.save(path).unwrap();
+    }
+
+    fn add_stream(doc: &mut Document, content: &str) -> Object {
+        doc.add_object(Stream::new(dictionary! {}, content.as_bytes().to_vec()))
+            .into()
+    }
+
+    /// A page's drawing operators, with whitespace evened out.
+    fn drawing(path: &Path, page: u32) -> String {
+        let doc = Document::load(path).unwrap();
+        let bytes = page_content(&doc, doc.get_pages()[&page]);
+        let text = String::from_utf8(bytes).unwrap();
+        text.split_whitespace().collect::<Vec<_>>().join(" ")
+    }
+
+    #[test]
+    fn permanent_rotation_of_a_copy_leaves_the_original_alone() {
+        let tmp = tempfile::tempdir().unwrap();
+        let [src, mid, dst] = ["src.pdf", "mid.pdf", "out.pdf"].map(|n| tmp.path().join(n));
+        save_page_with_contents(&src, |doc| add_stream(doc, "0 0 10 10 re f"));
+        duplicate_pages(&src, &[1], &mid).unwrap();
+
+        rotate_pages_permanent(&mid, &[2], Rotation::Cw90, &dst).unwrap();
+        assert_eq!(drawing(&dst, 1), "0 0 10 10 re f");
+        assert_eq!(drawing(&dst, 2), "q 0 -1 1 0 0 200 cm 0 0 10 10 re f Q");
+    }
+
+    #[test]
+    fn permanent_rotation_of_both_copies_turns_each_once() {
+        let tmp = tempfile::tempdir().unwrap();
+        let [src, mid, dst] = ["src.pdf", "mid.pdf", "out.pdf"].map(|n| tmp.path().join(n));
+        save_page_with_contents(&src, |doc| add_stream(doc, "0 0 10 10 re f"));
+        duplicate_pages(&src, &[1], &mid).unwrap();
+
+        rotate_pages_permanent(&mid, &[1, 2], Rotation::Cw90, &dst).unwrap();
+        for page in [1, 2] {
+            assert_eq!(
+                drawing(&dst, page),
+                "q 0 -1 1 0 0 200 cm 0 0 10 10 re f Q",
+                "page {page}"
+            );
+        }
+    }
+
+    #[test]
+    fn permanent_rotation_wraps_a_list_of_streams_once() {
+        // The colour set in the first stream must still apply in the second.
+        let tmp = tempfile::tempdir().unwrap();
+        let src = tmp.path().join("src.pdf");
+        let dst = tmp.path().join("out.pdf");
+        for indirect in [false, true] {
+            save_page_with_contents(&src, |doc| {
+                let list = Object::Array(vec![
+                    add_stream(doc, "1 0 0 rg"),
+                    add_stream(doc, "0 0 10 10 re f"),
+                ]);
+                if indirect {
+                    doc.add_object(list).into()
+                } else {
+                    list
+                }
+            });
+
+            rotate_pages_permanent(&src, &[1], Rotation::Cw90, &dst).unwrap();
+            assert_eq!(
+                drawing(&dst, 1),
+                "q 0 -1 1 0 0 200 cm 1 0 0 rg 0 0 10 10 re f Q",
+                "indirect list: {indirect}"
+            );
+        }
     }
 }
