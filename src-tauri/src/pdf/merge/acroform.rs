@@ -7,7 +7,7 @@ use lopdf::{
 };
 use std::collections::{BTreeMap, BTreeSet};
 
-type FontNames = BTreeMap<Vec<u8>, Vec<u8>>;
+type ResourceNames = BTreeMap<Vec<u8>, BTreeMap<Vec<u8>, Vec<u8>>>;
 
 #[derive(Default)]
 pub(super) struct Forms {
@@ -42,8 +42,12 @@ impl Forms {
         // References in /CO must not keep excluded fields alive.
         self.calculation_order
             .extend(array(doc, form, b"CO").into_iter().filter(retained));
-        let fonts = self.merge_resources(doc, form)?;
+        let renames = self.merge_resources(doc, form)?;
         let default_da = form.get_deref(b"DA", doc).ok().cloned();
+        let default_q = form
+            .get_deref(b"Q", doc)
+            .and_then(Object::as_i64)
+            .unwrap_or(0);
         let settings = self.settings.get_or_insert_with(|| form.clone());
         if matches!(
             form.get_deref(b"NeedAppearances", doc)
@@ -55,21 +59,27 @@ impl Forms {
 
         let mut pending: Vec<_> = roots
             .iter()
-            .filter_map(|f| f.as_reference().ok().map(|id| (id, true)))
+            .filter_map(|f| f.as_reference().ok().map(|id| (id, true, true)))
             .collect();
         let mut visited = BTreeSet::new();
-        while let Some((id, root)) = pending.pop() {
+        while let Some((id, root, unqualified)) = pending.pop() {
             if !visited.insert(id) {
                 continue;
             }
             let dict = doc.get_dictionary(id)?;
+            // An unnamed ancestor contributes nothing to the qualified field name.
+            let name = dict
+                .get_deref(b"T", doc)
+                .and_then(decode_text_string)
+                .ok()
+                .filter(|name| !name.is_empty());
+            let pass_through = unqualified && name.is_none();
             let mut kids = array(doc, dict, b"Kids");
             kids.retain(retained);
             pending.extend(
                 kids.iter()
-                    .filter_map(|f| f.as_reference().ok().map(|id| (id, false))),
+                    .filter_map(|f| f.as_reference().ok().map(|id| (id, false, pass_through))),
             );
-            let name = dict.get_deref(b"T", doc).and_then(decode_text_string).ok();
             let da = dict
                 .get_deref(b"DA", doc)
                 .ok()
@@ -79,8 +89,11 @@ impl Forms {
             if keep.is_some() && dict.has(b"Kids") {
                 dict.set("Kids", kids);
             }
-            if let Some(name) = name.filter(|_| root) {
-                // Rename only roots. Nested fields inherit their qualified prefix.
+            if root && !dict.has(b"Q") {
+                dict.set("Q", default_q);
+            }
+            if let Some(name) = name.filter(|_| unqualified) {
+                // Rename the first named field. Its descendants inherit the prefix.
                 if !self.names.insert(name.clone()) {
                     let mut suffix = 2;
                     while !self.names.insert(format!("{name}_{suffix}")) {
@@ -90,17 +103,21 @@ impl Forms {
                 }
             }
             if let Some(da) = da {
-                dict.set("DA", remap_fonts(da, &fonts)?);
+                dict.set("DA", remap_resources(da, &renames)?);
             }
         }
         self.fields.extend(roots);
         Ok(())
     }
 
-    fn merge_resources(&mut self, doc: &Document, form: &Dictionary) -> lopdf::Result<FontNames> {
-        let mut fonts = FontNames::new();
+    fn merge_resources(
+        &mut self,
+        doc: &Document,
+        form: &Dictionary,
+    ) -> lopdf::Result<ResourceNames> {
+        let mut renames = ResourceNames::new();
         let Ok(resources) = form.get_deref(b"DR", doc).and_then(Object::as_dict) else {
-            return Ok(fonts);
+            return Ok(renames);
         };
         for (kind, entries) in resources.iter() {
             let Ok(entries) = doc.dereference(entries)?.1.as_dict() else {
@@ -118,13 +135,16 @@ impl Forms {
                     dest = [key.as_slice(), format!("_{suffix}").as_bytes()].concat();
                     suffix += 1;
                 }
-                if kind == b"Font" && &dest != key {
-                    fonts.insert(key.clone(), dest.clone());
+                if &dest != key {
+                    renames
+                        .entry(kind.clone())
+                        .or_default()
+                        .insert(key.clone(), dest.clone());
                 }
                 target.set(dest, item.clone());
             }
         }
-        Ok(fonts)
+        Ok(renames)
     }
 
     pub(super) fn install(self, catalog: &mut Dictionary) {
@@ -175,19 +195,27 @@ fn selected_fields(doc: &Document, keep: &BTreeSet<u32>) -> BTreeSet<ObjectId> {
     visible
 }
 
-// Decode only default appearances that may need a different font resource.
-// Replacing text directly could also change /F10 when renaming /F1.
-fn remap_fonts(da: Object, fonts: &FontNames) -> lopdf::Result<Object> {
-    if fonts.is_empty() {
+// Resource names are scoped to their category. A /F1 font and a /F1
+// graphics state may need different replacements in the same appearance.
+fn remap_resources(da: Object, renames: &ResourceNames) -> lopdf::Result<Object> {
+    if renames.is_empty() {
         return Ok(da);
     }
     let mut content = Content::decode_strict(da.as_str()?)?;
     for op in &mut content.operations {
-        if op.operator == "Tf" {
-            if let Some(Object::Name(key)) = op.operands.first_mut() {
-                if let Some(new) = fonts.get(key) {
-                    *key = new.clone();
-                }
+        let (kind, operand): (&[u8], _) = match op.operator.as_str() {
+            "Tf" => (b"Font", op.operands.first_mut()),
+            "gs" => (b"ExtGState", op.operands.first_mut()),
+            "cs" | "CS" => (b"ColorSpace", op.operands.first_mut()),
+            "scn" | "SCN" => (b"Pattern", op.operands.last_mut()),
+            "sh" => (b"Shading", op.operands.first_mut()),
+            "Do" => (b"XObject", op.operands.first_mut()),
+            "BDC" | "DP" => (b"Properties", op.operands.get_mut(1)),
+            _ => continue,
+        };
+        if let Some(Object::Name(key)) = operand {
+            if let Some(new) = renames.get(kind).and_then(|names| names.get(key)) {
+                *key = new.clone();
             }
         }
     }
