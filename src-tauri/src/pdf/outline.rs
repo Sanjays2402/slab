@@ -19,7 +19,7 @@
 // This is a structure-only edit: we don't re-stream pages, so the file
 // stays byte-stable everywhere except the outline subtree.
 
-use crate::pdf::PdfError;
+use crate::pdf::{metadata::decode_text, PdfError};
 use lopdf::{dictionary, Dictionary, Document, Object, ObjectId};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
@@ -132,27 +132,7 @@ fn walk_siblings(
 }
 
 fn read_title(dict: &Dictionary) -> Option<String> {
-    match dict.get(b"Title").ok()? {
-        Object::String(bytes, _) => Some(decode_pdf_string(bytes)),
-        _ => None,
-    }
-}
-
-/// PDF strings can be UTF-16BE with a BOM, PDFDocEncoding, or just ASCII.
-/// We do a best-effort decode: BOM → UTF-16BE, otherwise lossy UTF-8.
-fn decode_pdf_string(bytes: &[u8]) -> String {
-    if bytes.len() >= 2 && bytes[0] == 0xFE && bytes[1] == 0xFF {
-        // UTF-16BE with BOM
-        let u16s: Vec<u16> = bytes[2..]
-            .as_chunks::<2>()
-            .0
-            .iter()
-            .map(|c| u16::from_be_bytes([c[0], c[1]]))
-            .collect();
-        String::from_utf16_lossy(&u16s)
-    } else {
-        String::from_utf8_lossy(bytes).into_owned()
-    }
+    dict.get(b"Title").ok().and_then(decode_text)
 }
 
 /// Encode a Rust String back to a PDF string. We always emit UTF-16BE with a
@@ -443,6 +423,32 @@ mod tests {
         assert_eq!(n, 5);
         let back = read_outline(&out).unwrap();
         assert_eq!(back, tree);
+    }
+
+    #[test]
+    fn pdfdocencoded_title_survives_read_and_save() {
+        let tmp = tempfile::tempdir().unwrap();
+        let base = tmp.path().join("base.pdf");
+        let src = tmp.path().join("bookmarked.pdf");
+        let out = tmp.path().join("saved.pdf");
+        pdf(&base, 1);
+        let mut doc = Document::load(&base).unwrap();
+        let root = doc.new_object_id();
+        let item = doc.add_object(dictionary! {
+            "Parent" => root,
+            "Title" => Object::string_literal(b"R\xe9sum\xe9"),
+        });
+        doc.objects.insert(
+            root,
+            dictionary! { "First" => item, "Last" => item, "Count" => 1 }.into(),
+        );
+        doc.catalog_mut().unwrap().set("Outlines", root);
+        doc.save(&src).unwrap();
+
+        let tree = read_outline(&src).unwrap();
+        assert_eq!(tree[0].title, "Résumé");
+        write_outline(&src, &out, &tree).unwrap();
+        assert_eq!(read_outline(&out).unwrap(), tree);
     }
 
     #[test]
